@@ -1,0 +1,73 @@
+/* كل الأرقام الرسمية في مكان واحد.
+   لو الحكومة غيّرت رقم، عدّل هنا وبس، وحدّث تاريخ المراجعة والمصدر. */
+(function (root) {
+  var DATA = {
+    reviewed: '2026-12-18',
+    reviewedAr: '18 ديسمبر 2026',
+
+    // أسعار الكهرباء للاستخدام المنزلي — بيان وزارة الكهرباء 1 أغسطس 2026
+    electricity: {
+      effectiveAr: '1 أغسطس 2026',
+      slabs: [
+        { upTo: 50,    price: 0.68, fee: 1,  name: 'الشريحة الأولى' },
+        { upTo: 100,   price: 0.87, fee: 2,  name: 'الشريحة التانية' },
+        { upTo: 200,   price: 1.06, fee: 6,  name: 'الشريحة التالتة' },
+        { upTo: 350,   price: 1.74, fee: 11, name: 'الشريحة الرابعة' },
+        { upTo: 650,   price: 2.18, fee: 15, name: 'الشريحة الخامسة' },
+        { upTo: 1000,  price: 2.35, fee: 25, name: 'الشريحة السادسة' },
+        { upTo: Infinity, price: 2.89, fee: 40, name: 'الشريحة السابعة' }
+      ]
+    },
+
+    // الغاز الطبيعي المنزلي — قرار لجنة تسعير المنتجات البترولية مارس 2026 (سارٍ حتى ديسمبر 2026)
+    gas: {
+      effectiveAr: 'مارس 2026',
+      slabs: [
+        { upTo: 30, price: 6,  name: 'الشريحة الأولى' },
+        { upTo: 60, price: 8,  name: 'الشريحة التانية' },
+        { upTo: Infinity, price: 12, name: 'الشريحة التالتة' }
+      ]
+    },
+
+    // المرتب — قانون الضريبة على الدخل 91 لسنة 2005 بعد تعديل القانون 7 لسنة 2024
+    salary: {
+      personalExemption: 20000,
+      brackets: [
+        { upTo: 40000,   rate: 0.00 },
+        { upTo: 55000,   rate: 0.10 },
+        { upTo: 70000,   rate: 0.15 },
+        { upTo: 200000,  rate: 0.20 },
+        { upTo: 400000,  rate: 0.225 },
+        { upTo: 1200000, rate: 0.25 },
+        { upTo: Infinity, rate: 0.275 }
+      ],
+      insurance: {
+        employeeRate: 0.11,
+        nextRate: 0.115,
+        nextFromAr: 'يناير 2027',
+        minWage: 2700,
+        maxWage: 16700
+      },
+      specialScheduleAbove: 600000
+    },
+
+    // زكاة المال — دار الإفتاء المصرية: النصاب 85 جرام ذهب عيار 21، والمقدار ربع العشر
+    zakat: {
+      nisabGoldGrams: 85,
+      karat: 21,
+      rate: 0.025,
+      rateLabel: '2.5٪ (ربع العشر)'
+    },
+
+    // أمثلة محسوبة من حاسبة الشركة القابضة لمياه الشرب (منزلي، مخدوم، وحدة واحدة) — 18 ديسمبر 2026
+    waterExamples: [
+      { m3: 10, water: 20.00, sanitation: 16.00, fees: 5.00, total: 42.00 },
+      { m3: 25, water: 78.50, sanitation: 62.80, fees: 12.00, total: 155.50 },
+      { m3: 30, water: 102.25, sanitation: 81.80, fees: 12.00, total: 198.50 },
+      { m3: 35, water: 175.00, sanitation: 140.00, fees: 15.00, total: 332.50 }
+    ]
+  };
+
+  root.DATA = DATA;
+  if (typeof module !== 'undefined' && module.exports) module.exports = DATA;
+})(typeof window !== 'undefined' ? window : globalThis);

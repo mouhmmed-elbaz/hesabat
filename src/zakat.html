@@ -1,0 +1,84 @@
+  <h1>حاسبة زكاة المال</h1>
+  <p class="lede">اجمع أموالك الزكوية، اخصم الديون اللي عليك، وقارن بالنصاب (85 جرام ذهب عيار 21) واطلع الزكاة 2.5٪.</p>
+
+  <section class="card">
+    <h2 class="sub">أموالك</h2>
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="cash">النقد والأرصدة والشهادات (ج.م)</label>
+        <input id="cash" type="number" inputmode="decimal" min="0" step="1000" value="600000">
+      </div>
+      <div class="field">
+        <label for="gold">قيمة الذهب اللي بتملكه (ج.م)</label>
+        <input id="gold" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">ذهب للادخار أو الاستثمار. الذهب المستعمل للزينة في حكم مختلف عند بعض الفقهاء.</div>
+      </div>
+      <div class="field">
+        <label for="silver">قيمة الفضة (ج.م)</label>
+        <input id="silver" type="number" inputmode="decimal" min="0" step="500" value="0">
+      </div>
+      <div class="field">
+        <label for="stocks">الأسهم والصناديق (ج.م)</label>
+        <input id="stocks" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label for="goods">بضاعة التجارة (ج.م)</label>
+        <input id="goods" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label for="receivables">فلوس لك عند الناس (ج.م)</label>
+        <input id="receivables" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">الديون المرجو تحصيلها، مش المتعثرة.</div>
+      </div>
+      <div class="field">
+        <label for="debts">ديون عليك (ج.م)</label>
+        <input id="debts" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">الأقساط والديون الحالّة.</div>
+      </div>
+      <div class="field">
+        <label for="goldGram">سعر جرام الذهب عيار 21 النهارده (ج.م)</label>
+        <input id="goldGram" type="number" inputmode="decimal" min="0" step="10" value="5950">
+        <div class="hint">سعر البيع من غير مصنعية. بيتغير يوميًا، فخده من الصاغة أو نشرة أسعار الذهب.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الزكاة المستحقة</div>
+      <div class="big"><span class="num" id="rDue">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="zNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النصاب 85 جرام ذهب عيار 21 والمقدار 2.5٪ من دار الإفتاء المصرية. سعر الجرام اللي في الخانة مثال افتراضي، وغيّره بسعر اليوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">اجمع النقد والذهب والفضة والأسهم والبضاعة والفلوس اللي لك عند الناس، واخصم منها الديون اللي عليك، يطلع صافي المال. بعدها اضرب 85 جرام في سعر جرام الذهب عيار 21 يوم الحساب عشان تعرف النصاب. لو صافي المال بلغ النصاب أو زاد عليه، الزكاة 2.5٪ من صافي المال كله.</p>
+    <p class="small" style="margin:0">شرط الزكاة كمان مرور سنة هجرية على المال وهو في ملكك، وإن المال يزيد عن حاجتك الأصلية. الحاسبة دي بتحسب المقدار بس، ومش بديل عن سؤال مختص في حالتك.</p>
+    <div class="note">
+      <b>ليه 85 جرام عيار 21؟</b> النصاب الشرعي عشرون مثقالًا من الذهب، يعني 85 جرام تقريبًا، ودار الإفتاء المصرية بتقدره بعيار 21 لأنه الأكثر تداولًا في مصر. في رأي تاني بيحسبه على الذهب الخالص عيار 24، والنصاب بيكبر معاه.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">لو سعر جرام الذهب عيار 21 بـ5,950 ج.م، النصاب يبقى 85 × 5,950 يعني <span class="num">505,750</span> ج.م. لو صافي مالك 400,000 ج.م، إنت أقل من النصاب ومفيش زكاة. لو صافي مالك 600,000 ج.م، الزكاة <span class="num">15,000</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>النصاب 85 جرام ذهب عيار 21: <a href="https://www.dar-alifta.org/ar/fatwa/details/21692">دار الإفتاء المصرية — السبب في تقدير النصاب على عيار 21</a>.</li>
+      <li>المقدار 2.5٪ (ربع العشر): قوله تعالى «وآتوا الزكاة» وأحاديث النصاب، وشرح دار الإفتاء لطريقة حساب زكاة المال.</li>
+      <li>سعر جرام الذهب: متغير يوميًا، والحاسبة بتستخدم الرقم اللي بتكتبه إنت.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,522 @@
+/* حاسبات — كل المعادلات هنا. مفيش أي رقم مخترع: الأرقام الرسمية في data.js */
+(function (root) {
+  var DATA = root.DATA || (typeof require !== 'undefined' ? require('./data.js') : null);
+  var Calc = {};
+
+  /* ---------------- تنسيق ---------------- */
+  Calc.fmt = function (v, dp) {
+    if (v == null || !isFinite(v)) return '—';
+    dp = dp == null ? 2 : dp;
+    return new Intl.NumberFormat('en-US', {
+      minimumFractionDigits: dp,
+      maximumFractionDigits: dp
+    }).format(v);
+  };
+
+  Calc.pct = function (v, dp) {
+    return Calc.fmt(v, dp == null ? 1 : dp) + '٪';
+  };
+
+  // كسر تقريبي للعرض (١/٢، ٤/٥، ٧/٢٤ ...)
+  Calc.frac = function (x) {
+    if (!isFinite(x) || x <= 0) return '—';
+    var bestN = 1, bestD = 1, bestErr = 1;
+    for (var d = 1; d <= 120; d++) {
+      var n = Math.round(x * d);
+      if (n <= 0) continue;
+      var err = Math.abs(x - n / d);
+      if (err < bestErr - 1e-12) { bestErr = err; bestN = n; bestD = d; }
+    }
+    if (bestErr > 1e-6) return '≈ ' + Calc.fmt(x * 100, 1) + '٪';
+    if (bestD === 1) return String(bestN);
+    return bestN + '/' + bestD;
+  };
+
+  /* ---------------- القرض ---------------- */
+  Calc.loan = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var down = Math.min(Math.max(0, +o.down || 0), amount);
+    var years = Math.max(0, +o.years || 0);
+    var rate = Math.max(0, +o.rate || 0);
+    var extra = Math.max(0, +o.extra || 0);
+    var months = Math.round(years * 12);
+    var principal = amount - down;
+
+    if (principal <= 0 || months <= 0) return null;
+
+    var r = rate / 100 / 12;
+    var installment, schedule = [], balance = principal, totalInterest = 0;
+
+    if (o.method === 'flat') {
+      installment = (principal + principal * (rate / 100) * years) / months;
+      for (var m = 1; m <= months; m++) {
+        var intPart = (principal * (rate / 100) * years) / months;
+        var prinPart = installment - intPart;
+        balance = Math.max(0, balance - prinPart);
+        totalInterest += intPart;
+        schedule.push({ m: m, payment: installment, interest: intPart, principal: prinPart, balance: balance });
+      }
+    } else {
+      installment = r === 0 ? principal / months
+        : principal * r / (1 - Math.pow(1 + r, -months));
+      for (var k = 1; k <= months; k++) {
+        var i = balance * r;
+        var p = Math.min(balance, installment - i);
+        balance = Math.max(0, balance - p);
+        totalInterest += i;
+        schedule.push({ m: k, payment: p + i, interest: i, principal: p, balance: balance });
+      }
+    }
+
+    var res = {
+      principal: principal,
+      months: months,
+      installment: installment,
+      totalPaid: installment * months + down,
+      totalInterest: totalInterest,
+      schedule: schedule,
+      extra: null
+    };
+
+    if (extra > 0) {
+      var b = principal, count = 0, intSum = 0, guard = 0;
+      while (b > 0.005 && guard < 1200) {
+        guard++;
+        var mi = b * r;
+        var pay = installment + extra;
+        if (pay > b + mi) pay = b + mi;
+        var pr = pay - mi;
+        b = Math.max(0, b - pr);
+        intSum += mi;
+        count++;
+      }
+      res.extra = {
+        months: count,
+        monthsSaved: months - count,
+        totalInterest: intSum,
+        saved: totalInterest - intSum
+      };
+    }
+    return res;
+  };
+
+  /* ---------------- المرتب ---------------- */
+  Calc.salary = function (o) {
+    var gross = Math.max(0, +o.gross || 0);
+    var insured = o.insured !== false;
+    var S = DATA.salary;
+
+    var insWage = insured ? Math.min(Math.max(gross, S.insurance.minWage), S.insurance.maxWage) : 0;
+    var insurance = insWage * S.insurance.employeeRate;
+
+    var annualGross = gross * 12;
+    var annualInsurance = insurance * 12;
+    var taxable = annualGross - annualInsurance - S.personalExemption;
+    if (taxable < 0) taxable = 0;
+    taxable = Math.floor(taxable / 10) * 10;
+
+    var prev = 0, tax = 0, rows = [];
+    for (var i = 0; i < S.brackets.length; i++) {
+      var br = S.brackets[i];
+      if (taxable > prev) {
+        var part = Math.min(taxable, br.upTo) - prev;
+        if (part > 0) {
+          var t = part * br.rate;
+          tax += t;
+          rows.push({ from: prev, to: Math.min(taxable, br.upTo), rate: br.rate, part: part, tax: t });
+        }
+      }
+      prev = br.upTo;
+      if (taxable <= br.upTo) break;
+    }
+
+    var monthlyTax = tax / 12;
+    return {
+      gross: gross,
+      insWage: insWage,
+      insurance: insurance,
+      annualInsurance: annualInsurance,
+      taxable: taxable,
+      annualTax: tax,
+      monthlyTax: monthlyTax,
+      rows: rows,
+      net: gross - insurance - monthlyTax,
+      effectiveRate: gross > 0 ? (tax / (gross * 12)) * 100 : 0,
+      aboveSpecial: taxable > S.specialScheduleAbove
+    };
+  };
+
+  /* ---------------- الكهربا ---------------- */
+  Calc.electricity = function (kwh) {
+    var k = Math.max(0, +kwh || 0);
+    var S = DATA.electricity.slabs;
+    var price = S[0].price, fee = S[0].fee, slabIdx = 0, energy = 0, parts = [];
+
+    if (k <= 0) {
+      return { kwh: 0, slabIndex: 0, slabName: S[0].name, price: S[0].price, fee: 0, energy: 0,
+               total: 0, avgPrice: 0, parts: [], next: { upTo: S[0].upTo, name: S[0].name } };
+    }
+
+    if (k <= 50) {
+      slabIdx = 0; price = S[0].price; fee = S[0].fee;
+      energy = k * price;
+      parts.push({ kwh: k, price: price, amount: energy });
+    } else if (k <= 100) {
+      slabIdx = 1; price = S[1].price; fee = S[1].fee;
+      var a = 50 * S[0].price;
+      var b = (k - 50) * S[1].price;
+      energy = a + b;
+      parts.push({ kwh: 50, price: S[0].price, amount: a });
+      parts.push({ kwh: k - 50, price: S[1].price, amount: b });
+    } else if (k <= 200) {
+      slabIdx = 2; price = S[2].price; fee = S[2].fee;
+      energy = k * price;
+      parts.push({ kwh: k, price: price, amount: energy });
+    } else if (k <= 350) {
+      slabIdx = 3; price = S[3].price; fee = S[3].fee;
+      var base = 200 * S[2].price;
+      energy = base + (k - 200) * price;
+      parts.push({ kwh: 200, price: S[2].price, amount: base });
+      parts.push({ kwh: k - 200, price: price, amount: (k - 200) * price });
+    } else if (k <= 650) {
+      slabIdx = 4; price = S[4].price; fee = S[4].fee;
+      var b2 = 200 * S[2].price;
+      var b3 = 150 * S[3].price;
+      energy = b2 + b3 + (k - 350) * price;
+      parts.push({ kwh: 200, price: S[2].price, amount: b2 });
+      parts.push({ kwh: 150, price: S[3].price, amount: b3 });
+      parts.push({ kwh: k - 350, price: price, amount: (k - 350) * price });
+    } else if (k <= 1000) {
+      slabIdx = 5; price = S[5].price; fee = S[5].fee;
+      energy = k * price;
+      parts.push({ kwh: k, price: price, amount: energy });
+    } else {
+      slabIdx = 6; price = S[6].price; fee = S[6].fee;
+      energy = k * price;
+      parts.push({ kwh: k, price: price, amount: energy });
+    }
+
+    var total = energy + fee;
+    var slab = S[slabIdx];
+    var next = S[slabIdx + 1] || null;
+
+    return {
+      kwh: k,
+      slabIndex: slabIdx,
+      slabName: slab.name,
+      price: price,
+      fee: fee,
+      energy: energy,
+      total: total,
+      avgPrice: k > 0 ? total / k : 0,
+      parts: parts,
+      next: next ? { upTo: next.upTo, name: next.name } : null
+    };
+  };
+
+  /* ---------------- الغاز ---------------- */
+  Calc.gas = function (m3) {
+    var k = Math.max(0, +m3 || 0);
+    var S = DATA.gas.slabs;
+    var parts = [], energy = 0, prev = 0, slabIdx = 0;
+
+    for (var i = 0; i < S.length; i++) {
+      if (k > prev) {
+        var q = Math.min(k, S[i].upTo) - prev;
+        if (q > 0) {
+          parts.push({ qty: q, price: S[i].price, amount: q * S[i].price, name: S[i].name });
+          energy += q * S[i].price;
+          slabIdx = i;
+        }
+      }
+      prev = S[i].upTo;
+      if (k <= S[i].upTo) break;
+    }
+
+    return {
+      m3: k,
+      slabIndex: slabIdx,
+      slabName: S[slabIdx].name,
+      price: S[slabIdx].price,
+      parts: parts,
+      energy: energy,
+      total: energy,
+      avgPrice: k > 0 ? energy / k : 0
+    };
+  };
+
+  /* ---------------- التقسيط ---------------- */
+  Calc.installment = function (o) {
+    var price = Math.max(0, +o.price || 0);
+    var down = Math.min(Math.max(0, +o.down || 0), price);
+    var months = Math.max(0, Math.round(+o.months || 0));
+    var adminPct = Math.max(0, +o.adminPct || 0);
+    var fixedFee = Math.max(0, +o.fixedFee || 0);
+    if (months <= 0 || price <= 0) return null;
+
+    var financed = price - down;
+    var admin = financed * (adminPct / 100);
+    var fees = admin + fixedFee;
+    var totalFinanced = financed + fees;
+    var monthly = totalFinanced / months;
+    var totalPaid = down + totalFinanced;
+
+    return {
+      price: price,
+      down: down,
+      financed: financed,
+      admin: admin,
+      fixedFee: fixedFee,
+      fees: fees,
+      totalFinanced: totalFinanced,
+      monthly: monthly,
+      totalPaid: totalPaid,
+      extra: totalPaid - price,
+      extraPct: price > 0 ? ((totalPaid - price) / price) * 100 : 0
+    };
+  };
+
+  /* ---------------- الزكاة ---------------- */
+  Calc.zakat = function (o) {
+    var Z = DATA.zakat;
+    var cash = Math.max(0, +o.cash || 0);
+    var gold = Math.max(0, +o.gold || 0);
+    var silver = Math.max(0, +o.silver || 0);
+    var stocks = Math.max(0, +o.stocks || 0);
+    var goods = Math.max(0, +o.goods || 0);
+    var receivables = Math.max(0, +o.receivables || 0);
+    var debts = Math.max(0, +o.debts || 0);
+    var goldGram = Math.max(0, +o.goldGram || 0);
+
+    var assets = cash + gold + silver + stocks + goods + receivables;
+    var net = Math.max(0, assets - debts);
+    var nisab = goldGram > 0 ? Z.nisabGoldGrams * goldGram : 0;
+    var reached = nisab > 0 && net >= nisab;
+    var due = reached ? net * Z.rate : 0;
+
+    return {
+      assets: assets, debts: debts, net: net, nisab: nisab,
+      reached: reached, due: due, rate: Z.rate,
+      grams: Z.nisabGoldGrams, karat: Z.karat,
+      short: Math.max(0, nisab - net)
+    };
+  };
+
+  /* ---------------- الميراث ---------------- */
+  // نطاق الحاسبة: الزوج/الزوجات، الأب، الأم، الأبناء والبنات، الإخوة الأشقاء ولأب ولأم، الجدة.
+  // الحالات اللي فيها جد مع إخوة، أو أبناء ابن، أو وصية بأكثر من الثلث، بترجع برسالة لمختص.
+  Calc.inheritance = function (o) {
+    var estate = Math.max(0, +o.estate || 0);
+    var debts = Math.max(0, +o.debts || 0);
+    var wasiyyaIn = Math.max(0, +o.wasiyya || 0);
+    var gross = estate - debts;
+
+    if (gross <= 0) return { error: 'مفيش تركة بعد خصم الديون والمصاريف.' };
+
+    var wasiyya = Math.min(wasiyyaIn, gross / 3);
+    var net = gross - wasiyya;
+
+    var husband = !!o.husband;
+    var wives = Math.min(4, Math.max(0, Math.round(+o.wives || 0)));
+    var father = !!o.father;
+    var mother = !!o.mother;
+    var grandfather = !!o.grandfather && !father;
+    var grandmother = !!o.grandmother && !mother;
+    var sons = Math.max(0, Math.round(+o.sons || 0));
+    var daughters = Math.max(0, Math.round(+o.daughters || 0));
+    var fb = Math.max(0, Math.round(+o.fullBrothers || 0));
+    var fs = Math.max(0, Math.round(+o.fullSisters || 0));
+    var pb = Math.max(0, Math.round(+o.paternalBrothers || 0));
+    var ps = Math.max(0, Math.round(+o.paternalSisters || 0));
+    var mat = Math.max(0, Math.round(+o.maternal || 0));
+
+    if (grandfather && (fb + fs + pb + ps) > 0) {
+      return { error: 'حالة الجد مع الإخوة فيها خلاف وتفصيل بين المذاهب، ومحتاجة مختص (دار الإفتاء). الحاسبة مش بتحسبها.' };
+    }
+
+    // الحجب
+    if (father) { fb = fs = pb = ps = mat = 0; grandfather = false; }
+    if (sons > 0) { fb = fs = pb = ps = mat = 0; }
+    var hasDesc = (sons + daughters) > 0;
+    if (hasDesc || father || grandfather) mat = 0;
+    var sibCount = fb + fs + pb + ps + mat;
+
+    var F = {};
+    var keys = [];
+    function setF(k, v) { if (v > 0) { F[k] = v; keys.push(k); } }
+
+    if (husband) setF('husband', hasDesc ? 1 / 4 : 1 / 2);
+    if (wives > 0) setF('wives', hasDesc ? 1 / 8 : 1 / 4);
+    if (mother) setF('mother', (hasDesc || sibCount >= 2) ? 1 / 6 : 1 / 3);
+    if (grandmother) setF('grandmother', 1 / 6);
+    if (father) setF('father', (sons > 0 || daughters > 0) ? 1 / 6 : 0);
+    if (grandfather) setF('grandfather', (sons > 0 || daughters > 0) ? 1 / 6 : 0);
+
+    // أم مع زوج/زوجة وأب: ثلث الباقي (المسألتان العمريتان)
+    if (mother && father && !hasDesc && sibCount < 2 && (husband || wives > 0)) {
+      var spouseShare = husband ? 1 / 2 : 1 / 4;
+      F.mother = (1 - spouseShare) / 3;
+    }
+
+    if (sons === 0 && daughters > 0) setF('daughters', daughters === 1 ? 1 / 2 : 2 / 3);
+
+    if (fb === 0 && fs > 0 && !father && sons === 0 && daughters === 0) {
+      setF('fullSisters', fs === 1 ? 1 / 2 : 2 / 3);
+    }
+    if (pb === 0 && ps > 0 && !father && sons === 0 && fb === 0 && fs === 0 && daughters === 0) {
+      setF('paternalSisters', ps === 1 ? 1 / 2 : 2 / 3);
+    } else if (pb === 0 && ps > 0 && !father && sons === 0 && fb === 0 && fs > 0) {
+      // تكملة الثلثين: الشقيقات أخذن النصف، فلأب للأب السدس
+      if (Math.abs((F.fullSisters || 0) - 1 / 2) < 1e-9) setF('paternalSisters', 1 / 6);
+    }
+    if (mat > 0) setF('maternal', mat === 1 ? 1 / 6 : 1 / 3);
+
+    // العصبة
+    var asaba = null;
+    if (sons > 0) asaba = 'children';
+    else if (father) asaba = 'father';
+    else if (grandfather) asaba = 'grandfather';
+    else if (fb > 0) asaba = 'full';
+    else if (pb > 0) asaba = 'paternal';
+    else if (fs > 0 && daughters > 0) asaba = 'fsWithDaughters';
+    else if (ps > 0 && daughters > 0 && fs === 0) asaba = 'psWithDaughters';
+
+    var sum = 0;
+    keys.forEach(function (k) { sum += F[k]; });
+
+    var shares = {}; // key -> final share of net
+    keys.forEach(function (k) { shares[k] = F[k]; });
+
+    var mode = '';
+    if (sum > 1 + 1e-9) {
+      mode = 'عول';
+      keys.forEach(function (k) { shares[k] = F[k] / sum; });
+    } else {
+      var residue = 1 - sum;
+      if (residue > 1e-9) {
+        if (asaba === 'children') {
+          var units = sons * 2 + daughters;
+          shares.sons = residue * (sons * 2 / units);
+          shares.daughters = (shares.daughters || 0) + residue * (daughters / units);
+          mode = 'تعصيب';
+        } else if (asaba === 'father' || asaba === 'grandfather') {
+          shares[asaba] = (shares[asaba] || 0) + residue;
+          mode = 'تعصيب';
+        } else if (asaba === 'full') {
+          var u2 = fb * 2 + fs;
+          shares.fullBrothers = residue * (fb * 2 / u2);
+          shares.fullSisters = (shares.fullSisters || 0) + residue * (fs / u2);
+          mode = 'تعصيب';
+        } else if (asaba === 'paternal') {
+          var u3 = pb * 2 + ps;
+          shares.paternalBrothers = residue * (pb * 2 / u3);
+          shares.paternalSisters = (shares.paternalSisters || 0) + residue * (ps / u3);
+          mode = 'تعصيب';
+        } else if (asaba === 'fsWithDaughters') {
+          shares.fullSisters = (shares.fullSisters || 0) + residue;
+          mode = 'تعصيب مع الغير';
+        } else if (asaba === 'psWithDaughters') {
+          shares.paternalSisters = (shares.paternalSisters || 0) + residue;
+          mode = 'تعصيب مع الغير';
+        } else {
+          // رد على أصحاب الفروض ما عدا الزوجين
+          var raddKeys = keys.filter(function (k) { return k !== 'husband' && k !== 'wives'; });
+          var raddSum = raddKeys.reduce(function (a, k) { return a + F[k]; }, 0);
+          if (raddSum > 0) {
+            raddKeys.forEach(function (k) { shares[k] = F[k] + residue * (F[k] / raddSum); });
+            mode = 'رد';
+          } else {
+            return { error: 'الورثة هنا الزوج/الزوجة بس، والباقي بعد نصيبه بيتصرف حسب ذوي الأرحام أو القانون — راجع دار الإفتاء.' };
+          }
+        }
+      }
+    }
+
+    var labels = {
+      husband: 'الزوج', wives: 'الزوجة', father: 'الأب', mother: 'الأم',
+      grandmother: 'الجدة', grandfather: 'الجد', sons: 'الأبناء', daughters: 'البنات',
+      fullBrothers: 'الإخوة الأشقاء', fullSisters: 'الأخوات الشقيقات',
+      paternalBrothers: 'الإخوة لأب', paternalSisters: 'الأخوات لأب',
+      maternal: 'الإخوة لأم'
+    };
+    var counts = {
+      wives: wives, sons: sons, daughters: daughters, fullBrothers: fb, fullSisters: fs,
+      paternalBrothers: pb, paternalSisters: ps, maternal: mat
+    };
+
+    var out = [];
+    Object.keys(shares).forEach(function (k) {
+      if (shares[k] <= 1e-9) return;
+      var n = counts[k] || 1;
+      out.push({
+        key: k,
+        label: labels[k],
+        count: counts[k] || 0,
+        share: shares[k],
+        shareEach: shares[k] / n,
+        amount: shares[k] * net
+      });
+    });
+
+    var total = out.reduce(function (a, r) { return a + r.share; }, 0);
+    if (Math.abs(total - 1) > 0.01) {
+      return { error: 'الحالة دي مش داخلة في نطاق الحاسبة (النصيب الإجمالي مش بيساوي التركة). محتاجة مختص.' };
+    }
+
+    return {
+      gross: gross, wasiyya: wasiyya, net: net, mode: mode, shares: out,
+      asaba: asaba, sibCount: sibCount, hasDesc: hasDesc
+    };
+  };
+
+  /* ---------------- إيجار مقابل تمليك ---------------- */
+  Calc.rentVsBuy = function (o) {
+    var price = Math.max(0, +o.price || 0);
+    var down = Math.min(Math.max(0, +o.down || 0), price);
+    var termYears = Math.max(0, +o.termYears || 0);
+    var monthly = Math.max(0, +o.monthly || 0);
+    var rent = Math.max(0, +o.rent || 0);
+    var rentInc = +o.rentInc || 0;
+    var growth = +o.growth || 0;
+    var horizon = Math.max(1, Math.round(+o.horizon || 10));
+
+    if (price <= 0 || horizon <= 0) return null;
+
+    function atYear(y) {
+      var paidMonths = Math.min(y, termYears) * 12;
+      var paidInstallments = paidMonths * monthly;
+      var principal = price - down;
+      var remaining = termYears > y ? principal * (1 - y / termYears) : 0;
+      var value = price * Math.pow(1 + growth / 100, y);
+      var equity = value - remaining;
+      var rentTotal = 0;
+      for (var i = 0; i < y; i++) rentTotal += rent * 12 * Math.pow(1 + rentInc / 100, i);
+      // مركز التمليك = الملكية − اللي دفعته كاش، ومركز الإيجار = سالب الإيجار المدفوع
+      var buyPosition = equity - (down + paidInstallments);
+      return {
+        year: y,
+        buyPaid: down + paidInstallments,
+        remaining: remaining,
+        value: value,
+        equity: equity,
+        rentPaid: rentTotal,
+        buyPosition: buyPosition,
+        rentPosition: -rentTotal,
+        diff: buyPosition + rentTotal
+      };
+    }
+
+    var rows = [];
+    for (var y = 1; y <= horizon; y++) rows.push(atYear(y));
+
+    var breakEven = null;
+    for (var k = 1; k <= 40; k++) {
+      if (atYear(k).diff >= 0) { breakEven = k; break; }
+    }
+
+    return { horizon: horizon, rows: rows, at: atYear(horizon), breakEven: breakEven };
+  };
+
+  root.Calc = Calc;
+  if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
+})(typeof window !== 'undefined' ? window : globalThis);

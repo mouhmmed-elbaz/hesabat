@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة فاتورة الغاز الطبيعي 2026 — سعر المتر وشرائح الغاز</title>
+<meta name="description" content="احسب فاتورة الغاز المنزلي على شرائح 2026: أول 30 متر بـ6 جنيه، وبعدها 8 جنيهات، وفوق 60 متر بـ12 جنيه. اكتب استهلاكك واعرف الفاتورة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة فاتورة الغاز الطبيعي 2026 — سعر المتر وشرائح الغاز">
+<meta property="og:description" content="احسب فاتورة الغاز المنزلي على شرائح 2026: أول 30 متر بـ6 جنيه، وبعدها 8 جنيهات، وفوق 60 متر بـ12 جنيه. اكتب استهلاكك واعرف الفاتورة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة فاتورة الغاز الطبيعي 2026 — سعر المتر وشرائح الغاز","description":"احسب فاتورة الغاز المنزلي على شرائح 2026: أول 30 متر بـ6 جنيه، وبعدها 8 جنيهات، وفوق 60 متر بـ12 جنيه. اكتب استهلاكك واعرف الفاتورة.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/gas.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الغاز","item":"https://mouhmmed-elbaz.github.io/hesabat/gas.html"}]}</script>
+</head>
+<body data-page="gas">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة فاتورة الغاز</h1>
+  <p class="lede">اكتب استهلاك الغاز الشهري بالمتر المكعب، واعرف الفاتورة على شرائح 2026. الشرائح هنا تراكمية: كل متر بسعر شريحته.</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="m3">الاستهلاك الشهري (م³)</label>
+      <input id="m3" type="number" inputmode="decimal" min="0" step="1" value="40">
+      <div class="hint">الفرق بين قراءة العداد الحالية واللي قبلها.</div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الاستهلاك الشهرية</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <details>
+      <summary>تفصيل الحساب</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>البند</th><th class="n">سعر المتر</th><th class="n">القيمة</th></tr></thead>
+          <tbody id="partsBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الأسعار من قرار لجنة تسعير المنتجات البترولية في مارس 2026، ولسه مطبقة في ديسمبر 2026. الاستهلاك المعروض مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>شرائح الغاز المنزلي</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الشريحة</th><th class="n">الاستهلاك (م³)</th><th class="n">سعر المتر</th></tr></thead>
+        <tbody>
+          <tr><td>الشريحة الأولى</td><td class="n">0 – 30</td><td class="n">6.00</td></tr>
+          <tr><td>الشريحة التانية</td><td class="n">31 – 60</td><td class="n">8.00</td></tr>
+          <tr><td>الشريحة التالتة</td><td class="n">أكثر من 60</td><td class="n">12.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:10px">الشرائح تراكمية: أول 30 متر بسعر 6، واللي بعدهم بسعر 8، وهكذا. مفيش قفزة على الاستهلاك كله زي الكهربا.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">كل متر في الشريحة الأولى (لحد 30) بيتحسب بـ6 جنيه، وكل متر من 31 لـ60 بيتحسب بـ8 جنيه، وكل متر فوق 60 بيتحسب بـ12 جنيه. يعني استهلاك 40 متر بيتحسب: 30 متر × 6 جنيه، زائد 10 متر × 8 جنيه، والناتج 260 جنيه.</p>
+    <p class="small" style="margin:0">الفاتورة الحقيقية ممكن يزيد عليها رسوم ودمغات بسيطة على فاتورتك، والحاسبة بتحسب قيمة الاستهلاك بس.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">40 متر مكعب: أول 30 متر بـ6 جنيه يعني <span class="num">180</span> ج.م، والعشرة اللي بعدهم بـ8 جنيه يعني <span class="num">80</span> ج.م، الإجمالي <span class="num">260</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح الغاز المنزلي (6 / 8 / 12 جنيه للمتر): قرار لجنة تسعير المنتجات البترولية في مارس 2026، ولسه مطبقة — <a href="https://www.elbalad.news/7212074">صدى البلد، 10 ديسمبر 2026</a>، ومثال الحساب في <a href="https://www.cairomubasher.com/262085">القاهرة مباشر، 5 ديسمبر 2026</a>.</li>
+      <li>تأكيد إن الغاز المنزلي مااتغيرش مع زيادة البنزين في ديسمبر 2026: تصريح مصدر بوزارة البترول لصدى البلد، 9 ديسمبر 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/@ahsibhasah">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

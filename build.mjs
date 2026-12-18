@@ -1,0 +1,223 @@
+/* يبني صفحات الموقع من src/*.html + src/meta.json
+   التشغيل: node build.mjs  */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const meta = JSON.parse(readFileSync(join(root, 'src/meta.json'), 'utf8'));
+const site = meta.site;
+const pages = meta.pages;
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function head(p) {
+  const url = site.url ? site.url.replace(/\/$/, '') + '/' + p.slug + '.html' : '';
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': p.category,
+    name: p.title,
+    description: p.description,
+    inLanguage: 'ar',
+    applicationCategory: p.category === 'FinanceApplication' ? 'FinanceApplication' : undefined,
+    operatingSystem: p.category === 'FinanceApplication' ? 'Any' : undefined,
+    offers: p.category === 'FinanceApplication' ? { '@type': 'Offer', price: '0', priceCurrency: 'EGP' } : undefined,
+    isAccessibleForFree: true,
+    publisher: { '@type': 'Organization', name: site.name },
+    url: url || undefined
+  };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'حاسبات', item: site.url || undefined },
+      { '@type': 'ListItem', position: 2, name: p.nav, item: url || undefined }
+    ]
+  };
+  const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? undefined : v)));
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.description)}">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">${JSON.stringify(clean(schema))}</script>
+<script type="application/ld+json">${JSON.stringify(clean(crumbs))}</script>
+</head>
+<body data-page="${p.slug}">
+`;
+}
+
+function header() {
+  return `<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+`;
+}
+
+function related(current) {
+  const items = pages.filter((x) => x.slug !== current);
+  return `<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      ${items.map((x) => `<a class="chip" href="${x.slug}.html">${x.nav}</a>`).join('\n      ')}
+    </div>
+  </section>
+`;
+}
+
+function footer() {
+  return `<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="${site.channel}">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+`;
+}
+
+function cta() {
+  return `<a class="cta" href="${site.channel}">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+`;
+}
+
+for (const p of pages) {
+  const src = join(root, 'src', p.slug + '.html');
+  if (!existsSync(src)) { console.log('skip (no source):', p.slug); continue; }
+  const body = readFileSync(src, 'utf8');
+  const html = head(p) + header() + '<main class="wrap">\n' + body + related(p.slug) + cta() + footer() +
+    '</main>\n<script src="assets/data.js"></script>\n<script src="assets/calc.js"></script>\n' +
+    '<script src="assets/ui.js"></script>\n<script src="assets/pages.js"></script>\n</body>\n</html>\n';
+  writeFileSync(join(root, p.slug + '.html'), html, 'utf8');
+  console.log('built:', p.slug + '.html');
+}
+
+// صفحة البداية
+const home = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبات مالية بالعربي — قرض، مرتب، كهربا، غاز، زكاة وميراث</title>
+<meta name="description" content="حاسبات مجانية بالعربي: قسط القرض، صافي المرتب، فاتورة الكهربا والغاز، التقسيط، الزكاة والميراث. أرقام رسمية بمصادرها، وكل الحساب في متصفحك.">
+<meta property="og:title" content="حاسبات مالية بالعربي">
+<meta property="og:description" content="حاسبات مجانية بالعربي لأرقامك المهمة: القرض، المرتب، الكهربا، الغاز، التقسيط، الزكاة والميراث.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'حاسبات',
+  inLanguage: 'ar',
+  description: 'حاسبات مالية مجانية بالعربي'
+})}</script>
+</head>
+<body data-page="home">
+${header()}
+<main class="wrap">
+
+  <h1>احسبها بنفسك</h1>
+  <p class="lede">حاسبات مالية بالعربي تحسب لك القرض والمرتب والكهربا والغاز والتقسيط والزكاة والميراث، بأرقام رسمية مكتوب تحت كل واحدة مصدرها وتاريخها.</p>
+
+  <div class="grid">
+${pages.map((p) => `    <a class="tool" href="${p.slug}.html">
+      <div class="ico">${p.icon}</div>
+      <h3>${p.homeTitle}</h3>
+      <p>${p.homeBlurb}</p>
+    </a>`).join('\n')}
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>الأرقام منين؟</h2>
+    <p class="small" style="margin-bottom:8px">كل رقم رسمي في الموقع مكتوب تحته مصدره وتاريخ آخر مراجعة: الضريبة والتأمينات من قانون الضريبة على الدخل والقانون 7 لسنة 2024 وحدود أجر الاشتراك من الهيئة القومية للتأمين الاجتماعي، وأسعار الكهربا من بيان وزارة الكهرباء في أغسطس 2026، والغاز من قرار تسعير المنتجات البترولية في مارس 2026، والنصاب من دار الإفتاء المصرية.</p>
+    <p class="tiny" style="margin:0">آخر مراجعة لكل الصفحات: <span class="reviewed"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>بياناتك</h2>
+    <p class="small" style="margin:0">مفيش تسجيل، ومفيش أرقام بتتبعت لأي سيرفر، ومفيش تحليلات أو كوكيز تتبعت. اللي بتكتبه بيفضل في متصفحك.</p>
+  </div>
+
+${cta()}${footer()}
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/ui.js"></script>
+<script>document.querySelectorAll('.reviewed').forEach(function (el) { el.textContent = DATA.reviewedAr; });</script>
+</body>
+</html>
+`;
+writeFileSync(join(root, 'index.html'), home, 'utf8');
+console.log('built: index.html');
+
+// صفحة كل الحاسبات
+const all = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كل الحاسبات — حاسبات مالية بالعربي</title>
+<meta name="description" content="قايمة كل الحاسبات المالية في الموقع: القرض، المرتب، الكهربا، الغاز، التقسيط، الزكاة، الميراث، وإيجار مقابل تمليك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="all">
+${header()}
+<main class="wrap">
+  <h1>كل الحاسبات</h1>
+  <p class="lede">تسع حاسبات + جدول الشرائح. كلها مجانية وبتشتغل في متصفحك.</p>
+  <div class="grid">
+${pages.map((p) => `    <a class="tool" href="${p.slug}.html">
+      <div class="ico">${p.icon}</div>
+      <h3>${p.homeTitle}</h3>
+      <p>${p.homeBlurb}</p>
+    </a>`).join('\n')}
+  </div>
+${cta()}${footer()}
+</main>
+<script src="assets/data.js"></script>
+<script>document.querySelectorAll('.reviewed').forEach(function (el) { el.textContent = DATA.reviewedAr; });</script>
+</body>
+</html>
+`;
+writeFileSync(join(root, 'all.html'), all, 'utf8');
+console.log('built: all.html');
+
+// sitemap + robots + .nojekyll
+const base = site.url.replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + p.slug + '.html'));
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${u === base + '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+</urlset>
+`;
+writeFileSync(join(root, 'sitemap.xml'), sitemap, 'utf8');
+writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`, 'utf8');
+writeFileSync(join(root, '.nojekyll'), '', 'utf8');
+console.log('built: sitemap.xml, robots.txt, .nojekyll');

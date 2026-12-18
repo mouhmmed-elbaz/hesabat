@@ -1,0 +1,344 @@
+/* منطق كل صفحة. كل الصفحات بتستخدم Calc (الحساب) و UI (العرض). */
+(function () {
+  var Pages = {};
+
+  /* ================= القرض ================= */
+  Pages.loan = function () {
+    var last = null;
+    function run() {
+      var res = Calc.loan({
+        amount: UI.val('amount'), down: UI.val('down'), rate: UI.val('rate'),
+        years: UI.val('years'), method: UI.val('method'), extra: UI.val('extra')
+      });
+      last = res;
+      if (!res) {
+        UI.setHTML('rInstallment', '—');
+        UI.setRows(UI.$('rows'), []);
+        UI.show('extraNote', false);
+        UI.setHTML('schedBody', '');
+        return;
+      }
+      UI.setHTML('rInstallment', Calc.fmt(res.installment, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'مبلغ التمويل (بعد المقدم)', v: UI.money(res.principal, 0) },
+        { k: 'إجمالي المدفوع (مع المقدم)', v: UI.money(res.totalPaid, 0) },
+        { k: 'إجمالي الفايدة', v: UI.money(res.totalInterest, 0) },
+        { k: 'الفايدة كنسبة من مبلغ التمويل', v: Calc.pct(res.principal ? (res.totalInterest / res.principal) * 100 : 0), total: true }
+      ]);
+      if (res.extra && res.extra.monthsSaved > 0) {
+        UI.show('extraNote', true);
+        UI.setHTML('extraNote', '<b>لو زوّدت ' + Calc.fmt(+UI.val('extra'), 0) + ' ج.م كل شهر:</b> هتخلص قبل الميعاد بـ ' +
+          res.extra.monthsSaved + ' شهر، وهتوفر ' + Calc.fmt(res.extra.saved, 0) + ' ج.م فايدة.');
+      } else {
+        UI.show('extraNote', false);
+      }
+      UI.setHTML('schedBody', res.schedule.map(function (r) {
+        return '<tr><td>' + r.m + '</td><td class="n">' + Calc.fmt(r.payment, 0) + '</td><td class="n">' +
+          Calc.fmt(r.interest, 0) + '</td><td class="n">' + Calc.fmt(r.principal, 0) + '</td><td class="n">' +
+          Calc.fmt(r.balance, 0) + '</td></tr>';
+      }).join(''));
+    }
+    UI.wire(['amount', 'down', 'rate', 'years', 'method', 'extra'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة قسط القرض — حاسبات\n' +
+        'مبلغ التمويل: ' + UI.money(last.principal, 0) + '\n' +
+        'القسط الشهري: ' + UI.money(last.installment, 0) + '\n' +
+        'إجمالي الفايدة: ' + UI.money(last.totalInterest, 0) + '\n' +
+        'إجمالي المدفوع: ' + UI.money(last.totalPaid, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= المرتب ================= */
+  Pages.salary = function () {
+    var last = null;
+    function run() {
+      var res = Calc.salary({ gross: UI.val('gross'), insured: UI.val('insured') === '1' });
+      last = res;
+      UI.setHTML('rNet', Calc.fmt(res.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي المرتب', v: UI.money(res.gross, 0) },
+        { k: 'التأمينات الاجتماعية' + (res.insurance ? ' (11٪ على ' + Calc.fmt(res.insWage, 0) + ')' : ''), v: res.insurance ? '− ' + UI.money(res.insurance, 2) : 'مفيش' },
+        { k: 'ضريبة كسب العمل', v: '− ' + UI.money(res.monthlyTax, 2) },
+        { k: 'إجمالي الخصومات', v: '− ' + UI.money(res.insurance + res.monthlyTax, 2), total: true }
+      ]);
+      UI.setHTML('taxBody', res.rows.map(function (r) {
+        return '<tr><td><span class="num">' + Calc.fmt(r.from, 0) + ' – ' + Calc.fmt(r.to, 0) + '</span></td><td class="n">' +
+          Calc.fmt(r.rate * 100, 1) + '٪</td><td class="n">' + Calc.fmt(r.part, 0) + '</td><td class="n">' +
+          Calc.fmt(r.tax, 2) + '</td></tr>';
+      }).join('') || '<tr><td colspan="4">مفيش دخل خاضع للضريبة.</td></tr>');
+      var note = 'الدخل السنوي الخاضع للضريبة: ' + Calc.fmt(res.taxable, 0) + ' ج.م، والضريبة السنوية ' + Calc.fmt(res.annualTax, 2) + ' ج.م.';
+      if (res.aboveSpecial) note += ' دخلك فوق 600 ألف ج.م في السنة، والقانون بيطبّق عليه جدول مختلف بيسحب الشرائح الأقل تدريجيًا، والحاسبة دي مش بتغطيه.';
+      UI.setHTML('taxNote', note);
+    }
+    UI.wire(['gross', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة المرتب والصافي — حاسبات\n' +
+        'إجمالي المرتب: ' + UI.money(last.gross, 0) + '\n' +
+        'التأمينات: ' + UI.money(last.insurance, 2) + '\n' +
+        'الضريبة: ' + UI.money(last.monthlyTax, 2) + '\n' +
+        'الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الكهربا ================= */
+  Pages.electricity = function () {
+    var last = null;
+    function run() {
+      var res = Calc.electricity(UI.val('kwh'));
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الاستهلاك', v: UI.money(res.energy, 2) },
+        { k: 'مقابل خدمة العملاء', v: UI.money(res.fee, 0) },
+        { k: 'الشريحة', v: res.slabName },
+        { k: 'سعر الكيلو في شريحتك', v: UI.money(res.price, 2) },
+        { k: 'متوسط سعر الكيلو الفعلي', v: UI.money(res.avgPrice, 2), total: true }
+      ]);
+      UI.setHTML('partsBody', res.parts.map(function (p) {
+        return '<tr><td>استهلاك ' + Calc.fmt(p.kwh, 0) + ' ك.و.س</td><td class="n">' + Calc.fmt(p.price, 2) +
+          '</td><td class="n">' + Calc.fmt(p.amount, 2) + '</td></tr>';
+      }).join('') + '<tr><td>مقابل خدمة العملاء</td><td class="n">—</td><td class="n">' +
+        Calc.fmt(res.fee, 2) + '</td></tr><tr class="hl"><td>الإجمالي (' + Calc.fmt(res.kwh, 0) +
+        ' ك.و.س)</td><td class="n">—</td><td class="n">' + Calc.fmt(res.total, 2) + '</td></tr>');
+      if (res.next && res.kwh > 0) {
+        var top = res.next.upTo;
+        var atTop = Calc.electricity(top).total;
+        var after = Calc.electricity(top + 1).total;
+        UI.show('jumpNote', true);
+        UI.setHTML('jumpNote', '<b>قفزة الشريحة:</b> عند ' + Calc.fmt(top, 0) + ' ك.و.س الفاتورة ' +
+          Calc.fmt(atTop, 2) + ' ج.م، وأول كيلو بعدها (' + Calc.fmt(top + 1, 0) + ' ك.و.س) بيرفعها لـ ' +
+          Calc.fmt(after, 2) + ' ج.م، يعني زيادة ' + Calc.fmt(after - atTop, 2) + ' ج.م مقابل كيلو واحد.');
+      } else {
+        UI.show('jumpNote', false);
+      }
+    }
+    UI.wire(['kwh'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'فاتورة الكهربا — حاسبات\n' +
+        'الاستهلاك: ' + Calc.fmt(last.kwh, 0) + ' ك.و.س\n' +
+        'الفاتورة التقديرية: ' + UI.money(last.total, 2) + '\n' +
+        last.slabName + ' بسعر ' + Calc.fmt(last.price, 2) + ' ج.م للكيلو' + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الغاز ================= */
+  Pages.gas = function () {
+    var last = null;
+    function run() {
+      var res = Calc.gas(UI.val('m3'));
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الاستهلاك (م³)', v: Calc.fmt(res.m3, 0) },
+        { k: 'الشريحة', v: res.slabName },
+        { k: 'سعر المتر في شريحتك', v: UI.money(res.price, 2) },
+        { k: 'متوسط سعر المتر الفعلي', v: UI.money(res.avgPrice, 2), total: true }
+      ]);
+      UI.setHTML('partsBody', res.parts.map(function (p) {
+        return '<tr><td>' + p.name + ' — ' + Calc.fmt(p.qty, 0) + ' م³</td><td class="n">' +
+          Calc.fmt(p.price, 2) + '</td><td class="n">' + Calc.fmt(p.amount, 2) + '</td></tr>';
+      }).join('') + '<tr class="hl"><td>الإجمالي</td><td class="n">—</td><td class="n">' +
+        Calc.fmt(res.total, 2) + '</td></tr>');
+    }
+    UI.wire(['m3'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'فاتورة الغاز — حاسبات\n' +
+        'الاستهلاك: ' + Calc.fmt(last.m3, 0) + ' متر مكعب\n' +
+        'الفاتورة التقديرية: ' + UI.money(last.total, 2) + '\n' +
+        last.slabName + ' بسعر ' + Calc.fmt(last.price, 2) + ' ج.م للمتر' + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= التقسيط ================= */
+  Pages.installment = function () {
+    var last = null;
+    function run() {
+      var res = Calc.installment({
+        price: UI.val('price'), down: UI.val('down'), months: UI.val('months'),
+        adminPct: UI.val('admin'), fixedFee: UI.val('fixed')
+      });
+      last = res;
+      if (!res) {
+        UI.setHTML('rMonthly', '—');
+        UI.setRows(UI.$('rows'), []);
+        return;
+      }
+      UI.setHTML('rMonthly', Calc.fmt(res.monthly, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ الممول (بعد المقدم)', v: UI.money(res.financed, 0) },
+        { k: 'المصاريف الإدارية', v: UI.money(res.admin, 2) },
+        { k: 'الرسوم الثابتة', v: UI.money(res.fixedFee, 0) },
+        { k: 'إجمالي المقسط (بدون المقدم)', v: UI.money(res.totalFinanced, 2) },
+        { k: 'إجمالي اللي هتدفعه (مع المقدم)', v: UI.money(res.totalPaid, 2) },
+        { k: 'الزيادة عن سعر السلعة', v: UI.money(res.extra, 2) + ' · ' + Calc.fmt(res.extraPct, 1) + '٪', total: true }
+      ]);
+    }
+    UI.wire(['price', 'down', 'months', 'admin', 'fixed'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة التقسيط — حاسبات\n' +
+        'سعر السلعة: ' + UI.money(last.price, 0) + '\n' +
+        'المقدم: ' + UI.money(last.down, 0) + '\n' +
+        'القسط الشهري: ' + UI.money(last.monthly, 2) + ' لمدة ' + Calc.fmt(+UI.val('months'), 0) + ' شهر\n' +
+        'إجمالي المدفوع: ' + UI.money(last.totalPaid, 2) + ' (زيادة ' + Calc.fmt(last.extraPct, 1) + '٪)' + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الزكاة ================= */
+  Pages.zakat = function () {
+    var last = null;
+    function run() {
+      var res = Calc.zakat({
+        cash: UI.val('cash'), gold: UI.val('gold'), silver: UI.val('silver'),
+        stocks: UI.val('stocks'), goods: UI.val('goods'), receivables: UI.val('receivables'),
+        debts: UI.val('debts'), goldGram: UI.val('goldGram')
+      });
+      last = res;
+      UI.setHTML('rDue', res.reached ? Calc.fmt(res.due, 2) : '0');
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي الأموال الزكوية', v: UI.money(res.assets, 0) },
+        { k: 'الديون اللي عليك', v: '− ' + UI.money(res.debts, 0) },
+        { k: 'صافي المال', v: UI.money(res.net, 0) },
+        { k: 'النصاب (85 جرام × سعر الجرام)', v: res.nisab > 0 ? UI.money(res.nisab, 0) : 'اكتب سعر الجرام' },
+        { k: 'الحالة', v: res.reached ? 'بلغ النصاب' : (res.nisab > 0 ? 'أقل من النصاب' : 'محتاج سعر الجرام') },
+        { k: 'الزكاة المستحقة', v: UI.money(res.due, 2), total: true }
+      ]);
+      if (!res.nisab) {
+        UI.show('zNote', true);
+        UI.setHTML('zNote', 'اكتب سعر جرام الذهب عيار 21 النهارده عشان نعرف النصاب. سعر الجرام بيتغير يوميًا، فخده من الصاغة أو من نشرة أسعار الذهب يوم ما تحسب.');
+      } else if (!res.reached) {
+        UI.show('zNote', true);
+        UI.setHTML('zNote', 'صافي مالك أقل من النصاب بـ ' + UI.money(res.short, 0) + '، فمفيش زكاة عليه لوحده. لو عندك ذهب أو بضائع مش محسوبة، ضيفها فوق.');
+      } else {
+        UI.show('zNote', false);
+      }
+    }
+    UI.wire(['cash', 'gold', 'silver', 'stocks', 'goods', 'receivables', 'debts', 'goldGram'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة زكاة المال — حاسبات\n' +
+        'صافي المال: ' + UI.money(last.net, 0) + '\n' +
+        'النصاب: ' + UI.money(last.nisab, 0) + '\n' +
+        'الزكاة المستحقة: ' + UI.money(last.due, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الميراث ================= */
+  Pages.inheritance = function () {
+    var last = null;
+    function run() {
+      var res = Calc.inheritance({
+        estate: UI.val('estate'), debts: UI.val('debts'), wasiyya: UI.val('wasiyya'),
+        husband: UI.chk('husband'), wives: UI.val('wives'),
+        father: UI.chk('father'), mother: UI.chk('mother'),
+        grandfather: UI.chk('grandfather'), grandmother: UI.chk('grandmother'),
+        sons: UI.val('sons'), daughters: UI.val('daughters'),
+        fullBrothers: UI.val('fullBrothers'), fullSisters: UI.val('fullSisters'),
+        paternalBrothers: UI.val('paternalBrothers'), paternalSisters: UI.val('paternalSisters'),
+        maternal: UI.val('maternal')
+      });
+      last = res;
+      if (res.error) {
+        UI.setHTML('rShare', '—');
+        UI.setRows(UI.$('rows'), []);
+        UI.show('inhNote', true);
+        UI.setHTML('inhNote', res.error);
+        UI.setHTML('sharesBody', '<tr><td colspan="4">' + res.error + '</td></tr>');
+        return;
+      }
+      UI.show('inhNote', res.mode === 'عول');
+      if (res.mode === 'عول') {
+        UI.setHTML('inhNote', 'الأنصبة الشرعية زادت عن التركة، فاتعملت قسمة عول: كل نصيب بينقص بنفس النسبة عشان يغطي التركة.');
+      }
+      UI.setHTML('rShare', UI.money(res.net, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'التركة بعد الديون والمصاريف', v: UI.money(res.gross, 0) },
+        { k: 'الوصية (بحد أقصى الثلث)', v: res.wasiyya ? UI.money(res.wasiyya, 0) : 'مفيش' },
+        { k: 'التركة اللي بتتقسم', v: UI.money(res.net, 0) },
+        { k: 'نوع القسمة', v: res.mode || 'فروض بس', total: true }
+      ]);
+      UI.setHTML('sharesBody', res.shares.map(function (s) {
+        return '<tr><td>' + s.label + (s.count > 1 ? ' (' + s.count + ')' : '') + '</td><td class="n">' +
+          Calc.frac(s.share) + '</td><td class="n">' + Calc.fmt(s.share * 100, 1) + '٪</td><td class="n">' +
+          Calc.fmt(s.amount, 0) + '</td></tr>';
+      }).join(''));
+    }
+    UI.wire(['estate', 'debts', 'wasiyya', 'wives', 'sons', 'daughters', 'fullBrothers', 'fullSisters',
+      'paternalBrothers', 'paternalSisters', 'maternal', 'husband', 'father', 'mother', 'grandfather', 'grandmother'], run);
+    UI.bindShare(function () {
+      if (!last || last.error) return '';
+      return 'حاسبة الميراث — حاسبات\n' +
+        'التركة اللي بتتقسم: ' + UI.money(last.net, 0) + '\n' +
+        last.shares.map(function (s) { return s.label + ': ' + Calc.fmt(s.amount, 0) + ' ج.م'; }).join('\n') + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= إيجار مقابل تمليك ================= */
+  Pages.rentbuy = function () {
+    var last = null;
+    function run() {
+      var res = Calc.rentVsBuy({
+        price: UI.val('price'), down: UI.val('down'), termYears: UI.val('termYears'),
+        monthly: UI.val('monthly'), rent: UI.val('rent'), rentInc: UI.val('rentInc'),
+        growth: UI.val('growth'), horizon: UI.val('horizon')
+      });
+      last = res;
+      if (!res) {
+        UI.setHTML('rDiff', '—');
+        UI.setRows(UI.$('rows'), []);
+        return;
+      }
+      var a = res.at;
+      var better = a.diff >= 0;
+      UI.setHTML('hzLabel', res.horizon);
+      UI.setHTML('rDiff', (better ? '+' : '−') + Calc.fmt(Math.abs(a.diff), 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'دفعت كاش في التمليك خلال ' + res.horizon + ' سنة', v: UI.money(a.buyPaid, 0) },
+        { k: 'قيمة الوحدة بعد ' + res.horizon + ' سنة (تقديري)', v: UI.money(a.value, 0) },
+        { k: 'المتبقي عليك من الأقساط', v: UI.money(a.remaining, 0) },
+        { k: 'صافي ملكيتك (القيمة − المتبقي)', v: UI.money(a.equity, 0) },
+        { k: 'صافي مركزك في التمليك (الملكية − المدفوع)', v: UI.money(a.buyPosition, 0) },
+        { k: 'صافي مركزك لو إجرت (سالب الإيجار)', v: UI.money(a.rentPosition, 0) },
+        { k: better ? 'الفرق لصالح التمليك' : 'الفرق لصالح الإيجار', v: UI.money(Math.abs(a.diff), 0), total: true }
+      ]);
+      UI.setHTML('rbNote', res.breakEven
+        ? 'نقطة التعادل: بعد حوالي ' + res.breakEven + ' سنة، صافي ملكيتك في التمليك بيعدّي إجمالي اللي كنت هتدفعه إيجار.'
+        : 'بالإعدادات دي التمليك مش بيوصل لنقطة تعادل خلال 40 سنة.');
+      UI.setHTML('rbBody', res.rows.map(function (r) {
+        return '<tr><td>' + r.year + '</td><td class="n">' + Calc.fmt(r.buyPaid, 0) + '</td><td class="n">' +
+          Calc.fmt(r.equity, 0) + '</td><td class="n">' + Calc.fmt(r.rentPaid, 0) + '</td><td class="n">' +
+          (r.diff >= 0 ? '+' : '−') + Calc.fmt(Math.abs(r.diff), 0) + '</td></tr>';
+      }).join(''));
+    }
+    UI.wire(['price', 'down', 'termYears', 'monthly', 'rent', 'rentInc', 'growth', 'horizon'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      var a = last.at;
+      return 'إيجار ولا تمليك؟ — حاسبات\n' +
+        'بعد ' + last.horizon + ' سنة:\n' +
+        'صافي ملكيتك في التمليك: ' + UI.money(a.equity, 0) + '\n' +
+        'اللي دفعته كاش: ' + UI.money(a.buyPaid, 0) + '\n' +
+        'إجمالي الإيجار: ' + UI.money(a.rentPaid, 0) + '\n' +
+        'الفرق: ' + UI.money(Math.abs(a.diff), 0) + (a.diff >= 0 ? ' لصالح التمليك' : ' لصالح الإيجار') + UI.siteUrl();
+    });
+    run();
+  };
+
+  var page = document.body.getAttribute('data-page');
+  if (Pages[page]) Pages[page]();
+
+  document.querySelectorAll('.reviewed').forEach(function (el) {
+    el.textContent = DATA.reviewedAr;
+  });
+})();

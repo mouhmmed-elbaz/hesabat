@@ -1,0 +1,67 @@
+  <h1>حاسبة التقسيط</h1>
+  <p class="lede">سعر السلعة والمقدم وعدد الشهور والمصاريف الإدارية، وتعرف القسط وإجمالي اللي هتدفعه قبل ما توقّع.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="price">سعر السلعة (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="100" value="20000">
+      </div>
+      <div class="field">
+        <label for="down">المقدم (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="100" value="4000">
+      </div>
+      <div class="field">
+        <label for="months">عدد الشهور</label>
+        <input id="months" type="number" inputmode="numeric" min="0" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="admin">المصاريف الإدارية (٪)</label>
+        <input id="admin" type="number" inputmode="decimal" min="0" step="0.25" value="2">
+        <div class="hint">النسبة اللي في العقد على المبلغ الممول. لو مفيش سيبه صفر.</div>
+      </div>
+      <div class="field">
+        <label for="fixed">رسوم ثابتة (ج.م)</label>
+        <input id="fixed" type="number" inputmode="decimal" min="0" step="10" value="0">
+        <div class="hint">أي مبلغ ثابت بيتضاف مرة واحدة، زي رسوم فتح ملف.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري</div>
+      <div class="big"><span class="num" id="rMonthly">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الحساب معادلة بسيطة، والنسب من عقد التقسيط بتاعك. الإفصاح عن العائد والمصاريف ملزم بقرار الرقابة المالية 3829 لسنة 2026. الأرقام المعروضة مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">المبلغ الممول = سعر السلعة ناقص المقدم. المصاريف = (المبلغ الممول × نسبة المصاريف) + الرسوم الثابتة. القسط = (المبلغ الممول + المصاريف) مقسوم على عدد الشهور.</p>
+    <p class="small" style="margin:0">ده حساب بسيط للتقسيط من غير فايدة مركبة. لو العقد فيه عائد سنوي أو فايدة، استخدم <a href="loan.html">حاسبة القرض</a> بطريقة الفايدة اللي في العقد.</p>
+    <div class="note">
+      <b>قبل ما توقّع:</b> اطلب من الشركة تكتب في العقد العائد السنوي والمصاريف الإدارية بالتفصيل. قرار هيئة الرقابة المالية 3829 لسنة 2026 ألزم شركات التمويل الاستهلاكي بالإفصاح عنهم قبل التوقيع وتسليمك نسخة من العقد.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">سلعة بـ 20 ألف، مقدم 4 آلاف، 12 شهر، مصاريف إدارية 2٪: المبلغ الممول 16 ألف، المصاريف <span class="num">320</span> ج.م، القسط <span class="num">1,360</span> ج.م، وإجمالي اللي هتدفعه <span class="num">20,320</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: قسط ثابت على مبلغ ممول + مصاريف — معادلة حسابية، مفيش رقم رسمي فيها.</li>
+      <li>الإفصاح عن العائد والمصاريف: قرار الهيئة العامة للرقابة المالية 3829 لسنة 2026 (منشور في الوقائع المصرية، ديسمبر 2026) — <a href="https://www.banker.news/168471">تقرير البنكر، 14 ديسمبر 2026</a>.</li>
+      <li>النسب والرسوم: من عقد التقسيط بتاعك، مش أرقام ثابتة. الحاسبة بتستخدم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

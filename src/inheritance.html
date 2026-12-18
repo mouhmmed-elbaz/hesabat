@@ -1,0 +1,115 @@
+  <h1>حاسبة الميراث</h1>
+  <p class="lede">اكتب قيمة التركة والورثة، واعرف نصيب كل وارث بالكسر والمبلغ. الحاسبة بتغطي الحالات الشائعة، وبتقولك بصراحة لما الحالة تحتاج مختص.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="estate">قيمة التركة (ج.م)</label>
+        <input id="estate" type="number" inputmode="decimal" min="0" step="10000" value="1000000">
+        <div class="hint">كل اللي تركه المتوفى: فلوس، عقارات، ذهب، بضاعة، بأسعار يوم الوفاة.</div>
+      </div>
+      <div class="field">
+        <label for="debts">ديون ومصاريف (ج.م)</label>
+        <input id="debts" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">ديون المتوفى ومصاريف التجهيز، بتتخصم قبل القسمة.</div>
+      </div>
+      <div class="field">
+        <label for="wasiyya">وصية (ج.م)</label>
+        <input id="wasiyya" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">اختياري، وبحد أقصى ثلث التركة بعد الديون.</div>
+      </div>
+    </div>
+
+    <h2 class="sub">الورثة</h2>
+    <p class="tiny" style="margin:-4px 0 10px">اكتب صفر في أي وارث مش موجود. الجد بيدخل بس لو الأب متوفي.</p>
+    <div class="heirs">
+      <div class="field">
+        <label for="sons">عدد الأبناء (ذكور)</label>
+        <input id="sons" type="number" inputmode="numeric" min="0" step="1" value="2">
+      </div>
+      <div class="field">
+        <label for="daughters">عدد البنات</label>
+        <input id="daughters" type="number" inputmode="numeric" min="0" step="1" value="1">
+      </div>
+      <div class="field">
+        <label for="wives">عدد الزوجات</label>
+        <input id="wives" type="number" inputmode="numeric" min="0" max="4" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="fullBrothers">عدد الإخوة الأشقاء</label>
+        <input id="fullBrothers" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="fullSisters">عدد الأخوات الشقيقات</label>
+        <input id="fullSisters" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="paternalBrothers">عدد الإخوة لأب</label>
+        <input id="paternalBrothers" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="paternalSisters">عدد الأخوات لأب</label>
+        <input id="paternalSisters" type="number" inputmode="numeric" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="maternal">عدد الإخوة لأم</label>
+        <input id="maternal" type="number" inputmode="numeric" min="0" step="1" value="0">
+        <div class="hint">ذكور وإناث في خانة واحدة، وبيتساووا في النصيب.</div>
+      </div>
+    </div>
+
+    <div class="checks">
+      <label><input type="checkbox" id="husband"> الزوج</label>
+      <label><input type="checkbox" id="father"> الأب</label>
+      <label><input type="checkbox" id="mother"> الأم</label>
+      <label><input type="checkbox" id="grandfather"> الجد</label>
+      <label><input type="checkbox" id="grandmother"> الجدة</label>
+    </div>
+
+    <div class="result">
+      <div class="label">التركة اللي بتتقسم</div>
+      <div class="big"><span class="num" id="rShare">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="inhNote" hidden></div>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>الوارث</th><th class="n">النصيب</th><th class="n">النسبة</th><th class="n">المبلغ (ج.م)</th></tr></thead>
+        <tbody id="sharesBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الأنصبة من القرآن (النساء 11 و12 و176) وقانون الميراث المصري 77 لسنة 1943. الأرقام المعروضة مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">بتتخصم الديون ومصاريف التجهيز والوصية (بحد أقصى ثلث التركة)، وبعدين بيتحدد لكل وارث نصيبه: فروض مقدّرة (نص، ربع، ثمن، سدس، ثلث...) أو تعصيب للباقي. لو مجموع الفروض زاد عن التركة بتتعمل قسمة عول، ولو قلّ ومفيش عصبة بيتوزع الباقي ردًّا على أصحاب الفروض ما عدا الزوجين.</p>
+    <p class="small" style="margin:0">الابناء بياخدوا الباقي للذكر مثل حظ الأنثيين، والأب بياخد السدس مع وجود أبناء أو بنات، والأم السدس مع وجود أبناء أو إخوة. الحاسبة بتطبّق الحجب: الأب بيحجب الإخوة، والابن بيحجب الإخوة، والأم بتحجب الجدة.</p>
+    <div class="note">
+      <b>حدود الحاسبة:</b> بتغطي الزوج/الزوجات، الأب، الأم، الجد، الجدة، الأبناء والبنات، والإخوة الأشقاء ولأب ولأم. مش بتغطي أبناء الابن، ولا حالة الجد مع الإخوة، ولا الحمل والمفقود، ولا التخارج. الحالات دي بترجع برسالة إنها محتاجة مختص، ومش بتنشر رقم غلط.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">تركة مليون جنيه، زوجة، ابن، وبنت: الزوجة <span class="num">1/8</span> يعني <span class="num">125,000</span> ج.م، والباقي <span class="num">875,000</span> ج.م للابن والبنت للذكر مثل حظ الأنثيين: الابن <span class="num">583,333</span> ج.م والبنت <span class="num">291,667</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>الأنصبة: سورة النساء الآيات 11 و12 و176، وأحاديث «ألحقوا الفرائض بأهلها».</li>
+      <li>الإطار القانوني في مصر: <a href="https://www.law.gov.eg/">قانون الميراث رقم 77 لسنة 1943</a> وتعديلاته، وبيطبّق أحكام الشريعة الإسلامية على المسلمين.</li>
+      <li>الحالات الخلافية (الجد مع الإخوة، أبناء الابن، الحمل والمفقود): محتاجة دار الإفتاء أو محامي مواريث.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

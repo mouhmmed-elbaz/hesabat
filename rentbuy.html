@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إيجار ولا تمليك؟ حاسبة المقارنة بين الإيجار وشراء شقة</title>
+<meta name="description" content="قارن اللي هتدفعه إيجار في 10 أو 20 سنة باللي هتدفعه في التمليك، وشوف صافي ملكيتك ونقطة التعادل بالأرقام اللي بتكتبها إنت.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="إيجار ولا تمليك؟ حاسبة المقارنة بين الإيجار وشراء شقة">
+<meta property="og:description" content="قارن اللي هتدفعه إيجار في 10 أو 20 سنة باللي هتدفعه في التمليك، وشوف صافي ملكيتك ونقطة التعادل بالأرقام اللي بتكتبها إنت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"إيجار ولا تمليك؟ حاسبة المقارنة بين الإيجار وشراء شقة","description":"قارن اللي هتدفعه إيجار في 10 أو 20 سنة باللي هتدفعه في التمليك، وشوف صافي ملكيتك ونقطة التعادل بالأرقام اللي بتكتبها إنت.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/rentbuy.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"إيجار ولا تمليك","item":"https://mouhmmed-elbaz.github.io/hesabat/rentbuy.html"}]}</script>
+</head>
+<body data-page="rentbuy">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>إيجار ولا تمليك؟</h1>
+  <p class="lede">قارن اللي هتدفعه إيجار باللي هتدفعه في التمليك على نفس عدد السنين، وشوف صافي ملكيتك ونقطة التعادل. الأرقام كلها من افتراضاتك إنت.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="price">سعر الوحدة (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="50000" value="2500000">
+      </div>
+      <div class="field">
+        <label for="down">المقدم (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="termYears">مدة السداد (سنين)</label>
+        <input id="termYears" type="number" inputmode="decimal" min="0" step="1" value="15">
+      </div>
+      <div class="field">
+        <label for="monthly">القسط الشهري (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="500" value="25000">
+      </div>
+      <div class="field">
+        <label for="rent">إيجار الوحدة نفسها (ج.م/شهر)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="500" value="8000">
+      </div>
+      <div class="field">
+        <label for="rentInc">زيادة الإيجار السنوية (٪)</label>
+        <input id="rentInc" type="number" inputmode="decimal" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="growth">نمو سعر الوحدة السنوي (٪)</label>
+        <input id="growth" type="number" inputmode="decimal" min="0" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="horizon">عدد سنين المقارنة</label>
+        <input id="horizon" type="number" inputmode="numeric" min="1" max="40" step="1" value="10">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق بعد <span id="hzLabel">10</span> سنة (التمليك مقابل الإيجار)</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="rbNote"></div>
+
+    <details>
+      <summary>الجدول سنة بسنة</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>السنة</th><th class="n">دفعت في التمليك</th><th class="n">صافي ملكيتك</th><th class="n">دفعت إيجار</th><th class="n">الفرق</th></tr></thead>
+          <tbody id="rbBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · كل الأرقام افتراضات بتكتبها إنت، والحاسبة مش بتتوقع أسعار عقارات ولا إيجارات. النتايج تقديرية.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">في التمليك: بتدفع المقدم والأقساط، وبتقدر الوحدة تساوي سعرها بعد كذا سنة بنسبة نمو بتحددها، وتخصم منها المتبقي عليك من الأقساط، فبيطلع «صافي ملكيتك». في الإيجار: بتجمع الإيجار الشهري مع زيادته السنوية على نفس المدة. الفرق بين الاتنين هو اللي بيقولك إيه الأوفر.</p>
+    <p class="small" style="margin:0">الافتراضات بتفرق جدًا: لو نمو سعر الوحدة عالي، التمليك بيكسب؛ ولو الإيجار رخيص ونمو العقار ضعيف، الإيجار بيكسب. جرّب أرقام مختلفة وشوف النتيجة بتتقلب إمتى.</p>
+    <div class="note">
+      <b>الحاسبة مش بتدخل في:</b> الفايدة الحقيقية على القرض، ومصاريف الصيانة والتأمين والضرائب العقارية، وتكاليف الانتقال، وتغيير قيمة الجنيه. دي كلها بتغيّر النتيجة، فخدها في اعتبارك قبل أي قرار.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">وحدة بـ 2.5 مليون، مقدم 500 ألف، 15 سنة، قسط 25 ألف، إيجارها 8 آلاف وبيزيد 10٪ سنويًا، وسعرها بيزيد 12٪: بعد 10 سنين هتكون دفعت كاش <span class="num">3,500,000</span> ج.م، وصافي ملكيتك حوالي <span class="num">7,098,000</span> ج.م، والإيجار كان هيبقى حوالي <span class="num">1,530,000</span> ج.م. الأرقام دي مثال بالافتراضات الافتراضية، مش توقع سوق.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلات: حساب قيمة مستقبلية بفايدة مركبة، ومجموع متتابعة هندسية للإيجار المتزايد — رياضة مالية، مفيش أرقام رسمية فيها.</li>
+      <li>سعر الوحدة والقسط والإيجار: من السوق أو من عرض البنك بتاعك. الحاسبة بتستخدم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/@ahsibhasah">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

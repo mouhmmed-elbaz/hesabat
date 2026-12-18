@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mouhmmed-elbaz.github.io/hesabat/sitemap.xml
