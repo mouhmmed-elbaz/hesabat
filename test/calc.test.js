@@ -1,5 +1,6 @@
-const DATA = require('/downloads/hesabat/assets/data.js');
-const Calc = require('/downloads/hesabat/assets/calc.js');
+const path = require('path');
+const DATA = require(path.join(__dirname, '..', 'assets', 'data.js'));
+const Calc = require(path.join(__dirname, '..', 'assets', 'calc.js'));
 let fail = 0;
 function eq(name, got, want, tol) {
   tol = tol == null ? 0.01 : tol;
@@ -154,6 +155,85 @@ eq('partners b share', PT.rows[1].share, 120000);
 const PT2 = Calc.partners({profit:100000, partners:[{name:'a',capital:100000},{name:'b',capital:100000,pct:30}]});
 eq('partners with agreed pct', PT2.rows[1].share, 30000);
 eq('partners remainder by capital', PT2.rows[0].share, 70000);
+
+
+// ---- صفحات الحالات: أرقام منشورة في الصفحات
+const L100 = Calc.loan({amount:100000, down:0, rate:22, years:5, method:'declining'});
+eq('loan100k 5y installment', L100.installment, 2761.89, 0.01);
+eq('loan100k 5y interest', L100.totalInterest, 65713.47, 0.01);
+eq('loan100k 5y total', L100.totalPaid, 165713.47, 0.01);
+const L100_3 = Calc.loan({amount:100000, down:0, rate:22, years:3, method:'declining'});
+eq('loan100k 3y installment', L100_3.installment, 3819.05, 0.01);
+eq('loan100k 3y interest', L100_3.totalInterest, 37485.63, 0.01);
+const L100_7 = Calc.loan({amount:100000, down:0, rate:22, years:7, method:'declining'});
+eq('loan100k 7y installment', L100_7.installment, 2342.59, 0.01);
+eq('loan100k 7y interest', L100_7.totalInterest, 96777.93, 0.01);
+const L100e = Calc.loan({amount:100000, down:0, rate:22, years:5, method:'declining', extra:1000});
+eq('loan100k extra 1000 saved', L100e.extra.saved, 27354.35, 0.01);
+eq('loan100k extra 1000 months', L100e.extra.months, 37);
+const CAR = Calc.loan({amount:700000, down:140000, rate:22, years:5, method:'declining'});
+eq('car 5y installment', CAR.installment, 15466.59, 0.01);
+eq('car 5y interest', CAR.totalInterest, 367995.44, 0.01);
+eq('car 3y installment', Calc.loan({amount:700000, down:140000, rate:22, years:3}).installment, 21386.65, 0.01);
+eq('car 7y installment', Calc.loan({amount:700000, down:140000, rate:22, years:7}).installment, 13118.53, 0.01);
+
+const S15 = Calc.salary({gross:15000, insured:true});
+eq('salary 15000 insurance', S15.insurance, 1650);
+eq('salary 15000 taxable', S15.taxable, 140200);
+eq('salary 15000 monthly tax', S15.monthlyTax, 1482.50, 0.01);
+eq('salary 15000 net', S15.net, 11867.50, 0.01);
+const S10 = Calc.salary({gross:10000, insured:true});
+eq('salary 10000 net', S10.net, 8307.50, 0.01);
+eq('salary 10000 monthly tax', S10.monthlyTax, 592.50, 0.01);
+const S10u = Calc.salary({gross:10000, insured:false});
+eq('salary 10000 uninsured net', S10u.net, 9187.50, 0.01);
+const oldIns = DATA.salary.insurance.employeeRate;
+DATA.salary.insurance.employeeRate = 0.115;
+eq('salary 15000 net at 11.5% (2027)', Calc.salary({gross:15000, insured:true}).net, 11807.50, 0.01);
+DATA.salary.insurance.employeeRate = oldIns;
+
+eq('eos age60 5y', Calc.endOfService({wage:8000, years:5, kind:'age60'}).amount, 20000);
+eq('eos fixedTerm 5y', Calc.endOfService({wage:8000, years:5, kind:'fixedTerm'}).amount, 40000);
+eq('eos contractChange 5y', Calc.endOfService({wage:8000, years:5, kind:'contractChange'}).amount, 40000);
+eq('eos age60 4y', Calc.endOfService({wage:8000, years:4, kind:'age60'}).amount, 16000);
+eq('eos age60 6y', Calc.endOfService({wage:8000, years:6, kind:'age60'}).amount, 28000);
+eq('eos age60 7y', Calc.endOfService({wage:8000, years:7, kind:'age60'}).amount, 36000);
+
+eq('gas 40 m3', Calc.gas(40).total, 260, 0.01);
+eq('gas 30 m3', Calc.gas(30).total, 180, 0.01);
+eq('gas 60 m3', Calc.gas(60).total, 420, 0.01);
+eq('gas 80 m3', Calc.gas(80).total, 660, 0.01);
+
+eq('elec 200 kwh', Calc.electricity(200).total, 218, 0.01);
+eq('elec 201 kwh', Calc.electricity(201).total, 224.74, 0.01);
+eq('elec 250 kwh', Calc.electricity(250).total, 310, 0.01);
+eq('elec 150 kwh', Calc.electricity(150).total, 165, 0.01);
+
+const PI = Calc.installment({price:40000, down:4000, months:12, adminPct:3, fixedFee:100});
+eq('phone 12m monthly', PI.monthly, 3098.33, 0.01);
+eq('phone 12m total', PI.totalPaid, 41180, 0.01);
+eq('phone 12m extra pct', PI.extraPct, 2.95, 0.01);
+eq('phone 24m monthly', Calc.installment({price:40000, down:4000, months:24, adminPct:3, fixedFee:100}).monthly, 1549.17, 0.01);
+
+const GZ = Calc.goldZakat({grams:100, karat:21, gramPrice21:7000});
+eq('gold 100g value', GZ.goldValue, 700000);
+eq('gold nisab', GZ.nisab, 595000);
+eq('gold 100g due', GZ.due, 17500);
+eq('gold 85g due', Calc.goldZakat({grams:85, karat:21, gramPrice21:7000}).due, 14875);
+const GZ50 = Calc.goldZakat({grams:50, karat:21, gramPrice21:7000});
+eq('gold 50g not reached', GZ50.reached ? 1 : 0, 0);
+eq('gold 50g short', GZ50.short, 245000);
+eq('gold 100g 18k due', Calc.goldZakat({grams:100, karat:18, gramPrice21:7000}).due, 15000);
+eq('gold 100g 24k due', Calc.goldZakat({grams:100, karat:24, gramPrice21:7000}).due, 20000);
+
+const CE = Calc.certificate({amount:100000, rate:20, years:3});
+eq('cert monthly', CE.monthly, 1666.67, 0.01);
+eq('cert total', CE.total, 60000);
+eq('cert maturity simple', CE.maturitySimple, 160000);
+eq('cert maturity compound', CE.maturityCompound, 172800, 0.01);
+eq('cert compound extra', CE.compoundExtra, 12800, 0.01);
+eq('cert 18% monthly', Calc.certificate({amount:100000, rate:18, years:3}).monthly, 1500, 0.01);
+eq('cert 25% monthly', Calc.certificate({amount:100000, rate:25, years:3}).monthly, 2083.33, 0.01);
 
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

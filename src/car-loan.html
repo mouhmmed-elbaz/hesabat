@@ -1,0 +1,117 @@
+  <h1>حاسبة تمويل السيارة</h1>
+  <p class="lede">اكتب سعر العربية والمقدم والفايدة والمدة، واعرف القسط الشهري وإجمالي الفايدة، وقد إيه هتدفع زيادة عن سعر الكاش.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">سعر السيارة (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="10000" value="700000">
+      </div>
+      <div class="field">
+        <label for="down">المقدم (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="10000" value="140000">
+        <div class="hint">في الغالب 20٪ إلى 30٪ من سعر العربية. اسأل البنك عن الحد الأدنى.</div>
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="22">
+      </div>
+      <div class="field">
+        <label for="years">المدة (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="5">
+      </div>
+      <div class="field">
+        <label for="method">طريقة حساب الفايدة</label>
+        <select id="method">
+          <option value="declining">متناقصة (على الرصيد المتبقي)</option>
+          <option value="flat">ثابتة (على أصل المبلغ)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="extra">مبلغ إضافي مع القسط (ج.م)</label>
+        <input id="extra" type="number" inputmode="decimal" min="0" step="100" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري</div>
+      <div class="big"><span class="num" id="rInstallment">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+    <div class="note" id="extraNote" hidden></div>
+
+    <details>
+      <summary>جدول السداد شهر بشهر</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>الشهر</th><th class="n">القسط</th><th class="n">فايدة</th><th class="n">من الأصل</th><th class="n">الباقي</th></tr></thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · سعر العربية منك، والفايدة من عرض البنك. الأرقام دي مثال حسابي مش عرض تمويل.</p>
+  </section>
+
+  <section class="card">
+    <h2>العربية بالتقسيط بتغلى قد إيه؟</h2>
+    <p>عربية بـ700 ألف جنيه، مقدم 140 ألف، وفايدة 22٪ في السنة (مثال افتراضي):</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>المدة</th><th class="n">القسط الشهري</th><th class="n">إجمالي الفايدة</th><th class="n">إجمالي المدفوع</th></tr></thead>
+        <tbody>
+          <tr><td>3 سنين</td><td class="n">21,386.65</td><td class="n">209,919.54</td><td class="n">909,919.54</td></tr>
+          <tr><td>5 سنين</td><td class="n">15,466.59</td><td class="n">367,995.44</td><td class="n">1,067,995.44</td></tr>
+          <tr><td>7 سنين</td><td class="n">13,118.53</td><td class="n">541,956.40</td><td class="n">1,241,956.40</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">على 5 سنين، الفايدة لوحدها حوالي 368 ألف جنيه، يعني حوالي 53٪ من سعر العربية. وعلى 7 سنين بتوصل لحوالي 542 ألف. القسط بيقل، لكن التكلفة بتزيد بسرعة أكبر.</p>
+    <p class="small" style="margin:0">قبل ما تقرر، احسب الفرق بين إجمالي المدفوع وسعر الكاش. لو الفرق أكبر من قيمة استخدام العربية ليك في المدة دي، الأفضل تستنى أو تشتري حاجة أرخص.</p>
+  </section>
+
+  <section class="card">
+    <h2>المقدم بيوفر كام؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>المقدم</th><th class="n">القسط على 5 سنين</th><th class="n">إجمالي الفايدة</th></tr></thead>
+        <tbody>
+          <tr><td>0 جنيه</td><td class="n">19,333.24</td><td class="n">459,994.31</td></tr>
+          <tr><td>140,000 جنيه</td><td class="n">15,466.59</td><td class="n">367,995.44</td></tr>
+          <tr><td>210,000 جنيه</td><td class="n">13,533.27</td><td class="n">321,996.01</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">كل جنيه مقدم بيقلل المبلغ الممول، فبيقلل الفايدة والقسط مع بعض. المقدم 210 ألف بيوفر حوالي 138 ألف جنيه فايدة عن التمويل الكامل، وده أكبر مكسب تقدر تعمله في صفقة العربية.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات البنك بيضيفها غير القسط</h2>
+    <p class="small">التمويل الحقيقي مش القسط لوحده. في الغالب بتدفع كمان:</p>
+    <ul class="mistakes">
+      <li>مصاريف إدارية ونسبة استعلام، وبتتضاف على مبلغ التمويل في بعض العروض.</li>
+      <li>تأمين على العربية، وبعض البنوك بتشترطه طول مدة التمويل. اسأل هو إجباري ولا اختياري، ومين اللي بيدفع البوليصة.</li>
+      <li>رسوم ترخيص ومرور وملف، وبتتغير حسب سعة المحرك وسنة الصنع.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> نسب الفايدة والحد الأدنى للمقدم والمصاريف بتختلف من بنك لبنك ومن وقت لوقت، ومفيش رقم واحد ثابت ينفع كل العروض. خد الأرقام من العرض المكتوب.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin:0">الحاسبة بتخصم المقدم من سعر العربية، وتحسب القسط على الباقي بمعادلة الأقساط المتساوية، بنفس طريقة قروض الأفراد. الفايدة بتتحسب كل شهر على الرصيد المتبقي، مش على المبلغ كله من أول يوم. لو عرض البنك فايدة ثابتة، اختار «ثابتة» عشان الرقم يقرب من العقد.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: حساب الفايدة المتناقصة (annuity) المعروف في التمويل — معادلة رياضية.</li>
+      <li>سعر العربية والمقدم: منك. الفايدة والمصاريف: من عرض البنك المكتوب.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

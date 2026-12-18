@@ -1,0 +1,86 @@
+  <h1>حاسبة عائد الشهادة البنكية</h1>
+  <p class="lede">شهادة 100 ألف بـ20٪ بتجيب كام في الشهر؟ اعرف العائد الشهري والسنوي وإجمالي المدة، والفرق بين العائد المدفوع والتراكمي.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">مبلغ الشهادة (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="10000" value="100000">
+      </div>
+      <div class="field">
+        <label for="rate">العائد السنوي (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="20">
+        <div class="hint">النسبة اللي البنك معلنها. لو مش متأكد، اسأل عن العائد الفعلي مش المعلن.</div>
+      </div>
+      <div class="field">
+        <label for="years">مدة الشهادة (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="3">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">العائد الشهري</div>
+      <div class="big"><span class="num" id="rMonthly">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المبلغ والنسبة منك. الحاسبة مش بتعرض عروض بنوك، ومش بتحسب ضرائب أو رسوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>100 ألف بـ20٪ على 3 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>العائد الشهري</td><td class="n">1,666.67</td></tr>
+          <tr><td>العائد السنوي</td><td class="n">20,000.00</td></tr>
+          <tr><td>إجمالي العائد في 3 سنين (مدفوع)</td><td class="n">60,000.00</td></tr>
+          <tr><td>لو العائد تراكمي في نهاية المدة</td><td class="n">72,800.00</td></tr>
+          <tr><td>قيمة الشهادة في نهاية المدة (تراكمي)</td><td class="n">172,800.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفرق بين العائد المدفوع والتراكمي حوالي 12,800 جنيه في 3 سنين. السبب إن العائد التراكمي بيدخل على أصل الشهادة، فالفايدة بتتحسب على فايدة. الفلوس المدفوعة شهريًا مريحة، لكن التراكمي بيكسب أكتر لو مش محتاج العائد تصرفه.</p>
+  </section>
+
+  <section class="card">
+    <h2>كل نقطة عائد بتفرق كام؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>العائد السنوي</th><th class="n">في الشهر</th><th class="n">في السنة</th><th class="n">إجمالي 3 سنين</th></tr></thead>
+        <tbody>
+          <tr><td>18٪</td><td class="n">1,500.00</td><td class="n">18,000.00</td><td class="n">54,000.00</td></tr>
+          <tr><td>20٪</td><td class="n">1,666.67</td><td class="n">20,000.00</td><td class="n">60,000.00</td></tr>
+          <tr><td>22٪</td><td class="n">1,833.33</td><td class="n">22,000.00</td><td class="n">66,000.00</td></tr>
+          <tr><td>25٪</td><td class="n">2,083.33</td><td class="n">25,000.00</td><td class="n">75,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> نسب العائد في البنوك المصرية بتتغير كل شوية، والأرقام دي أمثلة حسابية مش عروض. خد النسبة من البنك نفسه، واسأل هل العائد ثابت طول المدة ولا متغير، لأن الشهادات المتغيرة بتربط العائد بسعر البنك المركزي وبتنزل معاه.</p>
+  </section>
+
+  <section class="card">
+    <h2>قبل ما تحجز الشهادة</h2>
+    <ul class="mistakes">
+      <li><b>العائد المعلن مش دايمًا اللي بتاخده.</b> في شهادات بتحسب العائد على أساس المبلغ، وفي شهادات بتحسبه بشكل متناقص لو سحبت بدري. اسأل عن «العائد الفعلي» وطريقة الحساب.</li>
+      <li><b>الكسر بدري بيكلف.</b> لو كسرت الشهادة قبل المدة، ممكن تخسر جزء من العائد أو كله. اسأل عن شروط الكسر قبل التوقيع.</li>
+      <li><b>الضرائب والرسوم.</b> الحاسبة مش بتحسب أي ضريبة أو رسوم على العائد. اسأل البنك هل في خصم على العائد، والرقم اللي هيوصلك في إيدك كام.</li>
+    </ul>
+    <p class="small" style="margin:0">وقارن العائد بالتضخم: لو التضخم أعلى من العائد، قوة شراء فلوسك بتقل حتى لو الرقم بيكبر. ده مش سبب متعملش شهادة، بس سبب إنك متعتبرهاش استثمار بيربح.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: العائد البسيط = المبلغ × النسبة × المدة، والعائد التراكمي = المبلغ × (1 + النسبة) أس عدد السنين — حساب مباشر.</li>
+      <li>المبلغ والنسبة والمدة: منك، ومن عرض البنك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

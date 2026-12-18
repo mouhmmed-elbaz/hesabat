@@ -1,0 +1,89 @@
+  <h1>حاسبة مكافأة نهاية الخدمة — 5 سنين</h1>
+  <p class="lede">اشتغلت 5 سنين وسيبت الشغل؟ اعرف مكافأة نهاية الخدمة حسب سبب إنهاء العلاقة، وكل سبب ليه معادلة مختلفة في قانون العمل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري الأخير (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="8000">
+        <div class="hint">الأجر الأخير شامل البدلات المستمرة، حسب العقد.</div>
+      </div>
+      <div class="field">
+        <label for="years">مدة الخدمة (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="0.5" value="5">
+      </div>
+      <div class="field">
+        <label for="kind">سبب انتهاء العلاقة</label>
+        <select id="kind">
+          <option value="age60">بلوغ سن الستين (مادة 172)</option>
+          <option value="fixedTerm">انتهاء عقد محدد المدة من صاحب العمل (مادة 154)</option>
+          <option value="contractChange">إنهاء بسبب تعديل شروط العقد (مادة 241)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">مكافأة نهاية الخدمة</div>
+      <div class="big"><span class="num" id="rAmount">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · قانون العمل 14 لسنة 2025. الحاسبة تقديرية ومش بديل عن رأي قانوني.</p>
+  </section>
+
+  <section class="card">
+    <h2>5 سنين بأجر 8,000 جنيه بتطلع كام؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>سبب الإنهاء</th><th class="n">المعادلة</th><th class="n">المكافأة</th></tr></thead>
+        <tbody>
+          <tr><td>بلوغ سن الستين</td><td class="n">نصف شهر × 5 سنين</td><td class="n">20,000.00</td></tr>
+          <tr><td>عقد محدد المدة من صاحب العمل</td><td class="n">شهر × 5 سنين</td><td class="n">40,000.00</td></tr>
+          <tr><td>تعديل شروط العقد</td><td class="n">شهر × 5 سنين</td><td class="n">40,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفرق كبير: نفس المدة ونفس الأجر، والمكافأة بتتضاعف حسب سبب الإنهاء. عشان كده أول حاجة تحددها هي سبب انتهاء العلاقة، مش المدة.</p>
+  </section>
+
+  <section class="card">
+    <h2>خمس سنين هي نقطة التحول</h2>
+    <p>في حالة بلوغ سن الستين، أول 5 سنين بتتحسب بنصف شهر عن كل سنة، وكل سنة بعد كده بشهر كامل. يعني السنة السادسة لوحدها بتضيف شهر كامل، مش نص شهر:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>مدة الخدمة</th><th class="n">المكافأة (أجر 8,000)</th><th class="n">بكام شهر أجر</th></tr></thead>
+        <tbody>
+          <tr><td>4 سنين</td><td class="n">16,000.00</td><td class="n">2</td></tr>
+          <tr><td>5 سنين</td><td class="n">20,000.00</td><td class="n">2.5</td></tr>
+          <tr><td>6 سنين</td><td class="n">28,000.00</td><td class="n">3.5</td></tr>
+          <tr><td>7 سنين</td><td class="n">36,000.00</td><td class="n">4.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو انت قريب من 5 سنين، الفرق بين 5 و6 سنين في المكافأة قد يكون أكبر من فرق سنة كاملة في الأجر. الرقم ده مفيد لو بتفاوض على إنهاء العلاقة أو بتفكر تستنى شوية.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات لازم تعرفها قبل الحساب</h2>
+    <ul class="mistakes">
+      <li><b>المكافأة مش المعاش.</b> دي مبلغ من صاحب العمل، والمعاش حاجة تانية من التأمينات الاجتماعية. ممكن تستحق الاتنين لو الشروط اتحققت.</li>
+      <li><b>الأجر المستخدم هو الأخير.</b> لو الأجر الأخير أقل من الطبيعي بسبب تخفيض مش مبرر، ده موضوع قانوني محتاج مراجعة، مش حساب.</li>
+      <li><b>الاستقالة ليها أحكام مختلفة.</b> المكافأة في القانون مرتبطة بسبب انتهاء العلاقة. راجع عقدك والمادة المنطبقة قبل ما تعتمد على رقم.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحالة القانونية بتاعتك بتتحدد من العقد وسبب الإنهاء، وممكن تختلف لو في اتفاقية جماعية أو حكم قضائي. الحاسبة بتطلع تقدير على المواد 172 و154 و241 من قانون العمل 14 لسنة 2025، ومش بديل عن محامي أو مكتب عمل.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قانون العمل 14 لسنة 2025: مادة 172 (بلوغ سن الستين)، مادة 154 (عقد محدد المدة)، مادة 241 (تعديل شروط العقد).</li>
+      <li>القانون ده حل محل قانون العمل 12 لسنة 2003.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

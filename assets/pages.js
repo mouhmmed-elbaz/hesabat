@@ -729,6 +729,178 @@
     render();
   };
 
+
+  /* ================= صفحات الحالات (سيناريوهات) ================= */
+  // نفس محرك القرض والمرتب، بأرقام مبدئية مختلفة في الصفحة
+  Pages['loan-100k'] = Pages.loan;
+  Pages['car-loan'] = Pages.loan;
+  Pages['salary-15k'] = Pages.salary;
+  Pages['salary-10k'] = Pages.salary;
+
+  /* ================= تقسيط الموبايل ================= */
+  Pages['phone-installment'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.installment({
+        price: UI.val('price'), down: UI.val('down'), months: UI.val('months'),
+        adminPct: UI.val('adminPct'), fixedFee: UI.val('fixedFee')
+      });
+      last = res;
+      if (!res) {
+        UI.setHTML('rMonthly', '—');
+        UI.setRows(UI.$('rows'), []);
+        return;
+      }
+      UI.setHTML('rMonthly', Calc.fmt(res.monthly, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ المقسط بعد المقدم', v: UI.money(res.financed, 2) },
+        { k: 'المصاريف الإدارية والثابتة', v: UI.money(res.fees, 2) },
+        { k: 'إجمالي المدفوع مع المقدم', v: UI.money(res.totalPaid, 2) },
+        { k: 'الزيادة عن سعر الكاش', v: UI.money(res.extra, 2) + ' (' + Calc.pct(res.extraPct) + ')', total: true }
+      ]);
+    }
+    UI.wire(['price', 'down', 'months', 'adminPct', 'fixedFee'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة تقسيط الموبايل — حاسبات\n' +
+        'سعر الجهاز: ' + UI.money(last.price, 0) + '\n' +
+        'المقدم: ' + UI.money(last.down, 0) + '\n' +
+        'القسط الشهري: ' + UI.money(last.monthly, 2) + '\n' +
+        'إجمالي المدفوع: ' + UI.money(last.totalPaid, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= مكافأة نهاية الخدمة ================= */
+  Pages['eos-5years'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.endOfService({ wage: UI.val('wage'), years: UI.val('years'), kind: UI.val('kind') });
+      last = res;
+      UI.setHTML('rAmount', Calc.fmt(res.amount, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الأجر الشهري', v: UI.money(res.wage, 2) },
+        { k: 'مدة الخدمة', v: Calc.fmt(res.years, 1) + ' سنة' },
+        { k: 'المعادلة', v: res.formula },
+        { k: 'المكافأة بكام شهر أجر', v: Calc.fmt(res.monthsOfWage, 2) + ' شهر', total: true }
+      ]);
+    }
+    UI.wire(['wage', 'years', 'kind'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة مكافأة نهاية الخدمة — حاسبات\n' +
+        'الأجر: ' + UI.money(last.wage, 0) + '\n' +
+        'المدة: ' + Calc.fmt(last.years, 1) + ' سنة\n' +
+        'المكافأة: ' + UI.money(last.amount, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= زكاة الذهب ================= */
+  Pages['gold-zakat'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.goldZakat({
+        grams: UI.val('grams'), karat: UI.val('karat'), gramPrice21: UI.val('gramPrice21'),
+        otherCash: UI.val('otherCash'), debts: UI.val('debts')
+      });
+      last = res;
+      UI.setHTML('rDue', res.gramPrice21 > 0 ? Calc.fmt(res.due, 2) : '—');
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الذهب', v: UI.money(res.goldValue, 2) },
+        { k: 'النصاب (85 جرام عيار 21)', v: res.gramPrice21 > 0 ? UI.money(res.nisab, 2) : 'اكتب سعر الجرام' },
+        { k: 'الإجمالي بعد الديون', v: UI.money(res.net, 2) },
+        { k: 'الحالة', v: res.reached ? 'وصل النصاب، والزكاة 2.5٪' : (res.gramPrice21 > 0 ? 'أقل من النصاب بـ ' + UI.money(res.short, 2) : 'محتاج سعر الجرام') },
+        { k: 'الزكاة على الذهب لوحده', v: UI.money(res.dueGoldOnly, 2), total: true }
+      ]);
+    }
+    UI.wire(['grams', 'karat', 'gramPrice21', 'otherCash', 'debts'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة زكاة الذهب — حاسبات\n' +
+        'الوزن: ' + Calc.fmt(last.grams, 0) + ' جرام عيار ' + last.karat + '\n' +
+        'قيمة الذهب: ' + UI.money(last.goldValue, 0) + '\n' +
+        'الزكاة: ' + UI.money(last.due, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= عائد الشهادة ================= */
+  Pages['certificate'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.certificate({ amount: UI.val('amount'), rate: UI.val('rate'), years: UI.val('years') });
+      last = res;
+      UI.setHTML('rMonthly', Calc.fmt(res.monthly, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'العائد السنوي', v: UI.money(res.perYear, 2) },
+        { k: 'إجمالي العائد المدفوع في المدة', v: UI.money(res.total, 2) },
+        { k: 'قيمة الشهادة لو العائد مدفوع', v: UI.money(res.maturitySimple, 2) },
+        { k: 'قيمة الشهادة لو العائد تراكمي', v: UI.money(res.maturityCompound, 2) },
+        { k: 'الفرق لصالح التراكمي', v: UI.money(res.compoundExtra, 2), total: true }
+      ]);
+    }
+    UI.wire(['amount', 'rate', 'years'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة عائد الشهادة البنكية — حاسبات\n' +
+        'المبلغ: ' + UI.money(last.amount, 0) + '\n' +
+        'العائد الشهري: ' + UI.money(last.monthly, 2) + '\n' +
+        'إجمالي العائد: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= غاز الأسرة ================= */
+  Pages['gas-family'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.gas(UI.val('m3'));
+      var persons = Math.max(1, +UI.val('persons') || 1);
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الاستهلاك', v: Calc.fmt(res.m3, 0) + ' متر مكعب' },
+        { k: 'الشريحة', v: res.slabName + ' (سعر المتر ' + Calc.fmt(res.price, 2) + ' ج.م)' },
+        { k: 'قيمة الغاز', v: UI.money(res.energy, 2) },
+        { k: 'نصيب الفرد', v: UI.money(res.total / persons, 2) },
+        { k: 'متر مكعب للفرد', v: Calc.fmt(res.m3 / persons, 1), total: true }
+      ]);
+    }
+    UI.wire(['m3', 'persons'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة فاتورة الغاز — حاسبات\n' +
+        'الاستهلاك: ' + Calc.fmt(last.m3, 0) + ' متر مكعب\n' +
+        'الفاتورة: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= كهربا 200 كيلوواط ================= */
+  Pages['electricity-200'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.electricity(UI.val('kwh'));
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الشريحة', v: res.slabName + ' (سعر الكيلو ' + Calc.fmt(res.price, 2) + ' ج.م)' },
+        { k: 'قيمة الاستهلاك', v: UI.money(res.energy, 2) },
+        { k: 'مقابل خدمة العملاء', v: UI.money(res.fee, 2) },
+        { k: 'متوسط سعر الكيلوواط', v: Calc.fmt(res.avgPrice, 2) + ' ج.م', total: true }
+      ]);
+    }
+    UI.wire(['kwh'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة فاتورة الكهربا — حاسبات\n' +
+        'الاستهلاك: ' + Calc.fmt(last.kwh, 0) + ' كيلوواط\n' +
+        'الفاتورة: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

@@ -1,0 +1,122 @@
+  <h1>حاسبة قرض 100 ألف جنيه</h1>
+  <p class="lede">قرض 100 ألف جنيه بياخد منك كام كل شهر، وهيكلفك كام في الآخر؟ اكتب الفايدة والمدة، واعرف القسط وإجمالي الفايدة وجدول السداد شهر بشهر.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">مبلغ القرض (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="5000" value="100000">
+      </div>
+      <div class="field">
+        <label for="down">مقدم أو دفعة أولى (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="22">
+        <div class="hint">النسبة اللي البنك قالك عليها. لو مفيش فايدة سيبه صفر.</div>
+      </div>
+      <div class="field">
+        <label for="years">المدة (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="5">
+      </div>
+      <div class="field">
+        <label for="method">طريقة حساب الفايدة</label>
+        <select id="method">
+          <option value="declining">متناقصة (على الرصيد المتبقي)</option>
+          <option value="flat">ثابتة (على أصل المبلغ)</option>
+        </select>
+        <div class="hint">أغلب قروض الأفراد في مصر بتحسب فايدة متناقصة. اسأل البنك واختار زي ما هو بيعمل.</div>
+      </div>
+      <div class="field">
+        <label for="extra">مبلغ إضافي مع القسط (ج.م)</label>
+        <input id="extra" type="number" inputmode="decimal" min="0" step="100" value="0">
+        <div class="hint">اختياري: لو عايز تعرف توفر قد إيه لو دفعت أكتر كل شهر.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري</div>
+      <div class="big"><span class="num" id="rInstallment">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="extraNote" hidden></div>
+
+    <details>
+      <summary>جدول السداد شهر بشهر</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>الشهر</th><th class="n">القسط</th><th class="n">فايدة</th><th class="n">من الأصل</th><th class="n">الباقي</th></tr>
+          </thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الفايدة والمدة من عرض البنك، والأرقام المعروضة مثال افتراضي مش عرض من بنك.</p>
+  </section>
+
+  <section class="card">
+    <h2>100 ألف جنيه على كام سنة؟</h2>
+    <p>لو خدت 100 ألف جنيه بفايدة 22٪ في السنة (مثال افتراضي) وبدون مقدم، القسط وإجمالي اللي هتدفعه بيتغيروا كده:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>المدة</th><th class="n">القسط الشهري</th><th class="n">إجمالي الفايدة</th><th class="n">إجمالي المدفوع</th></tr></thead>
+        <tbody>
+          <tr><td>3 سنين</td><td class="n">3,819.05</td><td class="n">37,485.63</td><td class="n">137,485.63</td></tr>
+          <tr><td>5 سنين</td><td class="n">2,761.89</td><td class="n">65,713.47</td><td class="n">165,713.47</td></tr>
+          <tr><td>7 سنين</td><td class="n">2,342.59</td><td class="n">96,777.93</td><td class="n">196,777.93</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">الفرق بين 3 سنين و7 سنين مش في القسط بس. القسط بيقل حوالي 1,476 جنيه في الشهر، لكن الفايدة بتزيد حوالي 59,292 جنيه، وتدفع في الآخر حوالي 59,292 جنيه أكتر. القرض مش رخيص لما يطول، حتى لو القسط بقى مريح.</p>
+    <p class="small" style="margin:0">القاعدة اللي تنفعك: خد أطول مدة تقدر تسدد قسطها بأمان، وبعدها زوّد السداد بدري لو دخلك سامح. الطول بيأمّن القسط، والزيادة بتقلل الفايدة.</p>
+  </section>
+
+  <section class="card">
+    <h2>الفايدة بتفرق أكتر من المدة</h2>
+    <p>على 5 سنين و100 ألف جنيه، كل نقطة فايدة بتتحول لفلوس حقيقية:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الفايدة السنوية</th><th class="n">القسط الشهري</th><th class="n">إجمالي الفايدة</th></tr></thead>
+        <tbody>
+          <tr><td>18٪</td><td class="n">2,539.34</td><td class="n">52,360.56</td></tr>
+          <tr><td>22٪</td><td class="n">2,761.89</td><td class="n">65,713.47</td></tr>
+          <tr><td>24٪</td><td class="n">2,876.80</td><td class="n">72,607.79</td></tr>
+          <tr><td>27٪</td><td class="n">3,053.53</td><td class="n">83,211.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">الفرق بين 18٪ و27٪ في نفس المدة حوالي 30,851 جنيه فايدة زيادة. عشان كده المفروض تقارن أكتر من عرض بنك، وتسأل عن الفايدة الفعلية بعد المصاريف الإدارية والتأمين على الحياة، مش الفايدة المعلنة في الإعلان.</p>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> نسب الفايدة السائدة في البنوك المصرية في ديسمبر 2026 مش متأكدة هنا، فالأرقام دي أمثلة حسابية. خد النسبة من العرض المكتوب من البنك.</p>
+  </section>
+
+  <section class="card">
+    <h2>لو زوّدت 1,000 جنيه كل شهر</h2>
+    <p>على نفس المثال (100 ألف، 22٪، 5 سنين)، لو دفعت 1,000 جنيه زيادة مع كل قسط، القرض بيخلص في 37 شهر بدل 60، وتوفر حوالي 27,354 جنيه فايدة. جرّب رقمك في خانة «مبلغ إضافي مع القسط» وشوف الفرق بنفسك.</p>
+    <p class="small" style="margin:0">قبل ما تعمل كده، اتأكد من البنك إن السداد المبكر مسموح ومن غير غرامة. بعض العقود فيها نسبة على السداد المبكر، وساعتها التوفير بيقل.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p>في الفايدة المتناقصة، الفايدة بتتحسب كل شهر على الرصيد اللي فاضل من القرض، مش على المبلغ كله من أول يوم. عشان كده أول قسط فيه فايدة كبيرة ومن الأصل قليل، وآخر قسط العكس.</p>
+    <p class="small">القسط بيتحسب بمعادلة الأقساط المتساوية: مبلغ التمويل مضروب في الفايدة الشهرية، ومقسوم على واحد ناقص (واحد + الفايدة الشهرية) مرفوعة لأس سالب عدد الشهور. الفايدة الشهرية هي الفايدة السنوية مقسومة على 12.</p>
+    <p class="small" style="margin:0">لو البنك بيحسب فايدة ثابتة، الفايدة بتتحسب على المبلغ كله طول المدة، والقسط بيطلع أعلى في الغالب. اختار «ثابتة» من الخانة فوق لو ده اللي في العقد.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: حساب الفايدة المتناقصة (annuity) المعروف في التمويل — معادلة رياضية، مفيش رقم رسمي فيها.</li>
+      <li>الفايدة والمدة والمصاريف: من عرض البنك المكتوب، مش أرقام ثابتة. الحاسبة بتستخدم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,91 @@
+  <h1>حاسبة زكاة الذهب</h1>
+  <p class="lede">عندك ذهب؟ اكتب الوزن والعيار وسعر جرام 21 النهارده، واعرف قيمة الذهب، وهل وصل النصاب، والزكاة المستحقة 2.5٪.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="grams">وزن الذهب (جرام)</label>
+        <input id="grams" type="number" inputmode="decimal" min="0" step="1" value="100">
+      </div>
+      <div class="field">
+        <label for="karat">العيار</label>
+        <select id="karat">
+          <option value="24">24</option>
+          <option value="22">22</option>
+          <option value="21" selected>21</option>
+          <option value="18">18</option>
+          <option value="14">14</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="gramPrice21">سعر جرام عيار 21 النهارده (ج.م)</label>
+        <input id="gramPrice21" type="number" inputmode="decimal" min="0" step="50" value="7000">
+        <div class="hint">سعر النهارده من مصدر موثوق. الحاسبة مش بتجيب السعر لوحدها.</div>
+      </div>
+      <div class="field">
+        <label for="otherCash">فلوس أو أصول تانية معاك (ج.م)</label>
+        <input id="otherCash" type="number" inputmode="decimal" min="0" step="1000" value="0">
+        <div class="hint">اختياري: كاش أو مدخرات، بتتضاف لقيمة الذهب في حساب النصاب.</div>
+      </div>
+      <div class="field">
+        <label for="debts">ديون عليك (ج.م)</label>
+        <input id="debts" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الزكاة المستحقة</div>
+      <div class="big"><span class="num" id="rDue">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النصاب 85 جرام عيار 21 والمقدار 2.5٪ من دار الإفتاء المصرية. سعر الجرام منك.</p>
+  </section>
+
+  <section class="card">
+    <h2>النصاب إزاي بيتحسب؟</h2>
+    <p>النصاب هو 85 جرام من الذهب عيار 21. عشان تحوله لفلوس، بتضرب 85 في سعر جرام 21 النهارده. لو سعر الجرام 7,000 جنيه، النصاب يبقى 595,000 جنيه. لو قيمة اللي معاك (ذهب + كاش − ديون) وصلت الرقم ده، عليك زكاة 2.5٪ من الإجمالي.</p>
+    <p class="small" style="margin:0">مثال: 100 جرام عيار 21 بسعر 7,000 للجرام، قيمتهم 700,000 جنيه، يعني فوق النصاب، والزكاة 17,500 جنيه.</p>
+  </section>
+
+  <section class="card">
+    <h2>الوزن والعيار بيفرقوا إزاي؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الوزن والعيار</th><th class="n">القيمة (سعر 21 بـ7,000)</th><th class="n">وصل النصاب؟</th><th class="n">الزكاة</th></tr></thead>
+        <tbody>
+          <tr><td>50 جرام عيار 21</td><td class="n">350,000</td><td class="n">لأ</td><td class="n">0</td></tr>
+          <tr><td>85 جرام عيار 21</td><td class="n">595,000</td><td class="n">أيوه (بالظبط)</td><td class="n">14,875.00</td></tr>
+          <tr><td>100 جرام عيار 21</td><td class="n">700,000</td><td class="n">أيوه</td><td class="n">17,500.00</td></tr>
+          <tr><td>100 جرام عيار 18</td><td class="n">600,000</td><td class="n">أيوه</td><td class="n">15,000.00</td></tr>
+          <tr><td>100 جرام عيار 24</td><td class="n">800,000</td><td class="n">أيوه</td><td class="n">20,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الحاسبة بتحول أي عيار لعيار 21 بنسبة النقاء: جرام عيار 18 بيساوي 18÷21 من جرام عيار 21. عشان كده 100 جرام عيار 18 قيمتهم أقل من 100 جرام عيار 21، رغم إن الوزن واحد. اللي بيفرق في الزكاة هو القيمة، مش الوزن لوحده.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات لازم تتأكد منها قبل ما تطلع الزكاة</h2>
+    <ul class="mistakes">
+      <li><b>الحول:</b> الزكاة بتجب بعد مرور سنة قمرية على بلوغ النصاب، مش في نفس اليوم اللي بتشتري فيه الذهب.</li>
+      <li><b>السعر:</b> سعر الجرام بيتغير كل يوم. لو حسبت بسعر قديم هتطلع رقم غلط. خد سعر النهارده من مصدر موثوق.</li>
+      <li><b>الحلي اللي بتتلبس:</b> في خلاف بين العلماء في زكاة الذهب المستعمل للزينة، ودار الإفتاء المصرية عندها تفصيل في المسألة. راجع صفحة زكاة المال أو اسأل جهة إفتاء قبل ما تعتمد على رقم.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتحسب على النصاب والمقدار المتفق عليهما (85 جرام عيار 21 و2.5٪)، لكن حكم الحلي والذهب المخلوط بأحجار كريمة أو مصنعية محتاج رأي شرعي، والحاسبة مش بتفتي.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>النصاب 85 جرام من عيار 21 والمقدار ربع العشر 2.5٪: دار الإفتاء المصرية.</li>
+      <li>سعر جرام عيار 21: منك، من مصدر موثوق في يوم الحساب.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

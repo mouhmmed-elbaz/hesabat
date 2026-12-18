@@ -779,6 +779,58 @@
     };
   };
 
+
+  /* ---------------- زكاة الذهب ----------------
+     النصاب 85 جرام من عيار 21 (دار الإفتاء)، والمقدار ربع العشر 2.5٪.
+     قيمة الذهب = الوزن × (العيار ÷ 21) × سعر جرام عيار 21. */
+  Calc.goldZakat = function (o) {
+    var Z = DATA.zakat;
+    var grams = Math.max(0, +o.grams || 0);
+    var karat = Math.max(0, +o.karat || 0) || Z.karat;
+    var p21 = Math.max(0, +o.gramPrice21 || 0);
+    var cash = Math.max(0, +o.otherCash || 0);
+    var debts = Math.max(0, +o.debts || 0);
+
+    var purity = karat / 21;
+    var goldValue = grams * purity * p21;
+    var nisab = Z.nisabGoldGrams * p21;
+    var net = Math.max(0, goldValue + cash - debts);
+    var reached = nisab > 0 && net >= nisab;
+
+    return {
+      grams: grams, karat: karat, purity: purity, gramPrice21: p21,
+      goldValue: goldValue, cash: cash, debts: debts, net: net,
+      nisab: nisab, nisabGrams: Z.nisabGoldGrams, reached: reached,
+      due: reached ? net * Z.rate : 0,
+      dueGoldOnly: reached ? goldValue * Z.rate : 0,
+      short: Math.max(0, nisab - net),
+      rate: Z.rate
+    };
+  };
+
+  /* ---------------- عائد الشهادة ----------------
+     عائد بسيط مدفوع شهريًا: المبلغ × النسبة ÷ 12.
+     عائد متراكم: المبلغ × (1 + النسبة) أس عدد السنين. */
+  Calc.certificate = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var rate = Math.max(0, +o.rate || 0);
+    var years = Math.max(0, +o.years || 0);
+
+    var monthly = amount * (rate / 100) / 12;
+    var perYear = amount * (rate / 100);
+    var total = perYear * years;
+    var maturitySimple = amount + total;
+    var maturityCompound = amount * Math.pow(1 + rate / 100, years);
+    var compoundGain = maturityCompound - amount;
+
+    return {
+      amount: amount, rate: rate, years: years,
+      monthly: monthly, perYear: perYear, total: total,
+      maturitySimple: maturitySimple, maturityCompound: maturityCompound,
+      compoundGain: compoundGain, compoundExtra: compoundGain - total
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
