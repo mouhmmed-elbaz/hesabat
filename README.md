@@ -17,6 +17,16 @@
 | `inheritance.html` | الميراث |
 | `rentbuy.html` | إيجار مقابل تمليك |
 | `tariffs.html` | جدول شرائح الكهربا والغاز والمياه |
+| `loan-100k.html` | قرض 100 ألف جنيه |
+| `car-loan.html` | تمويل السيارة |
+| `phone-installment.html` | تقسيط الموبايل |
+| `salary-15k.html` | صافي مرتب 15 ألف |
+| `salary-10k.html` | صافي مرتب 10 آلاف |
+| `eos-5years.html` | مكافأة نهاية الخدمة 5 سنين |
+| `gold-zakat.html` | زكاة الذهب |
+| `certificate.html` | عائد الشهادة البنكية |
+| `gas-family.html` | فاتورة غاز أسرة 5 أفراد |
+| `electricity-200.html` | فاتورة كهربا 200 كيلوواط |
 
 ## الملفات
 
@@ -29,7 +39,7 @@ assets/data.js       كل الأرقام الرسمية + تواريخها (ال
 assets/calc.js       المعادلات (بدون أي أرقام رسمية جواها)
 assets/ui.js         أدوات العرض والزرار والمشاركة
 assets/pages.js      ربط كل صفحة بحاسبتها
-test/calc.test.js    ٥٠+ حالة اختبار للمعادلات (node test/calc.test.js)
+test/calc.test.js    ١٠٠+ حالة اختبار للمعادلات (node test/calc.test.js) — لازم ALL PASS
 ```
 
 ## التعديل والنشر
