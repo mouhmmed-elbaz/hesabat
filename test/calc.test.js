@@ -127,5 +127,33 @@ eq('eos fixedTerm 3y', Calc.endOfService({wage:10000, years:3, kind:'fixedTerm'}
 eq('eos contractChange 8y', Calc.endOfService({wage:10000, years:8, kind:'contractChange'}).amount, 95000);
 eq('eos age60 3y', Calc.endOfService({wage:10000, years:3, kind:'age60'}).amount, 15000);
 
+
+// ---- budget / borrow / overtime / shops / depreciation / partners
+const B = Calc.budget({income:20000,housing:6000,bills:1500,debts:3000,food:5000,transport:1500,health:1000,other:1000});
+eq('budget total', B.total, 19000); eq('budget left', B.left, 1000); eq('budget pct', B.pct, 95);
+const BR = Calc.borrow({income:20000,dbrPct:35,existing:2000,rate:22,years:5});
+eq('borrow max installment', BR.maxInstallment, 5000);
+eq('borrow max loan', BR.maxLoan, 181035, 2);
+const OT = Calc.overtime({wage:10000,dailyHours:8,workDays:22,dayHours:10,nightHours:10});
+eq('overtime hourly', OT.hourly, 56.8181, 0.01);
+eq('overtime day pay', OT.dayPay, 767.05, 0.01);
+eq('overtime night pay', OT.nightPay, 965.91, 0.01);
+eq('shop elec 100', Calc.shopElectricity(100).total, 167, 0.01);
+eq('shop elec 101 (jump)', Calc.shopElectricity(101).total, 233.16, 0.01);
+eq('shop elec 400', Calc.shopElectricity(400).total, 1076, 0.01);
+const DP = Calc.depreciation({cost:100000,salvage:10000,years:5,method:'straight'});
+eq('dep straight annual', DP.firstYear, 18000);
+eq('dep straight ends at salvage', DP.rows[4].book, 10000);
+const DP2 = Calc.depreciation({cost:100000,salvage:10000,years:5,method:'declining'});
+eq('dep declining first year', DP2.firstYear, 36000);
+eq('dep declining ends at salvage', DP2.rows[4].book, 10000, 0.01);
+eq('dep declining total = cost - salvage', DP2.total, 90000, 0.01);
+const PT = Calc.partners({profit:300000, partners:[{name:'a',capital:300000},{name:'b',capital:200000}]});
+eq('partners a share', PT.rows[0].share, 180000);
+eq('partners b share', PT.rows[1].share, 120000);
+const PT2 = Calc.partners({profit:100000, partners:[{name:'a',capital:100000},{name:'b',capital:100000,pct:30}]});
+eq('partners with agreed pct', PT2.rows[1].share, 30000);
+eq('partners remainder by capital', PT2.rows[0].share, 70000);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

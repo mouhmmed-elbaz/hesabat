@@ -1,0 +1,63 @@
+  <h1>شيت مرتبات لعدة موظفين</h1>
+  <p class="lede">اكتب إجمالي مرتب كل موظف، واعرف تأميناته وضريبته وصافيه، وإجمالي الشيت كله — بشرائح 2026.</p>
+
+  <section class="card">
+    <div class="table-scroll">
+      <table class="pay-table">
+        <thead>
+          <tr>
+            <th>الموظف</th>
+            <th class="n">الإجمالي (ج.م)</th>
+            <th class="n">تأمينات</th>
+            <th class="n">ضريبة</th>
+            <th class="n">الصافي</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="payBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pay-actions">
+      <button class="btn btn-ghost" id="addRow" type="button">+ ضيف موظف</button>
+      <span class="tiny">الحد الأقصى 30 موظف في الشيت.</span>
+    </div>
+
+    <div class="result">
+      <div class="label">إجمالي الصافي اللي هيتصرف</div>
+      <div class="big"><span class="num" id="rTotalNet">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note">
+      <b>الأرقام دي تقديرية:</b> التأمينات بتتحسب على أجر الاشتراك (مرتب يناير من غير بدلات زي الانتقال والسكن)، ومحدود بين 2,700 و16,700 ج.م في 2026. والحاسبة بتفترض إن كل الموظف مؤمّن عليه ومفرد وملوش إعفاءات شخصية إضافية. الشيت الحقيقي بيتأثر بإعفاءات زي التأمين على الحياة أو العجز، وبقواعد الشركة.
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الإجماليات بس، من غير أسماء ولا بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · شرائح الضريبة من قانون 7 لسنة 2024، والتأمينات 11٪ وحدود أجر الاشتراك من قانون 148 لسنة 2019 والهيئة القومية للتأمين الاجتماعي (2026).</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">كل موظف بيتحسب لوحده بنفس طريقة <a href="salary.html">حاسبة المرتب والصافي</a>: التأمينات 11٪ على أجر الاشتراك (بحد أقصى 16,700 ج.م)، وبعدها الدخل السنوي الخاضع للضريبة بعد الإعفاء الشخصي 20,000 ج.م، وضريبة بشرائح تصاعدية، والشهرية = السنوية ÷ 12.</p>
+    <p class="small" style="margin:0">الجدول بيجمع التأمينات والضريبة والصافي لكل الموظفين، فتعرف تكلفة الشيت الشهرية على الشركة (الإجمالي) وصافي اللي هيتحول لكل واحد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">موظف بإجمالي 8,500 ج.م: تأمينات <span class="num">935</span> ج.م، ضريبة <span class="num">325.50</span> ج.م، صافي <span class="num">7,239.50</span> ج.م. ولو عنده زميل بإجمالي 20,000 ج.م: تأمينات <span class="num">1,837</span> ج.م وضريبة <span class="num">2,445</span> ج.م وصافي <span class="num">15,718</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح الضريبة والإعفاء الشخصي: قانون 7 لسنة 2024 المعدّل لقانون الضريبة على الدخل 91 لسنة 2005.</li>
+      <li>التأمينات 11٪ وحدود أجر الاشتراك 2026 (2,700 – 16,700 ج.م): قانون 148 لسنة 2019 و<a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx">إعلان الهيئة القومية للتأمين الاجتماعي، 30 نوفمبر 2025</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

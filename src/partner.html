@@ -1,0 +1,81 @@
+  <h1>نصيب الشريك من الأرباح</h1>
+  <p class="lede">اكتب رأس مال كل شريك ونسب الاتفاق، واعرف نصيب كل واحد من صافي الربح — والباقي بيتوزع على رأس المال.</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="profit">صافي الربح اللي بيتوزع (ج.م)</label>
+      <input id="profit" type="number" inputmode="decimal" step="1000" value="300000">
+      <div class="hint">الربح بعد خصم كل المصاريف والضرائب، أو الخسارة بالسالب.</div>
+    </div>
+
+    <h2 class="sub">الشركاء</h2>
+    <p class="tiny" style="margin:-4px 0 10px">سيب خانة النسبة فاضية لو التوزيع حسب رأس المال. لو كتبت نسبة لشريك، الباقي بيتوزع على رأس مال الباقيين.</p>
+
+    <div class="partner-row">
+      <div class="field"><label for="n1">الشريك الأول</label><input id="n1" type="text" value="شريك 1" placeholder="الاسم"></div>
+      <div class="field"><label for="c1">رأس المال (ج.م)</label><input id="c1" type="number" inputmode="decimal" min="0" step="1000" value="300000"></div>
+      <div class="field"><label for="p1">نسبة متفق عليها (٪)</label><input id="p1" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="اختياري"></div>
+    </div>
+
+    <div class="partner-row">
+      <div class="field"><label for="n2">الشريك الثاني</label><input id="n2" type="text" value="شريك 2" placeholder="الاسم"></div>
+      <div class="field"><label for="c2">رأس المال (ج.م)</label><input id="c2" type="number" inputmode="decimal" min="0" step="1000" value="200000"></div>
+      <div class="field"><label for="p2">نسبة متفق عليها (٪)</label><input id="p2" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="اختياري"></div>
+    </div>
+
+    <div class="partner-row">
+      <div class="field"><label for="n3">الشريك الثالث</label><input id="n3" type="text" value="" placeholder="الاسم"></div>
+      <div class="field"><label for="c3">رأس المال (ج.م)</label><input id="c3" type="number" inputmode="decimal" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="p3">نسبة متفق عليها (٪)</label><input id="p3" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="اختياري"></div>
+    </div>
+
+    <div class="partner-row">
+      <div class="field"><label for="n4">الشريك الرابع</label><input id="n4" type="text" value="" placeholder="الاسم"></div>
+      <div class="field"><label for="c4">رأس المال (ج.م)</label><input id="c4" type="number" inputmode="decimal" min="0" step="1000" value="0"></div>
+      <div class="field"><label for="p4">نسبة متفق عليها (٪)</label><input id="p4" type="number" inputmode="decimal" min="0" max="100" step="1" placeholder="اختياري"></div>
+    </div>
+
+    <div class="result">
+      <div class="label">إجمالي الأرباح الموزعة</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>الشريك</th><th class="n">رأس المال</th><th class="n">نسبته</th><th class="n">نصيبه</th></tr></thead>
+        <tbody id="pBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تقسيم حسابي بحت، مفيش أرقام رسمية. راجع عقد الشركة أو نظام الشركات قبل توزيع الأرباح فعليًا.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">لو كل الشركاء من غير نسب مكتوبة، الربح بيتوزع بنسبة رأس مال كل واحد من إجمالي رأس المال. ولو في نسب متفق عليها، بتتطبق زي ما هي، والباقي بيتوزع على رأس مال الشركاء اللي مالهمش نسبة.</p>
+    <p class="small" style="margin:0">لو مجموع النسب المكتوبة عدّى 100٪، الحاسبة بتطلع نصيب كل واحد على نسبته المكتوبة وبتقولك إن المجموع زيادة — راجع الاتفاق.</p>
+    <div class="note">
+      <b>قبل التوزيع:</b> في شركات الأموال، التوزيع بيخضع لإجراءات (احتياطي قانوني، موافقة الجمعية العامة). وفي شركات الأشخاص، العقد هو اللي بيحدد. الحاسبة دي بتقسم رقم، مش بتفتي في نظام الشركة.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">ربح 300,000 ج.م، شريك برأس مال 300,000 وشريك بـ200,000: الأول ياخد <span class="num">180,000</span> ج.م (60٪) والتاني <span class="num">120,000</span> ج.م (40٪).</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: حساب النسبة والتوزيع — حساب بسيط، مفيش أرقام رسمية فيه.</li>
+      <li>قواعد توزيع الأرباح: عقد الشركة أو قانون الشركات — راجع محاسبك أو محاميك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

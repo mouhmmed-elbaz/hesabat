@@ -1,0 +1,72 @@
+  <h1>حاسبة إهلاك الأصول</h1>
+  <p class="lede">قسط الإهلاك كل سنة، والإهلاك المتراكم، والقيمة الدفترية للأصل — بالقسط الثابت أو المتناقص.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="cost">تكلفة الأصل (ج.م)</label>
+        <input id="cost" type="number" inputmode="decimal" min="0" step="1000" value="100000">
+        <div class="hint">سعر الشراء + أي مصاريف شراء ونقل وتركيب.</div>
+      </div>
+      <div class="field">
+        <label for="salvage">قيمة الخردة في آخر العمر (ج.م)</label>
+        <input id="salvage" type="number" inputmode="decimal" min="0" step="1000" value="10000">
+      </div>
+      <div class="field">
+        <label for="years">العمر الإنتاجي (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" step="1" value="5">
+      </div>
+      <div class="field">
+        <label for="method">طريقة الإهلاك</label>
+        <select id="method">
+          <option value="straight">القسط الثابت (متساوي كل سنة)</option>
+          <option value="declining">المتناقص (ضعف النسبة على القيمة الدفترية)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قسط إهلاك السنة الأولى</div>
+      <div class="big"><span class="num" id="rFirst">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>السنة</th><th class="n">إهلاك السنة</th><th class="n">المتراكم</th><th class="n">القيمة الدفترية</th></tr></thead>
+        <tbody id="depBody"></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <b>الإهلاك المحاسبي مش الإهلاك الضريبي:</b> الحاسبة دي بتحسب الإهلاك المحاسبي بالمعادلة اللي تختارها. مصلحة الضرائب ليها نسب إهلاك جاهزة لكل نوع أصل في قانون الضريبة على الدخل 91 لسنة 2005، وبتستخدمها في حساب الوعاء الضريبي. راجع محاسبك قبل ما تثبت الأرقام في الإقرار.
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المعادلات محاسبية معروفة، مفيش أرقام رسمية فيها. التكلفة والعمر مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">القسط الثابت: الإهلاك السنوي = (تكلفة الأصل − قيمة الخردة) ÷ العمر الإنتاجي، وبيتكرر نفس الرقم كل سنة.</p>
+    <p class="small" style="margin:0">المتناقص: النسبة = 2 ÷ العمر الإنتاجي، وبتتحسب على القيمة الدفترية المتبقية كل سنة (مش على التكلفة الأصلية)، فالإهلاك بيقل سنة بعد سنة، وفي آخر سنة بيتم تعديل الفرق عشان القيمة الدفترية تنتهي عند قيمة الخردة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">أصل بـ100,000 ج.م وخردة 10,000 وعمر 5 سنين: بالقسط الثابت الإهلاك <span class="num">18,000</span> ج.م كل سنة، والقيمة الدفترية تنتهي عند <span class="num">10,000</span> ج.م. وبالمتناقص، السنة الأولى <span class="num">36,000</span> ج.م وبعدها بتنقص.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلات: الإهلاك بالقسط الثابت وطريقة الرصيد المتناقص — مبادئ محاسبية معروفة، مفيش أرقام رسمية فيها.</li>
+      <li>نسب الإهلاك الضريبي: قانون الضريبة على الدخل 91 لسنة 2005 (المادة 25) — <a href="https://www.eta.gov.eg/">مصلحة الضرائب المصرية</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

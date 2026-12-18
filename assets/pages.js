@@ -583,6 +583,152 @@
     run();
   };
 
+
+  /* ================= الإهلاك ================= */
+  Pages.depreciation = function () {
+    var last = null;
+    function run() {
+      var res = Calc.depreciation({
+        cost: UI.val('cost'), salvage: UI.val('salvage'), years: UI.val('years'), method: UI.val('method')
+      });
+      last = res;
+      UI.setHTML('rFirst', Calc.fmt(res.firstYear, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'تكلفة الأصل', v: UI.money(res.cost, 0) },
+        { k: 'قيمة الخردة', v: UI.money(res.salvage, 0) },
+        { k: 'إجمالي الإهلاك على العمر كله', v: UI.money(res.total, 0) },
+        { k: 'القيمة الدفترية في آخر سنة', v: UI.money(res.rows[res.rows.length - 1].book, 0), total: true }
+      ]);
+      UI.setHTML('depBody', res.rows.map(function (r) {
+        return '<tr><td>' + r.year + '</td><td class="n">' + Calc.fmt(r.dep, 2) + '</td><td class="n">' +
+          Calc.fmt(r.acc, 2) + '</td><td class="n">' + Calc.fmt(r.book, 2) + '</td></tr>';
+      }).join(''));
+    }
+    UI.wire(['cost', 'salvage', 'years', 'method'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'إهلاك الأصول — حاسبات\n' +
+        'تكلفة: ' + UI.money(last.cost, 0) + ' · عمر ' + last.years + ' سنة\n' +
+        'إهلاك السنة الأولى: ' + UI.money(last.firstYear, 2) + '\n' +
+        'إجمالي الإهلاك: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الشركاء ================= */
+  Pages.partner = function () {
+    var last = null;
+    function read() {
+      return [1, 2, 3, 4].map(function (i) {
+        return { name: UI.val('n' + i), capital: UI.val('c' + i), pct: UI.val('p' + i) };
+      });
+    }
+    function run() {
+      var res = Calc.partners({ profit: UI.val('profit'), partners: read() });
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.totalShare, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'صافي الربح', v: UI.money(res.profit, 0) },
+        { k: 'إجمالي رأس المال', v: UI.money(res.totalCapital, 0) },
+        { k: 'مجموع النسب', v: Calc.fmt(res.totalPct, 1) + '٪' + (res.totalPct > 100.5 ? ' (زيادة — راجع الاتفاق)' : '') },
+        { k: 'عدد الشركاء', v: String(res.rows.length), total: true }
+      ]);
+      UI.setHTML('pBody', res.rows.map(function (r) {
+        return '<tr><td>' + r.name + '</td><td class="n">' + Calc.fmt(r.capital, 0) + '</td>' +
+          '<td class="n">' + Calc.fmt(r.pct, 1) + '٪</td><td class="n">' + Calc.fmt(r.share, 0) + '</td></tr>';
+      }).join(''));
+    }
+    UI.wire(['profit', 'n1', 'c1', 'p1', 'n2', 'c2', 'p2', 'n3', 'c3', 'p3', 'n4', 'c4', 'p4'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'نصيب الشركاء — حاسبات\n' +
+        'صافي الربح: ' + UI.money(last.profit, 0) + '\n' +
+        last.rows.map(function (r) { return r.name + ': ' + Calc.fmt(r.share, 0) + ' ج.م (' + Calc.fmt(r.pct, 1) + '٪)'; }).join('\n') + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= شيت المرتبات ================= */
+  Pages.payroll = function () {
+    var people = [
+      { name: 'موظف 1', gross: 8500 },
+      { name: 'موظف 2', gross: 20000 }
+    ];
+    var last = null;
+
+    function render() {
+      var body = UI.$('payBody');
+      body.innerHTML = people.map(function (p, i) {
+        var s = Calc.salary({ gross: p.gross, insured: true });
+        return '<tr>' +
+          '<td><input type="text" data-i="' + i + '" data-k="name" value="' + (p.name || '').replace(/"/g, '&quot;') + '" placeholder="الاسم"></td>' +
+          '<td class="n"><input type="number" data-i="' + i + '" data-k="gross" value="' + (p.gross || '') + '" min="0" step="100" inputmode="decimal"></td>' +
+          '<td class="n">' + Calc.fmt(s.insurance, 2) + '</td>' +
+          '<td class="n">' + Calc.fmt(s.monthlyTax, 2) + '</td>' +
+          '<td class="n"><b>' + Calc.fmt(s.net, 2) + '</b></td>' +
+          '<td><button class="del" data-del="' + i + '" type="button" title="احذف">×</button></td>' +
+          '</tr>';
+      }).join('');
+      totals();
+    }
+
+    function totals() {
+      var gross = 0, ins = 0, tax = 0, net = 0;
+      people.forEach(function (p) {
+        var s = Calc.salary({ gross: p.gross, insured: true });
+        gross += s.gross; ins += s.insurance; tax += s.monthlyTax; net += s.net;
+      });
+      last = { count: people.length, gross: gross, ins: ins, tax: tax, net: net };
+      UI.setHTML('rTotalNet', Calc.fmt(net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'عدد الموظفين', v: String(people.length) },
+        { k: 'إجمالي المرتبات', v: UI.money(gross, 2) },
+        { k: 'إجمالي التأمينات (حصة الموظف)', v: UI.money(ins, 2) },
+        { k: 'إجمالي الضريبة', v: UI.money(tax, 2), total: true }
+      ]);
+    }
+
+    UI.$('payBody').addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t.dataset || t.dataset.i == null) return;
+      var i = +t.dataset.i;
+      if (t.dataset.k === 'gross') people[i].gross = +t.value || 0;
+      else people[i].name = t.value;
+      var s = Calc.salary({ gross: people[i].gross, insured: true });
+      var cells = t.closest('tr').children;
+      cells[2].textContent = Calc.fmt(s.insurance, 2);
+      cells[3].textContent = Calc.fmt(s.monthlyTax, 2);
+      cells[4].innerHTML = '<b>' + Calc.fmt(s.net, 2) + '</b>';
+      totals();
+    });
+
+    UI.$('payBody').addEventListener('click', function (e) {
+      var d = e.target.dataset && e.target.dataset.del;
+      if (d == null) return;
+      people.splice(+d, 1);
+      if (!people.length) people.push({ name: 'موظف 1', gross: 0 });
+      render();
+    });
+
+    UI.$('addRow').addEventListener('click', function () {
+      if (people.length >= 30) return;
+      people.push({ name: 'موظف ' + (people.length + 1), gross: 0 });
+      render();
+    });
+
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'شيت المرتبات — حاسبات\n' +
+        'عدد الموظفين: ' + last.count + '\n' +
+        'إجمالي المرتبات: ' + UI.money(last.gross, 2) + '\n' +
+        'التأمينات: ' + UI.money(last.ins, 2) + '\n' +
+        'الضريبة: ' + UI.money(last.tax, 2) + '\n' +
+        'إجمالي الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+
+    render();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

@@ -710,6 +710,75 @@
     };
   };
 
+
+  /* ---------------- إهلاك الأصول ---------------- */
+  Calc.depreciation = function (o) {
+    var cost = Math.max(0, +o.cost || 0);
+    var salvage = Math.min(Math.max(0, +o.salvage || 0), cost);
+    var years = Math.max(1, Math.round(+o.years || 1));
+    var method = o.method || 'straight';
+    var rows = [], book = cost, acc = 0;
+
+    if (method === 'declining') {
+      var rate = Math.min(1, 2 / years);
+      for (var i = 1; i <= years; i++) {
+        var dep = Math.max(0, (book - salvage) * rate);
+        if (i === years) dep = Math.max(0, book - salvage);
+        book = Math.max(salvage, book - dep);
+        acc += dep;
+        rows.push({ year: i, dep: dep, acc: acc, book: book, rate: rate });
+      }
+      return { cost: cost, salvage: salvage, years: years, method: method, rows: rows, firstYear: rows[0].dep, total: acc, rate: rate };
+    }
+
+    var annual = (cost - salvage) / years;
+    for (var j = 1; j <= years; j++) {
+      var d = annual;
+      book = Math.max(salvage, book - d);
+      acc += d;
+      rows.push({ year: j, dep: d, acc: acc, book: book });
+    }
+    return { cost: cost, salvage: salvage, years: years, method: method, rows: rows, firstYear: annual, total: acc };
+  };
+
+  /* ---------------- الشركاء ---------------- */
+  Calc.partners = function (o) {
+    var profit = +o.profit || 0;
+    var list = (o.partners || []).map(function (p) {
+      return {
+        name: (p.name || '').trim(),
+        capital: Math.max(0, +p.capital || 0),
+        pct: p.pct == null || p.pct === '' ? null : Math.max(0, +p.pct)
+      };
+    }).filter(function (p) { return p.capital > 0 || p.pct; });
+
+    var totalCapital = list.reduce(function (a, p) { return a + p.capital; }, 0);
+    var givenPct = list.reduce(function (a, p) { return a + (p.pct || 0); }, 0);
+    var remaining = Math.max(0, 100 - givenPct);
+
+    var capitalOfRest = list.filter(function (p) { return !p.pct; }).reduce(function (a, p) { return a + p.capital; }, 0);
+
+    var rows = list.map(function (p) {
+      var pct;
+      if (p.pct != null) pct = p.pct;
+      else if (capitalOfRest > 0) pct = remaining * (p.capital / capitalOfRest);
+      else pct = list.length ? remaining / list.length : 0;
+      return {
+        name: p.name || 'شريك',
+        capital: p.capital,
+        pct: pct,
+        capitalPct: totalCapital > 0 ? (p.capital / totalCapital) * 100 : 0,
+        share: profit * pct / 100
+      };
+    });
+
+    return {
+      profit: profit, totalCapital: totalCapital, rows: rows,
+      totalPct: rows.reduce(function (a, r) { return a + r.pct; }, 0),
+      totalShare: rows.reduce(function (a, r) { return a + r.share; }, 0)
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
