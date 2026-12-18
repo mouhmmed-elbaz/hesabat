@@ -211,7 +211,7 @@ ${header()}
   <p class="lede">حاسبات مالية بالعربي تحسب لك القرض والمرتب والكهربا والغاز والتقسيط والزكاة والميراث، بأرقام رسمية مكتوب تحت كل واحدة مصدرها وتاريخها.</p>
 
   <div class="grid">
-${pages.map((p) => `    <a class="tool" href="${p.slug}.html">
+${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
       <div class="ico">${p.icon}</div>
       <h3>${p.homeTitle}</h3>
       <p>${p.homeBlurb}</p>
@@ -258,7 +258,7 @@ ${header()}
   <h1>كل الحاسبات</h1>
   <p class="lede">تسع حاسبات + جدول الشرائح. كلها مجانية وبتشتغل في متصفحك.</p>
   <div class="grid">
-${pages.map((p) => `    <a class="tool" href="${p.slug}.html">
+${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
       <div class="ico">${p.icon}</div>
       <h3>${p.homeTitle}</h3>
       <p>${p.homeBlurb}</p>
@@ -277,7 +277,7 @@ console.log('built: all.html');
 // sitemap + robots + .nojekyll
 const base = site.url.replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
-const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + p.slug + '.html'));
+const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + (p.href || p.slug + '.html')));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${u === base + '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
