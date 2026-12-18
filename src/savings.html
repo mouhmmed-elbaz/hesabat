@@ -1,0 +1,67 @@
+  <h1>حاسبة الادخار لهدف</h1>
+  <p class="lede">اكتب هدفك واللي بتدخره كل شهر، واعرف هتوصل إمتى، وكام الفايدة اللي هتاخدها في الطريق.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="target">هدفك (ج.م)</label>
+        <input id="target" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="monthly">اللي بتدخره كل شهر (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="initial">عندك دلوقتي (ج.م)</label>
+        <input id="initial" type="number" inputmode="decimal" min="0" step="10000" value="0">
+      </div>
+      <div class="field">
+        <label for="rate">العائد السنوي (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="18">
+        <div class="hint">عائد شهادة أو حساب توفير. لو مش عارف سيبه صفر وتحسب من غير فايدة.</div>
+      </div>
+      <div class="field">
+        <label for="years">مدة الادخار (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المبلغ اللي هيبقى معاك</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="sNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المعادلة: القيمة المستقبلية لدفعات شهرية بفايدة مركبة. العائد والمبلغ افتراضات بتكتبها إنت، والنتيجة تقديرية.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">كل شهر بتضيف اللي بتدخره، والفايدة بتتحسب على الرصيد اللي موجود. الفايدة الشهرية = العائد السنوي مقسوم على 12. المبلغ النهائي = (اللي عندك دلوقتي × (1 + الفايدة الشهرية) مرفوعة لعدد الشهور) + (الدفعة الشهرية × ((1 + الفايدة الشهرية) مرفوعة لعدد الشهور ناقص 1) ÷ الفايدة الشهرية).</p>
+    <p class="small" style="margin:0">وحساب «هتوصل إمتى» بيمشي شهر بشهر: بيضيف الدفعة، ويزود الفايدة على الرصيد، لحد ما يوصل للهدف.</p>
+    <div class="note">
+      <b>خد بالك:</b> العائد في الواقع مش مضمون وبيتغير، والبنك بيحسب الفايدة يوم الاستحقاق أو كل شهر حسب نوع الحساب. الحاسبة بتفترض إن العائد ثابت وبيتحسب شهريًا، وده أقصى تقدير متفائل.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">لو بتدخر 5,000 ج.م كل شهر بعائد 18٪ سنويًا لمدة 5 سنين: هتكون دفعت <span class="num">300,000</span> ج.م، والفايدة حوالي <span class="num">181,073</span> ج.م، فالمبلغ النهائي حوالي <span class="num">481,073</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: القيمة المستقبلية لسلسلة دفعات متساوية (future value of an annuity) — رياضة مالية، مفيش أرقام رسمية فيها.</li>
+      <li>العائد السنوي: من عرض البنك أو الشهادة بتاعتك، وبيتغير. الحاسبة بتستخدم الرقم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

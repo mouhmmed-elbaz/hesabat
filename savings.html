@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الادخار — هتوصل لهدفك إمتى وبكام فايدة</title>
+<meta name="description" content="اكتب هدفك المالي واللي بتدخره كل شهر والعائد، واعرف المبلغ بعد كل سنة، وهتوصل لهدفك في كام شهر، أو محتاج تدخر كام شهريًا.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة الادخار — هتوصل لهدفك إمتى وبكام فايدة">
+<meta property="og:description" content="اكتب هدفك المالي واللي بتدخره كل شهر والعائد، واعرف المبلغ بعد كل سنة، وهتوصل لهدفك في كام شهر، أو محتاج تدخر كام شهريًا.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة الادخار — هتوصل لهدفك إمتى وبكام فايدة","description":"اكتب هدفك المالي واللي بتدخره كل شهر والعائد، واعرف المبلغ بعد كل سنة، وهتوصل لهدفك في كام شهر، أو محتاج تدخر كام شهريًا.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/savings.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الادخار","item":"https://mouhmmed-elbaz.github.io/hesabat/savings.html"}]}</script>
+</head>
+<body data-page="savings">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة الادخار لهدف</h1>
+  <p class="lede">اكتب هدفك واللي بتدخره كل شهر، واعرف هتوصل إمتى، وكام الفايدة اللي هتاخدها في الطريق.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="target">هدفك (ج.م)</label>
+        <input id="target" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="monthly">اللي بتدخره كل شهر (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="initial">عندك دلوقتي (ج.م)</label>
+        <input id="initial" type="number" inputmode="decimal" min="0" step="10000" value="0">
+      </div>
+      <div class="field">
+        <label for="rate">العائد السنوي (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="18">
+        <div class="hint">عائد شهادة أو حساب توفير. لو مش عارف سيبه صفر وتحسب من غير فايدة.</div>
+      </div>
+      <div class="field">
+        <label for="years">مدة الادخار (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المبلغ اللي هيبقى معاك</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note" id="sNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المعادلة: القيمة المستقبلية لدفعات شهرية بفايدة مركبة. العائد والمبلغ افتراضات بتكتبها إنت، والنتيجة تقديرية.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">كل شهر بتضيف اللي بتدخره، والفايدة بتتحسب على الرصيد اللي موجود. الفايدة الشهرية = العائد السنوي مقسوم على 12. المبلغ النهائي = (اللي عندك دلوقتي × (1 + الفايدة الشهرية) مرفوعة لعدد الشهور) + (الدفعة الشهرية × ((1 + الفايدة الشهرية) مرفوعة لعدد الشهور ناقص 1) ÷ الفايدة الشهرية).</p>
+    <p class="small" style="margin:0">وحساب «هتوصل إمتى» بيمشي شهر بشهر: بيضيف الدفعة، ويزود الفايدة على الرصيد، لحد ما يوصل للهدف.</p>
+    <div class="note">
+      <b>خد بالك:</b> العائد في الواقع مش مضمون وبيتغير، والبنك بيحسب الفايدة يوم الاستحقاق أو كل شهر حسب نوع الحساب. الحاسبة بتفترض إن العائد ثابت وبيتحسب شهريًا، وده أقصى تقدير متفائل.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">لو بتدخر 5,000 ج.م كل شهر بعائد 18٪ سنويًا لمدة 5 سنين: هتكون دفعت <span class="num">300,000</span> ج.م، والفايدة حوالي <span class="num">181,073</span> ج.م، فالمبلغ النهائي حوالي <span class="num">481,073</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: القيمة المستقبلية لسلسلة دفعات متساوية (future value of an annuity) — رياضة مالية، مفيش أرقام رسمية فيها.</li>
+      <li>العائد السنوي: من عرض البنك أو الشهادة بتاعتك، وبيتغير. الحاسبة بتستخدم الرقم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/@ahsibhasah">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

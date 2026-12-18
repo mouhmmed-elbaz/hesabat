@@ -335,6 +335,115 @@
     run();
   };
 
+
+  /* ================= الادخار ================= */
+  Pages.savings = function () {
+    var last = null;
+    function run() {
+      var res = Calc.savings({
+        monthly: UI.val('monthly'), initial: UI.val('initial'), years: UI.val('years'),
+        rate: UI.val('rate'), target: UI.val('target')
+      });
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي اللي هتدفعه من جيبك', v: UI.money(res.contributed, 0) },
+        { k: 'الفايدة اللي هتكسبها', v: UI.money(res.interest, 0) },
+        { k: 'هتوصل لهدفك في', v: res.monthsToTarget ? res.monthsToTarget + ' شهر (' + (res.monthsToTarget / 12).toFixed(1) + ' سنة)' : 'مش هتوصل في 100 سنة' },
+        { k: 'محتاج تدخر شهريًا للهدف في المدة', v: res.requiredMonthly != null ? UI.money(res.requiredMonthly, 0) : '—', total: true }
+      ]);
+      if (res.target > 0 && res.total < res.target) {
+        UI.show('sNote', true);
+        UI.setHTML('sNote', 'بالإعدادات دي هتوصل لـ ' + UI.money(res.total, 0) + ' بعد ' + res.years + ' سنة، وده أقل من هدفك بـ ' + UI.money(res.target - res.total, 0) + '. زوّد الدفعة الشهرية أو المدة.');
+      } else {
+        UI.show('sNote', false);
+      }
+    }
+    UI.wire(['monthly', 'initial', 'years', 'rate', 'target'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة الادخار — حاسبات\n' +
+        'بدخر ' + UI.money(last.monthly, 0) + ' كل شهر بعائد ' + Calc.fmt(last.rate, 1) + '٪\n' +
+        'بعد ' + last.years + ' سنة: ' + UI.money(last.total, 0) + '\n' +
+        'منها فايدة ' + UI.money(last.interest, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الخصم ================= */
+  Pages.discount = function () {
+    var last = null;
+    function run() {
+      var res = Calc.discount({ price: UI.val('price'), discountPct: UI.val('discountPct'), extraPct: UI.val('extraPct') });
+      last = res;
+      UI.setHTML('rFinal', Calc.fmt(res.final, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'السعر الأصلي', v: UI.money(res.price, 2) },
+        { k: 'السعر بعد خصم ' + Calc.fmt(res.discountPct, 0) + '٪', v: UI.money(res.afterFirst, 2) },
+        { k: 'إجمالي التوفير', v: UI.money(res.saved, 2) },
+        { k: 'النسبة اللي وفّرتها فعلًا', v: Calc.fmt(res.effectivePct, 1) + '٪', total: true }
+      ]);
+    }
+    UI.wire(['price', 'discountPct', 'extraPct'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة الخصم — حاسبات\n' +
+        'السعر قبل الخصم: ' + UI.money(last.price, 2) + '\n' +
+        'بعد خصم ' + Calc.fmt(last.discountPct, 0) + '٪' + (last.extraPct ? ' وخصم إضافي ' + Calc.fmt(last.extraPct, 0) + '٪' : '') + ': ' + UI.money(last.final, 2) + '\n' +
+        'وفّرت ' + UI.money(last.saved, 2) + ' (' + Calc.fmt(last.effectivePct, 1) + '٪)' + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= القيمة المضافة ================= */
+  Pages.vat = function () {
+    var last = null;
+    function run() {
+      var res = Calc.vat({ amount: UI.val('amount'), mode: UI.val('mode'), rate: UI.val('rate') });
+      last = res;
+      UI.setHTML('rVat', Calc.fmt(res.vat, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'السعر قبل الضريبة', v: UI.money(res.base, 2) },
+        { k: 'قيمة الضريبة (' + Calc.fmt(res.rate, 0) + '٪)', v: UI.money(res.vat, 2) },
+        { k: 'الإجمالي شامل الضريبة', v: UI.money(res.total, 2), total: true }
+      ]);
+    }
+    UI.wire(['amount', 'mode', 'rate'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة ضريبة القيمة المضافة — حاسبات\n' +
+        'السعر قبل الضريبة: ' + UI.money(last.base, 2) + '\n' +
+        'الضريبة ' + Calc.fmt(last.rate, 0) + '٪: ' + UI.money(last.vat, 2) + '\n' +
+        'الإجمالي: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= نهاية الخدمة ================= */
+  Pages.eos = function () {
+    var last = null;
+    function run() {
+      var res = Calc.endOfService({ wage: UI.val('wage'), years: UI.val('years'), kind: UI.val('kind') });
+      last = res;
+      UI.setHTML('rAmount', Calc.fmt(res.amount, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'آخر أجر شهري', v: UI.money(res.wage, 0) },
+        { k: 'سنوات الخدمة', v: Calc.fmt(res.years, 1) + ' سنة' },
+        { k: 'المكافأة تساوي', v: Calc.fmt(res.monthsOfWage, 2) + ' شهر من الأجر' },
+        { k: 'المعادلة المطبقة', v: res.formula, total: true }
+      ]);
+    }
+    UI.wire(['wage', 'years', 'kind'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'مكافأة نهاية الخدمة — حاسبات\n' +
+        'آخر أجر: ' + UI.money(last.wage, 0) + '\n' +
+        'سنوات الخدمة: ' + Calc.fmt(last.years, 1) + '\n' +
+        'المكافأة: ' + UI.money(last.amount, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

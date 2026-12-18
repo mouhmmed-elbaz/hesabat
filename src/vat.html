@@ -1,0 +1,61 @@
+  <h1>حاسبة ضريبة القيمة المضافة</h1>
+  <p class="lede">ضيف ضريبة 14٪ على سعر، أو استخرجها من سعر شامل — واعرف السعر الأصلي وقيمة الضريبة بالجنيه.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">المبلغ (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="50" value="1140">
+      </div>
+      <div class="field">
+        <label for="mode">المبلغ ده إيه؟</label>
+        <select id="mode">
+          <option value="inclusive">شامل الضريبة (عايز أستخرجها)</option>
+          <option value="exclusive">قبل الضريبة (عايز أضيفها)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">نسبة الضريبة (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="1" value="14">
+        <div class="hint">السعر العام 14٪. غيّره لو البند بسعر 5٪ أو معفى.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الضريبة</div>
+      <div class="big"><span class="num" id="rVat">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · السعر العام 14٪ من قانون الضريبة على القيمة المضافة 67 لسنة 2016، ومؤكد في القانون 149 لسنة 2026. المبلغ المعروض مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">لو المبلغ قبل الضريبة: الضريبة = المبلغ × 14٪، والإجمالي = المبلغ + الضريبة.</p>
+    <p class="small" style="margin-bottom:10px">ولو المبلغ شامل الضريبة: متضربش في 14٪ — ده غلط شائع. السعر قبل الضريبة = المبلغ ÷ 1.14، والضريبة = المبلغ − السعر قبل الضريبة (أو المبلغ × 14 ÷ 114).</p>
+    <p class="small" style="margin:0">مثال: فاتورة 1,140 ج.م شاملة الضريبة، السعر قبلها 1,000 ج.م والضريبة 140 ج.م. لو ضربت 1,140 × 14٪ هتطلع 159.60 ج.م، وده رقم غلط.</p>
+    <div class="note">
+      <b>خد بالك:</b> 14٪ هو السعر العام، ومش كل حاجة عليه. فيه سلع وخدمات معفاة، وفيه بنود بسعر 5٪ (زي بعض المعدات الطبية)، وفيه حالات بسعر صفر. راجع تصنيف البند قبل ما تطبق 14٪.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">سلعة بـ 2,000 ج.م قبل الضريبة: الضريبة <span class="num">280</span> ج.م، والإجمالي <span class="num">2,280</span> ج.م. ولو الفاتورة 2,280 ج.م شاملة: السعر قبل الضريبة <span class="num">2,000</span> ج.م والضريبة <span class="num">280</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>السعر العام 14٪: قانون الضريبة على القيمة المضافة 67 لسنة 2016 (ساري من 2017/2018)، ومؤكد في القانون 149 لسنة 2026 — <a href="https://www.eta.gov.eg/">مصلحة الضرائب المصرية</a>.</li>
+      <li>البنود بسعر 5٪ أو المعفاة: جداول القانون 67 لسنة 2016 وتعديلاته.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

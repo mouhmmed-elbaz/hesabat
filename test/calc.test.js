@@ -111,5 +111,21 @@ eq('rentbuy rent paid', RB.at.rentPaid, 1529993, 2);
 eq('rentbuy diff = buyPos + rent', RB.at.diff, RB.at.buyPosition + RB.at.rentPaid, 0.01);
 eq('rentbuy zero-growth: rent wins early', Calc.rentVsBuy({price:2500000,down:500000,termYears:15,monthly:25000,rent:8000,rentInc:10,growth:0,horizon:1}).at.diff < 0 ? 1 : 0, 1);
 
+
+// ---- savings / discount / vat / eos
+eq('savings 5k x 60m @18%', Calc.savings({monthly:5000, initial:0, years:5, rate:18, target:500000}).total, 481073, 2);
+eq('savings no interest', Calc.savings({monthly:1000, initial:0, years:1, rate:0}).total, 12000, 0.01);
+eq('savings months to target', Calc.savings({monthly:1000, initial:0, years:5, rate:0, target:6000}).monthsToTarget, 6);
+const D = Calc.discount({price:1000, discountPct:25, extraPct:10});
+eq('discount final', D.final, 675, 0.01);
+eq('discount effective pct', D.effectivePct, 32.5, 0.01);
+eq('vat exclusive', Calc.vat({amount:2000, mode:'exclusive', rate:14}).vat, 280, 0.01);
+eq('vat inclusive base', Calc.vat({amount:1140, mode:'inclusive', rate:14}).base, 1000, 0.01);
+eq('vat inclusive vat', Calc.vat({amount:1140, mode:'inclusive', rate:14}).vat, 140, 0.01);
+eq('eos age60 8y', Calc.endOfService({wage:10000, years:8, kind:'age60'}).amount, 55000);
+eq('eos fixedTerm 3y', Calc.endOfService({wage:10000, years:3, kind:'fixedTerm'}).amount, 30000);
+eq('eos contractChange 8y', Calc.endOfService({wage:10000, years:8, kind:'contractChange'}).amount, 95000);
+eq('eos age60 3y', Calc.endOfService({wage:10000, years:3, kind:'age60'}).amount, 15000);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

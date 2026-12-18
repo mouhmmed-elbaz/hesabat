@@ -1,0 +1,54 @@
+  <h1>حاسبة الخصم</h1>
+  <p class="lede">اكتب السعر قبل الخصم ونسبة الخصم، واعرف السعر النهائي وقيمة التوفير — ولو في خصم إضافي فوقه كمان.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="price">السعر قبل الخصم (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="50" value="1000">
+      </div>
+      <div class="field">
+        <label for="discountPct">نسبة الخصم (٪)</label>
+        <input id="discountPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="25">
+      </div>
+      <div class="field">
+        <label for="extraPct">خصم إضافي على السعر بعد الخصم (٪)</label>
+        <input id="extraPct" type="number" inputmode="decimal" min="0" max="100" step="1" value="0">
+        <div class="hint">اختياري: لو في كوبون أو خصم تاني بيتطبق على السعر المخفض.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">السعر النهائي</div>
+      <div class="big"><span class="num" id="rFinal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · معادلة حسابية بسيطة، والسعر اللي بتكتبه هو المصدر.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">السعر بعد الخصم = السعر الأصلي ناقص (السعر × نسبة الخصم). ولو في خصم إضافي، بيتطبق على السعر اللي بعد الخصم الأول، مش على السعر الأصلي. عشان كده خصم 25٪ وبعده 10٪ مش 35٪، لكن 32.5٪.</p>
+    <p class="small" style="margin:0">النسبة الفعلية اللي وفّرتها = إجمالي التوفير ÷ السعر الأصلي. استخدمها لما تقارن بين عرضين مختلفين (مثلاً 30٪ خصم مقابل 25٪ + كوبون 10٪).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">حاجة بـ 1,000 ج.م عليها خصم 25٪: تبقى <span class="num">750</span> ج.م. ولو في كوبون 10٪ كمان على السعر المخفض، تبقى <span class="num">675</span> ج.م، وتكون وفّرت <span class="num">325</span> ج.م، يعني 32.5٪ من السعر الأصلي.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: حساب النسبة المئوية والخصم المتتابع — رياضة حسابية، مفيش أرقام رسمية فيها.</li>
+      <li>السعر ونسبة الخصم: من المتجر أو العرض نفسه. الحاسبة بتستخدم اللي بتكتبه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

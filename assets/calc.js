@@ -517,6 +517,110 @@
     return { horizon: horizon, rows: rows, at: atYear(horizon), breakEven: breakEven };
   };
 
+
+  /* ---------------- الادخار ---------------- */
+  Calc.savings = function (o) {
+    var monthly = Math.max(0, +o.monthly || 0);
+    var initial = Math.max(0, +o.initial || 0);
+    var years = Math.max(0, +o.years || 0);
+    var rate = Math.max(0, +o.rate || 0);
+    var target = Math.max(0, +o.target || 0);
+    var r = rate / 100 / 12;
+    var n = Math.round(years * 12);
+
+    function fv(months, extra) {
+      var dep = monthly + (extra || 0);
+      if (r === 0) return initial + dep * months;
+      var growth = Math.pow(1 + r, months);
+      return initial * growth + dep * (growth - 1) / r;
+    }
+
+    var total = fv(n);
+    var contributed = initial + monthly * n;
+
+    var monthsToTarget = null;
+    if (target > 0) {
+      var b = initial, m = 0, guard = 0;
+      while (b < target && guard < 1200) {
+        b = b * (1 + r) + monthly;
+        m++; guard++;
+      }
+      if (b >= target) monthsToTarget = m;
+    }
+
+    var requiredMonthly = null;
+    if (target > 0 && n > 0) {
+      var need = target - initial * (r === 0 ? 1 : Math.pow(1 + r, n));
+      if (r === 0) requiredMonthly = Math.max(0, need / n);
+      else requiredMonthly = Math.max(0, need * r / (Math.pow(1 + r, n) - 1));
+    }
+
+    return {
+      monthly: monthly, initial: initial, years: years, rate: rate, target: target,
+      months: n, total: total, contributed: contributed, interest: total - contributed,
+      monthsToTarget: monthsToTarget, requiredMonthly: requiredMonthly
+    };
+  };
+
+  /* ---------------- الخصم ---------------- */
+  Calc.discount = function (o) {
+    var price = Math.max(0, +o.price || 0);
+    var pct = Math.min(100, Math.max(0, +o.discountPct || 0));
+    var extra = Math.min(100, Math.max(0, +o.extraPct || 0));
+    var afterFirst = price * (1 - pct / 100);
+    var final = afterFirst * (1 - extra / 100);
+    var saved = price - final;
+    return {
+      price: price, discountPct: pct, extraPct: extra,
+      afterFirst: afterFirst, savedFirst: price - afterFirst,
+      final: final, saved: saved,
+      effectivePct: price > 0 ? (saved / price) * 100 : 0
+    };
+  };
+
+  /* ---------------- القيمة المضافة ---------------- */
+  Calc.vat = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var rate = o.rate == null ? 14 : Math.max(0, +o.rate);
+    var inclusive = o.mode === 'inclusive';
+    var base, vat, total;
+    if (inclusive) {
+      base = amount / (1 + rate / 100);
+      vat = amount - base;
+      total = amount;
+    } else {
+      base = amount;
+      vat = amount * (rate / 100);
+      total = amount + vat;
+    }
+    return { amount: amount, rate: rate, inclusive: inclusive, base: base, vat: vat, total: total };
+  };
+
+  /* ---------------- نهاية الخدمة ----------------
+     قانون العمل 14 لسنة 2025:
+     م172: بلوغ سن الستين (لو مله حقوق من التأمينات) — نصف شهر لكل سنة من أول 5، وشهر لكل سنة بعدها.
+     م154: إنهاء عقد محدد المدة من صاحب العمل — شهر عن كل سنة.
+     م241 (تعديل شروط العقد): شهر لكل سنة من أول 5، وشهر ونصف لكل سنة بعدها. */
+  Calc.endOfService = function (o) {
+    var wage = Math.max(0, +o.wage || 0);
+    var years = Math.max(0, +o.years || 0);
+    var kind = o.kind || 'age60';
+    var amount, formula;
+
+    if (kind === 'fixedTerm') {
+      amount = wage * years;
+      formula = 'أجر شهر عن كل سنة خدمة (مادة 154)';
+    } else if (kind === 'contractChange') {
+      amount = wage * Math.min(years, 5) + wage * 1.5 * Math.max(0, years - 5);
+      formula = 'شهر عن كل سنة من أول 5 سنين، وشهر ونصف عن كل سنة بعدها';
+    } else {
+      amount = wage * 0.5 * Math.min(years, 5) + wage * Math.max(0, years - 5);
+      formula = 'نصف شهر عن كل سنة من أول 5 سنين، وشهر عن كل سنة بعدها (مادة 172)';
+    }
+
+    return { wage: wage, years: years, kind: kind, amount: amount, formula: formula, monthsOfWage: wage > 0 ? amount / wage : 0 };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
