@@ -756,7 +756,7 @@
         { k: 'المبلغ المقسط بعد المقدم', v: UI.money(res.financed, 2) },
         { k: 'المصاريف الإدارية والثابتة', v: UI.money(res.fees, 2) },
         { k: 'إجمالي المدفوع مع المقدم', v: UI.money(res.totalPaid, 2) },
-        { k: 'الزيادة عن سعر الكاش', v: UI.money(res.extra, 2) + ' (' + Calc.pct(res.extraPct) + ')', total: true }
+        { k: 'الزيادة عن سعر الكاش', v: UI.money(res.extra, 2) + ' (' + Calc.fmt(res.extraPct, 2) + '٪)', total: true }
       ]);
     }
     UI.wire(['price', 'down', 'months', 'adminPct', 'fixedFee'], run);
