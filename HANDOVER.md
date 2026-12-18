@@ -167,7 +167,12 @@ curl -sS https://mouhmmed-elbaz.github.io/hesabat/sitemap.xml | grep -c '<url>'
 ```
 
 - GitHub Pages بياخد 45–60 ثانية بعد الـpush.
-- المصادقة: `gh auth setup-git` متعمل، والتوكن في `~/.config/gh/hosts.yml` على حساب `mouhmmed-elbaz`. لو الريكو بقى مش متاح، لازم تفويض جديد من محمد (device code + كود sudo على الإيميل).
+- **المصادقة على GitHub:** التوكن اللي اشتغل بيه المشروع موجود في sandbox الوكيل السابق بس (`~/.config/gh/hosts.yml`)، ومش هيتنقل لوكيل جديد. أي وكيل جديد لازم يعمل:
+  ```bash
+  gh auth login --hostname github.com --git-protocol https --web   # device code لمحمد يوافق عليه من المتصفح
+  gh auth setup-git
+  ```
+  محمد هو اللي بيوافق على الجهاز من المتصفح، وبيوصل كود sudo على إيميله لو طلب. بعدها `git push` بيشتغل عادي.
 - التصميم لازم يتشاف بعينك على الموبايل (screenshot) قبل ما تعتبر أي صفحة خلصت.
 
 ---
