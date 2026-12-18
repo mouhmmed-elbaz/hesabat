@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2E">
+<meta name="description" content="حاسبتان للمحاسب: تكلفة وتسعير المنتج، وضريبة الخصم والإضافة. أرقام وقوانين مصرية محدّثة مع مصدر كل رقم، وتشتغل من غير إنترنت.">
+<title>حاسبات المحاسب — التكلفة والخصم والإضافة</title>
+<style>
+:root{
+  --green:#0E3B2E; --green-2:#14563F; --green-3:#1C7A5B;
+  --cream:#F5F1E6; --card:#FFFFFF; --ink:#13201A; --muted:#5E6B63;
+  --line:#E4DCC9; --gold:#A9832B; --warn-bg:#FFF6E5; --warn-ink:#7A5210;
+  --ok:#1C7A5B; --bad:#A32B2B;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding-bottom:86px;
+}
+h1,h2,h3,p,ul{margin:0}
+a{color:var(--green-3)}
+.top{
+  position:sticky; top:0; z-index:20;
+  background:var(--green); color:#F7F3E7;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 12px;
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+  box-shadow:0 2px 10px rgba(14,59,46,.22);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:#F7F3E7;color:var(--green);display:grid;place-items:center;
+  font-weight:800;font-size:20px;
+}
+.top h1{font-size:17px;font-weight:800;letter-spacing:0}
+.top .sub{font-size:11.5px;color:#CFE3D9;margin-top:1px}
+.pill{
+  border:1px solid rgba(247,243,231,.45); background:transparent; color:#F7F3E7;
+  border-radius:999px; padding:7px 11px; font:inherit; font-size:13px; font-weight:700;
+  cursor:pointer; flex:0 0 auto;
+}
+main{max-width:620px;margin:0 auto;padding:14px 14px 8px}
+.tab{display:none}
+.tab.on{display:block; animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  padding:14px; margin-bottom:12px;
+}
+.lead{background:#FFFDF7;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.lead h2{font-size:16px;color:var(--green);margin-bottom:4px}
+.lead p{font-size:13.5px;color:var(--muted);line-height:1.65}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:460px){.grid.two{grid-template-columns:1fr 1fr}}
+.f{display:block;position:relative}
+.f>span{display:block;font-size:13px;color:#37473E;margin-bottom:5px;font-weight:600}
+.f input,.f select{
+  width:100%; font:inherit; font-size:17px; font-weight:600; color:var(--ink);
+  background:#FCFAF3; border:1px solid #DCD3BE; border-radius:12px;
+  padding:12px 14px; padding-left:52px; outline:none; text-align:right;
+  -moz-appearance:textfield;
+}
+.f select{padding-left:14px; background:#FCFAF3}
+.f input:focus,.f select:focus{border-color:var(--green-3); background:#fff; box-shadow:0 0 0 3px rgba(28,122,91,.12)}
+.f>i{
+  position:absolute; left:12px; top:36px; font-style:normal; font-size:12.5px;
+  color:var(--muted); pointer-events:none;
+}
+.f.noUnit input{padding-left:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.chip{
+  border:1px solid #DCD3BE;background:#FCFAF3;color:#37473E;border-radius:999px;
+  padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.chip.on{background:var(--green);border-color:var(--green);color:#F7F3E7}
+.res{
+  background:var(--green); color:#F7F3E7; border-radius:var(--r); padding:14px 16px; margin-bottom:12px;
+}
+.res .lbl{font-size:12.5px;color:#CFE3D9;font-weight:600}
+.res .big{font-size:30px;font-weight:800;letter-spacing:0;line-height:1.25;margin-top:2px}
+.res .big small{font-size:14px;font-weight:700;opacity:.85;margin-inline-start:4px}
+.rows{display:grid;gap:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row span{color:#37473E}
+.row b{font-weight:800;white-space:nowrap}
+.row.neg b{color:var(--bad)}
+.row.pos b{color:var(--ok)}
+.row.total{border-top:2px solid var(--line);border-bottom:0;margin-top:2px;padding-top:12px;font-size:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.tbl th,.tbl td{padding:7px 4px;text-align:right;border-bottom:1px solid #EFE9DA}
+.tbl th{color:var(--muted);font-weight:700;font-size:12px}
+.tbl td:last-child,.tbl th:last-child{text-align:left}
+.tbl tr.zero td{color:#8C978F}
+.note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+.note b{color:#37473E}
+.warn{background:var(--warn-bg);border:1px solid #EFD9A8;color:var(--warn-ink);border-radius:12px;padding:10px 12px;font-size:12.8px;line-height:1.7;margin-top:10px}
+.okline{background:#EDF7F1;border:1px solid #CBE7D8;color:#14563F;border-radius:12px;padding:10px 12px;font-size:12.8px;line-height:1.7;margin-top:10px}
+details.src{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.src summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--green);list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary::before{content:"◂ ";font-size:11px}
+details.src[open] summary::before{content:"▾ "}
+details.src ul{margin:8px 0 0;padding-inline-start:16px}
+details.src li{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:6px;word-break:break-word}
+details.src li b{color:#37473E}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--green-2);background:#EDF3EE;border-radius:6px;padding:1px 6px;margin-inline-end:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.tabbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:30;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:#FFFDF7; border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 12px rgba(19,32,26,.06);
+}
+.tabbar button{
+  background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;
+  display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:12px;
+  font-size:11px;font-weight:700;white-space:nowrap;
+}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--green);background:#F1EDE0}
+footer{max-width:620px;margin:0 auto;padding:2px 16px 18px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<style>
+.h3{font-size:14px;color:var(--green);font-weight:800;margin:0 0 6px}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:var(--muted)}
+a.card-link{display:block;text-decoration:none;color:inherit}
+a.card-link .h3:after{content:" ←";font-weight:400}
+</style>
+<header class="top">
+  <div class="brand">
+    <div class="logo">ح</div>
+    <div>
+      <h1>حاسبات المحاسب</h1>
+      <p class="sub">التكلفة والتسعير · ضريبة الخصم والإضافة</p>
+    </div>
+  </div>
+  <button class="pill" id="numToggle" type="button" aria-label="تغيير شكل الأرقام">١٢٣</button>
+</header>
+
+<main>
+<!-- ============ 3) تكلفة وتسعير المنتج ============ -->
+<section class="tab on" id="tab-product">
+  <div class="lead">
+    <h2>حاسبة تكلفة وتسعير المنتج</h2>
+    <p>بتحوّل مكوّنات التكلفة لتكلفة الوحدة الحقيقية، وبعدها لسعر بيع بنسبة ربح، ولمين نقطة التعادل. استخدمها قبل ما تحدّد سعر منتج، أو لما تحس إن المكسب مش ظاهر رغم إن البيع شغّال.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid two">
+      <label class="f"><span>مواد خام للوحدة</span><input id="p_mat" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>تغليف للوحدة</span><input id="p_pack" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>مصنعية مباشرة للوحدة</span><input id="p_lab" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>مصاريف متغيرة تانية للوحدة</span><input id="p_ovar" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>مصاريف ثابتة شهرية (إيجار، رواتب، كهربا)</span><input id="p_fix" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>الوحدات المنتجة شهريًا</span><input id="p_units" inputmode="decimal" placeholder="٠"><i>وحدة</i></label>
+      <label class="f"><span>نسبة الربح المستهدفة</span><input id="p_profit" inputmode="decimal" placeholder="٠"><i>٪</i></label>
+    </div>
+    <div class="chips" style="margin-top:12px">
+      <button class="chip on" id="p_m_margin" type="button">هامش ربح على سعر البيع</button>
+      <button class="chip" id="p_m_markup" type="button">إضافة على التكلفة (Markup)</button>
+    </div>
+    <div class="hint">«هامش على سعر البيع» يعني الربح نسبة من السعر اللي العميل بيدفعه. «إضافة على التكلفة» يعني الربح نسبة من التكلفة. الـ ٢٠٪ في الأولى مش زي الـ ٢٠٪ في التانية.</div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">سعر البيع المقترح للوحدة</div>
+    <div class="big" id="p_price">—</div>
+  </div>
+
+  <div class="card"><div class="rows" id="p_rows"></div></div>
+  <div class="card"><h3 class="h3">التكلفة من جوه</h3><div class="rows" id="p_cost"></div><div id="p_notes"></div></div>
+
+  <details class="src">
+    <summary>المصادر والطريقة</summary>
+    <ul>
+      <li><span class="tag">مفيش نسبة قانونية</span> التسعير مش منصوص عليه في قانون؛ الأرقام كلها من مدخلاتك. اللي ثابت هي المعادلات: التكلفة الحقيقية للوحدة = المتغيرة + (الثابتة ÷ عدد الوحدات).</li>
+      <li><span class="tag">نقطة التعادل</span> بالمعدل: الثابتة ÷ (سعر البيع − التكلفة المتغيرة للوحدة). بتقولك أقل عدد وحدات تغطي مصاريفك كلها قبل أي ربح.</li>
+      <li><span class="tag">الفرق بين الهامش والـ Markup</span> لو التكلفة ١٠٠ والربح ٢٥: هامش ٢٠٪ على السعر = سعر ١٢٥، وMarkup ٢٥٪ = سعر ١٢٥ برضه. لكن ٢٥٪ هامش = سعر ١٣٣٫٣٣. الغلط بينهم هو أشهر غلط في التسعير.</li>
+      <li><span class="tag">المراجعة</span> الطريقة راجعناها ١٨ ديسمبر ٢٠٢٦ على أرقام تجريبية (مصنع لحوم ومطعم) واتأكدنا إن نقطة التعادل بتطلع بنفس نتيجة الحساب اليدوي.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ 2) ضريبة الخصم والإضافة ============ -->
+<section class="tab" id="tab-withhold">
+  <div class="lead">
+    <h2>حاسبة ضريبة الخصم والإضافة</h2>
+    <p>بتحسب اللي الجهة الدافعة تخصمه من مستحقات المورد تحت حساب الضريبة (١٪ أو ٣٪ أو ٥٪)، وصافي اللي المورد بيقبضه فعلًا. استخدمها قبل أي سداد لمورد أو مقاول أو صاحب مهنة، ولما تطابق نموذج ٤١ آخر كل ربع.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid two">
+      <label class="f noUnit"><span>نوع التعامل</span>
+        <select id="w_type">
+          <option value="1">مقاولات وتوريدات ومشتريات — ١٪</option>
+          <option value="3">خدمات — ٣٪</option>
+          <option value="5c">وكالة بالعمولة أو سمسرة — ٥٪</option>
+          <option value="5p">أتعاب مهن غير تجارية (م ٧٠) — ٥٪</option>
+          <option value="custom">نسبة تانية</option>
+        </select>
+      </label>
+      <label class="f" id="w_customWrap" style="display:none"><span>النسبة المخصصة</span><input id="w_custom" inputmode="decimal" placeholder="٠"><i>٪</i></label>
+      <label class="f"><span>قيمة المعاملة قبل ض.ق.م</span><input id="w_amount" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f noUnit"><span>ض.ق.م على الفاتورة (للعرض بس)</span>
+        <select id="w_vat">
+          <option value="14">١٤٪ — السعر العام</option>
+          <option value="5">٥٪ — آلات وأجهزة طبية</option>
+          <option value="0">بدون ض.ق.م</option>
+          <option value="custom">نسبة تانية</option>
+        </select>
+      </label>
+      <label class="f" id="w_vatCustomWrap" style="display:none"><span>نسبة ض.ق.م مخصصة</span><input id="w_vatCustom" inputmode="decimal" placeholder="٠"><i>٪</i></label>
+    </div>
+    <div class="chips" style="margin-top:12px">
+      <button class="chip" id="w_law6" type="button">المورد مشروع قانون ٦/٢٠٢٥</button>
+      <button class="chip" id="w_cert" type="button">المورد مقدّم شهادة دفعات مقدمة</button>
+    </div>
+    <div class="hint">الخصم بيتحسب على صافي السطر بعد الخصم التجاري وقبل ض.ق.م — مش على إجمالي الفاتورة.</div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">مبلغ الخصم تحت حساب الضريبة</div>
+    <div class="big" id="w_deduct">—</div>
+  </div>
+
+  <div class="card"><div class="rows" id="w_rows"></div><div id="w_notes"></div></div>
+
+  <div class="card">
+    <h3 class="h3">النسب والحدود</h3>
+    <table class="tbl">
+      <thead><tr><th>نوع التعامل</th><th>النسبة</th><th>الحد الأدنى للخصم</th></tr></thead>
+      <tbody>
+        <tr><td>مقاولات وتوريدات ومشتريات</td><td>١٪</td><td>أكثر من ٣٠٠ ج.م</td></tr>
+        <tr><td>خدمات</td><td>٣٪</td><td>أكثر من ٣٠٠ ج.م</td></tr>
+        <tr><td>وكالة بالعمولة وسمسرة</td><td>٥٪</td><td>أكثر من ٣٠٠ ج.م</td></tr>
+        <tr><td>أتعاب مهن غير تجارية (م ٧٠)</td><td>٥٪</td><td>أكثر من ١٠٠ ج.م</td></tr>
+      </tbody>
+    </table>
+    <div class="note">النسب من جدول قرار وزير المالية ٤٠٥ لسنة ٢٠١٨، والحدود من المادتين ٥٩ و٧٠. الحد بيتطبق على كل مبلغ مدفوع لوحده، مش على إجمالي تعاملات السنة.</div>
+  </div>
+
+  <details class="src">
+    <summary>المصادر وتاريخ كل رقم</summary>
+    <ul>
+      <li><span class="tag">السند</span> قانون الضريبة على الدخل ٩١ لسنة ٢٠٠٥: <b>المادة ٥٩</b> (كما استبدلها القانون ٥٣ لسنة ٢٠١٤) — خصم نسبة من كل مبلغ <b>يزيد على ٣٠٠ جنيه</b> يُدفع عمولة أو سمسرة أو مقابل شراء أو توريد أو مقاولات أو خدمة لأي شخص من القطاع الخاص، بما لا يجاوز ٥٪. و<b>المادة ٧٠</b>: ٥٪ من كل مبلغ <b>يزيد على ١٠٠ جنيه</b> يُدفع لأصحاب المهن غير التجارية.</li>
+      <li><span class="tag">النسب</span> قرار وزير المالية <b>٤٠٥ لسنة ٢٠١٨</b> (الوقائع المصرية، العدد ١٩٥ تابع «ب»، ١ سبتمبر ٢٠١٨): مقاولات وتوريدات ومشتريات ١٪، خدمات ٣٪، وكالة بالعمولة وسمسرة ٥٪. وفيه نسب خاصة لقطاعات بعينها (٢٪ لخصومات ومنح شركات البترول والاتصالات والسلع الغذائية… و٥٪ لمكافآت شركات التبغ والمبيدات والأسمدة ودعم الصادرات) — دي مش داخلة في الحاسبة العامة.</li>
+      <li><span class="tag">الوعاء</span> قواعد التحقق في منظومة الفاتورة الإلكترونية بتحسب الخصم على كل سطر بنسبته من <b>صافي السطر بعد الخصم التجاري، بدون ض.ق.م</b>. الخصم على إجمالي الفاتورة شامل الضريبة غلط متكرر.</li>
+      <li><span class="tag">الإعفاءات</span> المادة ١١ من <b>القانون ٦ لسنة ٢٠٢٥</b> (المشروعات اللي حجم أعمالها ≤ ٢٠ مليون): «لا تخضع لنظام الخصم أو الدفعات المقدمة» — والتعليمات التنفيذية ٢٥ لسنة ٢٠٢٥ طبّقتها على الجانبين. والمادة ٦٠: المورد الخاضع لنظام الدفعات المقدمة بشهادة سارية. والمادة ٥٩ تستثني أقساط التأمين المسددة لشركات التأمين.</li>
+      <li><span class="tag">التوريد</span> نموذج ٤١ ربع سنوي، ميعاده آخر أبريل ويوليو وأكتوبر ويناير (المادة ٨٢ من اللائحة كما استبدلها قرار ١٧٢ لسنة ٢٠١٥، والمادة ٨٩ لأتعاب المهن). ونموذج ٤٦ إخطار بتعاملات القطاع الخاص لو زادت على ٣٠٠ جنيه في الربع (الفقرة الثالثة من المادة ٥٩ والمادة ٨٢ مكرراً).</li>
+      <li><span class="tag">حالات مختلفة</span> العمولة أو السمسرة لشخص طبيعي مش بيمارس مهنة: ٢٠٪ على المادة ٥٦ لا خصم تحت الحساب. والمدفوعات لغير المقيمين نظام مستقل (المادة ٥٦) وبتتأثر باتفاقيات منع الازدواج — راجعها قبل أي سداد.</li>
+      <li><span class="tag">المرجع</span> NPI Egypt، «الخصم والتحصيل تحت حساب الضريبة: نموذج ٤١ والنسب والأخطاء»، ٢٧ سبتمبر ٢٠٢٦ (آخر مراجعة ٢٨ أكتوبر ٢٠٢٦): npiegypt.com/ar/articles/tax-alerts/withholding-tax-form-41-egypt</li>
+    </ul>
+  </details>
+</section>
+
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="product" class="on" type="button">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
+    <span>التكلفة والتسعير</span>
+  </button>
+  <button data-tab="withhold" type="button">
+    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+    <span>الخصم والإضافة</span>
+  </button>
+</nav>
+
+<footer>
+  حاسبات المحاسب — الباز · تطبيق واحد يشتغل من غير إنترنت على متصفح الموبايل.<br>
+  الأرقام والقوانين محدّثة حتى ١٨ ديسمبر ٢٠٢٦. النتائج استرشادية ومراجعتها على المحاسب قبل الاستخدام الرسمي.<br>
+  الأرقام اللي بتظهر أول مرة أمثلة — بدّلها بأرقامك. ولو فتحته من لينك، نزّله على الموبايل (⋮ ← تنزيل) وافتحه من الملفات عشان يشتغل من غير إنترنت.<br>
+  باقي الحاسبات — المرتب والصافي، ض.ق.م، مكافأة نهاية الخدمة، القرض، الكهربا والغاز — على <a href="https://mouhmmed-elbaz.github.io/hesabat/">احسبها بنفسك</a>.
+</footer>
+
+<script id="calc-core">
+/* ================= الحسابات (من غير واجهة) ================= */
+function productCalc(o){
+  var mat = Math.max(0, +o.materials||0), pack = Math.max(0, +o.packaging||0);
+  var lab = Math.max(0, +o.labor||0), ov = Math.max(0, +o.otherVar||0);
+  var fixed = Math.max(0, +o.fixed||0), units = Math.max(0, +o.units||0);
+  var pctv = Math.max(0, +o.profit||0)/100;
+  var varUnit = mat+pack+lab+ov;
+  var fixedUnit = units>0 ? fixed/units : 0;
+  var unitCost = varUnit + fixedUnit;
+  var invalid = false, price = 0;
+  if (o.method === 'markup'){ price = unitCost * (1+pctv); }
+  else { if (pctv >= 1){ invalid = true; price = 0; } else { price = unitCost / (1-pctv); } }
+  var profitUnit = price - unitCost;
+  var contribution = price - varUnit;
+  var beUnits = contribution > 0 ? fixed/contribution : Infinity;
+  return {
+    varUnit:varUnit, fixedUnit:fixedUnit, unitCost:unitCost, price:price, invalid:invalid,
+    profitUnit:profitUnit, contribution:contribution, beUnits:beUnits, beRevenue:beUnits*price,
+    monthlyProfit:(price-unitCost)*units,
+    marginPct: price>0 ? (profitUnit/price)*100 : 0,
+    markupPct: unitCost>0 ? (profitUnit/unitCost)*100 : 0,
+    units:units, fixed:fixed, pct:pctv
+  };
+}
+
+var WITHHOLD_TYPES = {
+  '1':  {rate:1, label:'مقاولات وتوريدات ومشتريات', threshold:300},
+  '3':  {rate:3, label:'خدمات', threshold:300},
+  '5c': {rate:5, label:'وكالة بالعمولة أو سمسرة', threshold:300},
+  '5p': {rate:5, label:'أتعاب مهن غير تجارية (م ٧٠)', threshold:100}
+};
+
+function withholdCalc(o){
+  var amount = Math.max(0, +o.amount || 0);
+  var rate = Math.max(0, +o.rate || 0);
+  var threshold = +o.threshold || 300;
+  var vatRate = Math.max(0, +o.vatRate || 0);
+  var exempt = !!o.exempt;
+  var aboveThreshold = amount > threshold;
+  var deduct = (!exempt && aboveThreshold) ? amount * rate / 100 : 0;
+  var vat = amount * vatRate / 100;
+  var invoiceTotal = amount + vat;
+  return {
+    amount:amount, rate:rate, threshold:threshold, vatRate:vatRate, exempt:exempt,
+    aboveThreshold:aboveThreshold, deduct:deduct, vat:vat, invoiceTotal:invoiceTotal,
+    payable: invoiceTotal - deduct,
+    overCap: rate > 5
+  };
+}
+
+/* ================= الأرقام العربية ================= */
+var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+var useArabicDigits = true;
+
+function parseNum(v){
+  if (v === null || v === undefined) return 0;
+  var s = String(v).trim();
+  s = s.replace(/[٠-٩]/g, function(ch){ return String(AR_DIGITS.indexOf(ch)); })
+       .replace(/[۰-۹]/g, function(ch){ return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)); })
+       .replace(/[٬,\s]/g, '').replace(/٫/g, '.').replace(/[^\d.\-]/g, '');
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function fmtNum(n, dec){
+  if (dec === undefined) dec = 2;
+  if (!isFinite(n)) return '—';
+  var neg = n < 0;
+  var s = Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+  if (useArabicDigits){ s = s.replace(/,/g, '٬').replace(/\./g, '٫').replace(/[0-9]/g, function(d){ return AR_DIGITS[+d]; }); }
+  return (neg ? '−' : '') + s;
+}
+function money(n, dec){ return fmtNum(n, dec === undefined ? 2 : dec) + ' ج.م'; }
+function pct(n, dec){
+  if (dec === undefined) dec = (Math.abs(n - Math.round(n)) < 1e-9) ? 0 : (Math.abs(n*10 - Math.round(n*10)) < 1e-9 ? 1 : 2);
+  return fmtNum(n, dec) + '٪';
+}
+function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
+</script>
+
+<script id="calc-ui">
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'mohasib.v1';
+  var DEFAULTS = {
+    tab:'product',
+    vals:{
+      p_mat:'10', p_pack:'2', p_lab:'3', p_ovar:'0', p_fix:'30000', p_units:'1000', p_profit:'25',
+      w_type:'3', w_custom:'', w_amount:'10000', w_vat:'14', w_vatCustom:''
+    },
+    product:{method:'margin'},
+    withhold:{law6:false, cert:false}
+  };
+  var state = load();
+  var ALL_IDS = Object.keys(DEFAULTS.vals);
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var out = JSON.parse(JSON.stringify(DEFAULTS));
+      if (!raw) return out;
+      var s = JSON.parse(raw);
+      if (s.vals) Object.keys(s.vals).forEach(function(k){ if (k in out.vals) out.vals[k] = s.vals[k]; });
+      if (s.tab) out.tab = s.tab;
+      ['product','withhold'].forEach(function(k){ if (s[k]) Object.assign(out[k], s[k]); });
+      if (typeof s.arabicDigits === 'boolean') out.arabicDigits = s.arabicDigits;
+      return out;
+    }catch(e){ return JSON.parse(JSON.stringify(DEFAULTS)); }
+  }
+  function save(){
+    ALL_IDS.forEach(function(id){ var el = $(id); if (el) state.vals[id] = el.value; });
+    state.arabicDigits = useArabicDigits;
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function row(label, value, cls){
+    return '<div class="row ' + (cls||'') + '"><span>' + label + '</span><b>' + value + '</b></div>';
+  }
+  function moneyCell(n){ return fmtNum(n, 2) + ' ج.م'; }
+
+  /* ---------- التكلفة والتسعير ---------- */
+  function renderProduct(){
+    var r = productCalc({
+      materials: parseNum($('p_mat').value),
+      packaging: parseNum($('p_pack').value),
+      labor: parseNum($('p_lab').value),
+      otherVar: parseNum($('p_ovar').value),
+      fixed: parseNum($('p_fix').value),
+      units: parseNum($('p_units').value),
+      profit: parseNum($('p_profit').value),
+      method: state.product.method
+    });
+    var has = r.unitCost > 0;
+    $('p_price').innerHTML = (has && !r.invalid) ? fmtNum(r.price, 2) + '<small>ج.م</small>' : '—';
+
+    var cost = '';
+    cost += row('مواد خام', moneyCell(parseNum($('p_mat').value)));
+    cost += row('تغليف', moneyCell(parseNum($('p_pack').value)));
+    cost += row('مصنعية مباشرة', moneyCell(parseNum($('p_lab').value)));
+    cost += row('مصاريف متغيرة تانية', moneyCell(parseNum($('p_ovar').value)));
+    cost += row('التكلفة المتغيرة للوحدة', moneyCell(r.varUnit));
+    cost += row('نصيب الوحدة من الثابتة', moneyCell(r.fixedUnit));
+    cost += row('التكلفة الحقيقية للوحدة', moneyCell(r.unitCost), 'total');
+    $('p_cost').innerHTML = cost;
+
+    if (!has){
+      $('p_rows').innerHTML = row('اكتب مكونات التكلفة فوق', '—');
+      $('p_notes').innerHTML = '';
+      return;
+    }
+    var html = '';
+    if (r.invalid){
+      html += row('نسبة الربح', 'لازم تكون أقل من ١٠٠٪', 'neg');
+    } else {
+      html += row('سعر البيع المقترح', moneyCell(r.price), 'pos');
+      html += row('ربح الوحدة', moneyCell(r.profitUnit), 'pos');
+      html += row('هامش المساهمة للوحدة', moneyCell(r.contribution));
+      html += row('الهامش الفعلي على السعر', pct(r.marginPct));
+      html += row('يعادل إضافة على التكلفة', pct(r.markupPct));
+      html += row('نقطة التعادل', isFinite(r.beUnits) ? num(Math.ceil(r.beUnits)) + ' وحدة' : 'مفيش تعادل');
+      html += row('إيراد نقطة التعادل', isFinite(r.beRevenue) ? moneyCell(r.beRevenue) : '—');
+      html += row('الربح المتوقع شهريًا عند ' + num(r.units) + ' وحدة', moneyCell(r.monthlyProfit), r.monthlyProfit >= 0 ? 'pos' : 'neg');
+    }
+    $('p_rows').innerHTML = html;
+
+    var n = '';
+    if (r.invalid) n += '<div class="warn">الهامش على السعر لازم يقل عن ١٠٠٪. لو عايز ربح ١٠٠٪ من التكلفة استخدم طريقة «إضافة على التكلفة».</div>';
+    else if (r.contribution <= 0) n += '<div class="warn">السعر أقل من أو يساوي التكلفة المتغيرة — كل وحدة بتزود الخسارة، ومفيش نقطة تعادل.</div>';
+    else if (r.profitUnit < 0) n += '<div class="warn">السعر أقل من التكلفة الحقيقية للوحدة: الشغل بيكسب على مستوى المساهمة لكن مش بيغطي الثابتة.</div>';
+    else n += '<div class="okline">عند ' + num(r.units) + ' وحدة شهريًا بتغطي مصاريفك الثابتة عند ' + num(Math.ceil(r.beUnits)) + ' وحدة، وبعدها كل وحدة بتضيف ' + moneyCell(r.contribution) + '.</div>';
+    n += '<div class="note"><b>الفرق بين الهامش والـ Markup:</b> نسبة الربح اللي كتبتها (' + pct(r.pct*100) + ') بالطريقة المختارة طلّعت سعر ' + moneyCell(r.price) + '، يعني ربح ' + pct(r.marginPct) + ' من السعر و' + pct(r.markupPct) + ' على التكلفة. الاتنين نفس السعر، بس النسبة مختلفة — وده اللي بيلخبط في التسعير.</div>';
+    if (r.units <= 0) n += '<div class="note">عدد الوحدات صفر، فمفيش نصيب للثابتة على الوحدة. اكتب الكمية الشهرية عشان التكلفة تبان حقيقية.</div>';
+    $('p_notes').innerHTML = n;
+  }
+
+  /* ---------- ضريبة الخصم والإضافة ---------- */
+  function renderWithhold(){
+    var typeSel = $('w_type').value;
+    var custom = typeSel === 'custom';
+    $('w_customWrap').style.display = custom ? '' : 'none';
+    var t = WITHHOLD_TYPES[typeSel] || WITHHOLD_TYPES['1'];
+    var rate = custom ? parseNum($('w_custom').value) : t.rate;
+    var threshold = custom ? 300 : t.threshold;
+
+    var vatSel = $('w_vat').value;
+    var vatCustom = vatSel === 'custom';
+    $('w_vatCustomWrap').style.display = vatCustom ? '' : 'none';
+    var vatRate = vatCustom ? parseNum($('w_vatCustom').value) : parseNum(vatSel);
+
+    var r = withholdCalc({
+      amount: parseNum($('w_amount').value),
+      rate: rate,
+      threshold: threshold,
+      vatRate: vatRate,
+      exempt: state.withhold.law6 || state.withhold.cert
+    });
+
+    var has = r.amount > 0;
+    $('w_deduct').innerHTML = has ? fmtNum(r.deduct, 2) + '<small>ج.م</small>' : '—';
+    if (!has){
+      $('w_rows').innerHTML = row('اكتب قيمة المعاملة فوق', '—');
+      $('w_notes').innerHTML = '';
+      return;
+    }
+    var html = '';
+    html += row('نوع التعامل', custom ? 'نسبة مخصصة' : t.label);
+    html += row('قيمة المعاملة قبل ض.ق.م', moneyCell(r.amount));
+    html += row('وعاء الخصم', moneyCell(r.amount));
+    html += row('نسبة الخصم', pct(r.rate));
+    html += row('مبلغ الخصم', '− ' + moneyCell(r.deduct), 'neg');
+    if (r.vat > 0) html += row('ض.ق.م على الفاتورة ' + pct(r.vatRate), moneyCell(r.vat));
+    html += row('إجمالي الفاتورة', moneyCell(r.invoiceTotal));
+    html += row('صافي المستحق للمورد', moneyCell(r.payable), 'total');
+    $('w_rows').innerHTML = html;
+
+    var n = '';
+    if (state.withhold.law6) n += '<div class="warn">المورد مشروع خاضع للقانون ٦ لسنة ٢٠٢٥ (حجم أعمال ≤ ٢٠ مليون): مش خاضع لنظام الخصم ولا الدفعات المقدمة (المادة ١١). لازم تحتفظ بما يثبت خضوعه للنظام قبل ما تمتنع عن الخصم.</div>';
+    if (state.withhold.cert) n += '<div class="warn">المورد مقدّم شهادة سارية بخضوعه لنظام الدفعات المقدمة: الشهادة بتعفي الجهة الدافعة من الخصم في مدة سريانها (المادة ٦٠ ولائحة ٨٤). لو انتهت وماتجددتش، الخصم بيرجع تلقائي.</div>';
+    if (!r.exempt && !r.aboveThreshold) n += '<div class="warn">المبلغ ما زادش عن حد الخصم (' + moneyCell(r.threshold) + ')، فمفيش خصم. بس لو تعاملاتك مع نفس الشخص زادت على ٣٠٠ جنيه في الربع، لازم إخطار المصلحة على نموذج ٤٦.</div>';
+    if (r.overCap) n += '<div class="warn">أقصى نسبة يجيزها القانون ٥٪ (المادة ٥٩). النسبة اللي كتبتها أعلى من كده — راجعها.</div>';
+    n += '<div class="note"><b>الوعاء:</b> الخصم على صافي السطر بعد الخصم التجاري وقبل ض.ق.م، وبيتحسب سطر بسطر لو الفاتورة فيها أنواع تعامل مختلفة. <b>التوريد:</b> نموذج ٤١ ربع سنوي، آخره أبريل ويوليو وأكتوبر ويناير.</div>';
+    if (typeSel === '5c') n += '<div class="note"><b>خد بالك:</b> العمولة أو السمسرة المدفوعة لشخص طبيعي مش بيمارس مهنة بتخضع لضريبة ٢٠٪ على المادة ٥٦، مش لخصم تحت الحساب.</div>';
+    if (typeSel === '5p') n += '<div class="note">أتعاب المهن غير التجارية: ٥٪ من كل مبلغ يزيد على ١٠٠ جنيه (المادة ٧٠)، وبتتورد مع نموذج ٤١ في نفس المواعيد.</div>';
+    n += '<div class="note">الخصم مش ضريبة زيادة على المورد: بيتخصم من الضريبة اللي عليه في إقراره السنوي، واللي يزيد ليه بيرجع أو بيتسوّى (المادة ٣٢ من قانون الإجراءات الضريبية الموحد ٢٠٦ لسنة ٢٠٢٠).</div>';
+    $('w_notes').innerHTML = n;
+  }
+
+  /* ---------- التبويبات والتخزين ---------- */
+  function show(tab){
+    state.tab = tab;
+    document.querySelectorAll('.tab').forEach(function(el){ el.classList.toggle('on', el.id === 'tab-' + tab); });
+    document.querySelectorAll('#tabbar button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    window.scrollTo(0, 0);
+    renderAll();
+    save();
+  }
+  function renderAll(){ renderProduct(); renderWithhold(); }
+  function setChips(){
+    $('p_m_margin').classList.toggle('on', state.product.method === 'margin');
+    $('p_m_markup').classList.toggle('on', state.product.method === 'markup');
+    $('w_law6').classList.toggle('on', state.withhold.law6);
+    $('w_cert').classList.toggle('on', state.withhold.cert);
+    $('numToggle').textContent = useArabicDigits ? '١٢٣' : '123';
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  ALL_IDS.forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function(){ renderAll(); save(); });
+    el.addEventListener('change', function(){ renderAll(); save(); });
+    if (el.tagName !== 'INPUT' || el.type === 'date') return;
+    el.addEventListener('blur', function(){
+      var v = parseNum(el.value);
+      if (el.value.trim() !== '') el.value = fmtNum(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 2);
+      renderAll(); save();
+    });
+    el.addEventListener('focus', function(){
+      var v = parseNum(el.value);
+      if (el.value.trim() !== '') el.value = String(v);
+    });
+  });
+  document.querySelectorAll('#tabbar button').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); });
+  });
+  $('p_m_margin').addEventListener('click', function(){ state.product.method = 'margin'; setChips(); renderAll(); save(); });
+  $('p_m_markup').addEventListener('click', function(){ state.product.method = 'markup'; setChips(); renderAll(); save(); });
+  $('w_law6').addEventListener('click', function(){ state.withhold.law6 = !state.withhold.law6; setChips(); renderAll(); save(); });
+  $('w_cert').addEventListener('click', function(){ state.withhold.cert = !state.withhold.cert; setChips(); renderAll(); save(); });
+  $('numToggle').addEventListener('click', function(){ useArabicDigits = !useArabicDigits; setChips(); renderAll(); save(); });
+
+  /* ---------- التشغيل ---------- */
+  ALL_IDS.forEach(function(id){
+    var el = $(id);
+    if (!el || state.vals[id] === undefined) return;
+    el.value = state.vals[id];
+    if (el.tagName === 'INPUT' && el.type !== 'date' && String(el.value).trim() !== ''){
+      var v0 = parseNum(el.value);
+      el.value = fmtNum(v0, Math.abs(v0 - Math.round(v0)) < 1e-9 ? 0 : 2);
+    }
+  });
+  if (typeof state.arabicDigits === 'boolean') useArabicDigits = state.arabicDigits;
+  setChips();
+  show(state.tab || 'product');
+})();
+</script>
+</body>
+</html>
