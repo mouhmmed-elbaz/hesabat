@@ -621,6 +621,95 @@
     return { wage: wage, years: years, kind: kind, amount: amount, formula: formula, monthsOfWage: wage > 0 ? amount / wage : 0 };
   };
 
+
+  /* ---------------- ميزانية البيت ---------------- */
+  Calc.budget = function (o) {
+    var income = Math.max(0, +o.income || 0);
+    var defs = [
+      ['housing', 'سكن (إيجار أو قسط)'],
+      ['bills', 'فواتير (كهربا وغاز ومياه ونت)'],
+      ['debts', 'أقساط وديون'],
+      ['food', 'أكل وشرب'],
+      ['transport', 'مواصلات'],
+      ['health', 'علاج وتعليم'],
+      ['other', 'مصاريف تانية']
+    ];
+    var items = defs.map(function (d) {
+      var v = Math.max(0, +o[d[0]] || 0);
+      return { key: d[0], label: d[1], amount: v, pct: income > 0 ? (v / income) * 100 : 0 };
+    });
+    var total = items.reduce(function (a, i) { return a + i.amount; }, 0);
+    var left = income - total;
+    var biggest = items.slice().sort(function (a, b) { return b.amount - a.amount; })[0];
+    return {
+      income: income, items: items, total: total, left: left,
+      pct: income > 0 ? (total / income) * 100 : 0,
+      savingsPct: income > 0 ? (left / income) * 100 : 0,
+      biggest: biggest && biggest.amount > 0 ? biggest : null
+    };
+  };
+
+  /* ---------------- قدرة الاستدانة ---------------- */
+  Calc.borrow = function (o) {
+    var income = Math.max(0, +o.income || 0);
+    var dbr = Math.min(100, Math.max(0, +o.dbrPct || 0));
+    var existing = Math.max(0, +o.existing || 0);
+    var rate = Math.max(0, +o.rate || 0);
+    var years = Math.max(0, +o.years || 0);
+    var n = Math.round(years * 12);
+
+    var allowed = income * (dbr / 100);
+    var maxInstallment = Math.max(0, allowed - existing);
+    var r = rate / 100 / 12;
+    var maxLoan = 0;
+    if (n > 0) {
+      maxLoan = r === 0 ? maxInstallment * n
+        : maxInstallment * (1 - Math.pow(1 + r, -n)) / r;
+    }
+    var totalPaid = maxInstallment * n;
+    return {
+      income: income, dbrPct: dbr, allowed: allowed, existing: existing,
+      maxInstallment: maxInstallment, rate: rate, years: years, months: n,
+      maxLoan: maxLoan, totalPaid: totalPaid, interest: Math.max(0, totalPaid - maxLoan),
+      burdenPct: income > 0 ? ((existing + maxInstallment) / income) * 100 : 0
+    };
+  };
+
+
+  /* ---------------- الساعات الإضافية ---------------- */
+  Calc.overtime = function (o) {
+    var wage = Math.max(0, +o.wage || 0);
+    var daily = Math.max(1, +o.dailyHours || 8);
+    var days = Math.max(1, +o.workDays || 22);
+    var dayH = Math.max(0, +o.dayHours || 0);
+    var nightH = Math.max(0, +o.nightHours || 0);
+    var hourly = wage / (daily * days);
+    var dayPay = dayH * hourly * 1.35;
+    var nightPay = nightH * hourly * 1.70;
+    return {
+      wage: wage, daily: daily, days: days, hourly: hourly,
+      dayHours: dayH, nightHours: nightH, dayPay: dayPay, nightPay: nightPay,
+      total: dayPay + nightPay, hours: dayH + nightH
+    };
+  };
+
+  /* ---------------- كهربا المحلات ---------------- */
+  Calc.shopElectricity = function (kwh) {
+    var k = Math.max(0, +kwh || 0);
+    var S = DATA.shopElectricity.slabs;
+    var idx = 0;
+    for (var i = 0; i < S.length; i++) { idx = i; if (k <= S[i].upTo) break; }
+    var s = S[idx];
+    if (k <= 0) return { kwh: 0, slabName: S[0].name, price: S[0].price, fee: 0, energy: 0, total: 0, avgPrice: 0, next: { upTo: S[0].upTo, name: S[0].name } };
+    var energy = k * s.price;
+    return {
+      kwh: k, slabName: s.name, price: s.price, fee: s.fee,
+      energy: energy, total: energy + s.fee,
+      avgPrice: (energy + s.fee) / k,
+      next: S[idx + 1] ? { upTo: S[idx].upTo, name: S[idx + 1].name } : null
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

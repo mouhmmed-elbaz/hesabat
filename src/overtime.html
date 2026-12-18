@@ -1,0 +1,66 @@
+  <h1>حاسبة الساعات الإضافية</h1>
+  <p class="lede">أجر الساعة، وقيمة الساعات الإضافية نهارًا وليلًا، على قانون العمل 14 لسنة 2025.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="10000">
+      </div>
+      <div class="field">
+        <label for="dailyHours">ساعات العمل اليومية</label>
+        <input id="dailyHours" type="number" inputmode="decimal" min="1" max="12" step="1" value="8">
+        <div class="hint">القانون بيحددها بـ8 ساعات في اليوم و48 في الأسبوع.</div>
+      </div>
+      <div class="field">
+        <label for="workDays">أيام العمل في الشهر</label>
+        <input id="workDays" type="number" inputmode="decimal" min="1" max="31" step="1" value="22">
+      </div>
+      <div class="field">
+        <label for="dayHours">ساعات إضافية نهارًا</label>
+        <input id="dayHours" type="number" inputmode="decimal" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="nightHours">ساعات إضافية ليلًا</label>
+        <input id="nightHours" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الساعات الإضافية</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note">
+      <b>حدود قانونية:</b> مادة 121 من القانون 14 لسنة 2025 بتقول إن أجر الساعة الإضافية ما يقلش عن أجر الساعة الأصلية مضافًا إليه 35٪ نهارًا و70٪ ليلًا. ولو التشغيل في يوم الراحة، العامل يستحق مثل أجره عن اليوم ده، ويوم راحة بديل خلال الأسبوع اللي بعده. ومجموع ساعات وجود العامل في المنشأة ما يزيدش عن 12 ساعة في اليوم.
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النسب من مادة 121 في قانون العمل 14 لسنة 2025 (الجريدة الرسمية 3 مايو 2025). الأجر والساعات مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">أجر الساعة = الأجر الشهري ÷ (ساعات العمل اليومية × أيام العمل في الشهر). بعدها ساعات النهار × أجر الساعة × 1.35، وساعات الليل × أجر الساعة × 1.70.</p>
+    <p class="small" style="margin:0">لو عقدك أو لائحة العمل بتديك أكتر من النسب دي، بتاخد الأعلى. والنسب دي حد أدنى قانوني، مش الحد الأقصى.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">أجر 10,000 ج.م، 8 ساعات في اليوم، 22 يوم عمل: أجر الساعة حوالي <span class="num">56.82</span> ج.م. عشر ساعات إضافية نهارًا = <span class="num">767.05</span> ج.م، وعشر ساعات ليلًا = <span class="num">965.91</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li><a href="https://gafiadmin.gafi.gov.eg/media/jz4bqksd/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B1%D9%82%D9%85-14-%D9%84%D8%B3%D9%86%D8%A9-2025.pdf">قانون العمل 14 لسنة 2025 — نص القانون (PDF)</a>: مادة 117 (ساعات العمل)، مادة 121 (أجر التشغيل الإضافي 35٪ نهارًا و70٪ ليلًا).</li>
+      <li>القانون حل محل قانون العمل 12 لسنة 2003، والحاسبة على النص الساري.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,67 @@
+  <h1>قدرة الاستدانة</h1>
+  <p class="lede">دخلك والالتزامات اللي عليك، وتطلع أقصى قسط تقدر عليه وأقصى مبلغ تمويل بالفايدة والمدة اللي تختارها.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="income">صافي الدخل الشهري (ج.م)</label>
+        <input id="income" type="number" inputmode="decimal" min="0" step="500" value="20000">
+      </div>
+      <div class="field">
+        <label for="existing">التزاماتك الشهرية الحالية (ج.م)</label>
+        <input id="existing" type="number" inputmode="decimal" min="0" step="100" value="2000">
+        <div class="hint">أقساط قروض أو بطاقات بتدفعها دلوقتي.</div>
+      </div>
+      <div class="field">
+        <label for="dbrPct">أقصى نسبة من دخلك تخصصها للأقساط (٪)</label>
+        <input id="dbrPct" type="number" inputmode="decimal" min="0" max="100" step="5" value="35">
+        <div class="hint">إنت اللي تحددها. البنوك غالبًا بتحسب نسبة الالتزامات من الدخل قبل ما توافق، والحد بيختلف من بنك لبنك ومن نوع تمويل لتاني.</div>
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="22">
+      </div>
+      <div class="field">
+        <label for="years">المدة (سنين)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">أقصى مبلغ تمويل تقدر عليه</div>
+      <div class="big"><span class="num" id="rLoan">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note">
+      <b>خد بالك:</b> دي قدرة حسابية على الأرقام اللي كتبتها، مش موافقة بنك. البنك بيحسب نسبة الالتزامات من الدخل، وبيشوف تاريخك الائتماني، وبيحسب الفايدة والمصاريف الإدارية والتأمين على الحياة في بعض القروض. اسأل البنك عن العرض النهائي قبل ما تخطط.
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المعادلة: القيمة الحالية لسلسلة أقساط متساوية. النسب كلها من اختيارك، مفيش أرقام رسمية مفترضة.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">أقصى قسط = (دخلك × النسبة اللي اخترتها) ناقص الالتزامات الحالية. وبعدها بيتحسب أقصى مبلغ تمويل بمعادلة القيمة الحالية للأقساط: القسط × (1 − (1 + الفايدة الشهرية) مرفوعة لأس سالب عدد الشهور) ÷ الفايدة الشهرية.</p>
+    <p class="small" style="margin:0">يعني كل ما المدة تطول، المبلغ اللي تقدر عليه يزيد، بس إجمالي الفايدة اللي هتدفعها بيزيد كمان. جرّب مدة أطول وشوف الفرق في عمود إجمالي الفايدة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">دخل 20,000 ج.م، التزامات 2,000 ج.م، نسبة 35٪، فايدة 22٪، 5 سنين: أقصى قسط <span class="num">5,000</span> ج.م، وأقصى تمويل حوالي <span class="num">181,035</span> ج.م، وإجمالي اللي هتدفعه حوالي <span class="num">300,000</span> ج.م، منها فايدة حوالي <span class="num">118,965</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: القيمة الحالية لسلسلة دفعات متساوية (present value of an annuity) — رياضة مالية، مفيش أرقام رسمية فيها.</li>
+      <li>نسبة الأقساط من الدخل: بتختلف من بنك لبنك ومن نوع تمويل لتاني، وعشان كده الحاسبة بتسيبها ليك بدل ما تفترض رقم.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

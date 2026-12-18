@@ -444,6 +444,145 @@
     run();
   };
 
+
+  /* ================= الميزانية ================= */
+  Pages.budget = function () {
+    var last = null;
+    function run() {
+      var res = Calc.budget({
+        income: UI.val('income'), housing: UI.val('housing'), bills: UI.val('bills'),
+        debts: UI.val('debts'), food: UI.val('food'), transport: UI.val('transport'),
+        health: UI.val('health'), other: UI.val('other')
+      });
+      last = res;
+      var deficit = res.left < 0;
+      UI.setHTML('rLeftLabel', deficit ? 'العجز في آخر الشهر' : 'الفاضل في آخر الشهر');
+      UI.setHTML('rLeft', (deficit ? '−' : '') + Calc.fmt(Math.abs(res.left), 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'دخل الشهر', v: UI.money(res.income, 0) },
+        { k: 'إجمالي المصاريف', v: UI.money(res.total, 0) },
+        { k: 'المصاريف كنسبة من الدخل', v: Calc.fmt(res.pct, 1) + '٪' },
+        { k: deficit ? 'عجز' : 'الفاضل كنسبة من الدخل', v: Calc.fmt(Math.abs(res.savingsPct), 1) + '٪', total: true }
+      ]);
+      UI.setHTML('budgetBody', res.items.filter(function (i) { return i.amount > 0; }).map(function (i) {
+        return '<tr><td>' + i.label + '</td><td class="n">' + Calc.fmt(i.amount, 0) + '</td><td class="n">' + Calc.fmt(i.pct, 1) + '٪</td></tr>';
+      }).join(''));
+      if (res.biggest) {
+        UI.show('bNote', true);
+        UI.setHTML('bNote', '<b>أكبر بند:</b> ' + res.biggest.label + ' بـ' + UI.money(res.biggest.amount, 0) + '، يعني ' + Calc.fmt(res.biggest.pct, 1) + '٪ من دخلك. لو قلّلته 10٪ هتوفر ' + UI.money(res.biggest.amount * 0.1, 0) + ' في الشهر.');
+      } else {
+        UI.show('bNote', false);
+      }
+    }
+    UI.wire(['income', 'housing', 'bills', 'debts', 'food', 'transport', 'health', 'other'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ميزانية البيت — حاسبات\n' +
+        'الدخل: ' + UI.money(last.income, 0) + '\n' +
+        'المصاريف: ' + UI.money(last.total, 0) + ' (' + Calc.fmt(last.pct, 0) + '٪)\n' +
+        (last.left >= 0 ? 'الفاضل: ' + UI.money(last.left, 0) : 'العجز: ' + UI.money(-last.left, 0)) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= قدرة الاستدانة ================= */
+  Pages.borrow = function () {
+    var last = null;
+    function run() {
+      var res = Calc.borrow({
+        income: UI.val('income'), existing: UI.val('existing'), dbrPct: UI.val('dbrPct'),
+        rate: UI.val('rate'), years: UI.val('years')
+      });
+      last = res;
+      UI.setHTML('rLoan', Calc.fmt(res.maxLoan, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'أقصى قسط شهري تقدر عليه', v: UI.money(res.maxInstallment, 0) },
+        { k: 'إجمالي الالتزامات بعد القرض الجديد', v: UI.money(res.allowed, 0) + ' (' + Calc.fmt(res.burdenPct, 1) + '٪ من الدخل)' },
+        { k: 'إجمالي اللي هتدفعه على المدة', v: UI.money(res.totalPaid, 0) },
+        { k: 'إجمالي الفايدة', v: UI.money(res.interest, 0), total: true }
+      ]);
+    }
+    UI.wire(['income', 'existing', 'dbrPct', 'rate', 'years'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'قدرة الاستدانة — حاسبات\n' +
+        'الدخل: ' + UI.money(last.income, 0) + '\n' +
+        'أقصى قسط: ' + UI.money(last.maxInstallment, 0) + '\n' +
+        'أقصى تمويل: ' + UI.money(last.maxLoan, 0) + ' على ' + last.years + ' سنة بفايدة ' + Calc.fmt(last.rate, 1) + '٪' + UI.siteUrl();
+    });
+    run();
+  };
+
+
+  /* ================= الساعات الإضافية ================= */
+  Pages.overtime = function () {
+    var last = null;
+    function run() {
+      var res = Calc.overtime({
+        wage: UI.val('wage'), dailyHours: UI.val('dailyHours'), workDays: UI.val('workDays'),
+        dayHours: UI.val('dayHours'), nightHours: UI.val('nightHours')
+      });
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'أجر الساعة', v: UI.money(res.hourly, 2) },
+        { k: 'ساعات نهارية (' + Calc.fmt(res.dayHours, 0) + ') بزيادة 35٪', v: UI.money(res.dayPay, 2) },
+        { k: 'ساعات ليلية (' + Calc.fmt(res.nightHours, 0) + ') بزيادة 70٪', v: UI.money(res.nightPay, 2) },
+        { k: 'إجمالي ساعات إضافية', v: Calc.fmt(res.hours, 0) + ' ساعة', total: true }
+      ]);
+    }
+    UI.wire(['wage', 'dailyHours', 'workDays', 'dayHours', 'nightHours'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الساعات الإضافية — حاسبات\n' +
+        'أجر الساعة: ' + UI.money(last.hourly, 2) + '\n' +
+        'قيمة الساعات الإضافية: ' + UI.money(last.total, 2) + '\n' +
+        '(' + Calc.fmt(last.dayHours, 0) + ' نهارًا و' + Calc.fmt(last.nightHours, 0) + ' ليلًا)' + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= كهربا المحلات ================= */
+  Pages.shops = function () {
+    var last = null;
+    function run() {
+      var res = Calc.shopElectricity(UI.val('kwh'));
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الاستهلاك', v: UI.money(res.energy, 2) },
+        { k: 'مقابل خدمة العملاء', v: UI.money(res.fee, 0) },
+        { k: 'الشريحة', v: res.slabName },
+        { k: 'سعر الكيلو في شريحتك', v: UI.money(res.price, 2) },
+        { k: 'متوسط سعر الكيلو الفعلي', v: UI.money(res.avgPrice, 2), total: true }
+      ]);
+      UI.setHTML('partsBody', '<tr><td>استهلاك ' + Calc.fmt(res.kwh, 0) + ' ك.و.س</td><td class="n">' +
+        Calc.fmt(res.price, 2) + '</td><td class="n">' + Calc.fmt(res.energy, 2) + '</td></tr>' +
+        '<tr><td>مقابل خدمة العملاء</td><td class="n">—</td><td class="n">' + Calc.fmt(res.fee, 2) + '</td></tr>' +
+        '<tr class="hl"><td>الإجمالي</td><td class="n">—</td><td class="n">' + Calc.fmt(res.total, 2) + '</td></tr>');
+      if (res.next && res.kwh > 0) {
+        var top = res.next.upTo;
+        var atTop = Calc.shopElectricity(top).total;
+        var after = Calc.shopElectricity(top + 1).total;
+        UI.show('jumpNote', true);
+        UI.setHTML('jumpNote', '<b>قفزة الشريحة:</b> عند ' + Calc.fmt(top, 0) + ' ك.و.س الفاتورة ' + Calc.fmt(atTop, 2) +
+          ' ج.م، وأول كيلو بعدها (' + Calc.fmt(top + 1, 0) + ') بيرفعها لـ ' + Calc.fmt(after, 2) +
+          ' ج.م، يعني زيادة ' + Calc.fmt(after - atTop, 2) + ' ج.م مقابل كيلو واحد.');
+      } else {
+        UI.show('jumpNote', false);
+      }
+    }
+    UI.wire(['kwh'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'كهربا المحل — حاسبات\n' +
+        'الاستهلاك: ' + Calc.fmt(last.kwh, 0) + ' ك.و.س\n' +
+        'الفاتورة التقديرية: ' + UI.money(last.total, 2) + '\n' +
+        last.slabName + ' بسعر ' + Calc.fmt(last.price, 2) + ' ج.م للكيلو' + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

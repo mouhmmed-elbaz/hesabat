@@ -1,0 +1,81 @@
+  <h1>فاتورة كهربا المحلات التجارية</h1>
+  <p class="lede">شرائح الكهربا التجارية مختلفة عن المنازل، وفيها قفزة على الاستهلاك كله زيها. اكتب الكيلوات واعرف الفاتورة.</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="kwh">الاستهلاك الشهري (ك.و.س)</label>
+      <input id="kwh" type="number" inputmode="decimal" min="0" step="50" value="400">
+      <div class="hint">الفرق بين قراءة العداد الحالية واللي قبلها.</div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفاتورة التقديرية</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <details>
+      <summary>تفصيل الحساب</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>البند</th><th class="n">سعر الكيلو</th><th class="n">القيمة</th></tr></thead>
+          <tbody id="partsBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="note" id="jumpNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الأسعار من جدول جهاز تنظيم مرفق الكهرباء (تعريفة أبريل 2026)، ومقابل خدمة العملاء من نفس الجدول. الاستهلاك المعروض مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>شرائح المحلات التجارية</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الشريحة</th><th class="n">الاستهلاك (ك.و.س)</th><th class="n">سعر الكيلو</th><th class="n">خدمة العملاء</th></tr></thead>
+        <tbody>
+          <tr><td>الأولى</td><td class="n">0 – 100</td><td class="n">1.62</td><td class="n">5</td></tr>
+          <tr><td>التانية</td><td class="n">101 – 250</td><td class="n">2.16</td><td class="n">15</td></tr>
+          <tr><td>التالتة</td><td class="n">251 – 600</td><td class="n">2.64</td><td class="n">20</td></tr>
+          <tr><td>الرابعة</td><td class="n">601 – 1000</td><td class="n">2.74</td><td class="n">25</td></tr>
+          <tr><td>الخامسة</td><td class="n">أكثر من 1000</td><td class="n">2.79</td><td class="n">40</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:10px">العدادات الكودية بتتحاسب بسعر 2.74 جنيه للكيلو حسب نفس الجدول.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">زي المنازل، الشرائح التجارية مش تراكمية: أول ما استهلاكك يعدّي حد شريحة، الاستهلاك كله بيتحسب بسعر الشريحة الأعلى من الصفر، وبيتغير مقابل خدمة العملاء معاها.</p>
+    <ul class="small">
+      <li>لحد 100 ك.و.س: كل الكيلوات × 1.62 + 5 جنيه.</li>
+      <li>من 101 لـ 250: كل الكيلوات × 2.16 + 15 جنيه.</li>
+      <li>من 251 لـ 600: كل الكيلوات × 2.64 + 20 جنيه.</li>
+      <li>من 601 لـ 1000: كل الكيلوات × 2.74 + 25 جنيه.</li>
+      <li>فوق 1000: كل الكيلوات × 2.79 + 40 جنيه.</li>
+    </ul>
+    <p class="small" style="margin:0">الفاتورة الحقيقية بيزيد عليها رسوم ودمغات، والحاسبة بتحسب قيمة الاستهلاك ومقابل خدمة العملاء بس. ولو المحل عنده غاز طبيعي، سعر الغاز التجاري بيتحدد في عقد شركة الغاز، مش بشرائح منشورة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">محل استهلاكه 400 ك.و.س: كل الكيلوات بسعر 2.64 يعني <span class="num">1,056</span> ج.م، زائد <span class="num">20</span> ج.م خدمة عملاء، تبقى الفاتورة <span class="num">1,076</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح المحلات التجارية ومقابل خدمة العملاء: <a href="https://egyptera.org/ar/TarrifApril2026.aspx">جدول جهاز تنظيم مرفق الكهرباء وحماية المستهلك — تعريفة أبريل 2026</a>.</li>
+      <li>زيادة أغسطس 2026 كانت على الاستخدامات المنزلية، وجدول المحلات التجارية المنشور على موقع الجهاز هو آخر تعريفة معلنة له.</li>
+      <li>طريقة الحساب (الحساب من الصفر عند تجاوز حد الشريحة): نفس بنية الجدول المنشور، ومؤكدة بأمثلة الشركة القابضة لكهرباء مصر للمنازل.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

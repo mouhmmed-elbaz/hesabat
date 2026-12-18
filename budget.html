@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مصاريف الشهر وميزانية البيت بالعربي</title>
+<meta name="description" content="اكتب دخل الشهر ومصاريفك (سكن، فواتير، أقساط، أكل، مواصلات)، واعرف إجمالي المصاريف والفاضل أو العجز، وأكبر بند بياكل من دخلك، ونسبته.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة مصاريف الشهر وميزانية البيت بالعربي">
+<meta property="og:description" content="اكتب دخل الشهر ومصاريفك (سكن، فواتير، أقساط، أكل، مواصلات)، واعرف إجمالي المصاريف والفاضل أو العجز، وأكبر بند بياكل من دخلك، ونسبته.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة مصاريف الشهر وميزانية البيت بالعربي","description":"اكتب دخل الشهر ومصاريفك (سكن، فواتير، أقساط، أكل، مواصلات)، واعرف إجمالي المصاريف والفاضل أو العجز، وأكبر بند بياكل من دخلك، ونسبته.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/budget.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"ميزانية البيت","item":"https://mouhmmed-elbaz.github.io/hesabat/budget.html"}]}</script>
+</head>
+<body data-page="budget">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>مصاريف الشهر وميزانية البيت</h1>
+  <p class="lede">اكتب دخل الشهر ومصاريفك بند بند، واعرف الفاضل (أو العجز) وأكبر بند بياكل من دخلك.</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="income">دخل الشهر (ج.م)</label>
+      <input id="income" type="number" inputmode="decimal" min="0" step="500" value="20000">
+      <div class="hint">صافي اللي بيدخل إيدك في الشهر، من كل المصادر.</div>
+    </div>
+
+    <h2 class="sub">مصاريف الشهر</h2>
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="housing">سكن (إيجار أو قسط) (ج.م)</label>
+        <input id="housing" type="number" inputmode="decimal" min="0" step="100" value="6000">
+      </div>
+      <div class="field">
+        <label for="bills">فواتير (كهربا وغاز ومياه ونت) (ج.م)</label>
+        <input id="bills" type="number" inputmode="decimal" min="0" step="50" value="1500">
+      </div>
+      <div class="field">
+        <label for="debts">أقساط وديون (ج.م)</label>
+        <input id="debts" type="number" inputmode="decimal" min="0" step="100" value="3000">
+      </div>
+      <div class="field">
+        <label for="food">أكل وشرب (ج.م)</label>
+        <input id="food" type="number" inputmode="decimal" min="0" step="100" value="5000">
+      </div>
+      <div class="field">
+        <label for="transport">مواصلات (ج.م)</label>
+        <input id="transport" type="number" inputmode="decimal" min="0" step="50" value="1500">
+      </div>
+      <div class="field">
+        <label for="health">علاج وتعليم (ج.م)</label>
+        <input id="health" type="number" inputmode="decimal" min="0" step="100" value="1000">
+      </div>
+      <div class="field">
+        <label for="other">مصاريف تانية (ج.م)</label>
+        <input id="other" type="number" inputmode="decimal" min="0" step="100" value="1000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label" id="rLeftLabel">الفاضل في آخر الشهر</div>
+      <div class="big"><span class="num" id="rLeft">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th><th class="n">من الدخل</th></tr></thead>
+        <tbody id="budgetBody"></tbody>
+      </table>
+    </div>
+
+    <div class="note" id="bNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الأرقام اللي بتكتبها إنت هي المصدر. الحاسبة بجمع وطرح بسيط، مفيش أرقام رسمية فيها.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">بيتجمع كل بند مصاريف، ويتخصم من دخل الشهر، فبيطلع الفاضل أو العجز. وكل بند بيتحسب كنسبة من الدخل عشان تعرف فين فلوسك بتذهب.</p>
+    <p class="small" style="margin:0">لو طلع عجز، يبقى بتصرف أكتر من اللي بتقبضه، والفارق غالبًا جاي من ديون أو سحب من مدخرات. ولو طلع فاضل، حوّله في أول الشهر لادخار قبل ما يتصرف.</p>
+    <div class="note">
+      <b>نصيحة عملية:</b> أكبر بند عندك هو أول مكان تدور فيه على توفير حقيقي. قلّل 10٪ من أكبر بند بيوفر أكتر من تقليل 30٪ من أصغر بند.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">دخل 20,000 ج.م ومصاريف 19,000 ج.م: الفاضل <span class="num">1,000</span> ج.م، يعني 5٪ من الدخل. وأكبر بند هو السكن بـ<span class="num">6,000</span> ج.م (30٪ من الدخل).</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: جمع وطرح ونسب مئوية — حساب بسيط، مفيش أرقام رسمية فيه.</li>
+      <li>الدخل والمصاريف: من واقعك إنت، والحاسبة مش بتجمع أي بيانات ولا بتبعتها.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/@ahsibhasah">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

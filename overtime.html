@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الساعات الإضافية 2026 — أجر الإضافي نهارًا وليلًا</title>
+<meta name="description" content="احسب أجر الساعة وقيمة الساعات الإضافية: 35٪ زيادة نهارًا و70٪ ليلًا على أجر الساعة، حسب مادة 121 من قانون العمل 14 لسنة 2025.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة الساعات الإضافية 2026 — أجر الإضافي نهارًا وليلًا">
+<meta property="og:description" content="احسب أجر الساعة وقيمة الساعات الإضافية: 35٪ زيادة نهارًا و70٪ ليلًا على أجر الساعة، حسب مادة 121 من قانون العمل 14 لسنة 2025.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة الساعات الإضافية 2026 — أجر الإضافي نهارًا وليلًا","description":"احسب أجر الساعة وقيمة الساعات الإضافية: 35٪ زيادة نهارًا و70٪ ليلًا على أجر الساعة، حسب مادة 121 من قانون العمل 14 لسنة 2025.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/overtime.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الساعات الإضافية","item":"https://mouhmmed-elbaz.github.io/hesabat/overtime.html"}]}</script>
+</head>
+<body data-page="overtime">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة الساعات الإضافية</h1>
+  <p class="lede">أجر الساعة، وقيمة الساعات الإضافية نهارًا وليلًا، على قانون العمل 14 لسنة 2025.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="10000">
+      </div>
+      <div class="field">
+        <label for="dailyHours">ساعات العمل اليومية</label>
+        <input id="dailyHours" type="number" inputmode="decimal" min="1" max="12" step="1" value="8">
+        <div class="hint">القانون بيحددها بـ8 ساعات في اليوم و48 في الأسبوع.</div>
+      </div>
+      <div class="field">
+        <label for="workDays">أيام العمل في الشهر</label>
+        <input id="workDays" type="number" inputmode="decimal" min="1" max="31" step="1" value="22">
+      </div>
+      <div class="field">
+        <label for="dayHours">ساعات إضافية نهارًا</label>
+        <input id="dayHours" type="number" inputmode="decimal" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="nightHours">ساعات إضافية ليلًا</label>
+        <input id="nightHours" type="number" inputmode="decimal" min="0" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الساعات الإضافية</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="note">
+      <b>حدود قانونية:</b> مادة 121 من القانون 14 لسنة 2025 بتقول إن أجر الساعة الإضافية ما يقلش عن أجر الساعة الأصلية مضافًا إليه 35٪ نهارًا و70٪ ليلًا. ولو التشغيل في يوم الراحة، العامل يستحق مثل أجره عن اليوم ده، ويوم راحة بديل خلال الأسبوع اللي بعده. ومجموع ساعات وجود العامل في المنشأة ما يزيدش عن 12 ساعة في اليوم.
+    </div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النسب من مادة 121 في قانون العمل 14 لسنة 2025 (الجريدة الرسمية 3 مايو 2025). الأجر والساعات مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p class="small" style="margin-bottom:10px">أجر الساعة = الأجر الشهري ÷ (ساعات العمل اليومية × أيام العمل في الشهر). بعدها ساعات النهار × أجر الساعة × 1.35، وساعات الليل × أجر الساعة × 1.70.</p>
+    <p class="small" style="margin:0">لو عقدك أو لائحة العمل بتديك أكتر من النسب دي، بتاخد الأعلى. والنسب دي حد أدنى قانوني، مش الحد الأقصى.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">أجر 10,000 ج.م، 8 ساعات في اليوم، 22 يوم عمل: أجر الساعة حوالي <span class="num">56.82</span> ج.م. عشر ساعات إضافية نهارًا = <span class="num">767.05</span> ج.م، وعشر ساعات ليلًا = <span class="num">965.91</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li><a href="https://gafiadmin.gafi.gov.eg/media/jz4bqksd/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%B1%D9%82%D9%85-14-%D9%84%D8%B3%D9%86%D8%A9-2025.pdf">قانون العمل 14 لسنة 2025 — نص القانون (PDF)</a>: مادة 117 (ساعات العمل)، مادة 121 (أجر التشغيل الإضافي 35٪ نهارًا و70٪ ليلًا).</li>
+      <li>القانون حل محل قانون العمل 12 لسنة 2003، والحاسبة على النص الساري.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/@ahsibhasah">
+    <span>
+      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
+      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
