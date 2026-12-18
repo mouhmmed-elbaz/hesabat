@@ -87,7 +87,7 @@ function header() {
 }
 
 function related(current) {
-  const items = pages.filter((x) => x.slug !== current);
+  const items = pages.filter((x) => x.slug !== current && !x.noChip);
   return `<section class="card related">
     <h2>حاسبات تانية</h2>
     <div class="chips">

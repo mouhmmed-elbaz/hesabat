@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E3B2E">
-<meta name="description" content="حاسبتان للمحاسب: تكلفة وتسعير المنتج، وضريبة الخصم والإضافة. أرقام وقوانين مصرية محدّثة مع مصدر كل رقم، وتشتغل من غير إنترنت.">
-<title>حاسبات المحاسب — التكلفة والخصم والإضافة</title>
+<meta name="description" content="خمس حاسبات للمحاسب: المرتب وضريبة كسب العمل، الفاتورة الإلكترونية، تكلفة وتسعير المنتج، مكافأة نهاية الخدمة، وضريبة الخصم والإضافة. أرقام وقوانين مصرية محدّثة مع مصدر كل رقم.">
+<title>حاسبات المحاسب — ٥ حاسبات مصرية</title>
 <style>
 :root{
   --green:#0E3B2E; --green-2:#14563F; --green-3:#1C7A5B;
@@ -113,7 +113,7 @@ details.src li b{color:#37473E}
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .tabbar{
   position:fixed; bottom:0; left:0; right:0; z-index:30;
-  display:grid; grid-template-columns:repeat(4,1fr);
+  display:grid; grid-template-columns:repeat(5,1fr);
   background:#FFFDF7; border-top:1px solid var(--line);
   padding:6px 4px calc(6px + env(safe-area-inset-bottom));
   box-shadow:0 -2px 12px rgba(19,32,26,.06);
@@ -121,7 +121,7 @@ details.src li b{color:#37473E}
 .tabbar button{
   background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;
   display:grid;justify-items:center;gap:3px;padding:6px 2px;border-radius:12px;
-  font-size:11px;font-weight:700;white-space:nowrap;
+  font-size:10.5px;font-weight:700;white-space:nowrap;
 }
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.on{color:var(--green);background:#F1EDE0}
@@ -133,23 +133,127 @@ footer{max-width:620px;margin:0 auto;padding:2px 16px 18px;font-size:11.5px;colo
 .h3{font-size:14px;color:var(--green);font-weight:800;margin:0 0 6px}
 .split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .small{font-size:12px;color:var(--muted)}
-a.card-link{display:block;text-decoration:none;color:inherit}
-a.card-link .h3:after{content:" ←";font-weight:400}
 </style>
 <header class="top">
   <div class="brand">
     <div class="logo">ح</div>
     <div>
       <h1>حاسبات المحاسب</h1>
-      <p class="sub">التكلفة والتسعير · ضريبة الخصم والإضافة</p>
+      <p class="sub">٥ حاسبات · مراجعة ١٨ ديسمبر ٢٠٢٦</p>
     </div>
   </div>
   <button class="pill" id="numToggle" type="button" aria-label="تغيير شكل الأرقام">١٢٣</button>
 </header>
 
 <main>
+
+<!-- ============ 1) المرتب والضريبة ============ -->
+<section class="tab on" id="tab-salary">
+  <div class="lead">
+    <h2>حاسبة المرتب والضريبة</h2>
+    <p>بتحوّل الراتب الإجمالي لصافي: تخصم حصة العامل في التأمينات، بعدها الإعفاء الشخصي ٢٠٬٠٠٠ جنيه، بعدها ضريبة كسب العمل بشرائحها. استخدمها قبل ما تتفق على راتب، أو لما تراجع شيت مرتبات وتشك في الصافي.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid two">
+      <label class="f"><span>الراتب الإجمالي الشهري</span><input id="s_gross" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>بدلات مستثناة من أجر الاشتراك</span><input id="s_excl" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>مبالغ معفاة من الضريبة شهريًا</span><input id="s_texempt" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f noUnit"><span>سنة الحساب</span>
+        <select id="s_year">
+          <option value="2026">٢٠٢٦ — تأمينات ١١٪</option>
+          <option value="2027">٢٠٢٧ — تأمينات ١١٫٥٪</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" style="margin-top:12px">
+      <button class="chip on" id="s_insured" type="button">عليه تأمينات</button>
+      <button class="chip" id="s_reset" type="button">تفريغ</button>
+    </div>
+    <div class="hint">٢٠٢٦: أجر الاشتراك من ٢٬٧٠٠ لـ١٦٬٧٠٠ · ٢٠٢٧: من ٣٬٢٠٠ لـ١٩٬٣٠٠.</div>
+    <div class="hint">«بدلات مستثناة» = اللي بيطلعه القانون من أجر الاشتراك (زي بدل الانتقال والسكن عند بعض المنشآت). لو مش متأكد سيبها صفر.</div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">صافي المرتب الشهري</div>
+    <div class="big" id="s_net">—</div>
+  </div>
+
+  <div class="card">
+    <div class="rows" id="s_rows"></div>
+  </div>
+
+  <div class="card">
+    <h3 class="h3">تفصيل الشرائح السنوية</h3>
+    <table class="tbl" id="s_break"></table>
+    <div id="s_notes"></div>
+  </div>
+
+  <details class="src">
+    <summary>المصادر وتاريخ كل رقم</summary>
+    <ul>
+      <li><span class="tag">شرائح الضريبة</span> قانون الضريبة على الدخل ٩١ لسنة ٢٠٠٥، المادتان ٨ و١٣ كما استبدلهما <b>القانون ٧ لسنة ٢٠٢٤</b> — الجريدة الرسمية العدد ٧ مكرر (أ) في ٢١ فبراير ٢٠٢٤: ٠٪ حتى ٤٠٬٠٠٠، ١٠٪ حتى ٥٥٬٠٠٠، ١٥٪ حتى ٧٠٬٠٠٠، ٢٠٪ حتى ٢٠٠٬٠٠٠، ٢٢٫٥٪ حتى ٤٠٠٬٠٠٠، ٢٥٪ حتى ١٬٢٠٠٬٠٠٠، ٢٧٫٥٪ فوقها، وإعفاء شخصي ٢٠٬٠٠٠ جنيه سنويًا. نص القانون: eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf</li>
+      <li><span class="tag">آخر تعديل</span> القانون ١٥١ لسنة ٢٠٢٦ (٢٨ يوليو ٢٠٢٦) عدّل مواد تانية في قانون ٩١ و<b>ما لمسش المادتين ٨ و١٣</b>، فالشرائح والإعفاء زي ما هما. eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf</li>
+      <li><span class="tag">التأمينات ٢٠٢٦</span> قانون التأمينات الاجتماعية والمعاشات ١٤٨ لسنة ٢٠١٩: حصة العامل ١١٪ وصاحب العمل ١٨٫٧٥٪. إعلان الهيئة القومية للتأمين الاجتماعي في ٣٠ نوفمبر ٢٠٢٥: أجر الاشتراك من ٢٬٧٠٠ إلى ١٦٬٧٠٠ جنيه من ١ يناير ٢٠٢٦. nosi.gov.eg/ar/News/Pages/2025-11-30.aspx</li>
+      <li><span class="tag">التأمينات ٢٠٢٧</span> المادة ١٩ من قانون ١٤٨/٢٠١٩: اشتراك الشيخوخة يزيد ١٪ كل ٧ سنوات مناصفة، فأول زيادة ١ يناير ٢٠٢٧ (العامل ١١٫٥٪). كتاب الهيئة المؤرخ ٢٩ نوفمبر ٢٠٢٦ حدّد الحدود ٣٬٢٠٠–١٩٬٣٠٠ جنيه. aliateck.com/taxeg/pdf/max-min-ins-2027</li>
+      <li><span class="tag">طريقة الجدول</span> جدول المادة ٨ أعمدة، والعمود بيتحدد بالوعاء الخاضع؛ فوق ٦٠٠ ألف سنويًا تسقط الشريحة الصفرية عن الدخل كله (NPI Egypt، تحليل ٢٩ سبتمبر ٢٠٢٦، آخر مراجعة ١٨ نوفمبر ٢٠٢٦): npiegypt.com/ar/articles/tax-alerts/personal-income-tax-brackets-egypt</li>
+      <li><span class="tag">التقريب</span> نص المادة ٨: «يتم تقريب مجموع صافي الدخل السنوي عند حساب الضريبة لأقرب عشرة جنيهات أقل» — الحاسبة بتطبّق ده.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ 2) الفاتورة الإلكترونية ============ -->
+<section class="tab" id="tab-invoice">
+  <div class="lead">
+    <h2>حاسبة الفاتورة الإلكترونية</h2>
+    <p>من قيمة البنود لضريبة القيمة المضافة والإجمالي المستحق، مع خصم وإضافات. استخدمها لما تجهّز فاتورة أو تراجع فاتورة مورّد وتتأكد إن الضريبة اتحسبت على الوعاء الصح.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid two">
+      <label class="f"><span>إجمالي البنود قبل الضريبة</span><input id="i_sub" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>إضافات خاضعة للضريبة (نقل، خدمة)</span><input id="i_add" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>قيمة الخصم</span><input id="i_disc" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f noUnit"><span>نسبة ضريبة القيمة المضافة</span>
+        <select id="i_rate">
+          <option value="14">١٤٪ — السعر العام</option>
+          <option value="5">٥٪ — آلات وأجهزة طبية</option>
+          <option value="0">٠٪ — معفى / خارج النطاق</option>
+          <option value="custom">نسبة تانية</option>
+        </select>
+      </label>
+      <label class="f" id="i_customWrap" style="display:none"><span>النسبة المخصصة</span><input id="i_custom" inputmode="decimal" placeholder="٠"><i>٪</i></label>
+    </div>
+    <div class="chips" style="margin-top:12px">
+      <button class="chip on" id="i_dtype_amt" type="button">خصم بمبلغ</button>
+      <button class="chip" id="i_dtype_pct" type="button">خصم بنسبة ٪</button>
+    </div>
+    <div class="chips" style="margin-top:8px">
+      <button class="chip on" id="i_when_before" type="button">خصم تجاري — قبل الضريبة</button>
+      <button class="chip" id="i_when_after" type="button">خصم نقدي — بعد الضريبة</button>
+    </div>
+    <div class="hint">الخصم التجاري بيقلّل الوعاء الخاضع للضريبة. الخصم النقدي (خصم على السداد) بيتخصم من الإجمالي بعد ما الضريبة تتحسب على القيمة الأصلية.</div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">الإجمالي المستحق على الفاتورة</div>
+    <div class="big" id="i_total">—</div>
+  </div>
+
+  <div class="card"><div class="rows" id="i_rows"></div><div id="i_notes"></div></div>
+
+  <details class="src">
+    <summary>المصادر وتاريخ كل رقم</summary>
+    <ul>
+      <li><span class="tag">السعر العام</span> قانون ضريبة القيمة المضافة ٦٧ لسنة ٢٠١٦، المادة ٣: السعر العام <b>١٤٪</b> من العام المالي ٢٠١٧/٢٠١٨، و<b>٥٪</b> استثناءً على الآلات والمعدات والأجهزة الطبية المستخدمة في الإنتاج. أعاد القانون ١٤٩ لسنة ٢٠٢٦ (٢٨ يوليو ٢٠٢٦) صياغة المادة بنفس السعرين: portal.eta.gov.eg/sites/default/files/2026-08/law.no_.149.of_.2026.pdf</li>
+      <li><span class="tag">مش داخل الحاسبة</span> ضريبة الجدول على سلع وخدمات بعينها (المادة ٥ وجدولها) وضريبة الدمغة — دي بتتحسب لوحدها ومش من ضمن السعر العام.</li>
+      <li><span class="tag">التقريب</span> الحاسبة بتقرّب لأقرب قرش (خانتين عشريتين) زي ما الفاتورة الإلكترونية بتتعامل.</li>
+    </ul>
+  </details>
+</section>
+
 <!-- ============ 3) تكلفة وتسعير المنتج ============ -->
-<section class="tab on" id="tab-product">
+<section class="tab" id="tab-product">
   <div class="lead">
     <h2>حاسبة تكلفة وتسعير المنتج</h2>
     <p>بتحوّل مكوّنات التكلفة لتكلفة الوحدة الحقيقية، وبعدها لسعر بيع بنسبة ربح، ولمين نقطة التعادل. استخدمها قبل ما تحدّد سعر منتج، أو لما تحس إن المكسب مش ظاهر رغم إن البيع شغّال.</p>
@@ -190,6 +294,54 @@ a.card-link .h3:after{content:" ←";font-weight:400}
     </ul>
   </details>
 </section>
+
+<!-- ============ 4) نهاية الخدمة ============ -->
+<section class="tab" id="tab-gratuity">
+  <div class="lead">
+    <h2>حاسبة نهاية الخدمة والمكافأة</h2>
+    <p>بتحسب مكافأة نهاية الخدمة على قانون العمل ١٤ لسنة ٢٠٢٥ حسب سبب إنهاء العلاقة. استخدمها لما عامل يمشي، أو لما تحسب كلفة إنهاء قبل ما تقرر.</p>
+  </div>
+
+  <div class="card">
+    <div class="grid two">
+      <label class="f noUnit"><span>تاريخ بداية الخدمة</span><input id="g_start" type="date"></label>
+      <label class="f noUnit"><span>تاريخ نهاية الخدمة</span><input id="g_end" type="date"></label>
+      <label class="f"><span>آخر أجر شهري شامل (أساسي + متغير)</span><input id="g_wage" inputmode="decimal" placeholder="٠"><i>ج.م</i></label>
+      <label class="f"><span>رصيد إجازات مستحق (اختياري)</span><input id="g_leave" inputmode="decimal" placeholder="٠"><i>يوم</i></label>
+    </div>
+    <div class="h3" style="margin-top:14px">سبب انتهاء العلاقة</div>
+    <div class="chips" id="g_cases">
+      <button class="chip on" data-case="econ" type="button">أسباب اقتصادية (م ٢٤١)</button>
+      <button class="chip" data-case="fixed" type="button">إنهاء عقد محدد المدة (م ١٥٤)</button>
+      <button class="chip" data-case="after60" type="button">بعد الستين (م ١٧٢)</button>
+      <button class="chip" data-case="resign" type="button">استقالة (م ١٦٧)</button>
+    </div>
+    <div class="hint" id="g_caseHint"></div>
+  </div>
+
+  <div class="res">
+    <div class="lbl">مكافأة نهاية الخدمة</div>
+    <div class="big" id="g_amount">—</div>
+  </div>
+
+  <div class="card"><div class="rows" id="g_rows"></div></div>
+  <div class="card"><h3 class="h3">قراءة النص</h3><div id="g_notes"></div></div>
+
+  <details class="src">
+    <summary>المصادر وتاريخ كل رقم</summary>
+    <ul>
+      <li><span class="tag">القانون الساري</span> <b>قانون العمل ١٤ لسنة ٢٠٢٥</b> — نُشر في الجريدة الرسمية ٣ مايو ٢٠٢٥، ويُعمل به من ١ سبتمبر ٢٠٢٥ (المادة ١٣ من مواد الإصدار)، وألغى قانون العمل ١٢ لسنة ٢٠٠٣ (المادة ١٢ من مواد الإصدار). النص: portal.eta.gov.eg/sites/default/files/2026-03/law.no_.14.of_.2025.pdf</li>
+      <li><span class="tag">م ٢٤١</span> «وفي جميع الأحوال، يستحق العامل مكافأة تعادل أجر شهر عن كل سنة من السنوات الخمس الأولى من سنوات الخدمة وشهر ونصف الشهر عن كل سنة تجاوز ذلك» — في حالات الإنهاء لأسباب اقتصادية أو إنهاء العامل بعد تعديل شروط العقد.</li>
+      <li><span class="tag">م ١٥٤</span> في العقد محدد المدة: «فإذا كان الإنهاء من جانب صاحب العمل استحق العامل مكافأة تعادل أجر شهر عن كل سنة من سنوات الخدمة».</li>
+      <li><span class="tag">م ١٧٢</span> عن مدة العمل بعد سن الستين: نصف شهر عن كل سنة من الخمس الأولى وشهر عن كل سنة تالية، إذا لم تكن له حقوق عن هذه المدة في تأمين الشيخوخة والعجز والوفاة، وعلى أساس آخر أجر.</li>
+      <li><span class="tag">م ١٦٥</span> الإنهاء غير المشروع: تعويض لا يقل عن أجر شهرين عن كل سنة من سنوات الخدمة.</li>
+      <li><span class="tag">م ٦ و١٠٨</span> أي مزايا أفضل في العقد أو اللائحة بتُعمل، وكل المستحقات تُصرف خلال ٧ أيام من مطالبة العامل بها.</li>
+      <li><span class="tag">تحليل النصوص</span> NPI Egypt، «مكافأة نهاية الخدمة في قانون العمل ١٤ لسنة ٢٠٢٥ والفرق عن التأمينات»، ٢٢ أكتوبر ٢٠٢٦: npiegypt.com/ar/articles/social-insurance/end-of-service-gratuity-egypt</li>
+      <li><span class="tag">التأمينات</span> رصيد «نظام المكافأة» (١٪ من العامل و١٪ من صاحب العمل على أجر الاشتراك) حاجة تانية خالص بتصرفها الهيئة القومية للتأمين الاجتماعي — قانون ١٤٨ لسنة ٢٠١٩، المادتان ٣٦ و٣٧.</li>
+    </ul>
+  </details>
+</section>
+
 
 <!-- ============ 2) ضريبة الخصم والإضافة ============ -->
 <section class="tab" id="tab-withhold">
@@ -263,17 +415,28 @@ a.card-link .h3:after{content:" ←";font-weight:400}
   </details>
 </section>
 
-
 </main>
 
 <nav class="tabbar" id="tabbar">
-  <button data-tab="product" class="on" type="button">
+  <button data-tab="salary" class="on" type="button">
+    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="12" cy="14.5" r="2"/></svg>
+    <span>المرتب</span>
+  </button>
+  <button data-tab="invoice" type="button">
+    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+    <span>الفاتورة</span>
+  </button>
+  <button data-tab="product" type="button">
     <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-    <span>التكلفة والتسعير</span>
+    <span>التكلفة</span>
+  </button>
+  <button data-tab="gratuity" type="button">
+    <svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3"/><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M12 14v3"/></svg>
+    <span>المكافأة</span>
   </button>
   <button data-tab="withhold" type="button">
-    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-    <span>الخصم والإضافة</span>
+    <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6M9 15h2M13 15h2"/></svg>
+    <span>الخصم</span>
   </button>
 </nav>
 
@@ -281,33 +444,158 @@ a.card-link .h3:after{content:" ←";font-weight:400}
   حاسبات المحاسب — الباز · تطبيق واحد يشتغل من غير إنترنت على متصفح الموبايل.<br>
   الأرقام والقوانين محدّثة حتى ١٨ ديسمبر ٢٠٢٦. النتائج استرشادية ومراجعتها على المحاسب قبل الاستخدام الرسمي.<br>
   الأرقام اللي بتظهر أول مرة أمثلة — بدّلها بأرقامك. ولو فتحته من لينك، نزّله على الموبايل (⋮ ← تنزيل) وافتحه من الملفات عشان يشتغل من غير إنترنت.<br>
-  باقي الحاسبات — المرتب والصافي، ض.ق.م، مكافأة نهاية الخدمة، القرض، الكهربا والغاز — على <a href="https://mouhmmed-elbaz.github.io/hesabat/">احسبها بنفسك</a>.
+  حاسبات تانية (القرض، الكهربا، الغاز، الزكاة، الميراث) على <a href="https://mouhmmed-elbaz.github.io/hesabat/">احسبها بنفسك</a>.
 </footer>
 
 <script id="calc-core">
 /* ================= الحسابات (من غير واجهة) ================= */
+var TAX = {
+  personalExemption: 20000,
+  brackets: [[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[1200000,0.25],[Infinity,0.275]],
+  columns: [
+    {limit:600000,  bands:[[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]]},
+    {limit:700000,  bands:[[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]]},
+    {limit:800000,  bands:[[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]]},
+    {limit:900000,  bands:[[200000,0.20],[400000,0.225],[Infinity,0.25]]},
+    {limit:1200000, bands:[[400000,0.225],[Infinity,0.25]]},
+    {limit:Infinity,bands:[[1200000,0.25],[Infinity,0.275]]}
+  ]
+};
+var INSURANCE = {
+  2026: {rate:0.11,  min:2700, max:16700, label:'٢٠٢٦'},
+  2027: {rate:0.115, min:3200, max:19300, label:'٢٠٢٧'}
+};
+
+function bandsTax(base, bands){
+  var tax = 0, prev = 0, rows = [];
+  for (var i=0;i<bands.length;i++){
+    if (base <= prev) break;
+    var up = bands[i][0], rate = bands[i][1];
+    var amt = Math.min(base, up) - prev;
+    var t = amt * rate;
+    tax += t;
+    rows.push({from:prev, to:Math.min(base,up), rate:rate, amount:amt, tax:t});
+    prev = up;
+    if (base <= up) break;
+  }
+  return {tax:tax, rows:rows};
+}
+function progressiveTax(base){ return bandsTax(base, TAX.brackets); }
+function columnIndex(base){
+  var i = 0;
+  while (i < TAX.columns.length-1 && base > TAX.columns[i].limit) i++;
+  return i;
+}
+
+function salaryCalc(o){
+  var gross = Math.max(0, +o.gross || 0);
+  var excluded = Math.max(0, +o.excluded || 0);
+  var taxExempt = Math.max(0, +o.taxExemptMonthly || 0);
+  var cfg = INSURANCE[o.year] || INSURANCE[2026];
+  var insured = o.insured !== false;
+  var contribWage = insured ? Math.min(Math.max(gross - excluded, cfg.min), cfg.max) : 0;
+  var insurance = contribWage * cfg.rate;
+  var annualGross = gross * 12;
+  var annualInsurance = insurance * 12;
+  var baseRaw = Math.max(0, annualGross - annualInsurance - taxExempt*12 - TAX.personalExemption);
+  var base = Math.floor(baseRaw/10) * 10;
+  var prog = progressiveTax(base);
+  var colIdx = columnIndex(base);
+  var colTax = null, colRows = null;
+  if (colIdx > 0){ var c = bandsTax(base, TAX.columns[colIdx].bands); colTax = c.tax; colRows = c.rows; }
+  var taxMonthly = Math.round((prog.tax/12)*100)/100;
+  var net = Math.round((gross - insurance - taxMonthly)*100)/100;
+  var clampLow = insured && (gross - excluded) < cfg.min;
+  var clampHigh = insured && (gross - excluded) > cfg.max;
+  return {
+    gross:gross, excluded:excluded, cfg:cfg, insured:insured, contribWage:contribWage,
+    insurance:insurance, annualGross:annualGross, annualInsurance:annualInsurance,
+    baseRaw:baseRaw, base:base, prog:prog, taxAnnual:prog.tax, taxMonthly:taxMonthly,
+    net:net, totalDeduction:insurance+taxMonthly,
+    effective: gross>0 ? (insurance+taxMonthly)/gross : 0,
+    colIdx:colIdx, colTax:colTax, colRows:colRows, clampLow:clampLow, clampHigh:clampHigh
+  };
+}
+
+function invoiceCalc(o){
+  var sub = Math.max(0, +o.subtotal || 0);
+  var add = Math.max(0, +o.additions || 0);
+  var discInput = Math.max(0, +o.discount || 0);
+  var disc = o.discountType === 'pct' ? sub * discInput / 100 : discInput;
+  var rate = Math.max(0, +o.rate || 0) / 100;
+  var before = o.discountWhen !== 'after';
+  var base, vat, total;
+  if (before){
+    base = Math.max(0, sub - disc) + add;
+    vat = base * rate;
+    total = base + vat;
+  } else {
+    base = sub + add;
+    vat = base * rate;
+    total = base + vat - disc;
+  }
+  return {sub:sub, add:add, disc:disc, discInput:discInput, rate:rate, before:before,
+          base:base, vat:vat, total:total};
+}
+
 function productCalc(o){
   var mat = Math.max(0, +o.materials||0), pack = Math.max(0, +o.packaging||0);
   var lab = Math.max(0, +o.labor||0), ov = Math.max(0, +o.otherVar||0);
   var fixed = Math.max(0, +o.fixed||0), units = Math.max(0, +o.units||0);
-  var pctv = Math.max(0, +o.profit||0)/100;
+  var pct = Math.max(0, +o.profit||0)/100;
   var varUnit = mat+pack+lab+ov;
   var fixedUnit = units>0 ? fixed/units : 0;
   var unitCost = varUnit + fixedUnit;
   var invalid = false, price = 0;
-  if (o.method === 'markup'){ price = unitCost * (1+pctv); }
-  else { if (pctv >= 1){ invalid = true; price = 0; } else { price = unitCost / (1-pctv); } }
+  if (o.method === 'markup'){ price = unitCost * (1+pct); }
+  else { if (pct >= 1){ invalid = true; price = 0; } else { price = unitCost / (1-pct); } }
   var profitUnit = price - unitCost;
   var contribution = price - varUnit;
   var beUnits = contribution > 0 ? fixed/contribution : Infinity;
+  var beRevenue = beUnits * price;
   return {
     varUnit:varUnit, fixedUnit:fixedUnit, unitCost:unitCost, price:price, invalid:invalid,
-    profitUnit:profitUnit, contribution:contribution, beUnits:beUnits, beRevenue:beUnits*price,
-    monthlyProfit:(price-unitCost)*units,
+    profitUnit:profitUnit, contribution:contribution, beUnits:beUnits, beRevenue:beRevenue,
+    monthlyProfit: (price-unitCost)*units,
     marginPct: price>0 ? (profitUnit/price)*100 : 0,
     markupPct: unitCost>0 ? (profitUnit/unitCost)*100 : 0,
-    units:units, fixed:fixed, pct:pctv
+    units:units, fixed:fixed, pct:pct
   };
+}
+
+function serviceLength(startStr, endStr){
+  if (!startStr || !endStr) return null;
+  var s = new Date(startStr + 'T00:00:00'), e = new Date(endStr + 'T00:00:00');
+  if (isNaN(s.getTime()) || isNaN(e.getTime()) || e <= s) return null;
+  var y = e.getFullYear() - s.getFullYear();
+  var m = e.getMonth() - s.getMonth();
+  var d = e.getDate() - s.getDate();
+  if (d < 0){ m -= 1; d += new Date(e.getFullYear(), e.getMonth(), 0).getDate(); }
+  if (m < 0){ y -= 1; m += 12; }
+  var months = y*12 + m + d/30;
+  return {years: months/12, months: months, y:y, m:m, d:d, days: Math.round((e-s)/86400000)};
+}
+
+function gratuityCalc(o){
+  var svc = serviceLength(o.start, o.end);
+  var wage = Math.max(0, +o.wage||0);
+  var c = o.caseId || 'econ';
+  var out = {svc:svc, wage:wage, caseId:c, leaveDays:Math.max(0,+o.leaveDays||0)};
+  out.leaveValue = wage/30 * out.leaveDays;
+  if (!svc){ out.amount = 0; out.total = out.leaveValue; out.unlawful = 0; return out; }
+  var yrs = svc.years;
+  var first5 = Math.min(yrs,5), rest = Math.max(yrs-5,0);
+  var amount = 0, multFirst = 0, multRest = 0;
+  if (c === 'econ'){ multFirst = 1; multRest = 1.5; }
+  else if (c === 'fixed'){ multFirst = 1; multRest = 1; }
+  else if (c === 'after60'){ multFirst = 0.5; multRest = 1; }
+  else if (c === 'resign'){ multFirst = 0; multRest = 0; }
+  amount = wage * (first5*multFirst + rest*multRest);
+  out.yrs = yrs; out.first5 = first5; out.rest = rest;
+  out.multFirst = multFirst; out.multRest = multRest;
+  out.amount = amount; out.total = amount + out.leaveValue;
+  out.unlawful = wage * 2 * yrs;
+  return out;
 }
 
 var WITHHOLD_TYPES = {
@@ -368,14 +656,20 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var KEY = 'mohasib.v1';
+  var KEY = 'hasibat.v1';
   var DEFAULTS = {
-    tab:'product',
+    tab:'salary',
     vals:{
+      s_gross:'15000', s_excl:'0', s_texempt:'0', s_year:'2026',
+      i_sub:'10000', i_add:'0', i_disc:'0', i_rate:'14', i_custom:'',
       p_mat:'10', p_pack:'2', p_lab:'3', p_ovar:'0', p_fix:'30000', p_units:'1000', p_profit:'25',
+      g_start:'2018-01-01', g_end:'2026-12-31', g_wage:'12000', g_leave:'0',
       w_type:'3', w_custom:'', w_amount:'10000', w_vat:'14', w_vatCustom:''
     },
+    salary:{insured:true},
+    invoice:{dtype:'amt', when:'before'},
     product:{method:'margin'},
+    gratuity:{caseId:'econ'},
     withhold:{law6:false, cert:false}
   };
   var state = load();
@@ -384,25 +678,117 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
   function load(){
     try{
       var raw = localStorage.getItem(KEY);
-      var out = JSON.parse(JSON.stringify(DEFAULTS));
-      if (!raw) return out;
+      if (!raw){
+        var d0 = JSON.parse(JSON.stringify(DEFAULTS));
+        var t = new Date();
+        d0.vals.g_end = t.getFullYear() + '-' + ('0'+(t.getMonth()+1)).slice(-2) + '-' + ('0'+t.getDate()).slice(-2);
+        return d0;
+      }
       var s = JSON.parse(raw);
+      var out = JSON.parse(JSON.stringify(DEFAULTS));
       if (s.vals) Object.keys(s.vals).forEach(function(k){ if (k in out.vals) out.vals[k] = s.vals[k]; });
       if (s.tab) out.tab = s.tab;
-      ['product','withhold'].forEach(function(k){ if (s[k]) Object.assign(out[k], s[k]); });
+      ['salary','invoice','product','gratuity','withhold'].forEach(function(k){ if (s[k]) Object.assign(out[k], s[k]); });
       if (typeof s.arabicDigits === 'boolean') out.arabicDigits = s.arabicDigits;
       return out;
     }catch(e){ return JSON.parse(JSON.stringify(DEFAULTS)); }
   }
   function save(){
+    state.vals = state.vals || {};
     ALL_IDS.forEach(function(id){ var el = $(id); if (el) state.vals[id] = el.value; });
     state.arabicDigits = useArabicDigits;
     try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
   }
+
   function row(label, value, cls){
     return '<div class="row ' + (cls||'') + '"><span>' + label + '</span><b>' + value + '</b></div>';
   }
   function moneyCell(n){ return fmtNum(n, 2) + ' ج.م'; }
+
+  /* ---------- المرتب ---------- */
+  function renderSalary(){
+    var r = salaryCalc({
+      gross: parseNum($('s_gross').value),
+      excluded: parseNum($('s_excl').value),
+      taxExemptMonthly: parseNum($('s_texempt').value),
+      year: $('s_year').value,
+      insured: state.salary.insured
+    });
+    var has = r.gross > 0;
+    $('s_net').innerHTML = has ? fmtNum(r.net, 2) + '<small>ج.م</small>' : '—';
+    if (!has){
+      $('s_rows').innerHTML = row('اكتب الراتب الإجمالي فوق', '—');
+      $('s_break').innerHTML = '';
+      $('s_notes').innerHTML = '';
+      return;
+    }
+    var html = '';
+    html += row('الراتب الإجمالي', moneyCell(r.gross));
+    html += row('أجر الاشتراك التأميني', moneyCell(r.contribWage));
+    html += row('تأمينات العامل ' + pct(r.cfg.rate*100), '− ' + moneyCell(r.insurance), 'neg');
+    html += row('الوعاء السنوي بعد التأمينات والإعفاء', moneyCell(r.base));
+    html += row('ضريبة كسب العمل السنوية', moneyCell(r.taxAnnual));
+    html += row('ضريبة كسب العمل الشهرية', '− ' + moneyCell(r.taxMonthly), 'neg');
+    html += row('إجمالي المستقطع شهريًا', moneyCell(r.totalDeduction), 'neg');
+    html += row('نسبة الاستقطاع من الإجمالي', pct(r.effective*100, 1));
+    html += row('الصافي السنوي', moneyCell(r.net*12), 'total');
+    $('s_rows').innerHTML = html;
+
+    var t = '<thead><tr><th>الشريحة السنوية</th><th>النسبة</th><th>المبلغ الخاضع</th><th>الضريبة</th></tr></thead><tbody>';
+    r.prog.rows.forEach(function(x){
+      var lbl = (x.to === Infinity) ? 'أكثر من ' + fmtNum(x.from,0) : 'حتى ' + fmtNum(x.to,0);
+      t += '<tr' + (x.rate === 0 ? ' class="zero"' : '') + '><td>' + lbl + '</td><td>' + pct(x.rate*100) + '</td><td>' + fmtNum(x.amount,0) + '</td><td>' + fmtNum(x.tax,2) + '</td></tr>';
+    });
+    t += '<tr><td><b>الإجمالي</b></td><td></td><td><b>' + fmtNum(r.base,0) + '</b></td><td><b>' + fmtNum(r.taxAnnual,2) + '</b></td></tr></tbody>';
+    $('s_break').innerHTML = t;
+
+    var n = '';
+    if (r.clampLow) n += '<div class="warn">أجر الاشتراك أقل من الحد الأدنى (' + moneyCell(r.cfg.min) + ')، فالتأمينات اتحسبت على الحد الأدنى زي ما القانون بيلزم.</div>';
+    if (r.clampHigh) n += '<div class="warn">الأجر فوق الحد الأقصى لأجر الاشتراك (' + moneyCell(r.cfg.max) + ')، فالتأمينات اتحسبت على الحد الأقصى بس.</div>';
+    if (!r.insured) n += '<div class="note">الحساب من غير تأمينات: الوعاء = الإجمالي − الإعفاء الشخصي. استخدمها لو الحالة مش مؤمّن عليها.</div>';
+    n += '<div class="note"><b>التقريب:</b> الوعاء اتقرّب لأقرب ١٠ جنيه أقل (نص المادة ٨). <b>الإعفاء الشخصي:</b> ٢٠٬٠٠٠ جنيه سنويًا (المادة ١٣). <b>الشرائح:</b> القانون ٧ لسنة ٢٠٢٤، والمادة ٨ لسه سارية بعد تعديل ٢٠٢٦.</div>';
+    if (r.colIdx > 0){
+      n += '<div class="warn"><b>الوعاء تعدّى ٦٠٠٬٠٠٠ جنيه.</b> جدول المادة ٨ أعمدة، والعمود اللي بتبدأ فيه من ٢٢٫٥٪ بيسقط الشرائح الأدنى عن الدخل كله. على قراءة الأعمدة الضريبة السنوية = ' + moneyCell(r.colTax) + '، وعلى التدرّج المعتاد في مسير الرواتب = ' + moneyCell(r.taxAnnual) + '. الحاسبة بتعرض التدرّج، وراجع القراءة دي مع محاسبك قبل التوريد.</div>';
+    }
+    if (parseNum($('s_texempt').value) > 0) n += '<div class="note">خصمنا ' + moneyCell(parseNum($('s_texempt').value)) + ' شهريًا كمبالغ معفاة (زي أقساط تأمين على الحياة أو تأمين صحي خاص).</div>';
+    $('s_notes').innerHTML = n;
+  }
+
+  /* ---------- الفاتورة ---------- */
+  function renderInvoice(){
+    var rateSel = $('i_rate').value;
+    $('i_customWrap').style.display = rateSel === 'custom' ? '' : 'none';
+    var rate = rateSel === 'custom' ? parseNum($('i_custom').value) : parseNum(rateSel);
+    var r = invoiceCalc({
+      subtotal: parseNum($('i_sub').value),
+      additions: parseNum($('i_add').value),
+      discount: parseNum($('i_disc').value),
+      discountType: state.invoice.dtype,
+      discountWhen: state.invoice.when,
+      rate: rate
+    });
+    var has = r.sub > 0 || r.add > 0;
+    $('i_total').innerHTML = has ? fmtNum(r.total, 2) + '<small>ج.م</small>' : '—';
+    if (!has){
+      $('i_rows').innerHTML = row('اكتب قيمة البنود فوق', '—');
+      $('i_notes').innerHTML = '';
+      return;
+    }
+    var html = '';
+    html += row('إجمالي البنود', moneyCell(r.sub));
+    if (r.add > 0) html += row('إضافات خاضعة للضريبة', moneyCell(r.add));
+    if (r.disc > 0) html += row('الخصم' + (state.invoice.dtype === 'pct' ? ' (' + pct(r.discInput) + ')' : ''), '− ' + moneyCell(r.disc), 'neg');
+    html += row('الوعاء الخاضع للضريبة', moneyCell(r.base));
+    html += row('ضريبة القيمة المضافة ' + pct(r.rate*100), moneyCell(r.vat));
+    html += row('الإجمالي المستحق', moneyCell(r.total), 'total');
+    $('i_rows').innerHTML = html;
+
+    var n = '';
+    if (r.rate === 0) n += '<div class="note">نسبة الضريبة صفر: الفاتورة من غير ضريبة قيمة مضافة (معفى أو خارج النطاق).</div>';
+    if (!r.before) n += '<div class="note">الخصم نقدي بعد الضريبة: الضريبة اتحسبت على القيمة الأصلية، والخصم اتخصم من الإجمالي.</div>';
+    if (state.invoice.dtype === 'pct' && r.discInput > 100) n += '<div class="warn">نسبة الخصم أكبر من ١٠٠٪ — راجع الرقم.</div>';
+    $('i_notes').innerHTML = n;
+  }
 
   /* ---------- التكلفة والتسعير ---------- */
   function renderProduct(){
@@ -457,6 +843,58 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
     n += '<div class="note"><b>الفرق بين الهامش والـ Markup:</b> نسبة الربح اللي كتبتها (' + pct(r.pct*100) + ') بالطريقة المختارة طلّعت سعر ' + moneyCell(r.price) + '، يعني ربح ' + pct(r.marginPct) + ' من السعر و' + pct(r.markupPct) + ' على التكلفة. الاتنين نفس السعر، بس النسبة مختلفة — وده اللي بيلخبط في التسعير.</div>';
     if (r.units <= 0) n += '<div class="note">عدد الوحدات صفر، فمفيش نصيب للثابتة على الوحدة. اكتب الكمية الشهرية عشان التكلفة تبان حقيقية.</div>';
     $('p_notes').innerHTML = n;
+  }
+
+  /* ---------- نهاية الخدمة ---------- */
+  var CASE_HINT = {
+    econ: 'الإنهاء لأسباب اقتصادية: إغلاق كلي أو جزئي، تقليص النشاط أو العمالة، أو إنهاء العامل بعد ما الشركة عدّلت شروط العقد (م ٢٤١).',
+    fixed: 'عقد محدد المدة بيتم إنهاؤه من صاحب العمل قبل مدته: شهر عن كل سنة (م ١٥٤).',
+    after60: 'مدة عمل بعد سن الستين من غير حقوق تأمينية عنها: نصف شهر عن أول ٥ سنوات وشهر بعدها (م ١٧٢).',
+    resign: 'استقالة العامل (م ١٦٧): مفيش مكافأة قانونية على المادتين ١٥٤ و٢٤١، ما عدا مكافأة العمل بعد الستين.'
+  };
+  function renderGratuity(){
+    $('g_caseHint').textContent = CASE_HINT[state.gratuity.caseId] || '';
+    var r = gratuityCalc({
+      start: $('g_start').value,
+      end: $('g_end').value,
+      wage: parseNum($('g_wage').value),
+      leaveDays: parseNum($('g_leave').value),
+      caseId: state.gratuity.caseId
+    });
+    if (!r.svc || r.wage <= 0){
+      $('g_amount').innerHTML = '—';
+      $('g_rows').innerHTML = row(r.svc ? 'اكتب آخر أجر شهري' : 'راجع تواريخ الخدمة (النهاية لازم تكون بعد البداية)', '—');
+      $('g_notes').innerHTML = '';
+      return;
+    }
+    $('g_amount').innerHTML = fmtNum(r.amount, 2) + '<small>ج.م</small>';
+    var html = '';
+    html += row('مدة الخدمة', num(r.svc.y) + ' سنة و' + num(r.svc.m) + ' شهر و' + num(r.svc.d) + ' يوم');
+    html += row('سنوات الخدمة بالكسر', fmtNum(r.yrs, 2) + ' سنة');
+    html += row('أشهر الأجر عن أول ٥ سنوات', fmtNum(r.first5 * r.multFirst, 2) + ' شهر');
+    html += row('أشهر الأجر عن المدة اللي بعدها', fmtNum(r.rest * r.multRest, 2) + ' شهر');
+    html += row('إجمالي أشهر الأجر المستحقة', fmtNum(r.first5*r.multFirst + r.rest*r.multRest, 2) + ' شهر');
+    html += row('المكافأة = أشهر الأجر × آخر أجر', moneyCell(r.amount), 'total');
+    if (r.leaveDays > 0){
+      html += row('رصيد الإجازات (' + num(r.leaveDays) + ' يوم)', moneyCell(r.leaveValue));
+      html += row('إجمالي المستحقات', moneyCell(r.total), 'total');
+    }
+    html += row('لو الإنهاء تعسفي (م ١٦٥): تعويض لا يقل عن', moneyCell(r.unlawful));
+    $('g_rows').innerHTML = html;
+
+    var n = '';
+    if (state.gratuity.caseId === 'resign'){
+      n += '<div class="warn">الاستقالة مش من حالات المادتين ١٥٤ و٢٤١، فمفيش مكافأة قانونية. فيه قراءة تانية للمادة ٢٤١ بتقول «في جميع الأحوال» تشمل كل إنهاء، وهي مش مستقرة قضائيًا — راجع محاسبك قبل ما تعتمد صفر.</div>';
+    } else if (state.gratuity.caseId === 'after60'){
+      n += '<div class="note">مكافأة المادة ١٧٢ بترتبط بغياب حقوق تأمينية عن المدة دي. لو العامل كان مؤمّن عليه عنها، الحقوق بتصرف من التأمينات مش من صاحب العمل.</div>';
+    } else if (state.gratuity.caseId === 'fixed'){
+      n += '<div class="note">المادة ١٥٤ فيها قراءتين: قراءة تحصرها في العقد اللي مدته أكثر من ٥ سنوات، وقراءة تمدها لكل عقد محدد المدة ينهيه صاحب العمل. الحاسبة ماشية على القراءة الأوسع، وهي الأأمن للمنشأة.</div>';
+    } else {
+      n += '<div class="note">مكافأة المادة ٢٤١ حد أدنى في حالات الإغلاق الجزئي والتقليص (قرار وزير العمل ٣٠١ لسنة ٢٠٢٥). أي مكافأة أفضل في العقد أو اللائحة بتُعمل بها (م ٦).</div>';
+    }
+    n += '<div class="note"><b>الأجر:</b> آخر أجر شامل (أساسي + متغير) زي ما المادة ١ بتعرّفه، مش الأجر التأميني. <b>كسر السنة:</b> بيتحسب بنسبته (شهور ÷ ١٢) على رأي NPI الاحتياطي، والمواد مش منظمة النقطة دي صريح. <b>الصرف:</b> كل المستحقات خلال ٧ أيام من مطالبة العامل (م ١٠٨).</div>';
+    if (r.leaveDays > 0) n += '<div class="note">قيمة الإجازات تقديرية: أجر اليوم = الأجر الشهري ÷ ٣٠، ومحسوبة كرصيد مستحق مش مكافأة.</div>';
+    $('g_notes').innerHTML = n;
   }
 
   /* ---------- ضريبة الخصم والإضافة ---------- */
@@ -514,16 +952,31 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
   /* ---------- التبويبات والتخزين ---------- */
   function show(tab){
     state.tab = tab;
-    document.querySelectorAll('.tab').forEach(function(el){ el.classList.toggle('on', el.id === 'tab-' + tab); });
-    document.querySelectorAll('#tabbar button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    document.querySelectorAll('.tab').forEach(function(el){
+      el.classList.toggle('on', el.id === 'tab-' + tab);
+    });
+    document.querySelectorAll('#tabbar button').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-tab') === tab);
+    });
     window.scrollTo(0, 0);
     renderAll();
     save();
   }
-  function renderAll(){ renderProduct(); renderWithhold(); }
+  function renderAll(){
+    renderSalary(); renderInvoice(); renderProduct(); renderGratuity(); renderWithhold();
+  }
   function setChips(){
+    $('s_insured').classList.toggle('on', state.salary.insured);
+    $('s_insured').textContent = state.salary.insured ? 'عليه تأمينات' : 'من غير تأمينات';
+    $('i_dtype_amt').classList.toggle('on', state.invoice.dtype === 'amt');
+    $('i_dtype_pct').classList.toggle('on', state.invoice.dtype === 'pct');
+    $('i_when_before').classList.toggle('on', state.invoice.when === 'before');
+    $('i_when_after').classList.toggle('on', state.invoice.when === 'after');
     $('p_m_margin').classList.toggle('on', state.product.method === 'margin');
     $('p_m_markup').classList.toggle('on', state.product.method === 'markup');
+    document.querySelectorAll('#g_cases .chip').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-case') === state.gratuity.caseId);
+    });
     $('w_law6').classList.toggle('on', state.withhold.law6);
     $('w_cert').classList.toggle('on', state.withhold.cert);
     $('numToggle').textContent = useArabicDigits ? '١٢٣' : '123';
@@ -549,11 +1002,26 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
   document.querySelectorAll('#tabbar button').forEach(function(b){
     b.addEventListener('click', function(){ show(b.getAttribute('data-tab')); });
   });
+  $('s_insured').addEventListener('click', function(){ state.salary.insured = !state.salary.insured; setChips(); renderAll(); save(); });
+  $('s_reset').addEventListener('click', function(){
+    ['s_gross','s_excl','s_texempt'].forEach(function(id){ $(id).value = ''; });
+    renderAll(); save();
+  });
+  $('i_dtype_amt').addEventListener('click', function(){ state.invoice.dtype = 'amt'; setChips(); renderAll(); save(); });
+  $('i_dtype_pct').addEventListener('click', function(){ state.invoice.dtype = 'pct'; setChips(); renderAll(); save(); });
+  $('i_when_before').addEventListener('click', function(){ state.invoice.when = 'before'; setChips(); renderAll(); save(); });
+  $('i_when_after').addEventListener('click', function(){ state.invoice.when = 'after'; setChips(); renderAll(); save(); });
   $('p_m_margin').addEventListener('click', function(){ state.product.method = 'margin'; setChips(); renderAll(); save(); });
   $('p_m_markup').addEventListener('click', function(){ state.product.method = 'markup'; setChips(); renderAll(); save(); });
+  document.querySelectorAll('#g_cases .chip').forEach(function(b){
+    b.addEventListener('click', function(){ state.gratuity.caseId = b.getAttribute('data-case'); setChips(); renderAll(); save(); });
+  });
   $('w_law6').addEventListener('click', function(){ state.withhold.law6 = !state.withhold.law6; setChips(); renderAll(); save(); });
   $('w_cert').addEventListener('click', function(){ state.withhold.cert = !state.withhold.cert; setChips(); renderAll(); save(); });
-  $('numToggle').addEventListener('click', function(){ useArabicDigits = !useArabicDigits; setChips(); renderAll(); save(); });
+  $('numToggle').addEventListener('click', function(){
+    useArabicDigits = !useArabicDigits;
+    setChips(); renderAll(); save();
+  });
 
   /* ---------- التشغيل ---------- */
   ALL_IDS.forEach(function(id){
@@ -567,7 +1035,7 @@ function num(n, dec){ return fmtNum(n, dec === undefined ? 0 : dec); }
   });
   if (typeof state.arabicDigits === 'boolean') useArabicDigits = state.arabicDigits;
   setChips();
-  show(state.tab || 'product');
+  show(state.tab || 'salary');
 })();
 </script>
 </body>
