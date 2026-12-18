@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبات المحاسب — ٩ حاسبات مصرية بمصادرها</title>
+<meta name="description" content="تسع حاسبات للمحاسب المصري: المرتب وضريبة كسب العمل، الفاتورة الإلكترونية، تكلفة وتسعير المنتج، مكافأة نهاية الخدمة، ضريبة الخصم والإضافة، تسوية المخزون، الخصم التجاري، الفايدة، وتسوية ضريبة المرتبات. بأرقام وقوانين محدّثة ومصدر كل رقم.">
+<meta name="theme-color" content="#0d6b58">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حاسبات المحاسب">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+#digits{font-family:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-weight:700}
+#digits:hover{border-color:#bcd9d1;color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .chip{white-space:nowrap;cursor:pointer;font-family:inherit;font-size:13.5px;padding:8px 12px}
+.tabs .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.calc{display:none}
+.calc.on{display:block}
+.field .u{color:var(--muted);font-weight:400;font-size:12.5px}
+.toggle{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:14.5px;font-weight:700;cursor:pointer;min-height:50px}
+.toggle input{width:18px;height:18px;accent-color:var(--brand);flex:0 0 auto}
+.rows li.neg .v{color:#a32020}
+.rows li.pos .v{color:var(--brand-dark)}
+.rows li .k{flex:1}
+.rows li .v{text-align:left}
+.field input[type="text"]{width:100%;height:50px;padding:0 12px;font-size:17px;font-family:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none;text-align:right;font-variant-numeric:tabular-nums}
+.field input[type="text"]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,107,88,.12)}
+.field input[type="date"]{width:100%;height:50px;padding:0 12px;font-size:16px;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input[type="date"]:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(13,107,88,.12);outline:none}
+@media print{
+  .site-head,.tabs,.sharebar,#installCard,.related,footer,details{display:none!important}
+  .calc{display:none!important}
+  .calc.on{display:block!important}
+  body{background:#fff;font-size:13px}
+  .card{box-shadow:none;border-color:#ddd;break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+  .result{border:1px solid #cfe3dd}
+}
+</style>
+</head>
+<body data-page="mohasib">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="../salary.html">المرتب</a>
+      <a href="../vat.html">ض.ق.م</a>
+      <a href="../eos.html">المكافأة</a>
+      <a href="../all.html">كل الحاسبات</a>
+      <button id="digits" type="button" title="تبديل شكل الأرقام" aria-label="تبديل شكل الأرقام">١٢٣</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1 id="h1">حاسبات المحاسب</h1>
+  <p class="lede" id="lede">تسع حاسبات للمحاسب المصري: المرتب وضريبة كسب العمل، الفاتورة الإلكترونية، تكلفة وتسعير المنتج، مكافأة نهاية الخدمة، ضريبة الخصم والإضافة، تسوية المخزون، الخصم التجاري والنقدي، الفايدة، وتسوية ضريبة المرتبات. كل رقم بمصدره، وكل الحساب في متصفحك.</p>
+
+  <nav class="tabs" id="tabs" aria-label="الحاسبات"></nav>
+  <div id="calcs"></div>
+
+  <section class="card" id="installCard">
+    <h2>ثبّت التطبيق على موبايلك</h2>
+    <p class="small" style="margin-bottom:10px">بعد التثبيت بيفتح من شاشة الموبايل ويشتغل من غير إنترنت تمامًا، وبيحفظ آخر أرقام كتبتها.</p>
+    <div class="sharebar" style="border-top:0;padding-top:0;margin-top:0">
+      <button class="btn" id="install" type="button" hidden>ثبّت على الشاشة</button>
+      <span class="tiny">أو من قائمة المتصفح: ⋮ ← «تثبيت التطبيق» / «إضافة إلى الشاشة الرئيسية».</span>
+    </div>
+  </section>
+
+  <section class="card related">
+    <h2>حاسبات تانية على الموقع</h2>
+    <div class="chips">
+      <a class="chip" href="../loan.html">القرض</a>
+      <a class="chip" href="../salary.html">المرتب</a>
+      <a class="chip" href="../electricity.html">الكهربا</a>
+      <a class="chip" href="../gas.html">الغاز</a>
+      <a class="chip" href="../installment.html">التقسيط</a>
+      <a class="chip" href="../zakat.html">الزكاة</a>
+      <a class="chip" href="../inheritance.html">الميراث</a>
+      <a class="chip" href="../rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="../vat.html">ض.ق.م</a>
+      <a class="chip" href="../eos.html">نهاية الخدمة</a>
+      <a class="chip" href="../depreciation.html">إهلاك الأصول</a>
+      <a class="chip" href="../payroll.html">شيت مرتبات</a>
+      <a class="chip" href="../all.html">كل الحاسبات</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p>الأرقام والقوانين محدّثة حتى ١٨ ديسمبر ٢٠٢٦ · النتائج استرشادية ومراجعتها على المحاسب قبل الاستخدام الرسمي.</p>
+    <p><a href="../index.html">ارجع لصفحة البداية</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · <span id="year"></span></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
