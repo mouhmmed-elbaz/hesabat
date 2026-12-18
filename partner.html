@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة نصيب الشريك من الأرباح — حسب رأس المال أو الاتفاق","description":"اكتب صافي الربح ورأس مال كل شريك ونسب الاتفاق، واعرف نصيب كل شريك بالجنيه ونسبته، مع توزيع الباقي على رأس المال.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/partner.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الشركاء","item":"https://mouhmmed-elbaz.github.io/hesabat/partner.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"التوزيع بيبقى حسب رأس المال ولا الاتفاق؟","acceptedAnswer":{"@type":"Answer","text":"الاتفاق هو الأساس لو مكتوب في العقد. لو مفيش نص، الغالب في شركات الأشخاص التوزيع بنسبة رأس المال. الحاسبة بتديك الخيارين."}},{"@type":"Question","name":"شريك عنده نسبة أعلى من رأس ماله، ليه؟","acceptedAnswer":{"@type":"Answer","text":"غالبًا مقابل عمل أو إدارة أو خبرة، وده بيتكتب في عقد الشركة كنسبة أرباح متفق عليها. الحاسبة بتسمح تكتبها لأي شريك."}},{"@type":"Question","name":"لو الشركة خسرت؟","acceptedAnswer":{"@type":"Answer","text":"الخسارة بتتوزع بنفس النسب في الغالب، إلا لو العقد بيقول حاجة تانية. اكتب الخسارة بالسالب في خانة صافي الربح، والحاسبة هتطلع سالب لكل شريك."}},{"@type":"Question","name":"الاحتياطي القانوني بيتخصم قبل التوزيع؟","acceptedAnswer":{"@type":"Answer","text":"في شركات الأموال أيوه، بيتكوّن احتياطي قانوني بنسبة من الأرباح قبل التوزيع لحد حد معين. خصمه من الربح قبل ما تحطه في الحاسبة."}}]}</script>
 </head>
 <body data-page="partner">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>نصيب الشريك من الأرباح</h1>
   <p class="lede">اكتب رأس مال كل شريك ونسب الاتفاق، واعرف نصيب كل واحد من صافي الربح — والباقي بيتوزع على رأس المال.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتقسم صافي الربح بين الشركاء حسب رأس مال كل واحد أو النسب المتفق عليها في العقد. في الشركات اللي بتوزع بنسبة رأس المال، النسبة بتتحسب من إجمالي رأس المال. ولو في شريك ليه نسبة متفق عليها (مثلًا مقابل إدارته للشركة)، الحاسبة بتطبقها والباقي بتوزعه على رأس مال الباقيين. بتوريك نصيب كل شريك بالجنيه ونسبته، ومجموع النسب للتأكد إن التوزيع مظبوط.</p></section>
+<section class="card">
     <div class="field">
       <label for="profit">صافي الربح اللي بيتوزع (ج.م)</label>
       <input id="profit" type="number" inputmode="decimal" step="1000" value="300000">
@@ -110,6 +112,42 @@
       <li>قواعد توزيع الأرباح: عقد الشركة أو قانون الشركات — راجع محاسبك أو محاميك.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>توزع على أساس رأس المال وانت متفق في العقد على نسب مختلفة، والعقد هو المرجع.</li>
+      <li>توزع الربح قبل تكوين الاحتياطي القانوني في شركات الأموال، والاحتياطي بيتخصم قبل التوزيع.</li>
+      <li>تنسى إن نسب الاتفاق لازم مجموعها 100٪، وأي زيادة معناها إن في رقم غلط في العقد أو في الحساب.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>التوزيع بيبقى حسب رأس المال ولا الاتفاق؟</summary>
+      <div class="a">الاتفاق هو الأساس لو مكتوب في العقد. لو مفيش نص، الغالب في شركات الأشخاص التوزيع بنسبة رأس المال. الحاسبة بتديك الخيارين.</div>
+    </details>
+    <details class="qa">
+      <summary>شريك عنده نسبة أعلى من رأس ماله، ليه؟</summary>
+      <div class="a">غالبًا مقابل عمل أو إدارة أو خبرة، وده بيتكتب في عقد الشركة كنسبة أرباح متفق عليها. الحاسبة بتسمح تكتبها لأي شريك.</div>
+    </details>
+    <details class="qa">
+      <summary>لو الشركة خسرت؟</summary>
+      <div class="a">الخسارة بتتوزع بنفس النسب في الغالب، إلا لو العقد بيقول حاجة تانية. اكتب الخسارة بالسالب في خانة صافي الربح، والحاسبة هتطلع سالب لكل شريك.</div>
+    </details>
+    <details class="qa">
+      <summary>الاحتياطي القانوني بيتخصم قبل التوزيع؟</summary>
+      <div class="a">في شركات الأموال أيوه، بيتكوّن احتياطي قانوني بنسبة من الأرباح قبل التوزيع لحد حد معين. خصمه من الربح قبل ما تحطه في الحاسبة.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="depreciation.html">إهلاك الأصول</a> — القسط الثابت والمتناقص، وجدول إهلاك الأصل سنة بسنة.</li>
+      <li><a href="payroll.html">شيت مرتبات لعدة موظفين</a> — إجمالي كل موظف، وتأميناته وضريبته وصافيه، وإجمالي الشيت.</li>
+      <li><a href="vat.html">ضريبة القيمة المضافة</a> — 14٪ شامل أو غير شامل: استخرج الضريبة أو ضيفها على السعر.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

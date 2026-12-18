@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة فاتورة الكهربا 2026 — احسب فاتورتك بشرائح الكهرباء","description":"اكتب عدد الكيلوات في الشهر واعرف فاتورة الكهربا على شرائح 2026، وسعر الكيلو في شريحتك، وقفزة الشريحة اللي بتخلي الفاتورة تنط فجأة.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/electricity.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الكهربا","item":"https://mouhmmed-elbaz.github.io/hesabat/electricity.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ليه فاتورتي زادت فجأة من غير ما أستهلك أكتر؟","acceptedAnswer":{"@type":"Answer","text":"غالبًا عديت حد شريحة بكيلو واحد. مثلاً عند 350 كيلووات الفاتورة 484 جنيه، وعند 351 كيلووات بتبقى حوالي 1,555 جنيه، لأن الحساب بيرجع من الصفر على سعر الشريحة الرابعة وخدمة العملاء بتزيد."}},{"@type":"Question","name":"إزاي أعرف استهلاكي بالكيلووات؟","acceptedAnswer":{"@type":"Answer","text":"اقرا العداد دلوقتي واقرا الفاتورة السابقة، والفرق بينهم هو استهلاك الشهر. لو العداد كودي أو مقروء تقديريًا، الفرق ممكن يبان غلط، فسجّل القراءة بنفسك كل شهر."}},{"@type":"Question","name":"الأسعار دي للمنازل بس؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، الجدول ده للاستخدام المنزلي. المحلات التجارية ليها شرائح تانية وأسعار أعلى، وفيه حاسبة منفصلة ليها على الموقع."}},{"@type":"Question","name":"الفاتورة الحقيقية هتساوي الرقم ده؟","acceptedAnswer":{"@type":"Answer","text":"قريبة، بس فاتورتك فيها رسوم ودمغات ورسوم نظافة في بعض المحافظات، وممكن يكون عليها متأخرات أو أقساط. الحاسبة بتحسب قيمة الاستهلاك ومقابل خدمة العملاء بس."}}]}</script>
 </head>
 <body data-page="electricity">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة فاتورة الكهربا</h1>
   <p class="lede">اكتب استهلاكك الشهري بالكيلووات ساعة، واعرف فاتورتك على شرائح 2026، وخد بالك من قفزة الشرائح اللي بتخلي الفاتورة تنط.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتحسب فاتورة الكهربا الشهرية للاستخدام المنزلي على أسعار 2026، وبتوضحلك حاجة مهمة كتير من الناس مش واخدة بالها منها: الشرائح مش كلها تراكمية. أول 100 كيلووات ساعة بتتحسب بالتدريج، لكن أول ما تعدي 100، الحساب بيرجع من الصفر على سعر الشريحة التالتة، وكذلك عند 650 وعند 1000. عشان كده كيلو واحد زيادة ممكن يرفع الفاتورة بمئات الجنيهات.</p></section>
+<section class="card">
     <div class="field">
       <label for="kwh">الاستهلاك الشهري (ك.و.س)</label>
       <input id="kwh" type="number" inputmode="decimal" min="0" step="10" value="300">
@@ -112,6 +114,42 @@
       <li>طريقة الحساب (أول 100 ك.و.س تراكمية، وبعد كده الحساب بيرجع من الصفر): أمثلة الشركة القابضة لكهرباء مصر المنشورة في <a href="https://www.elwatannews.com/news/details/8293997">الوطن، 1 يونيو 2026</a>.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تضرب عدد الكيلوات في سعر شريحتك وتفتكر إن ده الحل. من 101 كيلووات وفوق الحساب بيتعمل من الصفر بسعر الشريحة الأعلى، مش بالتدريج.</li>
+      <li>تنسى مقابل خدمة العملاء اللي بيتغير مع الشريحة (من جنيه لـ40 جنيه).</li>
+      <li>تقارن فاتورتك بفاتورة الجيران من غير ما تعرف إن رسوم ودمغات المحافظة بتختلف، فالفارق مش دايمًا في الاستهلاك.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>ليه فاتورتي زادت فجأة من غير ما أستهلك أكتر؟</summary>
+      <div class="a">غالبًا عديت حد شريحة بكيلو واحد. مثلاً عند 350 كيلووات الفاتورة 484 جنيه، وعند 351 كيلووات بتبقى حوالي 1,555 جنيه، لأن الحساب بيرجع من الصفر على سعر الشريحة الرابعة وخدمة العملاء بتزيد.</div>
+    </details>
+    <details class="qa">
+      <summary>إزاي أعرف استهلاكي بالكيلووات؟</summary>
+      <div class="a">اقرا العداد دلوقتي واقرا الفاتورة السابقة، والفرق بينهم هو استهلاك الشهر. لو العداد كودي أو مقروء تقديريًا، الفرق ممكن يبان غلط، فسجّل القراءة بنفسك كل شهر.</div>
+    </details>
+    <details class="qa">
+      <summary>الأسعار دي للمنازل بس؟</summary>
+      <div class="a">أيوه، الجدول ده للاستخدام المنزلي. المحلات التجارية ليها شرائح تانية وأسعار أعلى، وفيه حاسبة منفصلة ليها على الموقع.</div>
+    </details>
+    <details class="qa">
+      <summary>الفاتورة الحقيقية هتساوي الرقم ده؟</summary>
+      <div class="a">قريبة، بس فاتورتك فيها رسوم ودمغات ورسوم نظافة في بعض المحافظات، وممكن يكون عليها متأخرات أو أقساط. الحاسبة بتحسب قيمة الاستهلاك ومقابل خدمة العملاء بس.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="shops.html">فاتورة كهربا المحلات</a> — شرائح الكهرباء التجارية 2026، وقفزة الشريحة على الاستهلاك كله.</li>
+      <li><a href="gas.html">فاتورة الغاز</a> — سعر متر الغاز المنزلي على شرائح 2026، والفاتورة الشهرية قبل الرسوم.</li>
+      <li><a href="tariffs.html">شرائح الكهربا والغاز والمياه</a> — الجدول الكامل بأسعار 2026، مع مصدر كل رقم وتاريخه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

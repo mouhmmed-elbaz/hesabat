@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة الادخار — هتوصل لهدفك إمتى وبكام فايدة","description":"اكتب هدفك المالي واللي بتدخره كل شهر والعائد، واعرف المبلغ بعد كل سنة، وهتوصل لهدفك في كام شهر، أو محتاج تدخر كام شهريًا.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/savings.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الادخار","item":"https://mouhmmed-elbaz.github.io/hesabat/savings.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الفايدة بتتحسب إزاي في الحاسبة؟","acceptedAnswer":{"@type":"Answer","text":"شهرية على الرصيد. الفايدة الشهرية = العائد السنوي ÷ 12، وبتتضاف على الرصيد آخر كل شهر مع الدفعة الجديدة، فالرصيد بيكبر وكل شهر الفايدة بتبقى على رقم أكبر."}},{"@type":"Question","name":"أحسب بعائد كام؟","acceptedAnswer":{"@type":"Answer","text":"استخدم عائد شهادة أو حساب توفير متاحلك فعلًا، واطرح منه نسبة تحفظية. لو العائد متغير، جرّب سيناريو متحفظ وسيناريو أعلى وشوف الفرق."}},{"@type":"Question","name":"لو الهدف مش هيتحقق في المدة؟","acceptedAnswer":{"@type":"Answer","text":"الحاسبة بتقولك الفرق ومحتاج تدخر كام شهريًا للهدف في نفس المدة. قارن الرقم ده بدخلك، ولو مش ممكن، إما تطوّل المدة أو تقلل الهدف."}},{"@type":"Question","name":"الادخار الشهري أحسن ولا مبلغ مرة واحدة؟","acceptedAnswer":{"@type":"Answer","text":"المبلغ مرة واحدة بيكسب فايدة أكتر لأنه بيشتغل مدة أطول. لكن الادخار الشهري أسهل عمليًا، والحاسبة بتوريك الفرق بين الحالتين لو جربت الاتنين."}}]}</script>
 </head>
 <body data-page="savings">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة الادخار لهدف</h1>
   <p class="lede">اكتب هدفك واللي بتدخره كل شهر، واعرف هتوصل إمتى، وكام الفايدة اللي هتاخدها في الطريق.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتحول هدف مالي لخطة شهرية. بتاخد الهدف واللي بتدخره كل شهر والعائد، وتقولك المبلغ اللي هيبقى معاك بعد المدة، وهتوصل لهدفك في كام شهر، ومحتاج تدخر كام شهريًا عشان توصله في الوقت اللي حددته. الفايدة بتتحسب شهرية على الرصيد، فكل شهر بتضيف فلوس على اللي قبله، وده اللي بيفرق عن الحساب اللي بضرب بسيط.</p></section>
+<section class="card">
     <div class="inputs-grid">
       <div class="field">
         <label for="target">هدفك (ج.م)</label>
@@ -96,6 +98,42 @@
       <li>العائد السنوي: من عرض البنك أو الشهادة بتاعتك، وبيتغير. الحاسبة بتستخدم الرقم اللي بتكتبه.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تضرب الدفعة الشهرية في عدد الشهور وتفتكر ده المبلغ النهائي، من غير ما تحسب الفايدة المركبة على الرصيد.</li>
+      <li>تفترض عائد ثابت لمدة طويلة. العائد بيتغير مع قرارات البنك المركزي وأسعار الشهادات، فالأفضل تحسب بعائد متحفظ.</li>
+      <li>تنسى التضخم: المبلغ اللي هتجمعه بعد 5 سنين قوته الشرائية أقل من النهارده، فخدها في اعتبارك وانت بتحدد الهدف.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>الفايدة بتتحسب إزاي في الحاسبة؟</summary>
+      <div class="a">شهرية على الرصيد. الفايدة الشهرية = العائد السنوي ÷ 12، وبتتضاف على الرصيد آخر كل شهر مع الدفعة الجديدة، فالرصيد بيكبر وكل شهر الفايدة بتبقى على رقم أكبر.</div>
+    </details>
+    <details class="qa">
+      <summary>أحسب بعائد كام؟</summary>
+      <div class="a">استخدم عائد شهادة أو حساب توفير متاحلك فعلًا، واطرح منه نسبة تحفظية. لو العائد متغير، جرّب سيناريو متحفظ وسيناريو أعلى وشوف الفرق.</div>
+    </details>
+    <details class="qa">
+      <summary>لو الهدف مش هيتحقق في المدة؟</summary>
+      <div class="a">الحاسبة بتقولك الفرق ومحتاج تدخر كام شهريًا للهدف في نفس المدة. قارن الرقم ده بدخلك، ولو مش ممكن، إما تطوّل المدة أو تقلل الهدف.</div>
+    </details>
+    <details class="qa">
+      <summary>الادخار الشهري أحسن ولا مبلغ مرة واحدة؟</summary>
+      <div class="a">المبلغ مرة واحدة بيكسب فايدة أكتر لأنه بيشتغل مدة أطول. لكن الادخار الشهري أسهل عمليًا، والحاسبة بتوريك الفرق بين الحالتين لو جربت الاتنين.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="budget.html">مصاريف الشهر وميزانية البيت</a> — اكتب دخلك ومصاريفك، واعرف الفاضل أو العجز، وأكبر بند بياكل من دخلك.</li>
+      <li><a href="zakat.html">زكاة المال</a> — اجمع فلوسك وذهبك وبضائعك، اخصم ديونك، وقارن بالنصاب واطلع الزكاة 2.5٪.</li>
+      <li><a href="borrow.html">قدرة الاستدانة</a> — دخلك والالتزامات اللي عليك، وتطلع أقصى قسط وأقصى مبلغ تمويل تقدر عليه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

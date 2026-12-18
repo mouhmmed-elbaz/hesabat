@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة التقسيط — احسب القسط الشهري وإجمالي اللي هتدفعه","description":"سعر السلعة والمقدم وعدد الشهور والمصاريف الإدارية، واعرف القسط الشهري وإجمالي المدفوع والزيادة عن السعر الأصلي قبل ما توقّع.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/installment.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"التقسيط","item":"https://mouhmmed-elbaz.github.io/hesabat/installment.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إيه الفرق بين التقسيط والقرض؟","acceptedAnswer":{"@type":"Answer","text":"التقسيط غالبًا من الشركة أو المتجر بمصاريف إدارية محددة في العقد، والقرض من بنك بفايدة سنوية. لو العقد فيه عائد سنوي أو فايدة، استخدم حاسبة القرض عشان تحسب بطريقة الفايدة الصح."}},{"@type":"Question","name":"المصاريف الإدارية بتتحسب على إيه؟","acceptedAnswer":{"@type":"Answer","text":"على المبلغ الممول بعد المقدم، مش على سعر السلعة كامل. يعني سلعة بـ20 ألف ومقدم 4 آلاف، المصاريف بتتحسب على 16 ألف."}},{"@type":"Question","name":"هل لازم أشوف العائد السنوي في العقد؟","acceptedAnswer":{"@type":"Answer","text":"أيوه. قرار هيئة الرقابة المالية 3829 لسنة 2026 ألزم شركات التمويل الاستهلاكي بالإفصاح عن العائد والمصاريف الإدارية قبل التوقيع وتسليم العميل نسخة من العقد. اطلبهم كتابة."}},{"@type":"Question","name":"أقدر أسدد قبل الميعاد؟","acceptedAnswer":{"@type":"Answer","text":"غالبًا أيوه، بس في عمولة سداد معجل بتختلف من شركة لتانية وبتتكتب في العقد. اسأل عنها قبل ما توقّع لأنها بتقلل فايدة التوفير."}}]}</script>
 </head>
 <body data-page="installment">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة التقسيط</h1>
   <p class="lede">سعر السلعة والمقدم وعدد الشهور والمصاريف الإدارية، وتعرف القسط وإجمالي اللي هتدفعه قبل ما توقّع.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتحسب القسط الشهري لأي حاجة بتتقسيطها، من موبايل لأثاث لأجهزة، قبل ما توقّع على العقد. بتاخد سعر السلعة والمقدم وعدد الشهور والمصاريف الإدارية وأي رسوم ثابتة، وتطلعلك القسط وإجمالي اللي هتدفعه والزيادة عن السعر الأصلي بالنسبة المئوية. الرقم الأخير هو الأهم: بيوريك التقسيط بيغلي عليك قد إيه فعلًا، فتقدر تقارن بين عرضين أو تستنى وتشتري كاش.</p></section>
+<section class="card">
     <div class="inputs-grid">
       <div class="field">
         <label for="price">سعر السلعة (ج.م)</label>
@@ -96,6 +98,42 @@
       <li>النسب والرسوم: من عقد التقسيط بتاعك، مش أرقام ثابتة. الحاسبة بتستخدم اللي بتكتبه.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تبص على القسط الشهري بس من غير ما تحسب إجمالي المدفوع. قسط صغير على شهور كتير ممكن يكون أغلى بكتير.</li>
+      <li>تنسى المصاريف الإدارية والرسوم الثابتة (فتح ملف، دمغة، تأمين) وهي جزء من اللي هتدفعه.</li>
+      <li>تفترض إن التقسيط بدون فايدة يعني بدون تكلفة. المصاريف الإدارية نفسها زيادة على السعر، وبتتحسب كنسبة من المبلغ الممول.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إيه الفرق بين التقسيط والقرض؟</summary>
+      <div class="a">التقسيط غالبًا من الشركة أو المتجر بمصاريف إدارية محددة في العقد، والقرض من بنك بفايدة سنوية. لو العقد فيه عائد سنوي أو فايدة، استخدم حاسبة القرض عشان تحسب بطريقة الفايدة الصح.</div>
+    </details>
+    <details class="qa">
+      <summary>المصاريف الإدارية بتتحسب على إيه؟</summary>
+      <div class="a">على المبلغ الممول بعد المقدم، مش على سعر السلعة كامل. يعني سلعة بـ20 ألف ومقدم 4 آلاف، المصاريف بتتحسب على 16 ألف.</div>
+    </details>
+    <details class="qa">
+      <summary>هل لازم أشوف العائد السنوي في العقد؟</summary>
+      <div class="a">أيوه. قرار هيئة الرقابة المالية 3829 لسنة 2026 ألزم شركات التمويل الاستهلاكي بالإفصاح عن العائد والمصاريف الإدارية قبل التوقيع وتسليم العميل نسخة من العقد. اطلبهم كتابة.</div>
+    </details>
+    <details class="qa">
+      <summary>أقدر أسدد قبل الميعاد؟</summary>
+      <div class="a">غالبًا أيوه، بس في عمولة سداد معجل بتختلف من شركة لتانية وبتتكتب في العقد. اسأل عنها قبل ما توقّع لأنها بتقلل فايدة التوفير.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="loan.html">قسط القرض</a> — القسط الشهري، وإجمالي الفايدة، وجدول السداد شهر بشهر، وكام توفر لو زوّدت القسط.</li>
+      <li><a href="discount.html">الخصم والسعر النهائي</a> — سعر قبل الخصم ونسبة الخصم، وتعرف السعر النهائي وقيمة التوفير.</li>
+      <li><a href="borrow.html">قدرة الاستدانة</a> — دخلك والالتزامات اللي عليك، وتطلع أقصى قسط وأقصى مبلغ تمويل تقدر عليه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة فاتورة كهربا المحلات التجارية 2026 — شرائح الكهرباء التجارية","description":"احسب فاتورة كهربا المحل على شرائح 2026 التجارية: 1.62 و2.16 و2.64 و2.74 و2.79 جنيه للكيلو، مع مقابل خدمة العملاء وقفزة الشريحة.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/shops.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"كهربا المحلات","item":"https://mouhmmed-elbaz.github.io/hesabat/shops.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"سعر كيلو الكهربا للمحلات كام؟","acceptedAnswer":{"@type":"Answer","text":"حسب الشريحة: 1.62 جنيه لحد 100 كيلووات، و2.16 من 101 لـ250، و2.64 من 251 لـ600، و2.74 من 601 لـ1000، و2.79 فوق 1000، ومقابل خدمة عملاء من 5 لـ40 جنيه حسب الجدول المنشور."}},{"@type":"Question","name":"ليه فاتورة المحل بتقفز مرة واحدة؟","acceptedAnswer":{"@type":"Answer","text":"لأن الحساب بيتعمل من الصفر على سعر الشريحة الأعلى عند تجاوز الحد. محتاج تعرف استهلاكك وتظبط أحمالك قبل الحد بشوية، خصوصًا التكييف والثلاجات."}},{"@type":"Question","name":"العداد الكودي بيتحاسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"العدادات الكودية بتتحاسب بسعر موحد حسب جدول الجهاز (2.74 جنيه للكيلو في الجدول المنشور)، مش بشرائح. راجع فاتورتك أو شركة التوزيع للتأكيد."}},{"@type":"Question","name":"الغاز للمحل بيتحسب بنفس الشرائح؟","acceptedAnswer":{"@type":"Answer","text":"لأ. الغاز التجاري بيتحدد في عقد الاشتراك مع شركة الغاز، ومش منشور كشرائح عامة زي المنازل."}}]}</script>
 </head>
 <body data-page="shops">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>فاتورة كهربا المحلات التجارية</h1>
   <p class="lede">شرائح الكهربا التجارية مختلفة عن المنازل، وفيها قفزة على الاستهلاك كله زيها. اكتب الكيلوات واعرف الفاتورة.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">فاتورة كهربا المحل مش زي فاتورة البيت. المحلات التجارية ليها شرائح وأسعار أعلى، وبتتحسب بنفس طريقة القفزة: أول ما الاستهلاك يعدي حد الشريحة، الحساب بيتعمل من الصفر على سعر الشريحة الأعلى. الحاسبة دي بتاخد استهلاك المحل بالكيلووات وتطلعلك قيمة الاستهلاك ومقابل خدمة العملاء وإجمالي الفاتورة التقديرية، مع تنبيه لقفزة الشريحة اللي جاية.</p></section>
+<section class="card">
     <div class="field">
       <label for="kwh">الاستهلاك الشهري (ك.و.س)</label>
       <input id="kwh" type="number" inputmode="decimal" min="0" step="50" value="400">
@@ -110,6 +112,42 @@
       <li>طريقة الحساب (الحساب من الصفر عند تجاوز حد الشريحة): نفس بنية الجدول المنشور، ومؤكدة بأمثلة الشركة القابضة لكهرباء مصر للمنازل.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تستخدم شرائح المنازل للمحل. سعر الكيلو التجاري أعلى، ومقابل خدمة العملاء مختلف.</li>
+      <li>تنسى إن قفزة الشريحة بتعمل زيادة كبيرة على كيلو واحد، فتظبط استهلاكك قبل الحد بشوية.</li>
+      <li>تفترض إن الفاتورة النهائية هي نفس الرقم. فاتورة المحل فيها رسوم ودمغات وضريبة، والحاسبة بتحسب قيمة الاستهلاك وخدمة العملاء بس.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>سعر كيلو الكهربا للمحلات كام؟</summary>
+      <div class="a">حسب الشريحة: 1.62 جنيه لحد 100 كيلووات، و2.16 من 101 لـ250، و2.64 من 251 لـ600، و2.74 من 601 لـ1000، و2.79 فوق 1000، ومقابل خدمة عملاء من 5 لـ40 جنيه حسب الجدول المنشور.</div>
+    </details>
+    <details class="qa">
+      <summary>ليه فاتورة المحل بتقفز مرة واحدة؟</summary>
+      <div class="a">لأن الحساب بيتعمل من الصفر على سعر الشريحة الأعلى عند تجاوز الحد. محتاج تعرف استهلاكك وتظبط أحمالك قبل الحد بشوية، خصوصًا التكييف والثلاجات.</div>
+    </details>
+    <details class="qa">
+      <summary>العداد الكودي بيتحاسب إزاي؟</summary>
+      <div class="a">العدادات الكودية بتتحاسب بسعر موحد حسب جدول الجهاز (2.74 جنيه للكيلو في الجدول المنشور)، مش بشرائح. راجع فاتورتك أو شركة التوزيع للتأكيد.</div>
+    </details>
+    <details class="qa">
+      <summary>الغاز للمحل بيتحسب بنفس الشرائح؟</summary>
+      <div class="a">لأ. الغاز التجاري بيتحدد في عقد الاشتراك مع شركة الغاز، ومش منشور كشرائح عامة زي المنازل.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="electricity.html">فاتورة الكهربا</a> — اكتب عدد الكيلوات في الشهر، واعرف فاتورتك على شرائح 2026، وخد بالك من قفزة الشرائح.</li>
+      <li><a href="vat.html">ضريبة القيمة المضافة</a> — 14٪ شامل أو غير شامل: استخرج الضريبة أو ضيفها على السعر.</li>
+      <li><a href="tariffs.html">شرائح الكهربا والغاز والمياه</a> — الجدول الكامل بأسعار 2026، مع مصدر كل رقم وتاريخه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

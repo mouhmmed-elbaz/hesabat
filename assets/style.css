@@ -400,3 +400,16 @@ h2.sub { font-size: 17px; margin: 4px 0 10px; color: #24384d; }
   background: #fff; color: var(--brand-dark); border: 1.5px solid #cfe3dd;
 }
 .btn-ghost:hover { background: var(--brand-soft); }
+
+/* ---------- long-form content ---------- */
+.intro-card { background: #fbfdfc; }
+.intro { margin: 0; font-size: 16.5px; line-height: 1.85; }
+.mistakes { margin: 0; padding-inline-start: 18px; font-size: 15.5px; }
+.mistakes li { margin-bottom: 10px; }
+.faq .qa { border-top: 1px solid var(--line); margin: 0; }
+.faq .qa:first-of-type { border-top: 0; }
+.faq .qa summary { font-size: 15.5px; color: var(--ink); padding: 12px 0; }
+.faq .qa .a { padding: 0 0 12px; font-size: 15px; color: #24384d; line-height: 1.8; }
+.near { margin: 0; padding-inline-start: 18px; font-size: 15.5px; }
+.near li { margin-bottom: 10px; }
+.near a { font-weight: 700; }

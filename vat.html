@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة ضريبة القيمة المضافة 14٪ — شامل وغير شامل","description":"احسب ضريبة القيمة المضافة 14٪: ضيف الضريبة على سعر قبل الضريبة، أو استخرجها من سعر شامل، واعرف السعر الأصلي وقيمة الضريبة بالجنيه.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/vat.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"القيمة المضافة","item":"https://mouhmmed-elbaz.github.io/hesabat/vat.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إزاي أستخرج الضريبة من مبلغ شامل؟","acceptedAnswer":{"@type":"Answer","text":"السعر قبل الضريبة = المبلغ ÷ 1.14، والضريبة = المبلغ − السعر قبل الضريبة. مثال: 1,140 جنيه شامل، السعر 1,000 والضريبة 140."}},{"@type":"Question","name":"نسبة الضريبة كام في مصر؟","acceptedAnswer":{"@type":"Answer","text":"السعر العام 14٪ حسب قانون الضريبة على القيمة المضافة 67 لسنة 2016، ومؤكد في القانون 149 لسنة 2026. وفيه بنود بسعر 5٪ وأخرى معفاة."}},{"@type":"Question","name":"هل كل المنتجات عليها 14٪؟","acceptedAnswer":{"@type":"Answer","text":"لأ. فيه سلع وخدمات معفاة تمامًا، وسلع بسعر 5٪ زي بعض المعدات الطبية، وحالات بسعر صفر. راجع جدول السلع في القانون أو اسأل محاسبك عن تصنيف البند."}},{"@type":"Question","name":"الضريبة على الخدمات نفس النسبة؟","acceptedAnswer":{"@type":"Answer","text":"معظم الخدمات على السعر العام 14٪، لكن فيه خدمات معفاة أو بسعر مختلف حسب نوعها. التصنيف هو اللي بيحدد النسبة، مش كونها سلعة أو خدمة."}}]}</script>
 </head>
 <body data-page="vat">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة ضريبة القيمة المضافة</h1>
   <p class="lede">ضيف ضريبة 14٪ على سعر، أو استخرجها من سعر شامل — واعرف السعر الأصلي وقيمة الضريبة بالجنيه.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتضيف ضريبة القيمة المضافة على سعر قبل الضريبة، أو تستخرجها من سعر شامل، بالسعر العام 14٪. الفرق بين الحالتين هو أهم حاجة هنا: لو المبلغ شامل الضريبة، مينفعش تضربه في 14٪، لأن النسبة بتتحسب على السعر قبل الضريبة مش على الإجمالي. المعادلة الصح هي القسمة على 1.14، والحاسبة بتطبقها وبتوريك السعر الأصلي وقيمة الضريبة بالجنيه.</p></section>
+<section class="card">
     <div class="inputs-grid">
       <div class="field">
         <label for="amount">المبلغ (ج.م)</label>
@@ -90,6 +92,42 @@
       <li>البنود بسعر 5٪ أو المعفاة: جداول القانون 67 لسنة 2016 وتعديلاته.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تضرب المبلغ الشامل في 14٪. الناتج غلط وبيطلع ضريبة أعلى من الحقيقية (1,140 × 14٪ = 159.6 بدل 140).</li>
+      <li>تطبق 14٪ على كل بند. فيه سلع وخدمات معفاة، وبنود بسعر 5٪، وحالات بسعر صفر.</li>
+      <li>تنسى إن الضريبة بتتحسب على السعر بعد الخصم، مش على السعر قبل الخصم.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إزاي أستخرج الضريبة من مبلغ شامل؟</summary>
+      <div class="a">السعر قبل الضريبة = المبلغ ÷ 1.14، والضريبة = المبلغ − السعر قبل الضريبة. مثال: 1,140 جنيه شامل، السعر 1,000 والضريبة 140.</div>
+    </details>
+    <details class="qa">
+      <summary>نسبة الضريبة كام في مصر؟</summary>
+      <div class="a">السعر العام 14٪ حسب قانون الضريبة على القيمة المضافة 67 لسنة 2016، ومؤكد في القانون 149 لسنة 2026. وفيه بنود بسعر 5٪ وأخرى معفاة.</div>
+    </details>
+    <details class="qa">
+      <summary>هل كل المنتجات عليها 14٪؟</summary>
+      <div class="a">لأ. فيه سلع وخدمات معفاة تمامًا، وسلع بسعر 5٪ زي بعض المعدات الطبية، وحالات بسعر صفر. راجع جدول السلع في القانون أو اسأل محاسبك عن تصنيف البند.</div>
+    </details>
+    <details class="qa">
+      <summary>الضريبة على الخدمات نفس النسبة؟</summary>
+      <div class="a">معظم الخدمات على السعر العام 14٪، لكن فيه خدمات معفاة أو بسعر مختلف حسب نوعها. التصنيف هو اللي بيحدد النسبة، مش كونها سلعة أو خدمة.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="discount.html">الخصم والسعر النهائي</a> — سعر قبل الخصم ونسبة الخصم، وتعرف السعر النهائي وقيمة التوفير.</li>
+      <li><a href="shops.html">فاتورة كهربا المحلات</a> — شرائح الكهرباء التجارية 2026، وقفزة الشريحة على الاستهلاك كله.</li>
+      <li><a href="installment.html">التقسيط</a> — سعر السلعة والمقدم والمصاريف الإدارية، وطلع القسط وإجمالي اللي هتدفعه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

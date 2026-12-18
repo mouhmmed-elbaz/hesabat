@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة قدرة الاستدانة — أقصى قسط وأقصى تمويل","description":"اكتب دخلك الشهري والالتزامات الحالية ونسبة الأقساط اللي تقدر عليها، واعرف أقصى قسط وأقصى مبلغ تمويل بالفايدة والمدة اللي تحددها.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/borrow.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"قدرة الاستدانة","item":"https://mouhmmed-elbaz.github.io/hesabat/borrow.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"أقصى قسط أقدر عليه بيتحدد إزاي؟","acceptedAnswer":{"@type":"Answer","text":"الحاسبة بتضرب دخلك في النسبة اللي إنت اخترتها وتخصم منها التزاماتك الحالية. النسبة نفسها بتختلف من بنك لبنك، عشان كده سيبنالك تحددها بدل ما نفترض رقم."}},{"@type":"Question","name":"ليه الحاسبة مش بتقولي نسبة معينة؟","acceptedAnswer":{"@type":"Answer","text":"لأن البنوك بتحدد نسبة الالتزامات من الدخل حسب سياسة كل بنك ونوع التمويل، وبتتغير. الرقم المفترض ممكن يخليك تخطط على أساس غلط، فالأفضل تحدد النسبة اللي إنت مرتاح لها."}},{"@type":"Question","name":"أقصى مبلغ بيتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"بمعادلة القيمة الحالية للأقساط: أقصى قسط × (1 − (1 + الفايدة الشهرية) مرفوعة لأس سالب عدد الشهور) ÷ الفايدة الشهرية. كل ما المدة تطول، المبلغ المتاح يزيد."}},{"@type":"Question","name":"ده معناه إن البنك هيوافق؟","acceptedAnswer":{"@type":"Answer","text":"لأ. دي قدرة حسابية على أرقامك. البنك بيحسب نسبة الالتزامات، وبيشوف تاريخك الائتماني، وبيحسب مصاريف إدارية وتأمين، وساعات بيرفض بسبب السجل مش الدخل."}}]}</script>
 </head>
 <body data-page="borrow">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>قدرة الاستدانة</h1>
   <p class="lede">دخلك والالتزامات اللي عليك، وتطلع أقصى قسط تقدر عليه وأقصى مبلغ تمويل بالفايدة والمدة اللي تختارها.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتقولك أقصى مبلغ تمويل تقدر عليه على أساس دخلك والالتزامات اللي عليك، قبل ما تروح البنك. بتحدد إنت نسبة الأقساط من الدخل اللي تقدر عليها، وتخصم منها أقساطك الحالية، وتطلع أقصى قسط، وبعدها أقصى مبلغ تمويل بالفايدة والمدة اللي تختارها. مفيدة وانت بتقارن عروض بنوك أو بتحدد ميزانية سيارة أو شقة.</p></section>
+<section class="card">
     <div class="inputs-grid">
       <div class="field">
         <label for="income">صافي الدخل الشهري (ج.م)</label>
@@ -96,6 +98,42 @@
       <li>نسبة الأقساط من الدخل: بتختلف من بنك لبنك ومن نوع تمويل لتاني، وعشان كده الحاسبة بتسيبها ليك بدل ما تفترض رقم.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تنسى الالتزامات الحالية (قرض قديم، بطاقة ائتمان، قسط سيارة) وتحسب قدرتك على الدخل كله.</li>
+      <li>تفترض إن البنك بيحسب نسبة الأقساط على صافي الدخل بالظبط زي ما إنت حسبتها، والبنك ممكن يستبعد بدلات أو يحسب أجر تأميني مختلف.</li>
+      <li>تنسى إن أطول مدة بتزود المبلغ المتاح بس بتزود الفايدة كمان، فإجمالي اللي هتدفعه بيكبر.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>أقصى قسط أقدر عليه بيتحدد إزاي؟</summary>
+      <div class="a">الحاسبة بتضرب دخلك في النسبة اللي إنت اخترتها وتخصم منها التزاماتك الحالية. النسبة نفسها بتختلف من بنك لبنك، عشان كده سيبنالك تحددها بدل ما نفترض رقم.</div>
+    </details>
+    <details class="qa">
+      <summary>ليه الحاسبة مش بتقولي نسبة معينة؟</summary>
+      <div class="a">لأن البنوك بتحدد نسبة الالتزامات من الدخل حسب سياسة كل بنك ونوع التمويل، وبتتغير. الرقم المفترض ممكن يخليك تخطط على أساس غلط، فالأفضل تحدد النسبة اللي إنت مرتاح لها.</div>
+    </details>
+    <details class="qa">
+      <summary>أقصى مبلغ بيتحسب إزاي؟</summary>
+      <div class="a">بمعادلة القيمة الحالية للأقساط: أقصى قسط × (1 − (1 + الفايدة الشهرية) مرفوعة لأس سالب عدد الشهور) ÷ الفايدة الشهرية. كل ما المدة تطول، المبلغ المتاح يزيد.</div>
+    </details>
+    <details class="qa">
+      <summary>ده معناه إن البنك هيوافق؟</summary>
+      <div class="a">لأ. دي قدرة حسابية على أرقامك. البنك بيحسب نسبة الالتزامات، وبيشوف تاريخك الائتماني، وبيحسب مصاريف إدارية وتأمين، وساعات بيرفض بسبب السجل مش الدخل.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="loan.html">قسط القرض</a> — القسط الشهري، وإجمالي الفايدة، وجدول السداد شهر بشهر، وكام توفر لو زوّدت القسط.</li>
+      <li><a href="rentbuy.html">إيجار ولا تمليك؟</a> — قارن اللي هتدفعه إيجار باللي هتدفعه في التمليك، وشوف نقطة التعادل.</li>
+      <li><a href="installment.html">التقسيط</a> — سعر السلعة والمقدم والمصاريف الإدارية، وطلع القسط وإجمالي اللي هتدفعه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

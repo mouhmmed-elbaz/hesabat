@@ -8,6 +8,8 @@ const root = dirname(fileURLToPath(import.meta.url));
 const meta = JSON.parse(readFileSync(join(root, 'src/meta.json'), 'utf8'));
 const site = meta.site;
 const pages = meta.pages;
+let CONTENT = {};
+try { CONTENT = JSON.parse(readFileSync(join(root, 'src/content.json'), 'utf8')); } catch (e) { CONTENT = {}; }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -35,6 +37,16 @@ function head(p) {
     ]
   };
   const clean = (o) => JSON.parse(JSON.stringify(o, (k, v) => (v === undefined ? undefined : v)));
+  const c = CONTENT[p.slug] || {};
+  const faqSchema = (c.faqs && c.faqs.length) ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a }
+    }))
+  } : null;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -53,6 +65,7 @@ function head(p) {
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">${JSON.stringify(clean(schema))}</script>
 <script type="application/ld+json">${JSON.stringify(clean(crumbs))}</script>
+${faqSchema ? `<script type="application/ld+json">${JSON.stringify(clean(faqSchema))}</script>` : ''}
 </head>
 <body data-page="${p.slug}">
 `;
@@ -103,11 +116,64 @@ function cta() {
 `;
 }
 
+function introBlock(slug) {
+  const c = CONTENT[slug];
+  if (!c || !c.intro) return '';
+  return `<section class="card intro-card"><p class="intro">${c.intro}</p></section>\n`;
+}
+
+function mistakesBlock(slug) {
+  const c = CONTENT[slug];
+  if (!c || !c.mistakes || !c.mistakes.length) return '';
+  return `<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+${c.mistakes.map((m) => '      <li>' + m + '</li>').join('\n')}
+    </ul>
+  </section>
+`;
+}
+
+function faqBlock(slug) {
+  const c = CONTENT[slug];
+  if (!c || !c.faqs || !c.faqs.length) return '';
+  return `<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+${c.faqs.map((f) => `    <details class="qa">
+      <summary>${f.q}</summary>
+      <div class="a">${f.a}</div>
+    </details>`).join('\n')}
+  </section>
+`;
+}
+
+function relatedLinks(slug) {
+  const c = CONTENT[slug];
+  if (!c || !c.related || !c.related.length) return '';
+  const byslug = {};
+  pages.forEach((x) => { byslug[x.slug] = x; });
+  const items = c.related.map((sl) => byslug[sl]).filter(Boolean);
+  if (!items.length) return '';
+  return `<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+${items.map((x) => `      <li><a href="${x.slug}.html">${x.homeTitle}</a> — ${x.homeBlurb}</li>`).join('\n')}
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+`;
+}
+
 for (const p of pages) {
   const src = join(root, 'src', p.slug + '.html');
   if (!existsSync(src)) { console.log('skip (no source):', p.slug); continue; }
-  const body = readFileSync(src, 'utf8');
-  const html = head(p) + header() + '<main class="wrap">\n' + body + related(p.slug) + cta() + footer() +
+  let body = readFileSync(src, 'utf8');
+  const intro = introBlock(p.slug);
+  if (intro) {
+    const m = body.match(/<section class="card">/);
+    if (m) body = body.slice(0, m.index) + intro + body.slice(m.index);
+  }
+  const html = head(p) + header() + '<main class="wrap">\n' + body + mistakesBlock(p.slug) + faqBlock(p.slug) + relatedLinks(p.slug) + related(p.slug) + cta() + footer() +
     '</main>\n<script src="assets/data.js"></script>\n<script src="assets/calc.js"></script>\n' +
     '<script src="assets/ui.js"></script>\n<script src="assets/pages.js"></script>\n</body>\n</html>\n';
   writeFileSync(join(root, p.slug + '.html'), html, 'utf8');

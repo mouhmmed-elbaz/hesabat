@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة فاتورة الغاز الطبيعي 2026 — سعر المتر وشرائح الغاز","description":"احسب فاتورة الغاز المنزلي على شرائح 2026: أول 30 متر بـ6 جنيه، وبعدها 8 جنيهات، وفوق 60 متر بـ12 جنيه. اكتب استهلاكك واعرف الفاتورة.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/gas.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الغاز","item":"https://mouhmmed-elbaz.github.io/hesabat/gas.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إزاي بتتحسب فاتورة الغاز بالظبط؟","acceptedAnswer":{"@type":"Answer","text":"أول 30 متر بسعر 6 جنيه، واللي من 31 لـ60 بسعر 8 جنيه، واللي فوق 60 بسعر 12 جنيه، وكل شريحة بتتحسب على أمتارها. مثال: 45 متر = 30 × 6 + 15 × 8 = 300 جنيه قبل الرسوم."}},{"@type":"Question","name":"ليه فاتورة الشتاء بتزيد كتير؟","acceptedAnswer":{"@type":"Answer","text":"لأن الاستهلاك بيزيد بسبب السخان والتدفئة، وبيعدي حد الستين متر فيدخل المتر بسعر 12 جنيه بدل 8. مراقبة العداد وترشيد السخان بيوفر أكتر من أي حاجة تانية."}},{"@type":"Question","name":"فيه رسوم زيادة على الفاتورة؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، فاتورتك فيها رسوم خدمة ودمغات بسيطة بتختلف من شركة توزيع لتانية. الحاسبة بتحسب قيمة الاستهلاك بس."}},{"@type":"Question","name":"الغاز التجاري نفس الشرائح؟","acceptedAnswer":{"@type":"Answer","text":"لأ. المحلات والأنشطة التجارية ليها تسعير مختلف بيتحدد في عقد الاشتراك مع شركة الغاز، ومش منشور كشرائح عامة زي المنازل."}}]}</script>
 </head>
 <body data-page="gas">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة فاتورة الغاز</h1>
   <p class="lede">اكتب استهلاك الغاز الشهري بالمتر المكعب، واعرف الفاتورة على شرائح 2026. الشرائح هنا تراكمية: كل متر بسعر شريحته.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتحسب قيمة استهلاك الغاز الطبيعي الشهري للمنازل على شرائح مارس 2026. الغاز أسهل من الكهربا في الحساب: الشرائح تراكمية، يعني كل متر بيتحسب بسعر شريحته، ومفيش قفزة على الاستهلاك كله. اللي بيتغير مع الشريحة هو سعر المتر بس. الفرق بين أول شريحة والتالتة مضاعف، فمعرفة فين استهلاكك بيقف بتفرق في فاتورة الشتاء.</p></section>
+<section class="card">
     <div class="field">
       <label for="m3">الاستهلاك الشهري (م³)</label>
       <input id="m3" type="number" inputmode="decimal" min="0" step="1" value="40">
@@ -98,6 +100,42 @@
       <li>تأكيد إن الغاز المنزلي مااتغيرش مع زيادة البنزين في ديسمبر 2026: تصريح مصدر بوزارة البترول لصدى البلد، 9 ديسمبر 2026.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تحسب كل الأمتار بسعر الشريحة الأعلى اللي وصلتلها. الصح إن كل متر بيتحسب بسعر شريحته، زي الضريبة الشرائحية.</li>
+      <li>تستخدم أسعار قديمة منتشرة على الإنترنت (2.5 أو 4 أو 5 جنيه للمتر). الأسعار المعمول بها من مارس 2026 هي 6 و8 و12.</li>
+      <li>تنسى إن الغاز التجاري (المحلات) ليه سعر مختلف بيتحدد في عقد شركة الغاز، مش بشرائح منشورة.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إزاي بتتحسب فاتورة الغاز بالظبط؟</summary>
+      <div class="a">أول 30 متر بسعر 6 جنيه، واللي من 31 لـ60 بسعر 8 جنيه، واللي فوق 60 بسعر 12 جنيه، وكل شريحة بتتحسب على أمتارها. مثال: 45 متر = 30 × 6 + 15 × 8 = 300 جنيه قبل الرسوم.</div>
+    </details>
+    <details class="qa">
+      <summary>ليه فاتورة الشتاء بتزيد كتير؟</summary>
+      <div class="a">لأن الاستهلاك بيزيد بسبب السخان والتدفئة، وبيعدي حد الستين متر فيدخل المتر بسعر 12 جنيه بدل 8. مراقبة العداد وترشيد السخان بيوفر أكتر من أي حاجة تانية.</div>
+    </details>
+    <details class="qa">
+      <summary>فيه رسوم زيادة على الفاتورة؟</summary>
+      <div class="a">أيوه، فاتورتك فيها رسوم خدمة ودمغات بسيطة بتختلف من شركة توزيع لتانية. الحاسبة بتحسب قيمة الاستهلاك بس.</div>
+    </details>
+    <details class="qa">
+      <summary>الغاز التجاري نفس الشرائح؟</summary>
+      <div class="a">لأ. المحلات والأنشطة التجارية ليها تسعير مختلف بيتحدد في عقد الاشتراك مع شركة الغاز، ومش منشور كشرائح عامة زي المنازل.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="electricity.html">فاتورة الكهربا</a> — اكتب عدد الكيلوات في الشهر، واعرف فاتورتك على شرائح 2026، وخد بالك من قفزة الشرائح.</li>
+      <li><a href="tariffs.html">شرائح الكهربا والغاز والمياه</a> — الجدول الكامل بأسعار 2026، مع مصدر كل رقم وتاريخه.</li>
+      <li><a href="budget.html">مصاريف الشهر وميزانية البيت</a> — اكتب دخلك ومصاريفك، واعرف الفاضل أو العجز، وأكبر بند بياكل من دخلك.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

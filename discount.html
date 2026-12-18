@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة الخصم — السعر بعد الخصم وقيمة التوفير","description":"اكتب السعر قبل الخصم ونسبة الخصم، واعرف السعر النهائي وقيمة التوفير، ولو في خصم إضافي فوقه كمان، والنسبة الحقيقية اللي وفّرتها.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/discount.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"الخصم","item":"https://mouhmmed-elbaz.github.io/hesabat/discount.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إزاي أحسب السعر بعد خصمين؟","acceptedAnswer":{"@type":"Answer","text":"طبّق الأول على السعر الأصلي، وبعدين طبّق التاني على الناتج. مثال: 1,000 جنيه بخصم 25٪ تبقى 750، وكوبون 10٪ على الـ750 يبقى 675 جنيه."}},{"@type":"Question","name":"إزاي أعرف النسبة الحقيقية للتوفير؟","acceptedAnswer":{"@type":"Answer","text":"اقسم إجمالي التوفير على السعر الأصلي واضرب في 100. في المثال السابق التوفير 325 من 1,000 يعني 32.5٪."}},{"@type":"Question","name":"الخصم بيتحسب قبل الضريبة ولا بعدها؟","acceptedAnswer":{"@type":"Answer","text":"قبل الضريبة في الغالب. الضريبة بتتحسب على السعر بعد الخصم، عشان كده خصم 10٪ بيوفرلك 10٪ من السعر وأيضًا الضريبة اللي كانت هتتحسب على الجزء المخصوم."}},{"@type":"Question","name":"العرض 30٪ أحسن ولا 20٪ + كوبون 15٪؟","acceptedAnswer":{"@type":"Answer","text":"احسب الاتنين. 20٪ ثم 15٪ بيساوي 32٪ تقريبًا، فهو أعلى من 30٪. الحاسبة بتوريك النسبة الفعلية عشان تقارن على أساس واحد."}}]}</script>
 </head>
 <body data-page="discount">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>حاسبة الخصم</h1>
   <p class="lede">اكتب السعر قبل الخصم ونسبة الخصم، واعرف السعر النهائي وقيمة التوفير — ولو في خصم إضافي فوقه كمان.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتحسب السعر بعد الخصم وقيمة اللي وفرته، وبتفك لغز الخصومات المتتابعة. خصم 25٪ وبعده كوبون 10٪ مش 35٪، لأن الخصم التاني بيتحسب على السعر اللي بعد الخصم الأول، فالنسبة الفعلية بتبقى 32.5٪. الرقم ده هو اللي يخليك تقارن بين عرضين بشكل عادل، وتعرف إذا العرض الكبير فعلًا أحسن ولا مجرد إعلان.</p></section>
+<section class="card">
     <div class="inputs-grid">
       <div class="field">
         <label for="price">السعر قبل الخصم (ج.م)</label>
@@ -83,6 +85,42 @@
       <li>السعر ونسبة الخصم: من المتجر أو العرض نفسه. الحاسبة بتستخدم اللي بتكتبه.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تجمع نسب الخصم على بعض. خصمين متتابعين بيتحسبوا واحد ورا التاني على السعر المخفض، والناتج أقل من مجموع النسب.</li>
+      <li>تحسب الخصم على السعر بعد إضافة الضريبة، والخصم في العادة بيتحسب على السعر قبل الضريبة.</li>
+      <li>تقارن عروض على أساس النسبة بس من غير ما تشوف السعر الأصلي، والنسبة الكبيرة على سعر مرتفع ممكن تكون أغلى من نسبة صغيرة على سعر أقل.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إزاي أحسب السعر بعد خصمين؟</summary>
+      <div class="a">طبّق الأول على السعر الأصلي، وبعدين طبّق التاني على الناتج. مثال: 1,000 جنيه بخصم 25٪ تبقى 750، وكوبون 10٪ على الـ750 يبقى 675 جنيه.</div>
+    </details>
+    <details class="qa">
+      <summary>إزاي أعرف النسبة الحقيقية للتوفير؟</summary>
+      <div class="a">اقسم إجمالي التوفير على السعر الأصلي واضرب في 100. في المثال السابق التوفير 325 من 1,000 يعني 32.5٪.</div>
+    </details>
+    <details class="qa">
+      <summary>الخصم بيتحسب قبل الضريبة ولا بعدها؟</summary>
+      <div class="a">قبل الضريبة في الغالب. الضريبة بتتحسب على السعر بعد الخصم، عشان كده خصم 10٪ بيوفرلك 10٪ من السعر وأيضًا الضريبة اللي كانت هتتحسب على الجزء المخصوم.</div>
+    </details>
+    <details class="qa">
+      <summary>العرض 30٪ أحسن ولا 20٪ + كوبون 15٪؟</summary>
+      <div class="a">احسب الاتنين. 20٪ ثم 15٪ بيساوي 32٪ تقريبًا، فهو أعلى من 30٪. الحاسبة بتوريك النسبة الفعلية عشان تقارن على أساس واحد.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="vat.html">ضريبة القيمة المضافة</a> — 14٪ شامل أو غير شامل: استخرج الضريبة أو ضيفها على السعر.</li>
+      <li><a href="budget.html">مصاريف الشهر وميزانية البيت</a> — اكتب دخلك ومصاريفك، واعرف الفاضل أو العجز، وأكبر بند بياكل من دخلك.</li>
+      <li><a href="installment.html">التقسيط</a> — سعر السلعة والمقدم والمصاريف الإدارية، وطلع القسط وإجمالي اللي هتدفعه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة مصاريف الشهر وميزانية البيت بالعربي","description":"اكتب دخل الشهر ومصاريفك (سكن، فواتير، أقساط، أكل، مواصلات)، واعرف إجمالي المصاريف والفاضل أو العجز، وأكبر بند بياكل من دخلك، ونسبته.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/budget.html"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"ميزانية البيت","item":"https://mouhmmed-elbaz.github.io/hesabat/budget.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إزاي أعرف أكبر بند في مصاريفي؟","acceptedAnswer":{"@type":"Answer","text":"الحاسبة بترتب البنود وتقولك أكبر بند ونسبته من دخلك. جرّب تقلله 10٪ وشوف الفرق في آخر الشهر، عادةً بيوفر أكتر من تقليل 30٪ من أصغر بند."}},{"@type":"Question","name":"إيه أفضل نسبة للفاضل كل شهر؟","acceptedAnswer":{"@type":"Answer","text":"مفيش رقم واحد يناسب الكل، لكن المستهدف الشائع إنك تسيب 10٪ على الأقل للادخار والطوارئ. لو الفاضل أقل من كده، ابدأ بتقليل أكبر بند."}},{"@type":"Question","name":"أنا طلعت عجز، أعمل إيه؟","acceptedAnswer":{"@type":"Answer","text":"العجز معناه بتصرف أكتر من دخلك، والفارق جاي من ديون أو سحب من مدخرات. حدد أكبر بندين وقللهم تدريجيًا، وابدأ ببند الأقساط لو ممكن تعيد جدولتها."}},{"@type":"Question","name":"الفواتير بتتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"اكتب متوسط فاتورة الكهربا والغاز والمياه والنت في الشهر. لو بتختلف في الصيف والشتاء، خد المتوسط على مدار السنة عشان ميزانيتك ما تتكسرش في الشهور الغالية."}}]}</script>
 </head>
 <body data-page="budget">
 <header class="site-head">
@@ -33,7 +34,8 @@
   <h1>مصاريف الشهر وميزانية البيت</h1>
   <p class="lede">اكتب دخل الشهر ومصاريفك بند بند، واعرف الفاضل (أو العجز) وأكبر بند بياكل من دخلك.</p>
 
-  <section class="card">
+  <section class="card intro-card"><p class="intro">الحاسبة دي بتجمع مصاريف الشهر بند بند وتخصمها من الدخل، فتعرف في آخر الشهر إنت فاضل معاك فلوس ولا بتصرف أكتر من اللي بتقبضه. وكل بند بيتحسب كنسبة من الدخل عشان تشوف فين فلوسك بتذهب فعلًا، وأكبر بند بياكل من دخلك هو أول مكان تدور فيه على توفير حقيقي. لو بتعاني إن الراتب بيخلص قبل الشهر، ابدأ من هنا قبل أي حاسبة تانية.</p></section>
+<section class="card">
     <div class="field">
       <label for="income">دخل الشهر (ج.م)</label>
       <input id="income" type="number" inputmode="decimal" min="0" step="500" value="20000">
@@ -117,6 +119,42 @@
       <li>الدخل والمصاريف: من واقعك إنت، والحاسبة مش بتجمع أي بيانات ولا بتبعتها.</li>
       <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
     </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تجمّع المصاريف الكبيرة بس وتنسى الصغيرة (نت، اشتراكات، مواصلات، قهوة). الصغائر المتكررة هي اللي بتفرق في آخر الشهر.</li>
+      <li>تحسب الدخل بأعلى رقم (زي الشهر اللي فيه أوفرتايم) وتنسى إن الشهور مش متساوية. استخدم متوسط الدخل المتحفظ.</li>
+      <li>تنسى الأقساط والديون، وهي أول بند بياكل من الدخل وبيتجاهله الناس لأنها بتتخصم أوتوماتيك.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إزاي أعرف أكبر بند في مصاريفي؟</summary>
+      <div class="a">الحاسبة بترتب البنود وتقولك أكبر بند ونسبته من دخلك. جرّب تقلله 10٪ وشوف الفرق في آخر الشهر، عادةً بيوفر أكتر من تقليل 30٪ من أصغر بند.</div>
+    </details>
+    <details class="qa">
+      <summary>إيه أفضل نسبة للفاضل كل شهر؟</summary>
+      <div class="a">مفيش رقم واحد يناسب الكل، لكن المستهدف الشائع إنك تسيب 10٪ على الأقل للادخار والطوارئ. لو الفاضل أقل من كده، ابدأ بتقليل أكبر بند.</div>
+    </details>
+    <details class="qa">
+      <summary>أنا طلعت عجز، أعمل إيه؟</summary>
+      <div class="a">العجز معناه بتصرف أكتر من دخلك، والفارق جاي من ديون أو سحب من مدخرات. حدد أكبر بندين وقللهم تدريجيًا، وابدأ ببند الأقساط لو ممكن تعيد جدولتها.</div>
+    </details>
+    <details class="qa">
+      <summary>الفواتير بتتحسب إزاي؟</summary>
+      <div class="a">اكتب متوسط فاتورة الكهربا والغاز والمياه والنت في الشهر. لو بتختلف في الصيف والشتاء، خد المتوسط على مدار السنة عشان ميزانيتك ما تتكسرش في الشهور الغالية.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="savings.html">ادخار لهدف</a> — اكتب هدفك واللي بتدخره كل شهر، واعرف هتوصل إمتى وبكام فايدة.</li>
+      <li><a href="discount.html">الخصم والسعر النهائي</a> — سعر قبل الخصم ونسبة الخصم، وتعرف السعر النهائي وقيمة التوفير.</li>
+      <li><a href="zakat.html">زكاة المال</a> — اجمع فلوسك وذهبك وبضائعك، اخصم ديونك، وقارن بالنصاب واطلع الزكاة 2.5٪.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
   </section>
 <section class="card related">
     <h2>حاسبات تانية</h2>
