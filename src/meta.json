@@ -343,6 +343,45 @@
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=grossup",
    "ctaTitle": "شرح حساب الصافي من الإجمالي على قناة المحاسبة",
    "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "vat-return",
+   "nav": "إقرار الضريبة",
+   "icon": "14٪",
+   "homeTitle": "إقرار ض.ق.م الشهري",
+   "homeBlurb": "ضريبة المخرجات ناقص المدخلات والرصيد المرحّل، وصافي المستحق أو الدائن.",
+   "title": "حاسبة إقرار ضريبة القيمة المضافة الشهري 2026",
+   "description": "احسب إقرار ض.ق.م: ضريبة المخرجات ناقص المدخلات والرصيد الدائن المرحّل، وصافي المستحق أو الرصيد اللي يترحّل، والضريبة الإضافية 1.5٪ للتأخير.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=vat-return",
+   "ctaTitle": "شرح إقرار ض.ق.م على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "inventory-cost",
+   "nav": "تكلفة المخزون",
+   "icon": "▦",
+   "homeTitle": "متوسط تكلفة المخزون",
+   "homeBlurb": "متوسط تكلفة الوحدة وتكلفة المبيعات وقيمة مخزون آخر المدة.",
+   "title": "حاسبة متوسط تكلفة المخزون وتكلفة المبيعات 2026",
+   "description": "احسب متوسط تكلفة الوحدة بالمتوسط المرجح، وتكلفة المبيعات، وقيمة مخزون آخر المدة من أول المدة والمشتريات والمبيعات.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=inventory-cost",
+   "ctaTitle": "شرح تقييم المخزون على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "supplier-recon",
+   "nav": "مطابقة المورد",
+   "icon": "⇄",
+   "homeTitle": "مطابقة حساب المورد",
+   "homeBlurb": "الرصيد المستحق من دفاترك مقابل كشف المورد، والفرق بالجنيه.",
+   "title": "حاسبة مطابقة حساب المورد 2026 — الرصيد والفرق",
+   "description": "طابق حساب المورد: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، وقارن بالكشف واعرف الفرق وسببه. حاسبة مجانية بالعربي.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=supplier-recon",
+   "ctaTitle": "شرح مطابقة الحسابات على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
   }
  ]
 }

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مطابقة حساب المورد 2026 — الرصيد والفرق</title>
+<meta name="description" content="طابق حساب المورد: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، وقارن بالكشف واعرف الفرق وسببه. حاسبة مجانية بالعربي.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة مطابقة حساب المورد 2026 — الرصيد والفرق">
+<meta property="og:description" content="طابق حساب المورد: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، وقارن بالكشف واعرف الفرق وسببه. حاسبة مجانية بالعربي.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة مطابقة حساب المورد 2026 — الرصيد والفرق","description":"طابق حساب المورد: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، وقارن بالكشف واعرف الفرق وسببه. حاسبة مجانية بالعربي.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/supplier-recon.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"مطابقة المورد","item":"https://mouhmmed-elbaz.github.io/hesabat/supplier-recon.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الفرق بين دفاتري وكشف المورد طبيعي؟","acceptedAnswer":{"@type":"Answer","text":"فرق بسيط من التقريب ممكن. لكن أي فرق كبير لازم يكون له سبب معروف: فاتورة مش مسجلة، دفعة في الطريق، إشعار دائن مش متسجل، أو خلاف في الكميات."}},{"@type":"Question","name":"أعمل إيه لو المورد رفض يبعت كشف؟","acceptedAnswer":{"@type":"Answer","text":"ابعتله كشفك انت واطلب تأكيده عليه. المطابقة مسؤولية الطرفين، والكشف المتبادل بيقلل الخلاف قبل الدفع."}},{"@type":"Question","name":"إمتى أطابق؟","acceptedAnswer":{"@type":"Answer","text":"قبل كل دورة سداد، وشهريًا على الأقل. المطابقة الشهرية أسرع بكتير من مراجعة سنة كاملة في الآخر."}},{"@type":"Question","name":"الفرق صغير، أسجله فين؟","acceptedAnswer":{"@type":"Answer","text":"لو الفرق تقريب أقل من جنيه، قيد تسوية بسيط مع توضيح. لو أكبر، ابحث عن السبب الأول — التسوية من غير سبب بتخفي مشكلة."}}]}</script>
+</head>
+<body data-page="supplier-recon">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة مطابقة حساب المورد</h1>
+  <p class="lede">رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة = الرصيد المستحق. قارنه بكشف المورد واعرف الفرق فين.</p>
+
+  <section class="card intro-card"><p class="intro">مطابقة حساب المورد هي اللي بتوقف الدفعة أو بتفكّها. الصفحة دي بتحسب الرصيد المستحق من دفاترك (رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة)، وبتقارنه برصيد كشف المورد، وبتطلع الفرق. كمان بتوضح الأسباب الأربعة اللي بيعملوا الفرق دايمًا: فاتورة مش مسجلة، دفعة في الطريق، إشعار دائن مش متسجل، أو اختلاف في الكميات والأسعار.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="opening">الرصيد الافتتاحي المستحق للمورد (ج.م)</label>
+        <input id="opening" type="number" inputmode="decimal" min="0" step="1000" value="45000">
+      </div>
+      <div class="field">
+        <label for="invoices">فواتير الفترة (ج.م)</label>
+        <input id="invoices" type="number" inputmode="decimal" min="0" step="1000" value="180000">
+      </div>
+      <div class="field">
+        <label for="payments">المدفوعات خلال الفترة (ج.م)</label>
+        <input id="payments" type="number" inputmode="decimal" min="0" step="1000" value="150000">
+      </div>
+      <div class="field">
+        <label for="creditNotes">إشعارات دائنة وخصومات (ج.م)</label>
+        <input id="creditNotes" type="number" inputmode="decimal" min="0" step="1000" value="5000">
+      </div>
+      <div class="field">
+        <label for="statement">رصيد كشف المورد (ج.م)</label>
+        <input id="statement" type="number" inputmode="decimal" min="0" step="1000" value="70000">
+        <div class="hint">الرقم اللي المورد بيقوله إنه مستحق له، لو عنده كشف.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الرصيد المستحق حسب دفاترك</div>
+      <div class="big"><span class="num" id="rBalance">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الحساب جمع وطرح من أرقامك، مفيش فيه رقم رسمي. المقارنة بكشف المورد هي اللي بتحدد الفرق.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال على مطابقة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد افتتاحي</td><td class="n">45,000.00</td></tr>
+          <tr><td>+ فواتير الفترة</td><td class="n">180,000.00</td></tr>
+          <tr><td>− مدفوعات</td><td class="n">150,000.00</td></tr>
+          <tr><td>− إشعارات دائنة وخصومات</td><td class="n">5,000.00</td></tr>
+          <tr><td>الرصيد المستحق حسب دفاترك</td><td class="n">70,000.00</td></tr>
+          <tr><td>رصيد كشف المورد</td><td class="n">70,000.00</td></tr>
+          <tr><td>الفرق</td><td class="n">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو المورد قال 75 ألف ودفاترك 70 ألف، الفرق 5 آلاف — وهو ده اللي بيتوقف عنده السداد. الحاسبة بتطلع الفرق، والخطوة اللي بعدها إنك تدور على سببه سطر بسطر.</p>
+  </section>
+
+  <section class="card">
+    <h2>الفرق بيطلع منين؟</h2>
+    <ul class="mistakes">
+      <li>فاتورة عند المورد ومش مسجلة عندك (وصلت متأخر أو ضاعت في التسليم).</li>
+      <li>دفعة انت خرجت من عندك ولسه ما وصلتش حسابه، أو وصلت وما اتسجلتش عنده.</li>
+      <li>إشعار دائن أو خصم اتفقتم عليه ولسه ماتعملش أو ماتسجلش عند الطرف التاني.</li>
+      <li>فاتورة بضاعة مرتجعة، أو فرق في الأسعار أو الكميات بين أمر الشراء والفاتورة.</li>
+    </ul>
+    <p class="small" style="margin:0">قاعدة عملية: طابق قبل الدفع، مش بعده. طلب كشف حساب من المورد كل شهر وتراجعه سطر بسطر أوفر من إنك تحل خلاف بعد ما تدفع.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تستخدمها في الشغل اليومي</h2>
+    <p class="small">افتح كشف المورد، ورتب السطور بالتاريخ، وابدأ من الرصيد الافتتاحي. أي فاتورة في كشفه لازم تلاقيها في دفاترك بنفس الرقم والتاريخ. أي دفعة في دفاترك لازم تلاقيها في كشفه. الباقي هو الفرق، وسببه غالبًا واحد من الأربع حالات اللي فوق.</p>
+    <p class="small" style="margin:0">لو الفرق صغير (أقل من جنيه) ومصدره تقريب، اعمل قيد تسوية ووضّحه. لو الفرق كبير، ما تسجلوش «تسوية» قبل ما تعرف سببه — التسوية من غير سبب بتخفي مشكلة وبتتكرر كل شهر.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، ومقارنتها بكشف المورد — عملية محاسبية، مفيش رقم رسمي فيها.</li>
+      <li>الأرقام من دفاترك وكشف حساب المورد.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تسجل «تسوية» على الفرق من غير ما تعرف سببه، فالمشكلة بتتكرر كل شهر.</li>
+      <li>تطابق بعد الدفع بدل قبله، فبتفقد القدرة على إيقاف الدفعة لحد ما الخلاف يتحل.</li>
+      <li>تنسى الإشعارات الدائنة والخصومات، فبتدفع أكتر من المستحق.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>الفرق بين دفاتري وكشف المورد طبيعي؟</summary>
+      <div class="a">فرق بسيط من التقريب ممكن. لكن أي فرق كبير لازم يكون له سبب معروف: فاتورة مش مسجلة، دفعة في الطريق، إشعار دائن مش متسجل، أو خلاف في الكميات.</div>
+    </details>
+    <details class="qa">
+      <summary>أعمل إيه لو المورد رفض يبعت كشف؟</summary>
+      <div class="a">ابعتله كشفك انت واطلب تأكيده عليه. المطابقة مسؤولية الطرفين، والكشف المتبادل بيقلل الخلاف قبل الدفع.</div>
+    </details>
+    <details class="qa">
+      <summary>إمتى أطابق؟</summary>
+      <div class="a">قبل كل دورة سداد، وشهريًا على الأقل. المطابقة الشهرية أسرع بكتير من مراجعة سنة كاملة في الآخر.</div>
+    </details>
+    <details class="qa">
+      <summary>الفرق صغير، أسجله فين؟</summary>
+      <div class="a">لو الفرق تقريب أقل من جنيه، قيد تسوية بسيط مع توضيح. لو أكبر، ابحث عن السبب الأول — التسوية من غير سبب بتخفي مشكلة.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="payroll.html">شيت مرتبات لعدة موظفين</a> — إجمالي كل موظف، وتأميناته وضريبته وصافيه، وإجمالي الشيت.</li>
+      <li><a href="vat-return.html">إقرار ض.ق.م الشهري</a> — ضريبة المخرجات ناقص المدخلات والرصيد المرحّل، وصافي المستحق أو الدائن.</li>
+      <li><a href="inventory-cost.html">متوسط تكلفة المخزون</a> — متوسط تكلفة الوحدة وتكلفة المبيعات وقيمة مخزون آخر المدة.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=supplier-recon">
+    <span>
+      <span class="t">شرح مطابقة الحسابات على قناة المحاسبة</span><br>
+      <span class="s">كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

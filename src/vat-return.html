@@ -1,0 +1,99 @@
+  <h1>حاسبة إقرار ضريبة القيمة المضافة</h1>
+  <p class="lede">مبيعات الشهر ومشترياته، والرصيد المرحّل من الشهر اللي فات: اعرف ضريبة المخرجات والمدخلات وصافي المستحق أو الرصيد الدائن اللي يترحّل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="sales">المبيعات قبل الضريبة (ج.م)</label>
+        <input id="sales" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="salesRate">نسبة ضريبة المبيعات</label>
+        <select id="salesRate">
+          <option value="14" selected>14٪ (السعر العام)</option>
+          <option value="5">5٪ (ضريبة الجدول)</option>
+          <option value="0">بدون ضريبة (معفى أو صفري)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="purchases">المشتريات والمدخلات قبل الضريبة (ج.م)</label>
+        <input id="purchases" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+      <div class="field">
+        <label for="purchasesRate">نسبة ضريبة المدخلات</label>
+        <select id="purchasesRate">
+          <option value="14" selected>14٪</option>
+          <option value="5">5٪</option>
+          <option value="0">بدون ضريبة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="creditPrev">رصيد دائن مرحّل من الفترة السابقة (ج.م)</label>
+        <input id="creditPrev" type="number" inputmode="decimal" min="0" step="100" value="0">
+        <div class="hint">لو الشهر اللي فات طلع رصيد لصالحك واترحّل، اكتبه هنا.</div>
+      </div>
+      <div class="field">
+        <label for="lateMonths">شهور التأخير في السداد</label>
+        <input id="lateMonths" type="number" inputmode="decimal" min="0" step="1" value="0">
+        <div class="hint">صفر لو بتسدد في الميعاد.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">صافي الضريبة المستحقة</div>
+      <div class="big"><span class="num" id="rPayable">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · السعر العام 14٪ والضريبة الإضافية 1.5٪ شهريًا من قانون الضريبة على القيمة المضافة 67 لسنة 2016.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: شهر بمبيعات 500 ألف ومشتريات 300 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>ضريبة المخرجات (500,000 × 14٪)</td><td class="n">70,000.00</td></tr>
+          <tr><td>ضريبة المدخلات (300,000 × 14٪)</td><td class="n">−42,000.00</td></tr>
+          <tr><td>الصافي المستحق</td><td class="n">28,000.00</td></tr>
+          <tr><td>لو اتأخر شهرين: ضريبة إضافية 1.5٪ شهريًا</td><td class="n">840.00</td></tr>
+          <tr><td>إجمالي اللي يتسدد</td><td class="n">28,840.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">ولو المشتريات بقت 350 ألف، المدخلات تبقى 49 ألف، والصافي يبقى سالب 21 ألف. الرقم ده مش مستحق عليك، ده رصيد دائن بيترحّل للشهر اللي بعده ويخصم من ضريبتك.</p>
+  </section>
+
+  <section class="card">
+    <h2>الإقرار بيتحسب إزاي؟</h2>
+    <p class="small">المعادلة: ضريبة المخرجات (على مبيعاتك) ناقص ضريبة المدخلات (على مشترياتك وخدماتك الخاضعة) ناقص أي رصيد دائن مرحّل. الناتج الموجب بيتسدد مع الإقرار، والسالب بيترحّل كرصيد دائن للفترة الجاية.</p>
+    <p class="small" style="margin:0">الفترة الضريبية شهر ميلادي، والإقرار بيتقدم خلال الشهر التالي، ويتقدم حتى لو صفري. الضريبة الإضافية 1.5٪ من الضريبة غير المدفوعة عن كل شهر أو جزء منه من بعد الميعاد.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة في الإقرار</h2>
+    <ul class="mistakes">
+      <li>تخصم ضريبة مدخلات على مشتريات غير خاضعة أو على مصروفات شخصية. المدخلات لازم تكون مرتبطة بنشاط خاضع وموثقة بفاتورة إلكترونية.</li>
+      <li>تنسى الرصيد الدائن المرحّل، فبتسدد ضريبة زيادة عن المستحق.</li>
+      <li>تحسب الضريبة الإضافية على المبيعات بدل على الضريبة غير المدفوعة. الأساس هو الضريبة نفسها مش قيمة الفاتورة.</li>
+      <li>تفترض إن الفرق بين نسبتي المخرجات والمدخلات هو اللي بيتسدد. الصح هو الفرق بين مبالغ الضريبة، مش النسب.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> سقف الغرامات والضريبة الإضافية بيتغير بقوانين تالية (فيه قانون في 2025 بيحدد سقف للغرامات)، فاسأل محاسبك أو مصلحة الضرائب عن الوضع الساري قبل السداد المتأخر.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قانون الضريبة على القيمة المضافة 67 لسنة 2016: السعر العام 14٪، وتعريف «الضريبة الإضافية» 1.5٪ من الضريبة غير المدفوعة عن كل شهر أو جزء منه.</li>
+      <li>دليل قانون الضريبة على القيمة المضافة (مصلحة الضرائب): https://www.eta.gov.eg/sites/default/files/2021-04/دليل قانون الضريبةعلى القيمة المضافة والنص المقابل أولاكمكمل من قانون الإجراءات الضريبية الموحد.pdf</li>
+      <li>موعد تقديم الإقرار الشهري: الشهر التالي لانتهاء الفترة الضريبية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

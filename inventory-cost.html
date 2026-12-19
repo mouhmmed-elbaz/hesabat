@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة متوسط تكلفة المخزون وتكلفة المبيعات 2026</title>
+<meta name="description" content="احسب متوسط تكلفة الوحدة بالمتوسط المرجح، وتكلفة المبيعات، وقيمة مخزون آخر المدة من أول المدة والمشتريات والمبيعات.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة متوسط تكلفة المخزون وتكلفة المبيعات 2026">
+<meta property="og:description" content="احسب متوسط تكلفة الوحدة بالمتوسط المرجح، وتكلفة المبيعات، وقيمة مخزون آخر المدة من أول المدة والمشتريات والمبيعات.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة متوسط تكلفة المخزون وتكلفة المبيعات 2026","description":"احسب متوسط تكلفة الوحدة بالمتوسط المرجح، وتكلفة المبيعات، وقيمة مخزون آخر المدة من أول المدة والمشتريات والمبيعات.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/inventory-cost.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"تكلفة المخزون","item":"https://mouhmmed-elbaz.github.io/hesabat/inventory-cost.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"المتوسط المرجح بيتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"(قيمة أول المدة + تكلفة المشتريات) ÷ (كمية أول المدة + الكمية المشتراة). على 100 وحدة بـ50 ألف و300 وحدة بـ180 ألف، المتوسط 575 جنيه للوحدة."}},{"@type":"Question","name":"تكلفة المبيعات إيه؟","acceptedAnswer":{"@type":"Answer","text":"الكمية المبيعة مضروبة في متوسط تكلفة الوحدة. على 250 وحدة × 575، تكلفة المبيعات 143,750 جنيه."}},{"@type":"Question","name":"المتوسط المرجح أحسن ولا FIFO؟","acceptedAnswer":{"@type":"Answer","text":"الاتنين مقبولين لو ثابتين ومفصح عنهم. المتوسط أسهل في المراجعة وبيقلل التقلب. FIFO بيدي مخزون آخر المدة أعلى لما الأسعار بتزيد."}},{"@type":"Question","name":"لو المبيعات أكبر من المتاح؟","acceptedAnswer":{"@type":"Answer","text":"ده مش ممكن فعليًا، وغالبًا معناه خطأ في تسجيل المشتريات أو في كارت الصنف. الحاسبة بتنبهك قبل ما تعتمد الرقم."}}]}</script>
+</head>
+<body data-page="inventory-cost">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة متوسط تكلفة المخزون</h1>
+  <p class="lede">أول المدة والمشتريات والمبيعات: اعرف متوسط تكلفة الوحدة، وتكلفة المبيعات، وقيمة المخزون آخر المدة.</p>
+
+  <section class="card intro-card"><p class="intro">تقييم المخزون هو اللي بيحدد تكلفة المبيعات، وبالتالي الربح. الصفحة دي بتحسب متوسط التكلفة المرجح للوحدة من أول المدة والمشتريات، وتطلع تكلفة المبيعات وقيمة المخزون آخر المدة. كمان بتوضح الفرق بين المتوسط المرجح وFIFO، والأخطاء اللي بتخلي الأرقام متضاربة بين المخازن والحسابات، زي استخدام سعر آخر شراء أو نسيان الشحن والجمارك في التكلفة.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="openingQty">كمية أول المدة</label>
+        <input id="openingQty" type="number" inputmode="decimal" min="0" step="1" value="100">
+      </div>
+      <div class="field">
+        <label for="openingValue">قيمة أول المدة (ج.م)</label>
+        <input id="openingValue" type="number" inputmode="decimal" min="0" step="1000" value="50000">
+      </div>
+      <div class="field">
+        <label for="purchaseQty">الكمية المشتراة خلال الفترة</label>
+        <input id="purchaseQty" type="number" inputmode="decimal" min="0" step="1" value="300">
+      </div>
+      <div class="field">
+        <label for="purchaseValue">تكلفة المشتريات (ج.م)</label>
+        <input id="purchaseValue" type="number" inputmode="decimal" min="0" step="1000" value="180000">
+      </div>
+      <div class="field">
+        <label for="soldQty">الكمية المبيعة</label>
+        <input id="soldQty" type="number" inputmode="decimal" min="0" step="1" value="250">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">متوسط تكلفة الوحدة</div>
+      <div class="big"><span class="num" id="rAvg">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · طريقة المتوسط المرجح معتمدة في المعايير المحاسبية، ومفيش فيها رقم رسمي — الأرقام منك.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال محل: 100 وحدة أول المدة + 300 مشتراة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">الكمية</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>أول المدة</td><td class="n">100</td><td class="n">50,000.00</td></tr>
+          <tr><td>مشتريات الفترة</td><td class="n">300</td><td class="n">180,000.00</td></tr>
+          <tr><td>المتاح للبيع</td><td class="n">400</td><td class="n">230,000.00</td></tr>
+          <tr><td>متوسط تكلفة الوحدة</td><td class="n">—</td><td class="n">575.00</td></tr>
+          <tr><td>تكلفة المبيعات (250 وحدة)</td><td class="n">250</td><td class="n">143,750.00</td></tr>
+          <tr><td>مخزون آخر المدة (150 وحدة)</td><td class="n">150</td><td class="n">86,250.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">المتوسط هنا 575 جنيه للوحدة، مش 600 (سعر آخر شراء) ولا 500 (قيمة أول المدة). المتوسط المرجح بيمسك الاتنين مع بعض، وده اللي بيخلي تكلفة المبيعات والمخزون متسقين.</p>
+  </section>
+
+  <section class="card">
+    <h2>ليه المتوسط المرجح؟</h2>
+    <p class="small">لو الأسعار بتتغير، لازم تختار طريقة تقييم ثابتة: المتوسط المرجح، أو FIFO (الوارد أولًا صادر أولًا)، أو التكلفة المحددة. المتوسط المرجح بيحسب تكلفة واحدة للفترة كلها، فبيقلل التقلب في تكلفة المبيعات، وبيبقى أسهل في المراجعة والتسوية مع المخازن.</p>
+    <p class="small" style="margin:0">FIFO بيدي تكلفة مبيعات أقل لما الأسعار بتزيد (لأن الأقدم أرخص)، وبيخلي مخزون آخر المدة أعلى. الفرق بين الطريقتين مش خطأ، لكنه اختيار سياسة لازم تبقى ثابتة ومذكورة في الإيضاحات.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>استخدام سعر آخر شراء كتكلفة للمخزون كله. لو الأسعار اتحركت، الرقم ده بيخلي تكلفة المبيعات والمخزون غلط في نفس الوقت.</li>
+      <li>نسيان المصاريف اللي بتدخل في التكلفة (شحن، جمارك، نقل) أو إدخال مصاريف إدارية مش من تكلفة المخزون.</li>
+      <li>تغيير طريقة التقييم من فترة لفترة من غير إفصاح، وده بيخلي المقارنة بين الفترات مضللة.</li>
+      <li>تسجيل مبيعات بكمية أكبر من المتاح — الحاسبة بتنبّهك لو ده حصل، وده غالبًا معناه خطأ في كارت الصنف أو في تسجيل المشتريات.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> أي بند بيدخل في تكلفة المخزون (شحن، تأمين، جمارك) بيتحدد من سياستك المحاسبية ومعايير التقرير المالي المطبقة عندك، مش من الحاسبة.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>طريقة المتوسط المرجح لتقييم المخزون — معادلة حسابية معتمدة في المعايير المحاسبية، مفيش رقم رسمي فيها.</li>
+      <li>أرقام أول المدة والمشتريات والمبيعات: من دفاترك ومخازنك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>استخدام سعر آخر شراء كتكلفة للمخزون كله، وده بيغلط تكلفة المبيعات وقيمة المخزون مع بعض.</li>
+      <li>نسيان بنود التكلفة زي الشحن والجمارك، أو إدخال مصاريف إدارية مش من تكلفة المخزون.</li>
+      <li>تغيير طريقة التقييم بين الفترات من غير إفصاح، فالمقارنة بين الفترات تبقى مضللة.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>المتوسط المرجح بيتحسب إزاي؟</summary>
+      <div class="a">(قيمة أول المدة + تكلفة المشتريات) ÷ (كمية أول المدة + الكمية المشتراة). على 100 وحدة بـ50 ألف و300 وحدة بـ180 ألف، المتوسط 575 جنيه للوحدة.</div>
+    </details>
+    <details class="qa">
+      <summary>تكلفة المبيعات إيه؟</summary>
+      <div class="a">الكمية المبيعة مضروبة في متوسط تكلفة الوحدة. على 250 وحدة × 575، تكلفة المبيعات 143,750 جنيه.</div>
+    </details>
+    <details class="qa">
+      <summary>المتوسط المرجح أحسن ولا FIFO؟</summary>
+      <div class="a">الاتنين مقبولين لو ثابتين ومفصح عنهم. المتوسط أسهل في المراجعة وبيقلل التقلب. FIFO بيدي مخزون آخر المدة أعلى لما الأسعار بتزيد.</div>
+    </details>
+    <details class="qa">
+      <summary>لو المبيعات أكبر من المتاح؟</summary>
+      <div class="a">ده مش ممكن فعليًا، وغالبًا معناه خطأ في تسجيل المشتريات أو في كارت الصنف. الحاسبة بتنبهك قبل ما تعتمد الرقم.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="depreciation.html">إهلاك الأصول</a> — القسط الثابت والمتناقص، وجدول إهلاك الأصل سنة بسنة.</li>
+      <li><a href="payroll.html">شيت مرتبات لعدة موظفين</a> — إجمالي كل موظف، وتأميناته وضريبته وصافيه، وإجمالي الشيت.</li>
+      <li><a href="vat-return.html">إقرار ض.ق.م الشهري</a> — ضريبة المخرجات ناقص المدخلات والرصيد المرحّل، وصافي المستحق أو الدائن.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=inventory-cost">
+    <span>
+      <span class="t">شرح تقييم المخزون على قناة المحاسبة</span><br>
+      <span class="s">كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام</span>
+    </span>
+    <span class="arrow">←</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+  <h1>حاسبة مطابقة حساب المورد</h1>
+  <p class="lede">رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة = الرصيد المستحق. قارنه بكشف المورد واعرف الفرق فين.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="opening">الرصيد الافتتاحي المستحق للمورد (ج.م)</label>
+        <input id="opening" type="number" inputmode="decimal" min="0" step="1000" value="45000">
+      </div>
+      <div class="field">
+        <label for="invoices">فواتير الفترة (ج.م)</label>
+        <input id="invoices" type="number" inputmode="decimal" min="0" step="1000" value="180000">
+      </div>
+      <div class="field">
+        <label for="payments">المدفوعات خلال الفترة (ج.م)</label>
+        <input id="payments" type="number" inputmode="decimal" min="0" step="1000" value="150000">
+      </div>
+      <div class="field">
+        <label for="creditNotes">إشعارات دائنة وخصومات (ج.م)</label>
+        <input id="creditNotes" type="number" inputmode="decimal" min="0" step="1000" value="5000">
+      </div>
+      <div class="field">
+        <label for="statement">رصيد كشف المورد (ج.م)</label>
+        <input id="statement" type="number" inputmode="decimal" min="0" step="1000" value="70000">
+        <div class="hint">الرقم اللي المورد بيقوله إنه مستحق له، لو عنده كشف.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الرصيد المستحق حسب دفاترك</div>
+      <div class="big"><span class="num" id="rBalance">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الحساب جمع وطرح من أرقامك، مفيش فيه رقم رسمي. المقارنة بكشف المورد هي اللي بتحدد الفرق.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال على مطابقة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد افتتاحي</td><td class="n">45,000.00</td></tr>
+          <tr><td>+ فواتير الفترة</td><td class="n">180,000.00</td></tr>
+          <tr><td>− مدفوعات</td><td class="n">150,000.00</td></tr>
+          <tr><td>− إشعارات دائنة وخصومات</td><td class="n">5,000.00</td></tr>
+          <tr><td>الرصيد المستحق حسب دفاترك</td><td class="n">70,000.00</td></tr>
+          <tr><td>رصيد كشف المورد</td><td class="n">70,000.00</td></tr>
+          <tr><td>الفرق</td><td class="n">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو المورد قال 75 ألف ودفاترك 70 ألف، الفرق 5 آلاف — وهو ده اللي بيتوقف عنده السداد. الحاسبة بتطلع الفرق، والخطوة اللي بعدها إنك تدور على سببه سطر بسطر.</p>
+  </section>
+
+  <section class="card">
+    <h2>الفرق بيطلع منين؟</h2>
+    <ul class="mistakes">
+      <li>فاتورة عند المورد ومش مسجلة عندك (وصلت متأخر أو ضاعت في التسليم).</li>
+      <li>دفعة انت خرجت من عندك ولسه ما وصلتش حسابه، أو وصلت وما اتسجلتش عنده.</li>
+      <li>إشعار دائن أو خصم اتفقتم عليه ولسه ماتعملش أو ماتسجلش عند الطرف التاني.</li>
+      <li>فاتورة بضاعة مرتجعة، أو فرق في الأسعار أو الكميات بين أمر الشراء والفاتورة.</li>
+    </ul>
+    <p class="small" style="margin:0">قاعدة عملية: طابق قبل الدفع، مش بعده. طلب كشف حساب من المورد كل شهر وتراجعه سطر بسطر أوفر من إنك تحل خلاف بعد ما تدفع.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تستخدمها في الشغل اليومي</h2>
+    <p class="small">افتح كشف المورد، ورتب السطور بالتاريخ، وابدأ من الرصيد الافتتاحي. أي فاتورة في كشفه لازم تلاقيها في دفاترك بنفس الرقم والتاريخ. أي دفعة في دفاترك لازم تلاقيها في كشفه. الباقي هو الفرق، وسببه غالبًا واحد من الأربع حالات اللي فوق.</p>
+    <p class="small" style="margin:0">لو الفرق صغير (أقل من جنيه) ومصدره تقريب، اعمل قيد تسوية ووضّحه. لو الفرق كبير، ما تسجلوش «تسوية» قبل ما تعرف سببه — التسوية من غير سبب بتخفي مشكلة وبتتكرر كل شهر.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>المعادلة: رصيد افتتاحي + فواتير − مدفوعات − إشعارات دائنة، ومقارنتها بكشف المورد — عملية محاسبية، مفيش رقم رسمي فيها.</li>
+      <li>الأرقام من دفاترك وكشف حساب المورد.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

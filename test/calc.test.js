@@ -260,5 +260,32 @@ eq('grossup 20000 gross', Calc.grossUp({net:20000, insured:true}).gross, 25519.7
 eq('grossup uninsured 15000', Calc.grossUp({net:15000, insured:false}).gross, 17265.50, 0.05);
 eq('grossup roundtrip 25000', Calc.salary({gross:Calc.grossUp({net:25000, insured:true}).gross, insured:true}).net, 25000, 0.02);
 
+
+// ---- إقرار ض.ق.م / المخزون / مطابقة المورد
+const VR = Calc.vatReturn({sales:500000, purchases:300000, lateMonths:0});
+eq('vat-return out', VR.outVat, 70000, 0.01);
+eq('vat-return in', VR.inVat, 42000, 0.01);
+eq('vat-return payable', VR.payable, 28000, 0.01);
+eq('vat-return late2 additional', Calc.vatReturn({sales:500000, purchases:300000, lateMonths:2}).additional, 840, 0.01);
+const VRc = Calc.vatReturn({sales:200000, purchases:350000});
+eq('vat-return credit carried', VRc.creditNext, 21000, 0.01);
+eq('vat-return payable zero', VRc.payable, 0);
+eq('vat-return prev credit', Calc.vatReturn({sales:500000, purchases:300000, creditPrev:10000}).payable, 18000, 0.01);
+
+const IC = Calc.inventoryCost({openingQty:100, openingValue:50000, purchaseQty:300, purchaseValue:180000, soldQty:250});
+eq('inventory avg cost', IC.avgCost, 575, 0.01);
+eq('inventory cogs', IC.cogs, 143750, 0.01);
+eq('inventory closing qty', IC.closingQty, 150);
+eq('inventory closing value', IC.closingValue, 86250, 0.01);
+eq('inventory oversold flag', Calc.inventoryCost({openingQty:10, openingValue:1000, purchaseQty:0, purchaseValue:0, soldQty:15}).overSold ? 1 : 0, 1);
+
+const SR = Calc.supplierRecon({opening:45000, invoices:180000, payments:150000, creditNotes:5000, statement:70000});
+eq('recon balance', SR.balance, 70000, 0.01);
+eq('recon diff zero', SR.diff, 0, 0.01);
+eq('recon match flag', SR.match ? 1 : 0, 1);
+const SR2 = Calc.supplierRecon({opening:45000, invoices:180000, payments:150000, creditNotes:5000, statement:75000});
+eq('recon diff 5000', SR2.diff, -5000, 0.01);
+eq('recon no statement diff null', Calc.supplierRecon({opening:1000, invoices:0, payments:0, creditNotes:0}).diff === null ? 1 : 0, 1);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

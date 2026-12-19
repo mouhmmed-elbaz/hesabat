@@ -1,0 +1,85 @@
+  <h1>حاسبة متوسط تكلفة المخزون</h1>
+  <p class="lede">أول المدة والمشتريات والمبيعات: اعرف متوسط تكلفة الوحدة، وتكلفة المبيعات، وقيمة المخزون آخر المدة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="openingQty">كمية أول المدة</label>
+        <input id="openingQty" type="number" inputmode="decimal" min="0" step="1" value="100">
+      </div>
+      <div class="field">
+        <label for="openingValue">قيمة أول المدة (ج.م)</label>
+        <input id="openingValue" type="number" inputmode="decimal" min="0" step="1000" value="50000">
+      </div>
+      <div class="field">
+        <label for="purchaseQty">الكمية المشتراة خلال الفترة</label>
+        <input id="purchaseQty" type="number" inputmode="decimal" min="0" step="1" value="300">
+      </div>
+      <div class="field">
+        <label for="purchaseValue">تكلفة المشتريات (ج.م)</label>
+        <input id="purchaseValue" type="number" inputmode="decimal" min="0" step="1000" value="180000">
+      </div>
+      <div class="field">
+        <label for="soldQty">الكمية المبيعة</label>
+        <input id="soldQty" type="number" inputmode="decimal" min="0" step="1" value="250">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">متوسط تكلفة الوحدة</div>
+      <div class="big"><span class="num" id="rAvg">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · طريقة المتوسط المرجح معتمدة في المعايير المحاسبية، ومفيش فيها رقم رسمي — الأرقام منك.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال محل: 100 وحدة أول المدة + 300 مشتراة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">الكمية</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>أول المدة</td><td class="n">100</td><td class="n">50,000.00</td></tr>
+          <tr><td>مشتريات الفترة</td><td class="n">300</td><td class="n">180,000.00</td></tr>
+          <tr><td>المتاح للبيع</td><td class="n">400</td><td class="n">230,000.00</td></tr>
+          <tr><td>متوسط تكلفة الوحدة</td><td class="n">—</td><td class="n">575.00</td></tr>
+          <tr><td>تكلفة المبيعات (250 وحدة)</td><td class="n">250</td><td class="n">143,750.00</td></tr>
+          <tr><td>مخزون آخر المدة (150 وحدة)</td><td class="n">150</td><td class="n">86,250.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">المتوسط هنا 575 جنيه للوحدة، مش 600 (سعر آخر شراء) ولا 500 (قيمة أول المدة). المتوسط المرجح بيمسك الاتنين مع بعض، وده اللي بيخلي تكلفة المبيعات والمخزون متسقين.</p>
+  </section>
+
+  <section class="card">
+    <h2>ليه المتوسط المرجح؟</h2>
+    <p class="small">لو الأسعار بتتغير، لازم تختار طريقة تقييم ثابتة: المتوسط المرجح، أو FIFO (الوارد أولًا صادر أولًا)، أو التكلفة المحددة. المتوسط المرجح بيحسب تكلفة واحدة للفترة كلها، فبيقلل التقلب في تكلفة المبيعات، وبيبقى أسهل في المراجعة والتسوية مع المخازن.</p>
+    <p class="small" style="margin:0">FIFO بيدي تكلفة مبيعات أقل لما الأسعار بتزيد (لأن الأقدم أرخص)، وبيخلي مخزون آخر المدة أعلى. الفرق بين الطريقتين مش خطأ، لكنه اختيار سياسة لازم تبقى ثابتة ومذكورة في الإيضاحات.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>استخدام سعر آخر شراء كتكلفة للمخزون كله. لو الأسعار اتحركت، الرقم ده بيخلي تكلفة المبيعات والمخزون غلط في نفس الوقت.</li>
+      <li>نسيان المصاريف اللي بتدخل في التكلفة (شحن، جمارك، نقل) أو إدخال مصاريف إدارية مش من تكلفة المخزون.</li>
+      <li>تغيير طريقة التقييم من فترة لفترة من غير إفصاح، وده بيخلي المقارنة بين الفترات مضللة.</li>
+      <li>تسجيل مبيعات بكمية أكبر من المتاح — الحاسبة بتنبّهك لو ده حصل، وده غالبًا معناه خطأ في كارت الصنف أو في تسجيل المشتريات.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> أي بند بيدخل في تكلفة المخزون (شحن، تأمين، جمارك) بيتحدد من سياستك المحاسبية ومعايير التقرير المالي المطبقة عندك، مش من الحاسبة.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>طريقة المتوسط المرجح لتقييم المخزون — معادلة حسابية معتمدة في المعايير المحاسبية، مفيش رقم رسمي فيها.</li>
+      <li>أرقام أول المدة والمشتريات والمبيعات: من دفاترك ومخازنك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

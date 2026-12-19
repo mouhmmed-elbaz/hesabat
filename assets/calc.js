@@ -886,6 +886,81 @@
     };
   };
 
+
+  /* ---------------- إقرار ض.ق.م ----------------
+     ضريبة المخرجات − ضريبة المدخلات − رصيد دائن مرحّل. الموجب يتسدد، والسالب يترحّل.
+     الضريبة الإضافية 1.5٪ من الضريبة المستحقة عن كل شهر تأخير. */
+  Calc.vatReturn = function (o) {
+    var V = DATA.vatReturn;
+    var sales = Math.max(0, +o.sales || 0);
+    var salesRate = o.salesRate == null ? V.rate : Math.max(0, +o.salesRate);
+    var purchases = Math.max(0, +o.purchases || 0);
+    var purchasesRate = o.purchasesRate == null ? V.rate : Math.max(0, +o.purchasesRate);
+    var creditPrev = Math.max(0, +o.creditPrev || 0);
+    var lateMonths = Math.max(0, Math.round(+o.lateMonths || 0));
+
+    var outVat = sales * salesRate / 100;
+    var inVat = purchases * purchasesRate / 100;
+    var net = outVat - inVat - creditPrev;
+    var payable = Math.max(0, net);
+    var creditNext = Math.max(0, -net);
+    var additional = payable * V.additionalPerMonth * lateMonths;
+
+    return {
+      sales: sales, salesRate: salesRate, purchases: purchases, purchasesRate: purchasesRate,
+      outVat: outVat, inVat: inVat, creditPrev: creditPrev, net: net,
+      payable: payable, creditNext: creditNext, lateMonths: lateMonths,
+      additional: additional, totalDue: payable + additional,
+      effectiveRate: sales > 0 ? (payable / sales) * 100 : 0
+    };
+  };
+
+  /* ---------------- متوسط تكلفة المخزون ----------------
+     المتوسط المرجح: (قيمة أول المدة + قيمة المشتريات) ÷ (كمية أول المدة + كمية المشتريات). */
+  Calc.inventoryCost = function (o) {
+    var oQty = Math.max(0, +o.openingQty || 0);
+    var oVal = Math.max(0, +o.openingValue || 0);
+    var pQty = Math.max(0, +o.purchaseQty || 0);
+    var pVal = Math.max(0, +o.purchaseValue || 0);
+    var sold = Math.max(0, +o.soldQty || 0);
+
+    var availQty = oQty + pQty;
+    var availVal = oVal + pVal;
+    var avg = availQty > 0 ? availVal / availQty : 0;
+    var cogs = sold * avg;
+    var closingQty = availQty - sold;
+    var closingVal = Math.max(0, closingQty) * avg;
+
+    return {
+      openingQty: oQty, openingValue: oVal, purchaseQty: pQty, purchaseValue: pVal,
+      availQty: availQty, availValue: availVal, avgCost: avg,
+      soldQty: sold, cogs: cogs, closingQty: closingQty, closingValue: closingVal,
+      overSold: sold > availQty, totalCost: oVal + pVal
+    };
+  };
+
+
+  /* ---------------- مطابقة حساب المورد ----------------
+     الرصيد = افتتاحي + فواتير − مدفوعات − إشعارات دائنة، والفرق = الرصيد − كشف المورد. */
+  Calc.supplierRecon = function (o) {
+    var opening = Math.max(0, +o.opening || 0);
+    var invoices = Math.max(0, +o.invoices || 0);
+    var payments = Math.max(0, +o.payments || 0);
+    var creditNotes = Math.max(0, +o.creditNotes || 0);
+    var statement = o.statement == null || o.statement === '' ? null : Math.max(0, +o.statement);
+
+    var balance = opening + invoices - payments - creditNotes;
+    var diff = statement == null ? null : balance - statement;
+
+    return {
+      opening: opening, invoices: invoices, payments: payments, creditNotes: creditNotes,
+      statement: statement, balance: balance, diff: diff,
+      match: diff != null && Math.abs(diff) < 0.5,
+      overpaid: diff != null && diff < -0.5,
+      owed: diff != null && diff > 0.5
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

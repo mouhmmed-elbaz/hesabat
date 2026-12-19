@@ -964,6 +964,101 @@
     run();
   };
 
+
+  /* ================= إقرار ض.ق.م ================= */
+  Pages['vat-return'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.vatReturn({
+        sales: UI.val('sales'), salesRate: UI.val('salesRate'),
+        purchases: UI.val('purchases'), purchasesRate: UI.val('purchasesRate'),
+        creditPrev: UI.val('creditPrev'), lateMonths: UI.val('lateMonths')
+      });
+      last = res;
+      UI.setHTML('rPayable', Calc.fmt(res.payable, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'ضريبة المخرجات', v: UI.money(res.outVat, 2) },
+        { k: 'ضريبة المدخلات', v: '− ' + UI.money(res.inVat, 2) },
+        { k: 'الرصيد الدائن المرحّل', v: '− ' + UI.money(res.creditPrev, 2) },
+        { k: 'الرصيد اللي يترحّل للفترة الجاية', v: UI.money(res.creditNext, 2) },
+        { k: 'ضريبة إضافية للتأخير', v: UI.money(res.additional, 2) },
+        { k: 'إجمالي اللي يتسدد', v: UI.money(res.totalDue, 2), total: true }
+      ]);
+    }
+    UI.wire(['sales', 'salesRate', 'purchases', 'purchasesRate', 'creditPrev', 'lateMonths'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة إقرار ض.ق.م — حاسبات\n' +
+        'المبيعات: ' + UI.money(last.sales, 0) + '\n' +
+        'ضريبة المخرجات: ' + UI.money(last.outVat, 2) + '\n' +
+        'ضريبة المدخلات: ' + UI.money(last.inVat, 2) + '\n' +
+        'المستحق: ' + UI.money(last.payable, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة المخزون ================= */
+  Pages['inventory-cost'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.inventoryCost({
+        openingQty: UI.val('openingQty'), openingValue: UI.val('openingValue'),
+        purchaseQty: UI.val('purchaseQty'), purchaseValue: UI.val('purchaseValue'),
+        soldQty: UI.val('soldQty')
+      });
+      last = res;
+      UI.setHTML('rAvg', Calc.fmt(res.avgCost, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المتاح للبيع (كمية)', v: Calc.fmt(res.availQty, 0) },
+        { k: 'تكلفة المتاح للبيع', v: UI.money(res.availValue, 2) },
+        { k: 'تكلفة المبيعات', v: UI.money(res.cogs, 2) },
+        { k: 'مخزون آخر المدة (كمية)', v: Calc.fmt(res.closingQty, 0) },
+        { k: 'قيمة مخزون آخر المدة', v: UI.money(res.closingValue, 2) },
+        { k: 'تنبيه', v: res.overSold ? 'المبيعات أكبر من المتاح — راجع المشتريات أو كارت الصنف' : 'الأرقام متسقة', total: true }
+      ]);
+    }
+    UI.wire(['openingQty', 'openingValue', 'purchaseQty', 'purchaseValue', 'soldQty'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة متوسط تكلفة المخزون — حاسبات\n' +
+        'متوسط تكلفة الوحدة: ' + UI.money(last.avgCost, 2) + '\n' +
+        'تكلفة المبيعات: ' + UI.money(last.cogs, 2) + '\n' +
+        'قيمة آخر المدة: ' + UI.money(last.closingValue, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= مطابقة المورد ================= */
+  Pages['supplier-recon'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.supplierRecon({
+        opening: UI.val('opening'), invoices: UI.val('invoices'),
+        payments: UI.val('payments'), creditNotes: UI.val('creditNotes'),
+        statement: UI.val('statement')
+      });
+      last = res;
+      UI.setHTML('rBalance', Calc.fmt(res.balance, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'فواتير الفترة', v: UI.money(res.invoices, 2) },
+        { k: 'المدفوعات', v: '− ' + UI.money(res.payments, 2) },
+        { k: 'إشعارات دائنة وخصومات', v: '− ' + UI.money(res.creditNotes, 2) },
+        { k: 'كشف المورد', v: res.statement == null ? 'اكتب رقم الكشف' : UI.money(res.statement, 2) },
+        { k: 'الفرق', v: res.diff == null ? '—' : UI.money(Math.abs(res.diff), 2) },
+        { k: 'الحالة', v: res.diff == null ? 'محتاج رقم الكشف' : (res.match ? 'مطابق' : (res.diff > 0 ? 'دفاترك أعلى من كشف المورد' : 'كشف المورد أعلى من دفاترك')), total: true }
+      ]);
+    }
+    UI.wire(['opening', 'invoices', 'payments', 'creditNotes', 'statement'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة مطابقة حساب المورد — حاسبات\n' +
+        'الرصيد المستحق: ' + UI.money(last.balance, 2) + '\n' +
+        'كشف المورد: ' + (last.statement == null ? '—' : UI.money(last.statement, 2)) + '\n' +
+        'الفرق: ' + (last.diff == null ? '—' : UI.money(Math.abs(last.diff), 2)) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 
