@@ -1,0 +1,82 @@
+  <h1>حاسبة مخصص نهاية الخدمة</h1>
+  <p class="lede">الالتزام اللي لازم يتكوّن كل شهر على المنشأة لمكافأة الموظف، والفرق عن المكوّن فعلًا في الدفاتر.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">آخر أجر شهري شامل (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="10000">
+        <div class="hint">أساسي + بدلات مستمرة، مش الأجر التأميني.</div>
+      </div>
+      <div class="field">
+        <label for="years">مدة الخدمة (سنة)</label>
+        <input id="years" type="number" inputmode="decimal" min="0" step="0.5" value="7">
+      </div>
+      <div class="field">
+        <label for="case">حالة الاستحقاق</label>
+        <select id="case">
+          <option value="econ">إغلاق أو تقليص اقتصادي (م 241)</option>
+          <option value="fixed">عقد محدد المدة ينهيه صاحب العمل (م 154)</option>
+          <option value="after60">عمل بعد الستين (م 172)</option>
+          <option value="resign">استقالة (مفيش مكافأة قانونية)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="booked">المكوّن فعلاً في الدفاتر (ج.م)</label>
+        <input id="booked" type="number" inputmode="decimal" min="0" step="1000" value="40000">
+        <div class="hint">رصيد المخصص المسجل للموظف في آخر ميزانية.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المخصص المطلوب</div>
+      <div class="big"><span class="num" id="rProv">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · أشهر الاستحقاق على قانون العمل 14 لسنة 2025 (م 154، 172، 241)، والأجر الشامل زي تعريف المادة 1.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أجر 10,000 وخدمة 7 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>أشهر الأجر عن أول 5 سنين</td><td class="n">5.00 شهر</td></tr>
+          <tr><td>أشهر الأجر عن السنتين الباقيين (×1.5)</td><td class="n">3.00 شهر</td></tr>
+          <tr><td>إجمالي أشهر الاستحقاق</td><td class="n">8.00 شهر</td></tr>
+          <tr><td>المخصص المطلوب</td><td class="n">80,000.00</td></tr>
+          <tr><td>الاستحقاق الشهري</td><td class="n">952.38</td></tr>
+          <tr><td>المكوّن فعلًا</td><td class="n">40,000.00</td></tr>
+          <tr><td>الفرق اللي لازم يتكوّن</td><td class="n">40,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو الموظف ده قعد سنتين بس، استحقاقه شهرين = 20,000 جنيه. الفرق بين السنتين والسبع سنين مش خطي، لأن الشهر والنص بيبدأ بعد السنة الخامسة — عشان كده المخصص بيتحرك بسرعة في الموظفين القدام.</p>
+  </section>
+
+  <section class="card">
+    <h2>غلطات بتكبّر الفرق</h2>
+    <ul class="mistakes">
+      <li>حساب المكافأة على الأجر التأميني بدل آخر أجر شامل، فالالتزام يبان أقل من حقيقته.</li>
+      <li>تحميل المكافأة كلها على شهر خروج الموظف بدل توزيعها مخصص شهري على سنين الخدمة.</li>
+      <li>ترك المخصص على أجر قديم من غير رفعه مع زيادات المرتبات كل سنة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض أجر ثابت ومدة خدمة كاملة، ومابتاخدش في حسبتها عقود فيها مكافأة أفضل (م 6 بتعمل بالأفضل)، ولا قراءة م 241 اللي بتشمل الاستقالة، ولا المعالجة الضريبية للمخصص — راجع محاسبك في التلاتة دول.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>أشهر الاستحقاق: قانون العمل 14 لسنة 2025 (نُشر 3 مايو 2025، ساري من 1 سبتمبر 2025) — م 241 للإغلاق والتقليص، م 154 للعقد محدد المدة، م 172 للعمل بعد الستين، وتعريف الأجر في م 1، والأفضلية في م 6.</li>
+      <li>نظام المكافأة في التأمينات (1٪ + 1٪) حاجة منفصلة: قانون التأمينات الاجتماعية 148 لسنة 2019، المادتان 36 و37.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

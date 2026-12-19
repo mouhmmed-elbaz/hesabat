@@ -1205,6 +1205,62 @@
     run();
   };
 
+
+  /* ================= مخصص نهاية الخدمة ================= */
+  Pages['eos-provision'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.eosProvision({ wage: UI.val('wage'), years: UI.val('years'), 'case': UI.val('case'), booked: UI.val('booked') });
+      last = r;
+      UI.setHTML('rProv', Calc.fmt(r.provision, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'أشهر الأجر عن أول 5 سنين', v: Calc.fmt(r.first5 * r.m1, 2) + ' شهر' },
+        { k: 'أشهر الأجر عن المدة اللي بعدها', v: Calc.fmt(r.rest * r.m2, 2) + ' شهر' },
+        { k: 'إجمالي أشهر الاستحقاق', v: Calc.fmt(r.months, 2) + ' شهر' },
+        { k: 'الاستحقاق الشهري', v: UI.money(r.monthly, 2) },
+        { k: 'الاستحقاق السنوي الجاي', v: UI.money(r.annualNext, 2) },
+        { k: 'المكوّن فعلًا', v: UI.money(r.booked, 2) },
+        { k: 'الفرق', v: (r.diff >= 0 ? 'ناقص ' : 'زيادة ') + UI.money(Math.abs(r.diff), 2), total: true }
+      ]);
+    }
+    UI.wire(['wage', 'years', 'case', 'booked'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'مخصص نهاية الخدمة — حاسبات\n' +
+        'أشهر الاستحقاق: ' + Calc.fmt(last.months, 2) + '\n' +
+        'المخصص: ' + UI.money(last.provision, 2) + '\n' +
+        'الاستحقاق الشهري: ' + UI.money(last.monthly, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الخصم النقدي ================= */
+  Pages['cash-discount'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.cashDiscount({ amount: UI.val('amount'), d: UI.val('d'), days: UI.val('days'), net: UI.val('net'), fin: UI.val('fin') });
+      last = r;
+      UI.setHTML('rCost', r.valid ? Calc.fmt(r.costPct, 2) : '—');
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الخصم', v: UI.money(r.discount, 2) },
+        { k: 'المبلغ لو دفعت في مدة الخصم', v: UI.money(r.early, 2) },
+        { k: 'المبلغ لو دفعت في آخر الأجل', v: UI.money(r.amount, 2) },
+        { k: 'أيام التمويل من المورّد', v: Calc.fmt(r.period, 0) + ' يوم' },
+        { k: 'تكلفة التمويل بفايدة ' + Calc.pct(r.fin, 1), v: UI.money(r.financingCost, 2) },
+        { k: r.benefit >= 0 ? 'صافي المكسب من السداد المبكر' : 'صافي الخسارة من السداد المبكر', v: UI.money(Math.abs(r.benefit), 2), total: true }
+      ]);
+    }
+    UI.wire(['amount', 'd', 'days', 'net', 'fin'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الخصم النقدي وتكلفة عدم استخدامه — حاسبات\n' +
+        'قيمة الخصم: ' + UI.money(last.discount, 2) + '\n' +
+        'التكلفة السنوية: ' + Calc.pct(last.costPct, 2) + '\n' +
+        'صافي المكسب: ' + UI.money(last.benefit, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

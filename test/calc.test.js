@@ -322,5 +322,22 @@ eq('property net', PTX.net, 1950000, 0.01);
 const PTB = Calc.propertyTax({value:750000, paid:10000});
 eq('property due after paid', PTB.due, 8750, 0.01);
 
+
+// ---- eos provision / cash discount
+const EP = Calc.eosProvision({wage:10000, years:7, 'case':'econ', booked:40000});
+eq('eos prov months', EP.months, 8, 0.001);
+eq('eos prov amount', EP.provision, 80000, 0.01);
+eq('eos prov monthly', EP.monthly, 952.3809, 0.01);
+eq('eos prov diff', EP.diff, 40000, 0.01);
+const EP2 = Calc.eosProvision({wage:10000, years:2, 'case':'econ', booked:0});
+eq('eos prov 2y', EP2.provision, 20000, 0.01);
+const EP3 = Calc.eosProvision({wage:10000, years:10, 'case':'fixed', booked:0});
+eq('eos prov fixed 10y', EP3.provision, 100000, 0.01);
+const CD = Calc.cashDiscount({amount:100000, d:2, days:10, net:30, fin:22});
+eq('cash discount amount', CD.discount, 2000, 0.01);
+eq('cash discount early pay', CD.early, 98000, 0.01);
+eq('cash discount annual cost', CD.costPct, 37.2449, 0.01);
+eq('cash discount benefit', CD.benefit, 818.63, 0.5);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

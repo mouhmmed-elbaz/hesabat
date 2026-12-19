@@ -1,0 +1,81 @@
+  <h1>حاسبة الخصم النقدي وتكلفة عدم استخدامه</h1>
+  <p class="lede">شروط زي 2/10 صافي 30: قيمة الخصم، وتكلفته السنوية الحقيقية لو ما استخدمتوش، ومقارنتها بفايدة التمويل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">قيمة الفاتورة قبل الضريبة (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="1000" value="100000">
+      </div>
+      <div class="field">
+        <label for="d">نسبة الخصم (٪)</label>
+        <input id="d" type="number" inputmode="decimal" min="0" step="0.5" value="2">
+        <div class="hint">في شرط 2/10 دي الـ2.</div>
+      </div>
+      <div class="field">
+        <label for="days">مدة الخصم (يوم)</label>
+        <input id="days" type="number" inputmode="decimal" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="net">آخر مدة السداد (يوم)</label>
+        <input id="net" type="number" inputmode="decimal" min="0" step="1" value="30">
+        <div class="hint">في شرط 2/10 صافي 30 دي الـ30.</div>
+      </div>
+      <div class="field">
+        <label for="fin">فايدة التمويل المتاحة عندك (٪ سنويًا)</label>
+        <input id="fin" type="number" inputmode="decimal" min="0" step="0.5" value="22">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة عدم استخدام الخصم سنويًا</div>
+      <div class="big"><span class="num" id="rCost">—</span><span class="unit">٪</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المعادلة: (الخصم ÷ (100 − الخصم)) × (365 ÷ (آخر مدة − مدة الخصم)) × 100.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 100 ألف بشرط 2/10 صافي 30</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة الفاتورة</td><td class="n">100,000.00</td></tr>
+          <tr><td>قيمة الخصم 2٪</td><td class="n">2,000.00</td></tr>
+          <tr><td>المبلغ لو دفعت في 10 أيام</td><td class="n">98,000.00</td></tr>
+          <tr><td>المبلغ لو دفعت في 30 يوم</td><td class="n">100,000.00</td></tr>
+          <tr><td>تكلفة عدم استخدام الخصم سنويًا</td><td class="n">37.24٪</td></tr>
+          <tr><td>فايدة التمويل المتاحة</td><td class="n">22.00٪</td></tr>
+          <tr><td>صافي المكسب من الاقتراض للسداد المبكر</td><td class="n">818.63</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الخصم 2٪ على 20 يوم تمويل بيساوي 37٪ في السنة. لو فايدة التمويل عندك 22٪، الاقتراض للسداد في اليوم العاشر أرخص من الاستفادة بالتمويل المجاني من المورّد، والفرق بيزيد كل ما مدة الشرط تقصر.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات بتقلب الحساب</h2>
+    <ul class="mistakes">
+      <li>مقارنة الخصم 2٪ بفايدة 22٪ من غير تحويله لتكلفة سنوية، فيبان الخصم أرخص وهو أغلى.</li>
+      <li>تسجيل الخصم النقدي كخصم تجاري بيقلل وعاء ض.ق.م — الخصم النقدي بيتعالج بعد الضريبة ومابيغيّرش الوعاء.</li>
+      <li>حساب الخصم على الإجمالي شامل الضريبة بدل قيمة الفاتورة قبل الضريبة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض إنك قادر تدفع في أي وقت، ومفيش غرامة تأخير ولا فوايد على التأخير، وإن التمويل متاح بنفس الفايدة طول السنة. الأرقام دي بتتغير مع البنك والضمانات.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة تكلفة عدم استخدام الخصم النقدي: (d ÷ (100 − d)) × (365 ÷ (N − D)) — مفيش نسبة قانونية، الأرقام من مدخلاتك.</li>
+      <li>الخصم التجاري بيقلل وعاء ض.ق.م، والخصم النقدي بيتعالج بعد الضريبة: قانون ض.ق.م 67 لسنة 2016، المادة 12 (الوعاء = المقابل المستحق).</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -447,6 +447,32 @@
       "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=property-tax",
       "ctaTitle": "شرح ضريبة التصرفات العقارية على قناة المحاسبة",
       "ctaSub": "مين بيدفع الضريبة وإمتى"
+    },
+    {
+      "slug": "eos-provision",
+      "nav": "مخصص المكافأة",
+      "icon": "⚖",
+      "homeTitle": "مخصص نهاية الخدمة",
+      "homeBlurb": "الالتزام اللي بيتكوّن شهريًا على المنشأة لمكافأة الموظفين.",
+      "title": "حاسبة مخصص نهاية الخدمة — قانون العمل 14 لسنة 2025",
+      "description": "احسب مخصص مكافأة نهاية الخدمة لكل موظف، والاستحقاق الشهري اللي لازم يتكوّن، والفرق عن المكوّن فعلًا في الدفاتر.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=eos-provision",
+      "ctaTitle": "شرح مخصص نهاية الخدمة على قناة المحاسبة",
+      "ctaSub": "متى تسجل الالتزام ومتى تصرفه"
+    },
+    {
+      "slug": "cash-discount",
+      "nav": "الخصم النقدي",
+      "icon": "⏱",
+      "homeTitle": "شروط السداد والخصم النقدي",
+      "homeBlurb": "تكلفة إنك تدفع في آخر الأجل بدل ما تاخد خصم السداد السريع.",
+      "title": "حاسبة الخصم النقدي وتكلفة عدم استخدامه 2026",
+      "description": "احسب قيمة خصم السداد السريع (2/10 صافي 30) وتكلفته السنوية الحقيقية لو ما استخدمتوش، ومقارنتها بفايدة التمويل.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cash-discount",
+      "ctaTitle": "شرح الخصم النقدي وتكلفته على قناة المحاسبة",
+      "ctaSub": "ليه الخصم 2٪ ممكن يكون أغلى من قرض"
     }
   ]
 }

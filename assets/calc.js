@@ -1070,6 +1070,51 @@
     };
   };
 
+  /* ---------------- مخصص نهاية الخدمة ---------------- */
+  Calc.eosProvision = function (o) {
+    var wage = Math.max(0, +o.wage || 0);
+    var years = Math.max(0, +o.years || 0);
+    var booked = Math.max(0, +o.booked || 0);
+    var kind = o['case'] || 'econ';
+    var m1 = 1, m2 = 1.5;
+    if (kind === 'fixed') { m1 = 1; m2 = 1; }
+    else if (kind === 'after60') { m1 = 0.5; m2 = 1; }
+    else if (kind === 'resign') { m1 = 0; m2 = 0; }
+    var first5 = Math.min(years, 5);
+    var rest = Math.max(years - 5, 0);
+    var months = first5 * m1 + rest * m2;
+    var provision = months * wage;
+    return {
+      wage: wage, years: years, kind: kind, booked: booked,
+      first5: first5, rest: rest, m1: m1, m2: m2,
+      months: months, provision: provision,
+      monthly: years > 0 ? provision / (years * 12) : 0,
+      annualNext: wage * (years >= 5 ? m2 : m1),
+      diff: provision - booked,
+      shortfallMonthly: years > 0 ? Math.max(0, provision - booked) / (years * 12) : 0
+    };
+  };
+
+  /* ---------------- الخصم النقدي ---------------- */
+  Calc.cashDiscount = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var d = Math.max(0, +o.d || 0);
+    var days = Math.max(0, +o.days || 0);
+    var net = Math.max(0, +o.net || 0);
+    var fin = Math.max(0, +o.fin || 0);
+    var period = net - days;
+    var discount = amount * d / 100;
+    var early = amount - discount;
+    var costPct = (d > 0 && d < 100 && period > 0) ? (d / (100 - d)) * (365 / period) * 100 : 0;
+    var financingCost = early * fin / 100 * (period > 0 ? period : 0) / 365;
+    return {
+      amount: amount, d: d, days: days, net: net, fin: fin, period: period,
+      discount: discount, early: early, costPct: costPct,
+      financingCost: financingCost, benefit: discount - financingCost,
+      valid: period > 0 && d > 0 && d < 100
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
