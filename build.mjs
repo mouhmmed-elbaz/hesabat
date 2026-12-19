@@ -105,11 +105,14 @@ function footer() {
 `;
 }
 
-function cta() {
-  return `<a class="cta" href="${site.channel}">
+function cta(p) {
+  const ch = (p && p.channel) || site.channel;
+  const title = (p && p.ctaTitle) || 'الحلقة الكاملة على قناة احسبها صح';
+  const sub = (p && p.ctaSub) || 'شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار';
+  return `<a class="cta" href="${ch}">
     <span>
-      <span class="t">الحلقة الكاملة على قناة احسبها صح</span><br>
-      <span class="s">شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار</span>
+      <span class="t">${title}</span><br>
+      <span class="s">${sub}</span>
     </span>
     <span class="arrow">←</span>
   </a>
@@ -173,7 +176,7 @@ for (const p of pages) {
     const m = body.match(/<section class="card">/);
     if (m) body = body.slice(0, m.index) + intro + body.slice(m.index);
   }
-  const html = head(p) + header() + '<main class="wrap">\n' + body + mistakesBlock(p.slug) + faqBlock(p.slug) + relatedLinks(p.slug) + related(p.slug) + cta() + footer() +
+  const html = head(p) + header() + '<main class="wrap">\n' + body + mistakesBlock(p.slug) + faqBlock(p.slug) + relatedLinks(p.slug) + related(p.slug) + cta(p) + footer() +
     '</main>\n<script src="assets/data.js"></script>\n<script src="assets/calc.js"></script>\n' +
     '<script src="assets/ui.js"></script>\n<script src="assets/pages.js"></script>\n</body>\n</html>\n';
   writeFileSync(join(root, p.slug + '.html'), html, 'utf8');

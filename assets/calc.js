@@ -831,6 +831,61 @@
     };
   };
 
+
+  /* ---------------- الخصم من المنبع ----------------
+     النسب من قرار 405 لسنة 2018، والحد من المادة 59 (300 جنيه) والمادة 70 (100 جنيه).
+     الوعاء: صافي السطر بعد الخصم التجاري وقبل ضريبة القيمة المضافة. */
+  Calc.withholding = function (o) {
+    var W = DATA.withholding;
+    var amount = Math.max(0, +o.amount || 0);
+    var key = o.rateKey || 'supplies';
+    var row = null;
+    for (var i = 0; i < W.rates.length; i++) if (W.rates[i].key === key) row = W.rates[i];
+    if (!row) row = W.rates[0];
+
+    var exempt = !!o.exempt;
+    var withVat = !!o.vat;
+    var belowThreshold = amount <= row.threshold;
+    var applied = amount > 0 && !exempt && !belowThreshold;
+
+    var withheld = applied ? amount * row.rate / 100 : 0;
+    var netToSupplier = amount - withheld;
+    var vat = withVat ? amount * W.vatRate / 100 : 0;
+    var invoiceTotal = amount + vat;
+    var cashToSupplier = netToSupplier + vat;
+
+    return {
+      amount: amount, key: key, label: row.label, rate: row.rate,
+      threshold: row.threshold, belowThreshold: belowThreshold,
+      exempt: exempt, applied: applied, withheld: withheld,
+      netToSupplier: netToSupplier, vat: vat, vatRate: W.vatRate,
+      invoiceTotal: invoiceTotal, cashToSupplier: cashToSupplier,
+      effectivePct: amount > 0 ? (withheld / amount) * 100 : 0
+    };
+  };
+
+  /* ---------------- صافي ↔ إجمالي ----------------
+     بحث ثنائي على معادلة المرتب نفسها (Calc.salary) لحد ما الصافي يساوي المطلوب. */
+  Calc.grossUp = function (o) {
+    var target = Math.max(0, +o.net || 0);
+    var insured = o.insured !== false;
+    if (target <= 0) return null;
+
+    var lo = target, hi = Math.max(target * 4, target + 50000);
+    for (var i = 0; i < 120; i++) {
+      var mid = (lo + hi) / 2;
+      var s = Calc.salary({ gross: mid, insured: insured });
+      if (s.net < target) lo = mid; else hi = mid;
+    }
+    var gross = (lo + hi) / 2;
+    var res = Calc.salary({ gross: gross, insured: insured });
+    return {
+      target: target, gross: gross, insurance: res.insurance,
+      tax: res.monthlyTax, net: res.net, insured: insured,
+      insWage: res.insWage, effectiveRate: gross > 0 ? ((res.insurance + res.monthlyTax) / gross) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

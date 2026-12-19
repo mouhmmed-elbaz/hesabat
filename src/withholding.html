@@ -1,0 +1,104 @@
+  <h1>حاسبة الخصم من المنبع</h1>
+  <p class="lede">فاتورة مورد: اكتب المبلغ ونوع التعامل، واعرف نسبة الخصم تحت حساب الضريبة، والمبلغ اللي هيتخصم، وصافي اللي هيوصله.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">قيمة الفاتورة قبل ضريبة القيمة المضافة (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="1000" value="200000">
+        <div class="hint">صافي السطر بعد الخصم التجاري، من غير ضريبة القيمة المضافة.</div>
+      </div>
+      <div class="field">
+        <label for="rateKey">نوع التعامل</label>
+        <select id="rateKey">
+          <option value="supplies">توريدات ومقاولات ومشتريات (1٪)</option>
+          <option value="services">خدمات (3٪)</option>
+          <option value="commission">عمولة أو سمسرة (5٪)</option>
+          <option value="profession">أتعاب مهن غير تجارية (5٪)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="chk"><input id="vat" type="checkbox" checked> الفاتورة عليها ضريبة قيمة مضافة 14٪</label>
+      </div>
+      <div class="field">
+        <label class="chk"><input id="exempt" type="checkbox"> المورد في النظام الضريبي المبسط</label>
+        <div class="hint">المشروعات الخاضعة للنظام المبسط معفاة من الخصم — راجع موقف المورد مع مصلحة الضرائب.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المبلغ المخصوم</div>
+      <div class="big"><span class="num" id="rWithheld">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النسب من قرار وزير المالية 405 لسنة 2018 إعمالًا للمادة 59 من قانون 91 لسنة 2005.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال على 200 ألف جنيه</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">توريدات 1٪</th><th class="n">خدمات 3٪</th><th class="n">عمولة 5٪</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة الفاتورة قبل الضريبة</td><td class="n">200,000.00</td><td class="n">200,000.00</td><td class="n">200,000.00</td></tr>
+          <tr><td>المبلغ المخصوم</td><td class="n">2,000.00</td><td class="n">6,000.00</td><td class="n">10,000.00</td></tr>
+          <tr><td>صافي المستحق للمورد</td><td class="n">198,000.00</td><td class="n">194,000.00</td><td class="n">190,000.00</td></tr>
+          <tr><td>ضريبة القيمة المضافة (14٪)</td><td class="n">28,000.00</td><td class="n">28,000.00</td><td class="n">28,000.00</td></tr>
+          <tr><td>النقد اللي يستلمه المورد</td><td class="n">226,000.00</td><td class="n">222,000.00</td><td class="n">218,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الضريبة المضافة بتتضاف كاملة للمورد، والخصم بيتحسب على قيمة الفاتورة قبلها. عشان كده النقد اللي يستلمه بيبقى أكبر من صافي المستحق بمقدار الضريبة.</p>
+  </section>
+
+  <section class="card">
+    <h2>النسب والحدود</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>نوع التعامل</th><th class="n">النسبة</th><th class="n">الحد الأدنى للخصم</th></tr></thead>
+        <tbody>
+          <tr><td>توريدات ومقاولات ومشتريات</td><td class="n">1٪</td><td class="n">يزيد على 300 ج.م</td></tr>
+          <tr><td>خدمات</td><td class="n">3٪</td><td class="n">يزيد على 300 ج.م</td></tr>
+          <tr><td>عمولة أو سمسرة</td><td class="n">5٪</td><td class="n">يزيد على 300 ج.م</td></tr>
+          <tr><td>أتعاب مهن غير تجارية</td><td class="n">5٪</td><td class="n">يزيد على 100 ج.م</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">نسب الـ1٪ والـ3٪ والـ5٪ من جدول قرار وزير المالية 405 لسنة 2018. نسبة الـ5٪ على أتعاب المهن غير التجارية مقررة في المادة 70 من قانون الضريبة على الدخل نفسه، مش في القرار. والقرار فيه نسب تانية لحالات خاصة، فارجع للقرار الساري وقت التعامل مش لجداول متداولة.</p>
+    <p class="small" style="margin:0">الحد معناه إن المبلغ لو أقل من أو يساوي الحد مايتخصمش منه، وده مش معناه إن التعامل مش بيتسجل. المادة 59 بتلزم الجهة الدافعة بإخطار المصلحة على نموذج 46 بتعاملاتها لو زادت في الربع على 300 جنيه.</p>
+  </section>
+
+  <section class="card">
+    <h2>الوعاء والتوريد</h2>
+    <p class="small">الوعاء هو صافي السطر بعد الخصم التجاري وقبل ضريبة القيمة المضافة، وده اللي منظومة الفاتورة الإلكترونية بتحسب عليه. يعني لو الفاتورة فيها خصم تجاري، الخصم بيتحسب بعد الخصم مش قبله.</p>
+    <p class="small" style="margin:0">المبلغ المخصوم بيتورّد على نموذج 41 ربع سنوي، في موعد أقصاه آخر أبريل ويوليو وأكتوبر ويناير. وهو مش ضريبة إضافية على المورد: بيتخصم من ضريبة المستحقة في إقراره السنوي، واللي يزيد بيتسوى بيه مستحقات تانية أو يترحّل.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تحسب الخصم على إجمالي الفاتورة بعد ضريبة القيمة المضافة. الوعاء قبل الضريبة، فبتخصم أكتر من اللازم.</li>
+      <li>تخصم من كل مبلغ حتى لو أقل من 300 جنيه. الحد موجود في المادة 59، والخصم بيتطبق على اللي يزيد عليه بس.</li>
+      <li>تفترض إن الخصم ضريبة على المورد. هو دفعة مقدمة، ولو ماوصلتش للمصلحة أو المورد ماطالبش بيها في إقراره، بيبقى فيه مشكلة في التسوية مش في الحساب.</li>
+      <li>تنسى إن المشروعات في النظام المبسط ليها معاملة مختلفة، وتخصم منها غلط.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحالات الخاصة (نسب تانية في القرار، تعاملات مع جهات معفاة، مورد أجنبي) مش داخلة في الحاسبة. راجع قرار وزير المالية الساري ومصلحة الضرائب قبل أي خصم غير عادي.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قرار وزير المالية رقم 405 لسنة 2018 بتحديد نسب الخصم تحت حساب الضريبة (الوقائع المصرية، 1 سبتمبر 2018) — نص القرار: https://dspace.id.com.eg/items/45e4b517-25fa-4c1d-9d0f-5cc1e32b321e</li>
+      <li>المادتان 59 و70 من قانون الضريبة على الدخل 91 لسنة 2005، والمادة 32 من قانون الإجراءات الضريبية الموحد 206 لسنة 2020.</li>
+      <li>طريقة حساب الخصم على صافي السطر قبل الضريبة ومواعيد نموذج 41: https://npiegypt.com/ar/articles/tax-alerts/withholding-tax-form-41-egypt (سبتمبر 2026)</li>
+      <li>إعفاء المشروعات الخاضعة للنظام المبسط (قانون 6 لسنة 2025): https://ab-accountants.com/blog/withholding-tax-system-egypt — راجع موقف المورد مع المصلحة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

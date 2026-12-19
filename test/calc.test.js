@@ -235,5 +235,30 @@ eq('cert compound extra', CE.compoundExtra, 12800, 0.01);
 eq('cert 18% monthly', Calc.certificate({amount:100000, rate:18, years:3}).monthly, 1500, 0.01);
 eq('cert 25% monthly', Calc.certificate({amount:100000, rate:25, years:3}).monthly, 2083.33, 0.01);
 
+
+// ---- الخصم من المنبع وصافي/إجمالي
+const WH = Calc.withholding({amount:200000, rateKey:'supplies', vat:true});
+eq('wh supplies withheld', WH.withheld, 2000, 0.01);
+eq('wh supplies net', WH.netToSupplier, 198000, 0.01);
+eq('wh vat', WH.vat, 28000, 0.01);
+eq('wh cash', WH.cashToSupplier, 226000, 0.01);
+eq('wh services 3%', Calc.withholding({amount:50000, rateKey:'services'}).withheld, 1500, 0.01);
+eq('wh commission 5%', Calc.withholding({amount:200000, rateKey:'commission'}).withheld, 10000, 0.01);
+const WHlow = Calc.withholding({amount:250, rateKey:'services'});
+eq('wh below threshold no deduction', WHlow.withheld, 0);
+eq('wh threshold 300', WHlow.threshold, 300);
+eq('wh profession threshold 100', Calc.withholding({amount:250, rateKey:'profession'}).threshold, 100);
+eq('wh profession applies at 250', Calc.withholding({amount:250, rateKey:'profession'}).withheld, 12.5, 0.01);
+eq('wh exempt', Calc.withholding({amount:100000, rateKey:'supplies', exempt:true}).withheld, 0);
+
+const GU = Calc.grossUp({net:15000, insured:true});
+eq('grossup 15000 gross', GU.gross, 19102.50, 0.05);
+eq('grossup 15000 net back', GU.net, 15000, 0.02);
+eq('grossup 15000 insurance capped', GU.insurance, 1837, 0.01);
+eq('grossup 8307.5 gross ~10000', Calc.grossUp({net:8307.5, insured:true}).gross, 10000, 0.5);
+eq('grossup 20000 gross', Calc.grossUp({net:20000, insured:true}).gross, 25519.73, 0.05);
+eq('grossup uninsured 15000', Calc.grossUp({net:15000, insured:false}).gross, 17265.50, 0.05);
+eq('grossup roundtrip 25000', Calc.salary({gross:Calc.grossUp({net:25000, insured:true}).gross, insured:true}).net, 25000, 0.02);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

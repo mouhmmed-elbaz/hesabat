@@ -901,6 +901,69 @@
     run();
   };
 
+
+  /* ================= الخصم من المنبع ================= */
+  Pages['withholding'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.withholding({
+        amount: UI.val('amount'), rateKey: UI.val('rateKey'),
+        vat: UI.chk('vat'), exempt: UI.chk('exempt')
+      });
+      last = res;
+      UI.setHTML('rWithheld', Calc.fmt(res.withheld, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'نوع التعامل', v: res.label + ' (' + Calc.fmt(res.rate, 0) + '٪)' },
+        { k: 'صافي المستحق للمورد', v: UI.money(res.netToSupplier, 2) },
+        { k: 'ضريبة القيمة المضافة', v: res.vat ? UI.money(res.vat, 2) : 'مش محتسبة' },
+        { k: 'إجمالي الفاتورة', v: UI.money(res.invoiceTotal, 2) },
+        { k: 'النقد اللي يستلمه المورد', v: UI.money(res.cashToSupplier, 2) },
+        { k: 'الحالة', v: res.exempt ? 'معفى (النظام المبسط)' : (res.belowThreshold ? 'أقل من الحد (' + res.threshold + ' ج.م) فمفيش خصم' : 'الخصم مطبق'), total: true }
+      ]);
+    }
+    UI.wire(['amount', 'rateKey', 'vat', 'exempt'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة الخصم من المنبع — حاسبات\n' +
+        'قيمة الفاتورة: ' + UI.money(last.amount, 0) + '\n' +
+        'النسبة: ' + Calc.fmt(last.rate, 0) + '٪\n' +
+        'المبلغ المخصوم: ' + UI.money(last.withheld, 2) + '\n' +
+        'صافي المستحق للمورد: ' + UI.money(last.netToSupplier, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= صافي ↔ إجمالي ================= */
+  Pages['grossup'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.grossUp({ net: UI.val('net'), insured: UI.val('insured') === '1' });
+      last = res;
+      if (!res) {
+        UI.setHTML('rGross', '—');
+        UI.setRows(UI.$('rows'), []);
+        return;
+      }
+      UI.setHTML('rGross', Calc.fmt(res.gross, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'التأمينات الاجتماعية', v: UI.money(res.insurance, 2) },
+        { k: 'ضريبة كسب العمل', v: UI.money(res.tax, 2) },
+        { k: 'الصافي الناتج', v: UI.money(res.net, 2) },
+        { k: 'إجمالي الخصم كنسبة من الإجمالي', v: Calc.fmt(res.effectiveRate, 1) + '٪', total: true }
+      ]);
+    }
+    UI.wire(['net', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة صافي ↔ إجمالي — حاسبات\n' +
+        'الصافي المطلوب: ' + UI.money(last.target, 0) + '\n' +
+        'الإجمالي المطلوب: ' + UI.money(last.gross, 2) + '\n' +
+        'التأمينات: ' + UI.money(last.insurance, 2) + '\n' +
+        'الضريبة: ' + UI.money(last.tax, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

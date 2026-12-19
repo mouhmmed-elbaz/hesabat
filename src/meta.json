@@ -317,6 +317,32 @@
    "title": "فاتورة كهربا 200 كيلوواط 2026 — حاسبة الشرائح",
    "description": "200 كيلوواط كهربا بتطلع فاتورة كام؟ احسب قيمة الاستهلاك بالشرائح ومقابل خدمة العملاء، وشوف الفرق لما تزيد لـ250 أو 300 كيلوواط.",
    "category": "FinanceApplication"
+  },
+  {
+   "slug": "withholding",
+   "nav": "الخصم من المنبع",
+   "icon": "1٪",
+   "homeTitle": "الخصم من المنبع",
+   "homeBlurb": "نسبة الخصم تحت حساب الضريبة لكل فاتورة مورد، والمبلغ المخصوم وصافي المستحق.",
+   "title": "حاسبة الخصم من المنبع 2026 — ضريبة الخصم والإضافة",
+   "description": "احسب الخصم تحت حساب الضريبة على فاتورة المورد: 1٪ توريدات ومقاولات، 3٪ خدمات، 5٪ عمولات وأتعاب، مع الحد الأدنى وصافي المستحق ومواعيد نموذج 41.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=withholding",
+   "ctaTitle": "شرح الخصم من المنبع على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "grossup",
+   "nav": "صافي ↔ إجمالي",
+   "icon": "↔",
+   "homeTitle": "صافي ↔ إجمالي",
+   "homeBlurb": "من الصافي المتفق عليه للإجمالي اللي يتكتب في العقد، والعكس، بشرائح 2026.",
+   "title": "حاسبة صافي ↔ إجمالي 2026 — من الصافي للإجمالي في العقد",
+   "description": "متفق على صافي معين؟ اعرف الإجمالي اللي لازم يتكتب في العقد بعد التأمينات وضريبة كسب العمل، أو حوّل الإجمالي لصافي. حاسبة مجانية بالعربي.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=grossup",
+   "ctaTitle": "شرح حساب الصافي من الإجمالي على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
   }
  ]
 }
