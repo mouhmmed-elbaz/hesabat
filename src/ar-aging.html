@@ -1,0 +1,84 @@
+  <h1>حاسبة أعمار الديون</h1>
+  <p class="lede">وزّع أرصدة العملاء على فترات التأخير، وشوف نسبة كل فترة ومخصص الديون المشكوك فيها حسب سياسة شركتك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="b1">مستحق خلال 30 يوم (ج.م)</label>
+        <input id="b1" type="number" inputmode="decimal" min="0" step="1000" value="120000">
+      </div>
+      <div class="field">
+        <label for="b2">متأخر 31–60 يوم (ج.م)</label>
+        <input id="b2" type="number" inputmode="decimal" min="0" step="1000" value="60000">
+      </div>
+      <div class="field">
+        <label for="b3">متأخر 61–90 يوم (ج.م)</label>
+        <input id="b3" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+      </div>
+      <div class="field">
+        <label for="b4">متأخر أكثر من 90 يوم (ج.م)</label>
+        <input id="b4" type="number" inputmode="decimal" min="0" step="1000" value="40000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">إجمالي المستحقات</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <details>
+      <summary>نسب المخصص لكل فترة (عدّلها حسب سياسة شركتك)</summary>
+      <div class="inputs-grid" style="margin-top:10px">
+        <div class="field"><label for="r1">مخصص 30 يوم (٪)</label><input id="r1" type="number" min="0" step="5" value="0"></div>
+        <div class="field"><label for="r2">مخصص 31–60 (٪)</label><input id="r2" type="number" min="0" step="5" value="5"></div>
+        <div class="field"><label for="r3">مخصص 61–90 (٪)</label><input id="r3" type="number" min="0" step="5" value="10"></div>
+        <div class="field"><label for="r4">مخصص +90 (٪)</label><input id="r4" type="number" min="0" step="5" value="50"></div>
+      </div>
+    </details>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الفترات والنسب سياسة محاسبية للشركة، مفيش فيها رقم رسمي. الأرقام من أرصدة عملائك.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 250 ألف على أربع فترات</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الفترة</th><th class="n">المبلغ</th><th class="n">النسبة</th><th class="n">المخصص</th></tr></thead>
+        <tbody>
+          <tr><td>خلال 30 يوم</td><td class="n">120,000.00</td><td class="n">48٪</td><td class="n">0.00</td></tr>
+          <tr><td>31–60 يوم</td><td class="n">60,000.00</td><td class="n">24٪</td><td class="n">3,000.00</td></tr>
+          <tr><td>61–90 يوم</td><td class="n">30,000.00</td><td class="n">12٪</td><td class="n">3,000.00</td></tr>
+          <tr><td>أكثر من 90 يوم</td><td class="n">40,000.00</td><td class="n">16٪</td><td class="n">20,000.00</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>250,000.00</b></td><td class="n">100٪</td><td class="n"><b>26,000.00</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">16٪ من التحصيلات متأخرة أكتر من 90 يوم، وهي اللي بتولد 77٪ من المخصص. الرقم ده هو اللي بيحرّك التحصيل، مش إجمالي المستحقات.</p>
+  </section>
+
+  <section class="card">
+    <h2>ليه أعمار الديون أهم من الإجمالي؟</h2>
+    <p class="small">إجمالي المستحقات رقم واحد مايقولكش حاجة عن جودته. نفس المليون ممكن يكون كله مستحق الشهر ده، أو نصه متأخر سنة. أعمار الديون بتفصل الرقم لفترات، فبتعرف:</p>
+    <ul class="mistakes">
+      <li>مين محتاج متابعة تحصيل فورية، ومين لسه في الفترة الطبيعية.</li>
+      <li>مخصص الديون المشكوك فيها اللي يتسجل في القوائم المالية، حسب سياسة الشركة.</li>
+      <li>هل التحصيل بيتحسن ولا بيسوء مقارنة بالشهر اللي فات.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> نسب المخصص سياسة داخلية للشركة، ومفيش نسبة قانونية موحدة. عدّل النسب حسب سياستك وتاريخ التحصيل الفعلي عندك.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تصنيف الأعمار والمخصص: ممارسة محاسبية وسياسة داخلية، مفيش رقم رسمي.</li>
+      <li>الأرقام من أرصدة العملاء ودفتر الأستاذ المساعد.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

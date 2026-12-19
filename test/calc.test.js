@@ -287,5 +287,20 @@ const SR2 = Calc.supplierRecon({opening:45000, invoices:180000, payments:150000,
 eq('recon diff 5000', SR2.diff, -5000, 0.01);
 eq('recon no statement diff null', Calc.supplierRecon({opening:1000, invoices:0, payments:0, creditNotes:0}).diff === null ? 1 : 0, 1);
 
+
+// ---- تسوية ضريبة المرتبات / أعمار الديون
+const TRU = Calc.payrollTrueup({gross:15000, months:12, deducted:17790, insured:true});
+eq('trueup taxable', TRU.taxable, 140200, 0.01);
+eq('trueup tax due', TRU.taxDue, 17790, 0.01);
+eq('trueup diff zero', TRU.diff, 0, 0.01);
+const TRU6 = Calc.payrollTrueup({gross:15000, months:6, deducted:6000, insured:true});
+eq('trueup 6m tax', TRU6.taxDue, 3770, 0.01);
+eq('trueup 6m diff', TRU6.diff, -2230, 0.01);
+const AG = Calc.arAging({b1:120000,b2:60000,b3:30000,b4:40000,r1:0,r2:5,r3:10,r4:50});
+eq('aging total', AG.total, 250000, 0.01);
+eq('aging provision', AG.provision, 26000, 0.01);
+eq('aging net', AG.net, 224000, 0.01);
+eq('aging pct first', AG.rows[0].pct, 48, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

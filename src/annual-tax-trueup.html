@@ -1,0 +1,80 @@
+  <h1>حاسبة تسوية ضريبة كسب العمل</h1>
+  <p class="lede">آخر السنة: احسب الضريبة المستحقة على مرتبك الفعلي، وقارنها باللي اتخصم منك، واعرف الفرق اللي هيتسدد أو يترد.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="gross">المرتب الإجمالي الشهري (ج.م)</label>
+        <input id="gross" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+      <div class="field">
+        <label for="months">عدد شهور العمل في السنة</label>
+        <input id="months" type="number" inputmode="decimal" min="1" max="12" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="deducted">الضريبة المخصومة فعلًا خلال السنة (ج.م)</label>
+        <input id="deducted" type="number" inputmode="decimal" min="0" step="100" value="17790">
+        <div class="hint">من كشوف المرتب أو شهادة المرتب السنوية.</div>
+      </div>
+      <div class="field">
+        <label for="insured">مؤمّن عليه؟</label>
+        <select id="insured">
+          <option value="1">أيوه</option>
+          <option value="0">لأ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الضريبة المستحقة عن السنة</div>
+      <div class="big"><span class="num" id="rTax">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · شرائح قانون 91 لسنة 2005 بعد تعديل 7 لسنة 2024، والتأمينات 11٪ (سارية 2026).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 15 ألف على 12 شهر</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الدخل السنوي</td><td class="n">180,000.00</td></tr>
+          <tr><td>التأمينات (11٪ × 12)</td><td class="n">−19,800.00</td></tr>
+          <tr><td>الإعفاء الشخصي</td><td class="n">−20,000.00</td></tr>
+          <tr><td>الوعاء الضريبي</td><td class="n">140,200.00</td></tr>
+          <tr><td>الضريبة المستحقة</td><td class="n">17,790.00</td></tr>
+          <tr><td>المخصوم فعلًا</td><td class="n">17,790.00</td></tr>
+          <tr><td>الفرق</td><td class="n">0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">ولو اشتغلت 6 شهور بس بنفس المرتب والمخصوم كان 6,000 جنيه، الضريبة المستحقة تبقى 3,770 جنيه، والفرق 2,230 جنيه لصالحك. الإعفاء الشخصي بيتنسب لعدد شهور العمل، عشان كده التسوية بتفرق.</p>
+  </section>
+
+  <section class="card">
+    <h2>التسوية بتظهر الفرق منين؟</h2>
+    <ul class="mistakes">
+      <li>الحوافز والبدلات اللي اتضريبت في شهر معين ونسيتها في التسوية السنوية.</li>
+      <li>خصم تأمينات على أجر اشتراك أقل من الحقيقي، فالوعاء الضريبي بيطلع أكبر في التسوية.</li>
+      <li>عدم نسب الإعفاء الشخصي لعدد شهور العمل، وده بيأثر على من اشتغل جزء من السنة أو اتقال قبل نهاية السنة.</li>
+      <li>تجاهل التسوية أصلًا لأن المخصوم الشهري «قريب» — الفرق ممكن يوصل آلاف الجنيهات في المرتبات الأعلى.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> التسوية النهائية بيحسبها محاسب الشركة على الدخل الفعلي لكل الشهور والحوافز، والحاسبة دي تقدير على مرتب ثابت. أي بدلات معفاة أو مرتبات متغيرة بتغيّر الرقم.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح ضريبة الدخل والإعفاء الشخصي: قانون 91 لسنة 2005 بعد تعديل القانون 7 لسنة 2024.</li>
+      <li>التأمينات 11٪ وحدود أجر الاشتراك 2,700–16,700: الهيئة القومية للتأمين الاجتماعي، سارية من 1 يناير 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

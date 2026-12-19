@@ -382,6 +382,32 @@
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=supplier-recon",
    "ctaTitle": "شرح مطابقة الحسابات على قناة المحاسبة",
    "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "annual-tax-trueup",
+   "nav": "تسوية الضريبة",
+   "icon": "⇄",
+   "homeTitle": "تسوية ضريبة كسب العمل",
+   "homeBlurb": "الضريبة المستحقة عن السنة مقابل المخصوم فعلًا، والفرق اللي يتسدد أو يترد.",
+   "title": "حاسبة تسوية ضريبة كسب العمل السنوية 2026",
+   "description": "احسب الضريبة المستحقة على مرتبك عن السنة، وقارنها بالمخصوم منك شهريًا، واعرف الفرق اللي هيتسدد أو يترد في التسوية.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=annual-tax-trueup",
+   "ctaTitle": "شرح تسوية ضريبة المرتبات على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
+  },
+  {
+   "slug": "ar-aging",
+   "nav": "أعمار الديون",
+   "icon": "▤",
+   "homeTitle": "أعمار الديون",
+   "homeBlurb": "توزيع المستحقات على فترات التأخير ومخصص الديون المشكوك فيها.",
+   "title": "حاسبة أعمار الديون ومخصص المشكوك فيه 2026",
+   "description": "وزّع أرصدة العملاء على فترات 30 و60 و90 يوم، واعرف نسبة كل فترة ومخصص الديون المشكوك فيها حسب نسب سياستك.",
+   "category": "FinanceApplication",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=ar-aging",
+   "ctaTitle": "شرح أعمار الديون على قناة المحاسبة",
+   "ctaSub": "كل حاسبة في الموقع ليها حلقة تشرحها بالأرقام"
   }
  ]
 }

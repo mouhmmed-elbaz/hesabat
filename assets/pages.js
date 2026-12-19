@@ -1059,6 +1059,66 @@
     run();
   };
 
+
+  /* ================= تسوية ضريبة المرتبات ================= */
+  Pages['annual-tax-trueup'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.payrollTrueup({
+        gross: UI.val('gross'), months: UI.val('months'),
+        deducted: UI.val('deducted'), insured: UI.val('insured') === '1'
+      });
+      last = res;
+      UI.setHTML('rTax', Calc.fmt(res.taxDue, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الدخل عن الفترة', v: UI.money(res.grossPeriod, 2) },
+        { k: 'التأمينات عن الفترة', v: '− ' + UI.money(res.insPeriod, 2) },
+        { k: 'الوعاء الضريبي', v: UI.money(res.taxable, 2) },
+        { k: 'المخصوم فعلًا', v: UI.money(res.deducted, 2) },
+        { k: 'الصافي عن الفترة', v: UI.money(res.netPeriod, 2) },
+        { k: 'الفرق', v: Math.abs(res.diff) < 0.5 ? 'مطابق' : (res.diff > 0 ? 'ناقص عليك ' + UI.money(res.diff, 2) : 'زيادة تترد ' + UI.money(-res.diff, 2)), total: true }
+      ]);
+    }
+    UI.wire(['gross', 'months', 'deducted', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة تسوية ضريبة كسب العمل — حاسبات\n' +
+        'الضريبة المستحقة: ' + UI.money(last.taxDue, 2) + '\n' +
+        'المخصوم: ' + UI.money(last.deducted, 2) + '\n' +
+        'الفرق: ' + UI.money(Math.abs(last.diff), 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= أعمار الديون ================= */
+  Pages['ar-aging'] = function () {
+    var last = null;
+    function run() {
+      var res = Calc.arAging({
+        b1: UI.val('b1'), b2: UI.val('b2'), b3: UI.val('b3'), b4: UI.val('b4'),
+        r1: UI.val('r1'), r2: UI.val('r2'), r3: UI.val('r3'), r4: UI.val('r4')
+      });
+      last = res;
+      UI.setHTML('rTotal', Calc.fmt(res.total, 2));
+      var names = ['حتى 30 يوم', '31–60 يوم', '61–90 يوم', 'أكثر من 90'];
+      var rows = res.rows.map(function (r) {
+        return { k: names[r.bucket], v: UI.money(r.amount, 2) + ' (' + Calc.fmt(r.pct, 0) + '٪)' };
+      });
+      rows.push({ k: 'مخصص الديون المشكوك فيها', v: UI.money(res.provision, 2) + ' (' + Calc.fmt(res.provisionPct, 1) + '٪)' });
+      rows.push({ k: 'صافي المتوقع تحصيله', v: UI.money(res.net, 2), total: true });
+      UI.setRows(UI.$('rows'), rows);
+    }
+    UI.wire(['b1', 'b2', 'b3', 'b4', 'r1', 'r2', 'r3', 'r4'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة أعمار الديون — حاسبات\n' +
+        'إجمالي المستحقات: ' + UI.money(last.total, 2) + '\n' +
+        'المخصص: ' + UI.money(last.provision, 2) + '\n' +
+        'الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

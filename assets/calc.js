@@ -961,6 +961,66 @@
     };
   };
 
+
+  /* ---------------- تسوية ضريبة كسب العمل ----------------
+     نفس شرائح Calc.salary لكن على أساس عدد شهور العمل، مع مقارنة بالمخصوم فعليًا. */
+  Calc.payrollTrueup = function (o) {
+    var S = DATA.salary;
+    var gross = Math.max(0, +o.gross || 0);
+    var months = Math.min(12, Math.max(0, +o.months || 0)) || 12;
+    var deducted = Math.max(0, +o.deducted || 0);
+    var insured = o.insured !== false;
+
+    var insWage = insured ? Math.min(Math.max(gross, S.insurance.minWage), S.insurance.maxWage) : 0;
+    var insMonthly = insWage * S.insurance.employeeRate;
+    var grossPeriod = gross * months;
+    var insPeriod = insMonthly * months;
+
+    var taxable = grossPeriod - insPeriod - S.personalExemption * (months / 12);
+    if (taxable < 0) taxable = 0;
+    taxable = Math.floor(taxable / 10) * 10;
+
+    var prev = 0, tax = 0;
+    for (var i = 0; i < S.brackets.length; i++) {
+      var br = S.brackets[i];
+      if (taxable > prev) {
+        var part = Math.min(taxable, br.upTo) - prev;
+        if (part > 0) tax += part * br.rate;
+      }
+      prev = br.upTo;
+      if (taxable <= br.upTo) break;
+    }
+
+    return {
+      gross: gross, months: months, insured: insured, deducted: deducted,
+      grossPeriod: grossPeriod, insPeriod: insPeriod, insMonthly: insMonthly,
+      taxable: taxable, taxDue: tax, diff: tax - deducted,
+      netPeriod: grossPeriod - insPeriod - tax,
+      effectiveRate: grossPeriod > 0 ? (tax / grossPeriod) * 100 : 0
+    };
+  };
+
+  /* ---------------- أعمار الديون ---------------- */
+  Calc.arAging = function (o) {
+    var b = [Math.max(0, +o.b1 || 0), Math.max(0, +o.b2 || 0), Math.max(0, +o.b3 || 0), Math.max(0, +o.b4 || 0)];
+    var r = [Math.max(0, +o.r1 || 0), Math.max(0, +o.r2 || 0), Math.max(0, +o.r3 || 0), Math.max(0, +o.r4 || 0)];
+    var total = b.reduce(function (a, x) { return a + x; }, 0);
+    var rows = b.map(function (v, i) {
+      return {
+        bucket: i, amount: v,
+        pct: total > 0 ? (v / total) * 100 : 0,
+        rate: r[i],
+        provision: v * r[i] / 100
+      };
+    });
+    var provision = rows.reduce(function (a, x) { return a + x.provision; }, 0);
+    return {
+      rows: rows, total: total, provision: provision,
+      net: total - provision,
+      provisionPct: total > 0 ? (provision / total) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
