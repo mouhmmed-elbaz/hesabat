@@ -538,6 +538,23 @@
     sources: '<li>المادة ١٠ من قانون ٩١ لسنة ٢٠٠٥: الخصم الشهري على أساس الإيراد السنوي مع تسوية سنوية؛ والمادة ١٤: التوريد خلال ١٥ يومًا من الشهر التالي.</li><li>الشرائح والإعفاء الشخصي: القانون ٧ لسنة ٢٠٢٤ (المادتان ٨ و١٣).</li>'
   });
 
+
+  /* ================= الحاسبات اللي ليها صفحة كاملة على الموقع =================
+     الصفحة المستقلة هي الأصل (بتتفهرس وبتجيب زائر من جوجل)، والتطبيق بيلينك ليها
+     بدل ما يكرر نفس الحاسبة. اللي بيفضل جوه التطبيق هو اللي ملوش صفحة. */
+  var EXTERNAL = [
+    { id: 'salary',   nav: 'المرتب',          href: '../salary.html',      why: 'صافي المرتب: تأمينات ١١٪ وشرائح الضريبة ٢٠٢٦' },
+    { id: 'grossup',  nav: 'صافي ↔ إجمالي',   href: '../grossup.html',     why: 'من الصافي المتفق عليه للإجمالي اللي يتكتب في العقد' },
+    { id: 'invoice',  nav: 'الفاتورة',        href: '../vat.html',         why: 'ض.ق.م على فاتورة واحدة (١٤٪)' },
+    { id: 'withhold', nav: 'الخصم والإضافة',  href: '../withholding.html', why: 'الخصم من المنبع بنسب قرار ٤٠٥ لسنة ٢٠١٨ والحدود ونموذج ٤١' },
+    { id: 'eos',      nav: 'المكافأة',        href: '../eos.html',         why: 'مكافأة نهاية الخدمة بمواد قانون العمل ١٤ لسنة ٢٠٢٥' },
+    { id: 'discount', nav: 'الخصم التجاري',   href: '../discount.html',    why: 'الخصم التجاري والنقدي على الفاتورة' }
+  ];
+  (function () {
+    var ids = EXTERNAL.map(function (x) { return x.id; });
+    CALCS = CALCS.filter(function (c) { return ids.indexOf(c.id) < 0; });
+  })();
+
   /* ================= الواجهة ================= */
   var KEY = 'mohasib.v3';
   var state = loadState();
@@ -646,6 +663,12 @@
   /* ---- بناء الصفحة ---- */
   var tabsEl = document.getElementById('tabs');
   var calcsEl = document.getElementById('calcs');
+  var fullEl = document.getElementById('fullList');
+  if (fullEl) {
+    fullEl.innerHTML = EXTERNAL.map(function (x) {
+      return '<li><a href="' + x.href + '">' + x.nav + '</a> — ' + x.why + '</li>';
+    }).join('');
+  }
   tabsEl.innerHTML = CALCS.map(function (c) {
     return '<button class="chip" type="button" data-tab="' + c.id + '">' + c.nav + '</button>';
   }).join('');
