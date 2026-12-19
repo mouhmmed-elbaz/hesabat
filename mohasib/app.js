@@ -708,7 +708,7 @@
     var sec = e.target.closest('.calc');
     if (!sec) return;
     var c = CALCS.filter(function (x) { return x.id === sec.getAttribute('data-calc'); })[0];
-    var f = c.fields.filter(function (x) { return sec.id + '_' + x.k === e.target.id; })[0];
+    var f = c.fields.filter(function (x) { return c.id + '_' + x.k === e.target.id; })[0];
     if (!f) return;
     if (f.type === 'toggle') setVal(c, f, e.target.checked);
     else if (f.type === 'select') setVal(c, f, e.target.value);
@@ -720,7 +720,7 @@
     var sec = e.target.closest('.calc');
     if (!sec) return;
     var c = CALCS.filter(function (x) { return x.id === sec.getAttribute('data-calc'); })[0];
-    var f = c.fields.filter(function (x) { return sec.id + '_' + x.k === e.target.id; })[0];
+    var f = c.fields.filter(function (x) { return c.id + '_' + x.k === e.target.id; })[0];
     if (!f) return;
     if (f.type === 'select') { setVal(c, f, e.target.value); render(c); }
     if (f.type === 'date') { setVal(c, f, e.target.value); render(c); }

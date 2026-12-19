@@ -1,5 +1,5 @@
 /* حاسبات المحاسب — service worker: تخزين كامل للعمل بدون إنترنت */
-const CACHE = 'mohasib-v5';
+const CACHE = 'mohasib-v6';
 const SHELL = [
   './', './index.html', './app.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', '../assets/style.css'
