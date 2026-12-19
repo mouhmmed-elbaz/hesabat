@@ -543,17 +543,17 @@
      الصفحة المستقلة هي الأصل (بتتفهرس وبتجيب زائر من جوجل)، والتطبيق بيلينك ليها
      بدل ما يكرر نفس الحاسبة. اللي بيفضل جوه التطبيق هو اللي ملوش صفحة. */
   var EXTERNAL = [
-    { id: 'salary',   nav: 'المرتب',          href: '../salary.html',      why: 'صافي المرتب: تأمينات ١١٪ وشرائح الضريبة ٢٠٢٦' },
     { id: 'grossup',  nav: 'صافي ↔ إجمالي',   href: '../grossup.html',     why: 'من الصافي المتفق عليه للإجمالي اللي يتكتب في العقد' },
-    { id: 'invoice',  nav: 'الفاتورة',        href: '../vat.html',         why: 'ض.ق.م على فاتورة واحدة (١٤٪)' },
     { id: 'withhold', nav: 'الخصم والإضافة',  href: '../withholding.html', why: 'الخصم من المنبع بنسب قرار ٤٠٥ لسنة ٢٠١٨ والحدود ونموذج ٤١' },
-    { id: 'eos',      nav: 'المكافأة',        href: '../eos.html',         why: 'مكافأة نهاية الخدمة بمواد قانون العمل ١٤ لسنة ٢٠٢٥' },
     { id: 'discount', nav: 'الخصم التجاري',   href: '../discount.html',    why: 'الخصم التجاري والنقدي على الفاتورة' }
   ];
-  (function () {
-    var ids = EXTERNAL.map(function (x) { return x.id; });
-    CALCS = CALCS.filter(function (c) { return ids.indexOf(c.id) < 0; });
-  })();
+  /* الحاسبات اللي جوه التطبيق وليها صفحة كاملة على الموقع — بنحط اللينك جنبها مش بدلها،
+     عشان التطبيق يفضل شغال أوفلاين. */
+  var ALSO_ON_SITE = [
+    { id: 'salary',  href: '../salary.html',      why: 'الشرح الكامل والمصادر' },
+    { id: 'invoice', href: '../vat.html',         why: 'الشرح الكامل والمصادر' },
+    { id: 'eos',     href: '../eos.html',         why: 'الشرح الكامل والمصادر' }
+  ];
 
   /* ================= الواجهة ================= */
   var KEY = 'mohasib.v3';
@@ -665,9 +665,14 @@
   var calcsEl = document.getElementById('calcs');
   var fullEl = document.getElementById('fullList');
   if (fullEl) {
-    fullEl.innerHTML = EXTERNAL.map(function (x) {
+    var items = EXTERNAL.map(function (x) {
       return '<li><a href="' + x.href + '">' + x.nav + '</a> — ' + x.why + '</li>';
-    }).join('');
+    });
+    items = items.concat(ALSO_ON_SITE.map(function (x) {
+      var c = CALCS.filter(function (k) { return k.id === x.id; })[0];
+      return '<li><a href="' + x.href + '">' + (c ? c.nav : x.id) + '</a> — موجودة جوه التطبيق أوفلاين، ودي ' + x.why + '</li>';
+    }));
+    fullEl.innerHTML = items.join('');
   }
   tabsEl.innerHTML = CALCS.map(function (c) {
     return '<button class="chip" type="button" data-tab="' + c.id + '">' + c.nav + '</button>';
