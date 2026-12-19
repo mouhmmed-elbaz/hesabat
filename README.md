@@ -27,6 +27,8 @@
 | `certificate.html` | عائد الشهادة البنكية |
 | `gas-family.html` | فاتورة غاز أسرة 5 أفراد |
 | `electricity-200.html` | فاتورة كهربا 200 كيلوواط |
+| `withholding.html` | الخصم من المنبع |
+| `grossup.html` | صافي ↔ إجمالي |
 
 ## الملفات
 
