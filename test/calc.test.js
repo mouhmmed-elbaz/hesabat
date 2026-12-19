@@ -302,5 +302,25 @@ eq('aging provision', AG.provision, 26000, 0.01);
 eq('aging net', AG.net, 224000, 0.01);
 eq('aging pct first', AG.rows[0].pct, 48, 0.01);
 
+
+// ---- breakeven / margin / property tax
+const BE = Calc.breakeven({fix:30000, price:60, varcost:15, target:0});
+eq('breakeven cm', BE.cm, 45, 0.01);
+eq('breakeven units', BE.beUnits, 666.6667, 0.01);
+eq('breakeven revenue', BE.beRevenue, 40000, 0.5);
+const BE2 = Calc.breakeven({fix:30000, price:60, varcost:15, target:9000});
+eq('breakeven units for target', BE2.unitsForTarget, 866.6667, 0.01);
+const MM = Calc.marginMarkup({cost:80, pct:20, mode:'margin'});
+eq('margin price', MM.price, 100, 0.01);
+eq('margin markup pct', MM.markupPct, 25, 0.01);
+const MM2 = Calc.marginMarkup({cost:80, pct:20, mode:'markup'});
+eq('markup price', MM2.price, 96, 0.01);
+eq('markup margin pct', MM2.marginPct, 16.6667, 0.01);
+const PTX = Calc.propertyTax({value:2000000, paid:0});
+eq('property tax 2m', PTX.tax, 50000, 0.01);
+eq('property net', PTX.net, 1950000, 0.01);
+const PTB = Calc.propertyTax({value:750000, paid:10000});
+eq('property due after paid', PTB.due, 8750, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

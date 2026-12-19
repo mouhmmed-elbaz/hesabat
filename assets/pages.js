@@ -1119,6 +1119,92 @@
     run();
   };
 
+
+  /* ================= نقطة التعادل ================= */
+  Pages['breakeven'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.breakeven({ fix: UI.val('fix'), price: UI.val('price'), varcost: UI.val('varcost'), target: UI.val('target') });
+      last = r;
+      UI.setHTML('rUnits', r.ok ? Calc.fmt(Math.ceil(r.beUnits), 0) : '—');
+      UI.setRows(UI.$('rows'), [
+        { k: 'هامش المساهمة للوحدة', v: UI.money(r.cm, 2) },
+        { k: 'هامش المساهمة من السعر', v: Calc.pct(r.marginPct, 1) },
+        { k: 'إيراد نقطة التعادل', v: r.ok ? UI.money(r.beRevenue, 2) : 'مفيش تعادل' },
+        { k: 'وحدات الربح المستهدف (' + UI.money(r.target, 0) + ')', v: r.target > 0 ? (r.ok ? Calc.fmt(Math.ceil(r.unitsForTarget), 0) + ' وحدة' : '—') : '—' },
+        { k: 'الربح عند نقطة التعادل', v: UI.money(0, 2), total: true }
+      ]);
+    }
+    UI.wire(['fix', 'price', 'varcost', 'target'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حاسبة نقطة التعادل — حاسبات\n' +
+        'هامش المساهمة للوحدة: ' + UI.money(last.cm, 2) + '\n' +
+        'نقطة التعادل: ' + (last.ok ? Calc.fmt(Math.ceil(last.beUnits), 0) + ' وحدة' : 'مفيش تعادل') + '\n' +
+        'إيراد التعادل: ' + (last.ok ? UI.money(last.beRevenue, 2) : '—') + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الهامش والإضافة ================= */
+  Pages['margin-markup'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.marginMarkup({ cost: UI.val('cost'), pct: UI.val('pct'), mode: UI.val('mode') });
+      last = r;
+      UI.setHTML('rPrice', r.invalid ? '—' : Calc.fmt(r.price, 2));
+      var rows = [
+        { k: 'التكلفة', v: UI.money(r.cost, 2) },
+        { k: 'النسبة المطلوبة', v: Calc.pct(r.pct, 1) + (r.mode === 'markup' ? ' إضافة على التكلفة' : ' هامش على السعر') }
+      ];
+      if (r.invalid) {
+        rows.push({ k: 'النسبة', v: 'الهامش لازم يقل عن 100٪ — استخدم الإضافة', total: true });
+      } else {
+        rows.push({ k: 'سعر البيع', v: UI.money(r.price, 2) });
+        rows.push({ k: 'الربح للوحدة', v: UI.money(r.profit, 2) });
+        rows.push({ k: 'الهامش على السعر', v: Calc.pct(r.marginPct, 2) });
+        rows.push({ k: 'الإضافة على التكلفة', v: Calc.pct(r.markupPct, 2), total: true });
+      }
+      UI.setRows(UI.$('rows'), rows);
+    }
+    UI.wire(['cost', 'pct', 'mode'], run);
+    UI.bindShare(function () {
+      if (!last || last.invalid) return '';
+      return 'حاسبة الهامش والإضافة — حاسبات\n' +
+        'التكلفة: ' + UI.money(last.cost, 2) + '\n' +
+        'سعر البيع: ' + UI.money(last.price, 2) + '\n' +
+        'هامش ' + Calc.pct(last.marginPct, 1) + ' · إضافة ' + Calc.pct(last.markupPct, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= ضريبة التصرفات العقارية ================= */
+  Pages['property-tax'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.propertyTax({ value: UI.val('value'), paid: UI.val('paid') });
+      last = r;
+      UI.setHTML('rTax', Calc.fmt(r.due, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة التصرف', v: UI.money(r.value, 2) },
+        { k: 'النسبة', v: Calc.pct(r.rate, 1) },
+        { k: 'الضريبة المستحقة', v: UI.money(r.tax, 2) },
+        { k: 'المتسدد بالفعل', v: UI.money(r.paid, 2) },
+        { k: 'الباقي المطلوب', v: UI.money(r.due, 2), total: true },
+        { k: 'الصافي للبائع بعد الضريبة', v: UI.money(r.net, 2) }
+      ]);
+    }
+    UI.wire(['value', 'paid'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ضريبة التصرفات العقارية 2.5٪ — حاسبات\n' +
+        'قيمة التصرف: ' + UI.money(last.value, 2) + '\n' +
+        'الضريبة: ' + UI.money(last.tax, 2) + '\n' +
+        'الصافي للبائع: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

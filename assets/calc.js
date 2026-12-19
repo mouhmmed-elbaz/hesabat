@@ -1021,6 +1021,55 @@
     };
   };
 
+  /* ---------------- نقطة التعادل ---------------- */
+  Calc.breakeven = function (o) {
+    var fix = Math.max(0, +o.fix || 0);
+    var price = Math.max(0, +o.price || 0);
+    var varcost = Math.max(0, +o.varcost || 0);
+    var target = Math.max(0, +o.target || 0);
+    var cm = price - varcost;
+    var ok = cm > 0;
+    var beUnits = ok ? fix / cm : Infinity;
+    return {
+      fix: fix, price: price, varcost: varcost, target: target,
+      cm: cm, ok: ok,
+      marginPct: price > 0 ? (cm / price) * 100 : 0,
+      beUnits: beUnits,
+      beRevenue: ok ? beUnits * price : Infinity,
+      unitsForTarget: ok ? (fix + target) / cm : Infinity,
+      profitAtBe: 0
+    };
+  };
+
+  /* ---------------- الهامش والإضافة ---------------- */
+  Calc.marginMarkup = function (o) {
+    var cost = Math.max(0, +o.cost || 0);
+    var pct = Math.max(0, +o.pct || 0);
+    var mode = o.mode === 'markup' ? 'markup' : 'margin';
+    var price, invalid = false;
+    if (mode === 'markup') { price = cost * (1 + pct / 100); }
+    else { if (pct >= 100) { invalid = true; price = 0; } else { price = cost / (1 - pct / 100); } }
+    var profit = price - cost;
+    return {
+      cost: cost, pct: pct, mode: mode, price: price, profit: profit, invalid: invalid,
+      marginPct: price > 0 ? (profit / price) * 100 : 0,
+      markupPct: cost > 0 ? (profit / cost) * 100 : 0
+    };
+  };
+
+  /* ---------------- ضريبة التصرفات العقارية ---------------- */
+  Calc.propertyTax = function (o) {
+    var value = Math.max(0, +o.value || 0);
+    var paid = Math.max(0, +o.paid || 0);
+    var rate = 2.5;
+    var tax = value * rate / 100;
+    return {
+      value: value, rate: rate, tax: tax, paid: paid,
+      due: Math.max(0, tax - paid),
+      net: value - tax
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

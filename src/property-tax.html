@@ -1,0 +1,67 @@
+  <h1>حاسبة ضريبة التصرفات العقارية</h1>
+  <p class="lede">2.5٪ على قيمة التصرف في العقار، والصافي اللي يوصل للبائع بعد الضريبة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="value">قيمة التصرف في العقار (ج.م)</label>
+        <input id="value" type="number" inputmode="decimal" min="0" step="10000" value="2000000">
+        <div class="hint">القيمة اللي بتتفق عليها في العقد، وهي اللي بتتقارن بالقيمة التقديرية للعقار.</div>
+      </div>
+      <div class="field">
+        <label for="paid">مبلغ اتسدد من الضريبة بالفعل (ج.م)</label>
+        <input id="paid" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الضريبة المستحقة</div>
+      <div class="big"><span class="num" id="rTax">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النسبة 2.5٪ من قيمة التصرف — قانون 91 لسنة 2005 (م 42) وبيان مصلحة الضرائب المصرية.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: شقة بـ2 مليون جنيه</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة التصرف</td><td class="n">2,000,000.00</td></tr>
+          <tr><td>النسبة</td><td class="n">2.5٪</td></tr>
+          <tr><td>الضريبة المستحقة</td><td class="n">50,000.00</td></tr>
+          <tr><td>المتسدد بالفعل</td><td class="n">0.00</td></tr>
+          <tr><td>الباقي</td><td class="n">50,000.00</td></tr>
+          <tr><td>الصافي للبائع</td><td class="n">1,950,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">وعلى شقة بـ750 ألف جنيه الضريبة 18,750 جنيه، وعلى أرض بـ10 مليون الضريبة 250,000 جنيه. النسبة ثابتة ومفيش سقف لمبلغ الضريبة، فالرقم بيكبر مع قيمة العقار.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات لازم تعرفها قبل التوقيع</h2>
+    <ul class="mistakes">
+      <li>الضريبة بتتحسب على قيمة التصرف، والمصلحة بتقارنها بالقيمة التقديرية للعقار — سعر أقل من السوق بيفتح باب التقدير والفرق.</li>
+      <li>حسابها على مقدم الحجز بدل إجمالي قيمة التصرف.</li>
+      <li>الاعتماد على إعفاء من غير التأكد من شروطه وحدوده، فبيطلع مستحق في التسوية.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> حالات الإعفاء (التصرفات للورثة، والهبة للأقارب في حدود معينة، وحالات أخرى في قانون 91 لسنة 2005) شروطها وحدودها محتاجة تأكيد من مصلحة الضرائب أو محاسبك قبل ما تعتمد عليها.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>النسبة 2.5٪ على قيمة التصرف العقاري: قانون الضريبة على الدخل 91 لسنة 2005، المادة 42.</li>
+      <li>استمرار العمل بالنسبة دون حد أقصى لمبلغ الضريبة: بيان مصلحة الضرائب المصرية — <a href="https://eta.gov.eg/ar/news/astmrar-alml-bdrybt-altsrfat-alqaryt-bnsyt-25-dwn-hd-aqsy-mn-qymt-altsrfat-alqaryt-alty-tmt">eta.gov.eg</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

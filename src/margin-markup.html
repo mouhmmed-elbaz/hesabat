@@ -1,0 +1,72 @@
+  <h1>حاسبة هامش الربح والـ Markup</h1>
+  <p class="lede">الفرق بين هامش على سعر البيع وإضافة على التكلفة، والسعر اللي بيحقق النسبة اللي عايزها فعلًا.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="cost">تكلفة الوحدة الكاملة (ج.م)</label>
+        <input id="cost" type="number" inputmode="decimal" min="0" step="1" value="80">
+        <div class="hint">متغيرة + نصيبها من الثابتة، مش سعر الشراء بس.</div>
+      </div>
+      <div class="field">
+        <label for="pct">النسبة المطلوبة (٪)</label>
+        <input id="pct" type="number" inputmode="decimal" min="0" step="1" value="20">
+      </div>
+      <div class="field">
+        <label for="mode">النسبة محسوبة إزاي؟</label>
+        <select id="mode">
+          <option value="margin">هامش ربح على سعر البيع</option>
+          <option value="markup">إضافة على التكلفة (Markup)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">سعر البيع</div>
+      <div class="big"><span class="num" id="rPrice">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الهامش = الربح ÷ السعر، والإضافة = الربح ÷ التكلفة. مفيش نسبة قانونية للتسعير.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: تكلفة 80 وربح 20٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">هامش 20٪ على السعر</th><th class="n">إضافة 20٪ على التكلفة</th></tr></thead>
+        <tbody>
+          <tr><td>التكلفة</td><td class="n">80.00</td><td class="n">80.00</td></tr>
+          <tr><td>سعر البيع</td><td class="n">100.00</td><td class="n">96.00</td></tr>
+          <tr><td>الربح</td><td class="n">20.00</td><td class="n">16.00</td></tr>
+          <tr><td>الهامش على السعر</td><td class="n">20٪</td><td class="n">16.67٪</td></tr>
+          <tr><td>الإضافة على التكلفة</td><td class="n">25٪</td><td class="n">20٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">نفس النسبة 20٪ بطلع فرق 4 جنيه في الوحدة. على 5,000 وحدة في الشهر ده 20,000 جنيه فرق في الإيراد، ومش في الربح بس — الفرق كله ربح ضايع لو حسبتها إضافة وانت قاصدها هامش.</p>
+  </section>
+
+  <section class="card">
+    <h2>إمتى تستخدم كل واحدة؟</h2>
+    <ul class="mistakes">
+      <li>الهامش أنسب لما تحدد سعر البيع من السوق وتشوف نسبتك منه.</li>
+      <li>الإضافة أنسب لما الموزع بيحسب مكسبه فوق سعر الشراء.</li>
+      <li>الخصم على السعر بيقلل الهامش أسرع من نسبته: خصم 10٪ على هامش 20٪ بيوصل الهامش لـ11٪.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض تكلفة وسعر ثابتين، ومابتاخدش الشحن المجاني ولا عمولة السوق ولا ض.ق.م. زوّد التكاليف دي على الوحدة قبل ما تحسب.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلات الهامش والإضافة: هامش = (السعر − التكلفة) ÷ السعر، إضافة = (السعر − التكلفة) ÷ التكلفة. مفيش نسبة قانونية للتسعير؛ الأرقام من مدخلاتك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

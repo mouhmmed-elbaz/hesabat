@@ -1,0 +1,76 @@
+  <h1>حاسبة نقطة التعادل</h1>
+  <p class="lede">كام وحدة لازم تبيعها في الشهر عشان تغطي المصاريف الثابتة، وامتى يبدأ الربح فعليًا.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="fix">المصاريف الثابتة الشهرية (ج.م)</label>
+        <input id="fix" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+        <div class="hint">إيجار، رواتب إدارية، تأمين، اشتراكات، إهلاك.</div>
+      </div>
+      <div class="field">
+        <label for="price">سعر بيع الوحدة (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="5" value="60">
+      </div>
+      <div class="field">
+        <label for="varcost">التكلفة المتغيرة للوحدة (ج.م)</label>
+        <input id="varcost" type="number" inputmode="decimal" min="0" step="5" value="15">
+        <div class="hint">مواد + تغليف + شحن + عمولة بيع، أي حاجة بتزيد مع كل وحدة.</div>
+      </div>
+      <div class="field">
+        <label for="target">ربح شهري مستهدف (ج.م)</label>
+        <input id="target" type="number" inputmode="decimal" min="0" step="1000" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">نقطة التعادل بالوحدات</div>
+      <div class="big"><span class="num" id="rUnits">—</span><span class="unit">وحدة</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · معادلة التعادل = الثابتة ÷ (السعر − التكلفة المتغيرة)، ومفيش فيها نسبة قانونية.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 30 ألف ثابتة وسعر 60</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>سعر البيع للوحدة</td><td class="n">60.00</td></tr>
+          <tr><td>التكلفة المتغيرة للوحدة</td><td class="n">−15.00</td></tr>
+          <tr><td>هامش المساهمة للوحدة</td><td class="n">45.00</td></tr>
+          <tr><td>المصاريف الثابتة الشهرية</td><td class="n">30,000.00</td></tr>
+          <tr><td>نقطة التعادل بالوحدات</td><td class="n">667 وحدة</td></tr>
+          <tr><td>إيراد نقطة التعادل</td><td class="n">40,000.00</td></tr>
+          <tr><td>الربح عند 1,000 وحدة</td><td class="n">15,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو عايز ربح 9,000 جنيه في الشهر، محتاج 667 + (9,000 ÷ 45) = 867 وحدة. ولو التكلفة المتغيرة زادت 5 جنيهات، هامش المساهمة ينزل لـ40 ونقطة التعادل تطلع 750 وحدة — يعني 83 وحدة زيادة على نفس الثابتة.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تقرأ الرقم؟</h2>
+    <ul class="mistakes">
+      <li>نقطة التعادل بالوحدات هي الرقم التشغيلي اللي تتابعه، والإيراد مجرد تحويل ليه بالسعر.</li>
+      <li>أي رفع في السعر أو تخفيض في التكلفة المتغيرة بيحرّك التعادل لتحت، والعكس.</li>
+      <li>لو الثابتة بتزيد مع التوسع (فرع جديد، ماكينة)، التعادل بيتحرك لأعلى ولازم يتعاد حسابه.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض سعر واحد وتكلفة متغيرة ثابتة للوحدة. لو عندك أكتر من منتج أو أسعار بتتغير، احسب هامش المساهمة لكل منتج واجمعهم.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة التعادل: الثابتة ÷ (السعر − التكلفة المتغيرة)، وهامش المساهمة = السعر − التكلفة المتغيرة. مفيش نسبة قانونية هنا؛ الأرقام كلها من مدخلاتك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
