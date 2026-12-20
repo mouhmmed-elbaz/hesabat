@@ -1,0 +1,78 @@
+  <h1>حاسبة بدل رصيد الإجازات</h1>
+  <p class="lede">قيمة الأيام اللي فضلت من رصيد الإجازات لما الموظف يمشي، وأثرها على مخالصة نهاية الخدمة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري الشامل (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="12000">
+      </div>
+      <div class="field">
+        <label for="balance">رصيد الإجازات المتبقي (يوم)</label>
+        <input id="balance" type="number" inputmode="decimal" min="0" step="1" value="18">
+      </div>
+      <div class="field">
+        <label for="used">أيام اتخصمت من الرصيد بدون أجر (يوم)</label>
+        <input id="used" type="number" inputmode="decimal" min="0" step="1" value="0">
+        <div class="hint">لو الموظف أخد إجازة زيادة عن رصيده، الأيام دي بتتخصم من المستحقات.</div>
+      </div>
+      <div class="field">
+        <label for="daily">أجر اليوم = الأجر الشهري ÷ 30</label>
+        <select id="daily">
+          <option value="30">على أساس 30 يوم</option>
+          <option value="26">على أساس 26 يوم عمل</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة رصيد الإجازات</div>
+      <div class="big"><span class="num" id="rValue">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · أجر اليوم = الأجر الشهري ÷ 30 (الأصل في حساب الأجر اليومي في قانون العمل 14 لسنة 2025)، والمستحق = الرصيد × أجر اليوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أجر 12,000 ورصيد 18 يوم</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الأجر الشهري الشامل</td><td class="n">12,000.00</td></tr>
+          <tr><td>أجر اليوم (÷30)</td><td class="n">400.00</td></tr>
+          <tr><td>رصيد الإجازات</td><td class="n">18 يوم</td></tr>
+          <tr><td>قيمة الرصيد</td><td class="n">7,200.00</td></tr>
+          <tr><td>أيام خصم بدون أجر</td><td class="n">0.00</td></tr>
+          <tr><td>الصافي المستحق</td><td class="n">7,200.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">وعلى أساس 26 يوم عمل، أجر اليوم يبقى 461.54 جنيه والقيمة 8,307.69 جنيه. الفرق 1,108 جنيه على نفس الرصيد — عشان كده لازم تتأكد من الأساس المكتوب في لائحة الشركة أو العقد قبل ما تحسب المخالصة.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات بتغيّر الرقم</h2>
+    <ul class="mistakes">
+      <li>حساب البدل على الأجر الأساسي فقط، والمستحق بيتحسب على الأجر الشامل.</li>
+      <li>نسيان الأيام اللي اتاخدت بدون أجر أو السلف، فتطلع المخالصة أكبر من المستحق.</li>
+      <li>ترحيل الرصيد سنة ورا سنة من غير سقف، فبيتحول لالتزام كبير على المنشأة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الأساس المستخدم (30 أو 26 يوم) وسقف ترحيل الرصيد بيتحددوا من قانون العمل 14 لسنة 2025 ولائحة الشركة والعقد، وبيختلفوا بين المنشآت. راجع اللائحة قبل ما تعتمد الرقم النهائي.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب أجر اليوم والمستحقات: قانون العمل 14 لسنة 2025 (ساري من 1 سبتمبر 2025)، وتعريف الأجر الشامل في المادة 1.</li>
+      <li>لمكافأة نهاية الخدمة نفسها: <a href="eos-provision.html">حاسبة مخصص نهاية الخدمة</a> و<a href="eos.html">حاسبة المكافأة</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

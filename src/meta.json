@@ -473,6 +473,71 @@
       "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cash-discount",
       "ctaTitle": "شرح الخصم النقدي وتكلفته على قناة المحاسبة",
       "ctaSub": "ليه الخصم 2٪ ممكن يكون أغلى من قرض"
+    },
+    {
+      "slug": "stock-turnover",
+      "nav": "دوران المخزون",
+      "icon": "↻",
+      "homeTitle": "دوران المخزون وأيام التخزين",
+      "homeBlurb": "المخزون بيتلف كام مرة في السنة، وكام يوم بيقعد في المخزن.",
+      "title": "حاسبة دوران المخزون وأيام التخزين 2026",
+      "description": "احسب معدل دوران المخزون وأيام التخزين، والمخزون الزيادة عن احتياجك بالجنيه مقارنة بأيام تخزين مستهدفة.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=stock-turnover",
+      "ctaTitle": "شرح دوران المخزون على قناة المحاسبة",
+      "ctaSub": "إزاي تعرف إن مخزونك زيادة"
+    },
+    {
+      "slug": "dso-collection",
+      "nav": "فترة التحصيل",
+      "icon": "⧗",
+      "homeTitle": "متوسط فترة التحصيل (DSO)",
+      "homeBlurb": "كام يوم بتستنى عشان تحصّل، والكاش المحبوس في المديونية.",
+      "title": "حاسبة متوسط فترة التحصيل DSO 2026",
+      "description": "احسب متوسط فترة التحصيل من المستحقات والمبيعات الآجلة، وقارنها بشروط السداد، واعرف الكاش المحبوس زيادة.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=dso-collection",
+      "ctaTitle": "شرح فترة التحصيل على قناة المحاسبة",
+      "ctaSub": "ليه العملاء بيسددوا متأخر"
+    },
+    {
+      "slug": "cash-cycle",
+      "nav": "دورة النقد",
+      "icon": "⟳",
+      "homeTitle": "دورة التحويل النقدي",
+      "homeBlurb": "كام يوم فلوسك محبوسة، والكاش اللي محتاجه النشاط.",
+      "title": "حاسبة دورة التحويل النقدي 2026",
+      "description": "احسب دورة التحويل النقدي من أيام المخزون والتحصيل والسداد، والكاش المحبوس فيها وتكلفة تمويله.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cash-cycle",
+      "ctaTitle": "شرح دورة التحويل النقدي على قناة المحاسبة",
+      "ctaSub": "ليه شركة رابحة بتقع في أزمة سيولة"
+    },
+    {
+      "slug": "leave-encashment",
+      "nav": "بدل الإجازات",
+      "icon": "☰",
+      "homeTitle": "بدل رصيد الإجازات",
+      "homeBlurb": "قيمة الأيام المتبقية من الرصيد، وأثرها على المخالصة.",
+      "title": "حاسبة بدل رصيد الإجازات 2026",
+      "description": "احسب قيمة رصيد الإجازات المتبقي على أساس 30 يوم أو 26 يوم، واخصم الأيام بدون أجر، واعرف الصافي المستحق.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=leave-encashment",
+      "ctaTitle": "شرح بدل الإجازات والمخالصة على قناة المحاسبة",
+      "ctaSub": "أساس 30 ولا 26 يوم"
+    },
+    {
+      "slug": "salary-increase",
+      "nav": "أثر الزيادة",
+      "icon": "↑",
+      "homeTitle": "أثر الزيادة على الصافي",
+      "homeBlurb": "كام من الزيادة بيوصل فعلًا بعد التأمينات والضريبة.",
+      "title": "حاسبة أثر الزيادة على صافي المرتب 2026",
+      "description": "قارن صافي المرتب قبل وبعد الزيادة، واعرف كام من الزيادة بيوصل فعلًا وكام بيروح تأمينات وضريبة.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=salary-increase",
+      "ctaTitle": "شرح أثر الزيادة على الصافي على قناة المحاسبة",
+      "ctaSub": "ليه 5,000 زيادة مش 5,000 صافي"
     }
   ]
 }

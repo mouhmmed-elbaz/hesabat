@@ -1,0 +1,76 @@
+  <h1>حاسبة متوسط فترة التحصيل (DSO)</h1>
+  <p class="lede">كام يوم بتستنى عشان تحصّل فلوسك من العملاء، وقيمة الكاش المحبوس في المديونية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="ar">إجمالي المستحقات من العملاء (ج.م)</label>
+        <input id="ar" type="number" inputmode="decimal" min="0" step="10000" value="450000">
+      </div>
+      <div class="field">
+        <label for="sales">المبيعات الآجلة (ج.م)</label>
+        <input id="sales" type="number" inputmode="decimal" min="0" step="10000" value="2700000">
+        <div class="hint">المبيعات الآجلة بس، مش إجمالي المبيعات لو فيه كاش.</div>
+      </div>
+      <div class="field">
+        <label for="days">أيام الفترة</label>
+        <input id="days" type="number" inputmode="decimal" min="1" max="365" step="1" value="365">
+      </div>
+      <div class="field">
+        <label for="terms">مدة السداد المتفق عليها (يوم)</label>
+        <input id="terms" type="number" inputmode="decimal" min="0" step="5" value="30">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">متوسط فترة التحصيل</div>
+      <div class="big"><span class="num" id="rDso">—</span><span class="unit">يوم</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · DSO = (المستحقات ÷ المبيعات الآجلة) × أيام الفترة. مفيش نسبة قانونية هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 450 ألف مستحقات على مبيعات آجلة 2.7 مليون</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>المستحقات من العملاء</td><td class="n">450,000.00</td></tr>
+          <tr><td>المبيعات الآجلة</td><td class="n">2,700,000.00</td></tr>
+          <tr><td>متوسط فترة التحصيل</td><td class="n">60.8 يوم</td></tr>
+          <tr><td>المدة المتفق عليها</td><td class="n">30 يوم</td></tr>
+          <tr><td>تأخير عن الشرط</td><td class="n">30.8 يوم</td></tr>
+          <tr><td>المستحقات المناسبة لشرط 30 يوم</td><td class="n">221,917.81</td></tr>
+          <tr><td>كاش محبوس زيادة</td><td class="n">228,082.19</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">يعني بتوفر تمويل للعملاء بمتوسط شهر زيادة على الشرط المتفق عليه. لو التمويل ده بيكلفك 22٪ سنويًا، فتكلفته حوالي 50,178 جنيه في السنة — قبل ما تحسب أي ديون مشكوك فيها.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تقرأ الفرق بين DSO والشرط؟</h2>
+    <ul class="mistakes">
+      <li>حساب DSO على إجمالي المبيعات بدل المبيعات الآجلة، فالرقم يطلع أقل من الحقيقة.</li>
+      <li>استخدام المستحقات شاملة ض.ق.م مع مبيعات من غير ضريبة، فالمقارنة تختل.</li>
+      <li>الاكتفاء بالمتوسط من غير أعمار الديون — متوسط 60 يوم ممكن يخفي عميل متأخر 200 يوم.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض إن المبيعات موزعة بانتظام على الفترة. لو فيه موسمية أو مبيعات مركزة في آخر الشهر، الرقم بيتشوه، والأفضل تحسبه شهري وتقارن.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة DSO = (المستحقات ÷ المبيعات الآجلة) × أيام الفترة — من أصول التحليل المالي، ومفيش نسبة قانونية.</li>
+      <li>لتوزيع التأخير على فترات ومخصص الديون: <a href="ar-aging.html">حاسبة أعمار الديون</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

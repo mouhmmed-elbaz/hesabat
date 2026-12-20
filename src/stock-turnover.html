@@ -1,0 +1,76 @@
+  <h1>حاسبة دوران المخزون وأيام التخزين</h1>
+  <p class="lede">كام مرة المخزون بيتلف في السنة، وكام يوم بيقعد في المخزن — وبكام جنيه مخزون زيادة عن احتياجك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="cogs">تكلفة المبيعات السنوية (ج.م)</label>
+        <input id="cogs" type="number" inputmode="decimal" min="0" step="10000" value="1440000">
+      </div>
+      <div class="field">
+        <label for="inv">متوسط قيمة المخزون (ج.م)</label>
+        <input id="inv" type="number" inputmode="decimal" min="0" step="10000" value="180000">
+        <div class="hint">(أول المدة + آخر المدة) ÷ 2، بالتكلفة مش بسعر البيع.</div>
+      </div>
+      <div class="field">
+        <label for="days">أيام السنة التشغيلية</label>
+        <input id="days" type="number" inputmode="decimal" min="1" max="365" step="1" value="365">
+      </div>
+      <div class="field">
+        <label for="target">أيام التخزين المستهدفة (يوم)</label>
+        <input id="target" type="number" inputmode="decimal" min="0" step="5" value="30">
+        <div class="hint">لو مش عارف، سيبها 30 أو 45 كنقطة مقارنة.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">أيام التخزين</div>
+      <div class="big"><span class="num" id="rDays">—</span><span class="unit">يوم</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · دوران المخزون = تكلفة المبيعات ÷ متوسط المخزون، وأيام التخزين = أيام السنة ÷ الدوران. مفيش نسبة قانونية هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: تكلفة مبيعات 1.44 مليون ومخزون 180 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>تكلفة المبيعات السنوية</td><td class="n">1,440,000.00</td></tr>
+          <tr><td>متوسط المخزون</td><td class="n">180,000.00</td></tr>
+          <tr><td>دوران المخزون</td><td class="n">8.00 مرة</td></tr>
+          <tr><td>أيام التخزين</td><td class="n">45.6 يوم</td></tr>
+          <tr><td>المخزون المناسب لـ30 يوم</td><td class="n">118,356.16</td></tr>
+          <tr><td>مخزون زيادة عن المستهدف</td><td class="n">61,643.84</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الرقم الأخير هو اللي بيهم: 61,644 جنيه محبوسين في مخزن 15 يوم زيادة عن اللي محتاجه، وده فلوس واقعة ومصاريف تخزين وتقادم. لو الفلوس دي بفايدة 22٪ سنويًا، تكلفة حملها حوالي 13,562 جنيه في السنة.</p>
+  </section>
+
+  <section class="card">
+    <h2>ليه الرقم ده مهم أكتر من تكلفة المخزون؟</h2>
+    <ul class="mistakes">
+      <li>حساب المخزون بسعر البيع بدل التكلفة، فالدوران يطلع أعلى من الحقيقة.</li>
+      <li>مقارنة المخزون بالتكلفة السنوية بدل تكلفة المبيعات، فالرقم يطلع أقل من الواقع.</li>
+      <li>متابعة المخزون كله كرقم واحد بدل تقسيمه لمنتجات سريعة ومنتجات واقفة — متوسط كويس ممكن يخفي صنف راكد.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض موسمية ثابتة على طول السنة. لو نشاطك موسمي، احسبها لكل فترة لوحدها، وشوف أيام التخزين لكل مجموعة أصناف.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>دوران المخزون = تكلفة المبيعات ÷ متوسط المخزون، وأيام التخزين = أيام السنة ÷ الدوران. مفيش نسبة قانونية؛ الأرقام من مدخلاتك.</li>
+      <li>أساس التكلفة (وليس سعر البيع) لمطابقة تقييم المخزون: أصول المحاسبة المتعارف عليها، وراجع <a href="inventory-cost.html">حاسبة متوسط تكلفة المخزون</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

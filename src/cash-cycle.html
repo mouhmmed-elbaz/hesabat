@@ -1,0 +1,81 @@
+  <h1>حاسبة دورة التحويل النقدي</h1>
+  <p class="lede">كام يوم فلوسك محبوسة بين شراء المخزون وتحصيل الفلوس من العميل، والكاش اللي محتاجه عشان تشغّل الدورة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="dio">أيام المخزون (DIO)</label>
+        <input id="dio" type="number" inputmode="decimal" min="0" step="1" value="45">
+        <div class="hint">أيام التخزين من حاسبة دوران المخزون.</div>
+      </div>
+      <div class="field">
+        <label for="dso">أيام التحصيل (DSO)</label>
+        <input id="dso" type="number" inputmode="decimal" min="0" step="1" value="60">
+      </div>
+      <div class="field">
+        <label for="dpo">أيام السداد للموردين (DPO)</label>
+        <input id="dpo" type="number" inputmode="decimal" min="0" step="1" value="30">
+        <div class="hint">متوسط المدة اللي بتدفع بيها للمورد من تاريخ الشراء.</div>
+      </div>
+      <div class="field">
+        <label for="daily">متوسط المصروفات النقدية اليومية (ج.م)</label>
+        <input id="daily" type="number" inputmode="decimal" min="0" step="1000" value="5000">
+        <div class="hint">تكلفة المبيعات ÷ 365 تقريبًا.</div>
+      </div>
+      <div class="field">
+        <label for="fin">تكلفة التمويل (٪ سنويًا)</label>
+        <input id="fin" type="number" inputmode="decimal" min="0" step="1" value="22">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">دورة التحويل النقدي</div>
+      <div class="big"><span class="num" id="rCycle">—</span><span class="unit">يوم</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الدورة = أيام المخزون + أيام التحصيل − أيام السداد للموردين. مفيش نسبة قانونية هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 45 مخزون + 60 تحصيل − 30 موردين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>أيام المخزون</td><td class="n">45</td></tr>
+          <tr><td>أيام التحصيل</td><td class="n">60</td></tr>
+          <tr><td>أيام السداد للموردين</td><td class="n">−30</td></tr>
+          <tr><td>دورة التحويل النقدي</td><td class="n">75 يوم</td></tr>
+          <tr><td>الكاش المحبوس في الدورة</td><td class="n">375,000.00</td></tr>
+          <tr><td>تكلفة تمويل الكاش ده سنويًا</td><td class="n">82,500.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو قدرت تقلل أيام التحصيل من 60 لـ45، الدورة تنزل لـ60 يوم والكاش المحبوس ينزل 75,000 جنيه، وتكلفة تمويله تنزل 16,500 جنيه في السنة. نفس المنطق لو اتنفست مع الموردين 15 يوم زيادة.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تخلي الدورة أقصر؟</h2>
+    <ul class="mistakes">
+      <li>مقارنة الدورة بين شركات مختلفة في نفس النشاط بأسعار مختلفة، فالرقم مش قابل للمقارنة.</li>
+      <li>تمديد السداد للموردين من غير اتفاق، فتكسب أيام وتخسر علاقة وسعر شراء.</li>
+      <li>الاعتقاد إن الدورة السالبة (بتقبض قبل ما تدفع) مكسب دايم — هي ميزة تنافسية بتيجي من قوة تفاوض، وبتقلب بسرعة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض إن المصروفات اليومية ثابتة وإن كل يوم في الدورة بيكلف نفس التمويل. في الواقع فيه مواسم ومخزون بطيء الحركة بيخلي التكلفة أعلى.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>دورة التحويل النقدي = DIO + DSO − DPO، والكاش المحبوس = الدورة × المصروفات النقدية اليومية. مفيش نسبة قانونية؛ الأرقام من مدخلاتك.</li>
+      <li>احسب المكوّنات من: <a href="stock-turnover.html">دوران المخزون</a> و<a href="dso-collection.html">فترة التحصيل</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

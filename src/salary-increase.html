@@ -1,0 +1,73 @@
+  <h1>حاسبة أثر الزيادة على صافي المرتب</h1>
+  <p class="lede">لو المرتب زاد، الصافي هيزيد كام فعلًا؟ وكام من الزيادة بيروح تأمينات وضريبة؟</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="oldgross">المرتب الإجمالي الحالي (ج.م)</label>
+        <input id="oldgross" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+      <div class="field">
+        <label for="newgross">المرتب الإجمالي بعد الزيادة (ج.م)</label>
+        <input id="newgross" type="number" inputmode="decimal" min="0" step="500" value="20000">
+      </div>
+      <div class="field">
+        <label for="insured">عليه تأمينات؟</label>
+        <select id="insured">
+          <option value="1">أيوه</option>
+          <option value="0">لأ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق في الصافي الشهري</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · شرائح ضريبة كسب العمل والإعفاء الشخصي 20,000 جنيه (قانون 91 لسنة 2005 بعد تعديل 7 لسنة 2024)، وتأمينات العامل 11٪ (سارية 2026).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: من 15,000 لـ20,000</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">قبل</th><th class="n">بعد</th></tr></thead>
+        <tbody>
+          <tr><td>المرتب الإجمالي</td><td class="n">15,000.00</td><td class="n">20,000.00</td></tr>
+          <tr><td>تأمينات العامل</td><td class="n">1,650.00</td><td class="n">1,837.00</td></tr>
+          <tr><td>ضريبة كسب العمل الشهرية</td><td class="n">1,482.50</td><td class="n">2,445.00</td></tr>
+          <tr><td>الصافي</td><td class="n">11,867.50</td><td class="n">15,718.00</td></tr>
+          <tr><td>الفرق في الصافي</td><td class="n" colspan="2">3,850.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">زيادة 5,000 جنيه إجمالي وصل منها 3,850.50 جنيه صافي، يعني 77٪ منها، و23٪ راح تأمينات وضريبة. النسبة دي بتزيد مع المرتب: كل ما الوعاء السنوي دخل في شرائح أعلى، الجزء اللي بيوصل من الزيادة بيقل.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات بتفسر الفرق</h2>
+    <ul class="mistakes">
+      <li>حساب الزيادة على الصافي مباشرة بدل ما تحسبها على الإجمالي، فالفرق الحقيقي يبان أكبر من الواقع.</li>
+      <li>نسيان سقف أجر الاشتراك التأميني، فوق السقف التأمينات بتثبت والزيادة بتتضري كلها.</li>
+      <li>إغفال أثر الزيادة على التسوية السنوية لو المرتب متغير خلال السنة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض مرتب ثابت على 12 شهر ومفيش بدلات معفاة ولا حوافز متغيرة. أي بدل معفى أو شهر بدون مرتب بيغيّر الرقم، والتسوية السنوية بتحسب على الدخل الفعلي.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح ضريبة كسب العمل والإعفاء الشخصي 20,000 جنيه: قانون 91 لسنة 2005، المادتان 8 و13 بعد تعديل القانون 7 لسنة 2024.</li>
+      <li>تأمينات العامل 11٪ وحدود أجر الاشتراك 2,700–16,700: قانون 148 لسنة 2019 وإعلان الهيئة القومية للتأمين الاجتماعي الساري 2026.</li>
+      <li>للتفصيل الكامل: <a href="salary.html">حاسبة المرتب</a> و<a href="annual-tax-trueup.html">حاسبة تسوية الضريبة السنوية</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

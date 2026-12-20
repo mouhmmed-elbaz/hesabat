@@ -1115,6 +1115,85 @@
     };
   };
 
+  /* ---------------- دوران المخزون ---------------- */
+  Calc.stockTurnover = function (o) {
+    var cogs = Math.max(0, +o.cogs || 0);
+    var inv = Math.max(0, +o.inv || 0);
+    var days = Math.max(1, +o.days || 365);
+    var target = Math.max(0, +o.target || 0);
+    var turnover = inv > 0 ? cogs / inv : 0;
+    var onHand = turnover > 0 ? days / turnover : Infinity;
+    var targetInv = days > 0 ? cogs * (target / days) : 0;
+    return {
+      cogs: cogs, inv: inv, days: days, target: target,
+      turnover: turnover, onHand: onHand,
+      targetInv: targetInv, excess: inv - targetInv
+    };
+  };
+
+  /* ---------------- فترة التحصيل ---------------- */
+  Calc.dso = function (o) {
+    var ar = Math.max(0, +o.ar || 0);
+    var sales = Math.max(0, +o.sales || 0);
+    var days = Math.max(1, +o.days || 365);
+    var terms = Math.max(0, +o.terms || 0);
+    var dso = sales > 0 ? (ar / sales) * days : 0;
+    var targetAr = sales > 0 ? (sales / days) * terms : 0;
+    return {
+      ar: ar, sales: sales, days: days, terms: terms,
+      dso: dso, late: dso - terms,
+      targetAr: targetAr, excess: ar - targetAr
+    };
+  };
+
+  /* ---------------- دورة التحويل النقدي ---------------- */
+  Calc.cashCycle = function (o) {
+    var dio = Math.max(0, +o.dio || 0);
+    var dso = Math.max(0, +o.dso || 0);
+    var dpo = Math.max(0, +o.dpo || 0);
+    var daily = Math.max(0, +o.daily || 0);
+    var fin = Math.max(0, +o.fin || 0);
+    var cycle = dio + dso - dpo;
+    var cash = cycle * daily;
+    return {
+      dio: dio, dso: dso, dpo: dpo, daily: daily, fin: fin,
+      cycle: cycle, cash: cash, cost: cash * fin / 100
+    };
+  };
+
+  /* ---------------- بدل رصيد الإجازات ---------------- */
+  Calc.leaveEncashment = function (o) {
+    var wage = Math.max(0, +o.wage || 0);
+    var balance = Math.max(0, +o.balance || 0);
+    var used = Math.max(0, +o.used || 0);
+    var basis = String(o.daily) === '26' ? 26 : 30;
+    var perDay = wage / basis;
+    var value = balance * perDay;
+    var deducted = used * perDay;
+    return {
+      wage: wage, balance: balance, used: used, basis: basis,
+      perDay: perDay, value: value, deducted: deducted, net: value - deducted
+    };
+  };
+
+  /* ---------------- أثر الزيادة ---------------- */
+  Calc.salaryIncrease = function (o) {
+    var oldG = Math.max(0, +o.oldgross || 0);
+    var newG = Math.max(0, +o.newgross || 0);
+    var insured = o.insured !== false;
+    var a = Calc.salary({ gross: oldG, insured: insured });
+    var b = Calc.salary({ gross: newG, insured: insured });
+    var raise = newG - oldG;
+    var diff = b.net - a.net;
+    return {
+      oldGross: oldG, newGross: newG, raise: raise,
+      oldNet: a.net, newNet: b.net, diff: diff,
+      oldTax: a.monthlyTax, newTax: b.monthlyTax,
+      oldIns: a.insurance, newIns: b.insurance,
+      keepPct: raise > 0 ? (diff / raise) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

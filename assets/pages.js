@@ -1261,6 +1261,146 @@
     run();
   };
 
+
+  /* ================= دوران المخزون ================= */
+  Pages['stock-turnover'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.stockTurnover({ cogs: UI.val('cogs'), inv: UI.val('inv'), days: UI.val('days'), target: UI.val('target') });
+      last = r;
+      UI.setHTML('rDays', isFinite(r.onHand) ? Calc.fmt(r.onHand, 1) : '—');
+      UI.setRows(UI.$('rows'), [
+        { k: 'تكلفة المبيعات', v: UI.money(r.cogs, 0) },
+        { k: 'متوسط المخزون', v: UI.money(r.inv, 0) },
+        { k: 'دوران المخزون', v: Calc.fmt(r.turnover, 2) + ' مرة' },
+        { k: 'أيام التخزين', v: isFinite(r.onHand) ? Calc.fmt(r.onHand, 1) + ' يوم' : '—' },
+        { k: 'المخزون المناسب لـ' + Calc.fmt(r.target, 0) + ' يوم', v: UI.money(r.targetInv, 2) },
+        { k: r.excess >= 0 ? 'مخزون زيادة' : 'مخزون أقل من المستهدف', v: UI.money(Math.abs(r.excess), 2), total: true }
+      ]);
+    }
+    UI.wire(['cogs', 'inv', 'days', 'target'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'دوران المخزون — حاسبات\n' +
+        'الدوران: ' + Calc.fmt(last.turnover, 2) + ' مرة\n' +
+        'أيام التخزين: ' + Calc.fmt(last.onHand, 1) + '\n' +
+        'مخزون زيادة: ' + UI.money(last.excess, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= فترة التحصيل ================= */
+  Pages['dso-collection'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.dso({ ar: UI.val('ar'), sales: UI.val('sales'), days: UI.val('days'), terms: UI.val('terms') });
+      last = r;
+      UI.setHTML('rDso', Calc.fmt(r.dso, 1));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المستحقات', v: UI.money(r.ar, 0) },
+        { k: 'المبيعات الآجلة', v: UI.money(r.sales, 0) },
+        { k: 'فترة التحصيل', v: Calc.fmt(r.dso, 1) + ' يوم' },
+        { k: 'الشرط المتفق عليه', v: Calc.fmt(r.terms, 0) + ' يوم' },
+        { k: 'تأخير عن الشرط', v: Calc.fmt(r.late, 1) + ' يوم' },
+        { k: 'المستحقات المناسبة للشرط', v: UI.money(r.targetAr, 2) },
+        { k: r.excess >= 0 ? 'كاش محبوس زيادة' : 'مستحقات أقل من الشرط', v: UI.money(Math.abs(r.excess), 2), total: true }
+      ]);
+    }
+    UI.wire(['ar', 'sales', 'days', 'terms'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'فترة التحصيل DSO — حاسبات\n' +
+        'DSO: ' + Calc.fmt(last.dso, 1) + ' يوم\n' +
+        'تأخير عن الشرط: ' + Calc.fmt(last.late, 1) + ' يوم\n' +
+        'كاش محبوس: ' + UI.money(last.excess, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= دورة التحويل النقدي ================= */
+  Pages['cash-cycle'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.cashCycle({ dio: UI.val('dio'), dso: UI.val('dso'), dpo: UI.val('dpo'), daily: UI.val('daily'), fin: UI.val('fin') });
+      last = r;
+      UI.setHTML('rCycle', Calc.fmt(r.cycle, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'أيام المخزون', v: Calc.fmt(r.dio, 0) + ' يوم' },
+        { k: 'أيام التحصيل', v: Calc.fmt(r.dso, 0) + ' يوم' },
+        { k: 'أيام السداد للموردين', v: '− ' + Calc.fmt(r.dpo, 0) + ' يوم' },
+        { k: 'دورة التحويل النقدي', v: Calc.fmt(r.cycle, 0) + ' يوم' },
+        { k: 'المصروفات النقدية اليومية', v: UI.money(r.daily, 0) },
+        { k: 'الكاش المحبوس في الدورة', v: UI.money(r.cash, 2), total: true },
+        { k: 'تكلفة تمويله بفايدة ' + Calc.pct(r.fin, 1), v: UI.money(r.cost, 2) }
+      ]);
+    }
+    UI.wire(['dio', 'dso', 'dpo', 'daily', 'fin'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'دورة التحويل النقدي — حاسبات\n' +
+        'الدورة: ' + Calc.fmt(last.cycle, 0) + ' يوم\n' +
+        'الكاش المحبوس: ' + UI.money(last.cash, 2) + '\n' +
+        'تكلفة التمويل: ' + UI.money(last.cost, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= بدل الإجازات ================= */
+  Pages['leave-encashment'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.leaveEncashment({ wage: UI.val('wage'), balance: UI.val('balance'), used: UI.val('used'), daily: UI.val('daily') });
+      last = r;
+      UI.setHTML('rValue', Calc.fmt(r.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الأجر الشهري', v: UI.money(r.wage, 2) },
+        { k: 'أجر اليوم (÷' + r.basis + ')', v: UI.money(r.perDay, 2) },
+        { k: 'رصيد الإجازات', v: Calc.fmt(r.balance, 0) + ' يوم' },
+        { k: 'قيمة الرصيد', v: UI.money(r.value, 2) },
+        { k: 'خصم أيام بدون أجر', v: '− ' + UI.money(r.deducted, 2) },
+        { k: 'الصافي المستحق', v: UI.money(r.net, 2), total: true }
+      ]);
+    }
+    UI.wire(['wage', 'balance', 'used', 'daily'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'بدل رصيد الإجازات — حاسبات\n' +
+        'أجر اليوم: ' + UI.money(last.perDay, 2) + '\n' +
+        'الرصيد: ' + Calc.fmt(last.balance, 0) + ' يوم\n' +
+        'المستحق: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= أثر الزيادة ================= */
+  Pages['salary-increase'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.salaryIncrease({ oldgross: UI.val('oldgross'), newgross: UI.val('newgross'), insured: UI.val('insured') === '1' });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(r.diff, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الإجمالي قبل', v: UI.money(r.oldGross, 0) },
+        { k: 'الإجمالي بعد', v: UI.money(r.newGross, 0) },
+        { k: 'قيمة الزيادة', v: UI.money(r.raise, 0) },
+        { k: 'الصافي قبل', v: UI.money(r.oldNet, 2) },
+        { k: 'الصافي بعد', v: UI.money(r.newNet, 2) },
+        { k: 'الفرق في الصافي', v: UI.money(r.diff, 2), total: true },
+        { k: 'نسبة اللي وصل من الزيادة', v: Calc.pct(r.keepPct, 1) },
+        { k: 'الفرق السنوي في الصافي', v: UI.money(r.diff * 12, 2) }
+      ]);
+    }
+    UI.wire(['oldgross', 'newgross', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'أثر الزيادة على الصافي — حاسبات\n' +
+        'الزيادة: ' + UI.money(last.raise, 0) + '\n' +
+        'فرق الصافي: ' + UI.money(last.diff, 2) + '\n' +
+        'النسبة اللي وصلت: ' + Calc.pct(last.keepPct, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

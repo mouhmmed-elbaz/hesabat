@@ -339,5 +339,32 @@ eq('cash discount early pay', CD.early, 98000, 0.01);
 eq('cash discount annual cost', CD.costPct, 37.2449, 0.01);
 eq('cash discount benefit', CD.benefit, 818.63, 0.5);
 
+
+// ---- stock turnover / DSO / cash cycle / leave / raise
+const ST = Calc.stockTurnover({cogs:1440000, inv:180000, days:365, target:30});
+eq('turnover ratio', ST.turnover, 8, 0.001);
+eq('days on hand', ST.onHand, 45.625, 0.001);
+eq('target inventory 30d', ST.targetInv, 118356.16, 0.5);
+eq('excess inventory', ST.excess, 61643.84, 0.5);
+const DS = Calc.dso({ar:450000, sales:2700000, days:365, terms:30});
+eq('dso days', DS.dso, 60.8333, 0.01);
+eq('dso late', DS.late, 30.8333, 0.01);
+eq('dso target ar', DS.targetAr, 221917.81, 0.5);
+eq('dso excess', DS.excess, 228082.19, 0.5);
+const CC = Calc.cashCycle({dio:45, dso:60, dpo:30, daily:5000, fin:22});
+eq('cash cycle days', CC.cycle, 75, 0.001);
+eq('cash locked', CC.cash, 375000, 0.01);
+eq('cash cycle cost', CC.cost, 82500, 0.01);
+const LE = Calc.leaveEncashment({wage:12000, balance:18, used:0, daily:'30'});
+eq('leave per day 30', LE.perDay, 400, 0.01);
+eq('leave value 30', LE.value, 7200, 0.01);
+const LE2 = Calc.leaveEncashment({wage:12000, balance:18, used:0, daily:'26'});
+eq('leave value 26', LE2.value, 8307.69, 0.5);
+const SI = Calc.salaryIncrease({oldgross:15000, newgross:20000, insured:true});
+eq('raise old net', SI.oldNet, 11867.5, 0.5);
+eq('raise new net', SI.newNet, 15718, 1);
+eq('raise net diff', SI.diff, 3850.5, 1);
+eq('raise keep pct', SI.keepPct, 77.01, 0.5);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);
