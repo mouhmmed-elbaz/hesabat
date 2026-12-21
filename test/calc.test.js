@@ -29,17 +29,17 @@ if (!(Le.extra.months < 60 && Le.extra.saved > 0)) { fail++; console.log('FAIL  
 
 // ---- salary
 const S = Calc.salary({gross:8500, insured:true});
-eq('salary 8500 insurance', S.insurance, 935);
-eq('salary 8500 taxable', S.taxable, 70780);
-eq('salary 8500 annual tax', S.annualTax, 3906);
-eq('salary 8500 net', S.net, 7239.50);
+eq('salary 8500 insurance', S.insurance, 977.50);
+eq('salary 8500 taxable', S.taxable, 70270);
+eq('salary 8500 annual tax', S.annualTax, 3804);
+eq('salary 8500 net', S.net, 7205.50);
 const S5 = Calc.salary({gross:5000, insured:true});
 eq('salary 5000 tax', S5.monthlyTax, 0);
-eq('salary 5000 net', S5.net, 4450);
+eq('salary 5000 net', S5.net, 4425);
 const S20 = Calc.salary({gross:20000, insured:true});
-eq('salary 20000 ins wage capped', S20.insWage, 16700);
-eq('salary 20000 insurance', S20.insurance, 1837);
-eq('salary 20000 net', S20.net, 15718.00, 0.05);
+eq('salary 20000 ins wage capped', S20.insWage, 19300);
+eq('salary 20000 insurance', S20.insurance, 2219.50);
+eq('salary 20000 net', S20.net, 15412.00, 0.05);
 const Sno = Calc.salary({gross:10000, insured:false});
 eq('no-insurance 10000 net', Sno.net, 9187.50);
 console.log('     no-ins net=' + Sno.net.toFixed(2));
@@ -178,18 +178,18 @@ eq('car 3y installment', Calc.loan({amount:700000, down:140000, rate:22, years:3
 eq('car 7y installment', Calc.loan({amount:700000, down:140000, rate:22, years:7}).installment, 13118.53, 0.01);
 
 const S15 = Calc.salary({gross:15000, insured:true});
-eq('salary 15000 insurance', S15.insurance, 1650);
-eq('salary 15000 taxable', S15.taxable, 140200);
-eq('salary 15000 monthly tax', S15.monthlyTax, 1482.50, 0.01);
-eq('salary 15000 net', S15.net, 11867.50, 0.01);
+eq('salary 15000 insurance', S15.insurance, 1725);
+eq('salary 15000 taxable', S15.taxable, 139300);
+eq('salary 15000 monthly tax', S15.monthlyTax, 1467.50, 0.01);
+eq('salary 15000 net', S15.net, 11807.50, 0.01);
 const S10 = Calc.salary({gross:10000, insured:true});
-eq('salary 10000 net', S10.net, 8307.50, 0.01);
-eq('salary 10000 monthly tax', S10.monthlyTax, 592.50, 0.01);
+eq('salary 10000 net', S10.net, 8267.50, 0.01);
+eq('salary 10000 monthly tax', S10.monthlyTax, 582.50, 0.01);
 const S10u = Calc.salary({gross:10000, insured:false});
 eq('salary 10000 uninsured net', S10u.net, 9187.50, 0.01);
 const oldIns = DATA.salary.insurance.employeeRate;
-DATA.salary.insurance.employeeRate = 0.115;
-eq('salary 15000 net at 11.5% (2027)', Calc.salary({gross:15000, insured:true}).net, 11807.50, 0.01);
+DATA.salary.insurance.employeeRate = 0.11;
+eq('salary 15000 net at old 11%', Calc.salary({gross:15000, insured:true}).net, 11867.50, 0.01);
 DATA.salary.insurance.employeeRate = oldIns;
 
 eq('eos age60 5y', Calc.endOfService({wage:8000, years:5, kind:'age60'}).amount, 20000);
@@ -252,11 +252,11 @@ eq('wh profession applies at 250', Calc.withholding({amount:250, rateKey:'profes
 eq('wh exempt', Calc.withholding({amount:100000, rateKey:'supplies', exempt:true}).withheld, 0);
 
 const GU = Calc.grossUp({net:15000, insured:true});
-eq('grossup 15000 gross', GU.gross, 19102.50, 0.05);
+eq('grossup 15000 gross', GU.gross, 19485.00, 0.05);
 eq('grossup 15000 net back', GU.net, 15000, 0.02);
-eq('grossup 15000 insurance capped', GU.insurance, 1837, 0.01);
-eq('grossup 8307.5 gross ~10000', Calc.grossUp({net:8307.5, insured:true}).gross, 10000, 0.5);
-eq('grossup 20000 gross', Calc.grossUp({net:20000, insured:true}).gross, 25519.73, 0.05);
+eq('grossup 15000 insurance capped', GU.insurance, 2219.50, 0.01);
+eq('grossup 8267.5 gross ~10000', Calc.grossUp({net:8267.5, insured:true}).gross, 10000, 0.5);
+eq('grossup 20000 gross', Calc.grossUp({net:20000, insured:true}).gross, 25902.23, 0.05);
 eq('grossup uninsured 15000', Calc.grossUp({net:15000, insured:false}).gross, 17265.50, 0.05);
 eq('grossup roundtrip 25000', Calc.salary({gross:Calc.grossUp({net:25000, insured:true}).gross, insured:true}).net, 25000, 0.02);
 
@@ -290,12 +290,12 @@ eq('recon no statement diff null', Calc.supplierRecon({opening:1000, invoices:0,
 
 // ---- تسوية ضريبة المرتبات / أعمار الديون
 const TRU = Calc.payrollTrueup({gross:15000, months:12, deducted:17790, insured:true});
-eq('trueup taxable', TRU.taxable, 140200, 0.01);
-eq('trueup tax due', TRU.taxDue, 17790, 0.01);
-eq('trueup diff zero', TRU.diff, 0, 0.01);
+eq('trueup taxable', TRU.taxable, 139300, 0.01);
+eq('trueup tax due', TRU.taxDue, 17610, 0.01);
+eq('trueup diff vs 17790', TRU.diff, -180, 0.01);
 const TRU6 = Calc.payrollTrueup({gross:15000, months:6, deducted:6000, insured:true});
-eq('trueup 6m tax', TRU6.taxDue, 3770, 0.01);
-eq('trueup 6m diff', TRU6.diff, -2230, 0.01);
+eq('trueup 6m tax', TRU6.taxDue, 3697.50, 0.01);
+eq('trueup 6m diff', TRU6.diff, -2302.50, 0.01);
 const AG = Calc.arAging({b1:120000,b2:60000,b3:30000,b4:40000,r1:0,r2:5,r3:10,r4:50});
 eq('aging total', AG.total, 250000, 0.01);
 eq('aging provision', AG.provision, 26000, 0.01);
@@ -361,10 +361,10 @@ eq('leave value 30', LE.value, 7200, 0.01);
 const LE2 = Calc.leaveEncashment({wage:12000, balance:18, used:0, daily:'26'});
 eq('leave value 26', LE2.value, 8307.69, 0.5);
 const SI = Calc.salaryIncrease({oldgross:15000, newgross:20000, insured:true});
-eq('raise old net', SI.oldNet, 11867.5, 0.5);
-eq('raise new net', SI.newNet, 15718, 1);
-eq('raise net diff', SI.diff, 3850.5, 1);
-eq('raise keep pct', SI.keepPct, 77.01, 0.5);
+eq('raise old net', SI.oldNet, 11807.5, 0.5);
+eq('raise new net', SI.newNet, 15412, 1);
+eq('raise net diff', SI.diff, 3604.5, 1);
+eq('raise keep pct', SI.keepPct, 72.09, 0.5);
 
 
 // ---- vat reverse / reorder / payroll deductions / budget variance / offer compare
@@ -390,9 +390,9 @@ eq('budget cost var', BVX.costVar, -10000, 0.01);
 eq('budget profit var', BVX.profitVar, -30000, 0.01);
 eq('budget profit pct', BVX.profitPct, -20, 0.01);
 const OCX = Calc.offerCompare({a:9000, b:12000, insured:true});
-eq('offer net A', OCX.netA, 7595.5, 1);
-eq('offer net B', OCX.netB, 9731.5, 1);
-eq('offer diff', OCX.diff, 2136, 1);
+eq('offer net A', OCX.netA, 7559.5, 1);
+eq('offer net B', OCX.netB, 9683.5, 1);
+eq('offer diff', OCX.diff, 2124, 1);
 eq('offer best is B', OCX.best === 'B' ? 1 : 0, 1);
 
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');

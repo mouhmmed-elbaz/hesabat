@@ -59,7 +59,7 @@
       UI.setHTML('rNet', Calc.fmt(res.net, 2));
       UI.setRows(UI.$('rows'), [
         { k: 'إجمالي المرتب', v: UI.money(res.gross, 0) },
-        { k: 'التأمينات الاجتماعية' + (res.insurance ? ' (11٪ على ' + Calc.fmt(res.insWage, 0) + ')' : ''), v: res.insurance ? '− ' + UI.money(res.insurance, 2) : 'مفيش' },
+        { k: 'التأمينات الاجتماعية' + (res.insurance ? ' (11.5٪ على ' + Calc.fmt(res.insWage, 0) + ')' : ''), v: res.insurance ? '− ' + UI.money(res.insurance, 2) : 'مفيش' },
         { k: 'ضريبة كسب العمل', v: '− ' + UI.money(res.monthlyTax, 2) },
         { k: 'إجمالي الخصومات', v: '− ' + UI.money(res.insurance + res.monthlyTax, 2), total: true }
       ]);
