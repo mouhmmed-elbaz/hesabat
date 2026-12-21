@@ -82,11 +82,11 @@
       { k: 'gross', label: 'الراتب الإجمالي الشهري', unit: 'ج.م', v: 15000 },
       { k: 'excluded', label: 'بدلات مستثناة من أجر الاشتراك', unit: 'ج.م', v: 0, hint: 'اللي بيطلعه القانون من أجر الاشتراك. لو مش متأكد سيبها صفر.' },
       { k: 'texempt', label: 'مبالغ معفاة من الضريبة شهريًا', unit: 'ج.م', v: 0, hint: 'زي أقساط تأمين على الحياة أو تأمين صحي خاص (المادة ١٣).' },
-      { k: 'year', type: 'select', label: 'سنة الحساب', v: '2026', options: [['2026', '٢٠٢٦ — تأمينات ١١٪'], ['2027', '٢٠٢٧ — تأمينات ١١٫٥٪']], hint: '٢٠٢٦: أجر الاشتراك ٢٬٧٠٠–١٦٬٧٠٠ · ٢٠٢٧: ٣٬٢٠٠–١٩٬٣٠٠.' },
+      { k: 'year', type: 'select', label: 'سنة الحساب', v: '2027', options: [['2027', '٢٠٢٧ — تأمينات ١١٫٥٪'], ['2026', '٢٠٢٦ — تأمينات ١١٪']], hint: '٢٠٢٧ (الحالي): أجر الاشتراك ٣٬٢٠٠–١٩٬٣٠٠ · ٢٠٢٦ (للمراجعات القديمة): ٢٬٧٠٠–١٦٬٧٠٠.' },
       { k: 'insured', type: 'toggle', label: 'عليه تأمينات', v: true }
     ],
     compute: function (f) {
-      var cfg = INS[f.year] || INS['2026'];
+      var cfg = INS[f.year] || INS['2027'];
       var contrib = f.insured ? Math.min(Math.max(f.gross - f.excluded, cfg.min), cfg.max) : 0;
       var insurance = contrib * cfg.rate;
       var annual = f.gross * 12;
@@ -624,7 +624,7 @@
       '</section>' +
       '<section class="card" data-extra></section>' +
       '<section class="card sources"><b>المصادر</b><ul>' + c.sources + '</ul>' +
-      '<p class="tiny">آخر مراجعة للأرقام والقوانين: ١٨ ديسمبر ٢٠٢٦. النتائج استرشادية ومراجعتها على المحاسب قبل الاستخدام الرسمي.</p></section>' +
+      '<p class="tiny">آخر مراجعة للأرقام والقوانين: ٢١ ديسمبر ٢٠٢٦. النتائج استرشادية ومراجعتها على المحاسب قبل الاستخدام الرسمي.</p></section>' +
       '</section>';
   }
 
