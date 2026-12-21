@@ -251,6 +251,17 @@ details[open] summary::before { content: "▴ "; }
 .cta .t { font-weight: 800; font-size: 16.5px; line-height: 1.45; }
 .cta .s { font-size: 13px; color: #b9c6d4; }
 .cta .arrow { font-size: 22px; color: #7fd1bd; }
+.cta .sub-btn {
+  flex: none;
+  background: #7fd1bd;
+  color: #08211b;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+  padding: 11px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
 
 /* ---------- home cards ---------- */
 .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }

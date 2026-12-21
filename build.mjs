@@ -100,13 +100,19 @@ function related(current) {
 function footer() {
   return `<footer>
     <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
-    <p><a href="all.html">كل الحاسبات</a> · <a href="${site.channel}">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="${subUrl(site.channel)}">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
   </footer>
 `;
 }
 
+function subUrl(ch) {
+  if (!ch || !/youtube\.com/.test(ch)) return ch;
+  if (/[?&]sub_confirmation=/.test(ch)) return ch;
+  return ch + (ch.indexOf('?') === -1 ? '?sub_confirmation=1' : '&sub_confirmation=1');
+}
+
 function cta(p) {
-  const ch = (p && p.channel) || site.channel;
+  const ch = subUrl((p && p.channel) || site.channel);
   const title = (p && p.ctaTitle) || 'الحلقة الكاملة على قناة احسبها صح';
   const sub = (p && p.ctaSub) || 'شرح بالأرقام: القروض، المرتب، الكهربا، والأسعار';
   return `<a class="cta" href="${ch}">
@@ -114,7 +120,7 @@ function cta(p) {
       <span class="t">${title}</span><br>
       <span class="s">${sub}</span>
     </span>
-    <span class="arrow">←</span>
+    <span class="sub-btn">اشترك في القناة</span>
   </a>
 `;
 }
