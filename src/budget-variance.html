@@ -1,0 +1,71 @@
+  <h1>حاسبة انحراف الموازنة</h1>
+  <p class="lede">الفعلي مقابل المخطط: الفرق بالجنيه والنسبة، وهل الانحراف في صالحك ولا ضدك، وأثره على الربح.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="planrev">الإيراد المخطط (ج.م)</label>
+        <input id="planrev" type="number" inputmode="decimal" min="0" step="1000" value="500000">
+      </div>
+      <div class="field">
+        <label for="actrev">الإيراد الفعلي (ج.م)</label>
+        <input id="actrev" type="number" inputmode="decimal" min="0" step="1000" value="460000">
+      </div>
+      <div class="field">
+        <label for="plancost">التكلفة المخططة (ج.م)</label>
+        <input id="plancost" type="number" inputmode="decimal" min="0" step="1000" value="350000">
+      </div>
+      <div class="field">
+        <label for="actcost">التكلفة الفعلية (ج.م)</label>
+        <input id="actcost" type="number" inputmode="decimal" min="0" step="1000" value="340000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">فرق الربح عن المخطط</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الانحراف = الفعلي − المخطط، ونسبته = الانحراف ÷ المخطط. الإيراد الأعلى في صالحك، والتكلفة الأعلى ضدك.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: إيراد 460 ألف بدل 500 وتكلفة 340 بدل 350</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">مخطط</th><th class="n">فعلي</th><th class="n">الانحراف</th></tr></thead>
+        <tbody>
+          <tr><td>الإيراد</td><td class="n">500,000</td><td class="n">460,000</td><td class="n">−40,000 (8٪ ضدك)</td></tr>
+          <tr><td>التكلفة</td><td class="n">350,000</td><td class="n">340,000</td><td class="n">−10,000 (2.9٪ في صالحك)</td></tr>
+          <tr><td>الربح</td><td class="n">150,000</td><td class="n">120,000</td><td class="n">−30,000 (20٪ ضدك)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">التكلفة قلت 10 آلاف، وده يبان خبر حلو لوحده — لكن الإيراد قل 40 ألف، فصافي الأثر خسارة 30 ألف في الربح. ده اللي بيخلي قراءة الانحراف لازم تكون على مستوى الربح مش على بند بند.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تستخدم الأرقام دي؟</h2>
+    <ul class="mistakes">
+      <li>الاحتفال بانخفاض التكلفة من غير ما تشوف أثره على الإيراد (تقليل جودة أو مخزون أقل = بيع أقل).</li>
+      <li>مقارنة الشهر الحالي بموازنة اتعملت من سنة من غير أي تعديل على الأسعار والكميات.</li>
+      <li>الاكتفاء بالانحراف الإجمالي بدل تفصيله على بنود ومناطق ومسؤولين.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتقارن بندين بس (إيراد وتكلفة) على مستوى إجمالي. التحليل الحقيقي بيحتاج تفصيل البنود وتحديد المسؤول عن كل انحراف، وربط الانحراف بالكمية والسعر كلٌ على حدة.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلات الانحراف: الفعلي − المخطط، والنسبة = الانحراف ÷ المخطط. مفيش نسبة قانونية؛ الأرقام من مدخلاتك.</li>
+      <li>لبناء الموازنة نفسها: <a href="budget.html">حاسبة الموازنة</a> و<a href="breakeven.html">نقطة التعادل</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

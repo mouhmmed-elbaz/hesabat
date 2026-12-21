@@ -538,6 +538,71 @@
       "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=salary-increase",
       "ctaTitle": "شرح أثر الزيادة على الصافي على قناة المحاسبة",
       "ctaSub": "ليه 5,000 زيادة مش 5,000 صافي"
+    },
+    {
+      "slug": "invoice-vat-reverse",
+      "nav": "استخراج الضريبة",
+      "icon": "↩",
+      "homeTitle": "استخراج ض.ق.م من سعر شامل",
+      "homeBlurb": "السعر شامل الضريبة: الصافي قبل الضريبة وقيمتها.",
+      "title": "حاسبة استخراج ض.ق.م من سعر شامل 2026",
+      "description": "استخرج صافي الفاتورة قبل ض.ق.م وقيمة الضريبة من مبلغ شامل، بأي نسبة 14٪ أو 5٪، والتحقق من الإجمالي.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=invoice-vat-reverse",
+      "ctaTitle": "شرح استخراج الضريبة من السعر الشامل على قناة المحاسبة",
+      "ctaSub": "ليه القسمة على 1.14 مش طرح 14٪"
+    },
+    {
+      "slug": "reorder-point",
+      "nav": "نقطة الطلب",
+      "icon": "◈",
+      "homeTitle": "نقطة إعادة الطلب",
+      "homeBlurb": "امتى تطلب الصنف ومخزون الأمان اللي يغطي تأخير المورد.",
+      "title": "حاسبة نقطة إعادة الطلب ومخزون الأمان 2026",
+      "description": "احسب نقطة إعادة الطلب من الاستهلاك اليومي ومدة التوريد ومخزون الأمان، واعرف كام يوم باقي للمخزون الحالي.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=reorder-point",
+      "ctaTitle": "شرح نقطة إعادة الطلب على قناة المحاسبة",
+      "ctaSub": "امتى تطلب وامتى تستنى"
+    },
+    {
+      "slug": "payroll-deductions",
+      "nav": "خصومات المرتب",
+      "icon": "⊖",
+      "homeTitle": "خصومات الغياب والتأخير",
+      "homeBlurb": "من الأجر للصافي بعد الخصومات، وترتيب التأمينات والضريبة.",
+      "title": "حاسبة خصومات الغياب والتأخير والسلف 2026",
+      "description": "احسب خصم أيام الغياب وساعات التأخير والسلفة، والصافي اللي تتحسب عليه التأمينات والضريبة.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=payroll-deductions",
+      "ctaTitle": "شرح خصومات المرتب على قناة المحاسبة",
+      "ctaSub": "الترتيب الصح للخصومات"
+    },
+    {
+      "slug": "budget-variance",
+      "nav": "انحراف الموازنة",
+      "icon": "⇵",
+      "homeTitle": "انحراف الموازنة",
+      "homeBlurb": "الفعلي مقابل المخطط، وأثره الصافي على الربح.",
+      "title": "حاسبة انحراف الموازنة 2026 — الفعلي مقابل المخطط",
+      "description": "قارن الإيراد والتكلفة الفعليين بالمخطط، واعرف الانحراف بالجنيه والنسبة وأثره على الربح.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=budget-variance",
+      "ctaTitle": "شرح انحراف الموازنة على قناة المحاسبة",
+      "ctaSub": "ليه انخفاض التكلفة مش دايمًا خبر حلو"
+    },
+    {
+      "slug": "salary-offer-compare",
+      "nav": "مقارنة عروض",
+      "icon": "⚖",
+      "homeTitle": "مقارنة عرضين مرتب",
+      "homeBlurb": "الصافي الحقيقي لكل عرض شهري وسنوي.",
+      "title": "حاسبة مقارنة عرضين مرتب 2026",
+      "description": "قارن عرضين شغل بالصافي الحقيقي بعد التأمينات والضريبة، شهري وسنوي، واعرف الفرق اللي هيوصلك فعلًا.",
+      "category": "FinanceApplication",
+      "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=salary-offer-compare",
+      "ctaTitle": "شرح مقارنة عروض المرتب على قناة المحاسبة",
+      "ctaSub": "الإجمالي مش الصافي"
     }
   ]
 }

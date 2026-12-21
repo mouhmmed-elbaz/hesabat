@@ -1401,6 +1401,146 @@
     run();
   };
 
+
+  /* ================= استخراج الضريبة ================= */
+  Pages['invoice-vat-reverse'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.vatReverse({ total: UI.val('total'), rate: UI.val('rate'), crate: UI.val('crate') });
+      last = r;
+      UI.setHTML('rNet', Calc.fmt(r.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ شامل الضريبة', v: UI.money(r.total, 2) },
+        { k: 'النسبة', v: Calc.pct(r.rate, 1) },
+        { k: 'الصافي قبل الضريبة', v: UI.money(r.net, 2) },
+        { k: 'قيمة الضريبة', v: UI.money(r.vat, 2), total: true },
+        { k: 'التحقق (صافي + ضريبة)', v: UI.money(r.net + r.vat, 2) }
+      ]);
+    }
+    UI.wire(['total', 'rate', 'crate'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'استخراج ض.ق.م من سعر شامل — حاسبات\n' +
+        'الإجمالي: ' + UI.money(last.total, 2) + '\n' +
+        'الصافي: ' + UI.money(last.net, 2) + '\n' +
+        'الضريبة: ' + UI.money(last.vat, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= نقطة إعادة الطلب ================= */
+  Pages['reorder-point'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.reorderPoint({ daily: UI.val('daily'), lead: UI.val('lead'), vary: UI.val('vary'), stock: UI.val('stock') });
+      last = r;
+      UI.setHTML('rRop', Calc.fmt(r.rop, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الاستهلاك خلال مدة التوريد', v: Calc.fmt(r.duringLead, 0) + ' وحدة' },
+        { k: 'مخزون الأمان', v: Calc.fmt(r.safety, 0) + ' وحدة' },
+        { k: 'نقطة إعادة الطلب', v: Calc.fmt(r.rop, 0) + ' وحدة' },
+        { k: 'المخزون الحالي', v: Calc.fmt(r.stock, 0) + ' وحدة' },
+        { k: 'أيام تغطية المخزون الحالي', v: isFinite(r.coverDays) ? Calc.fmt(r.coverDays, 1) + ' يوم' : '—' },
+        { k: r.gap >= 0 ? 'فوق نقطة الطلب بـ' : 'تحت نقطة الطلب بـ', v: Calc.fmt(Math.abs(r.gap), 0) + ' وحدة', total: true }
+      ]);
+    }
+    UI.wire(['daily', 'lead', 'vary', 'stock'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'نقطة إعادة الطلب — حاسبات\n' +
+        'نقطة الطلب: ' + Calc.fmt(last.rop, 0) + ' وحدة\n' +
+        'مخزون الأمان: ' + Calc.fmt(last.safety, 0) + '\n' +
+        'المخزون الحالي: ' + Calc.fmt(last.stock, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= خصومات المرتب ================= */
+  Pages['payroll-deductions'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.payrollDeductions({
+        wage: UI.val('wage'), basis: UI.val('basis'), absent: UI.val('absent'),
+        lateh: UI.val('lateh'), dayhours: UI.val('dayhours'), advance: UI.val('advance')
+      });
+      last = r;
+      UI.setHTML('rNet', Calc.fmt(r.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الأجر الشهري', v: UI.money(r.wage, 2) },
+        { k: 'أجر اليوم (÷' + r.basis + ')', v: UI.money(r.perDay, 2) },
+        { k: 'خصم الغياب', v: '− ' + UI.money(r.absence, 2) },
+        { k: 'أجر الساعة', v: UI.money(r.perHour, 2) },
+        { k: 'خصم التأخير', v: '− ' + UI.money(r.late, 2) },
+        { k: 'إجمالي الخصومات', v: '− ' + UI.money(r.deductions, 2) },
+        { k: 'الصافي قبل التأمينات والضريبة', v: UI.money(r.net, 2), total: true },
+        { k: 'بعد خصم السلفة', v: UI.money(r.netAfterAdvance, 2) }
+      ]);
+    }
+    UI.wire(['wage', 'basis', 'absent', 'lateh', 'dayhours', 'advance'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'خصومات المرتب — حاسبات\n' +
+        'الخصومات: ' + UI.money(last.deductions, 2) + '\n' +
+        'الصافي قبل التأمينات: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= انحراف الموازنة ================= */
+  Pages['budget-variance'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.budgetVariance({ planrev: UI.val('planrev'), actrev: UI.val('actrev'), plancost: UI.val('plancost'), actcost: UI.val('actcost') });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(r.profitVar, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الإيراد: مخطط / فعلي', v: UI.money(r.planRev, 0) + ' / ' + UI.money(r.actRev, 0) },
+        { k: 'انحراف الإيراد', v: UI.money(r.revVar, 2) + ' (' + Calc.pct(r.revPct, 1) + ')' },
+        { k: 'التكلفة: مخطط / فعلي', v: UI.money(r.planCost, 0) + ' / ' + UI.money(r.actCost, 0) },
+        { k: 'انحراف التكلفة', v: UI.money(r.costVar, 2) + ' (' + Calc.pct(r.costPct, 1) + ')' },
+        { k: 'الربح المخطط', v: UI.money(r.planProfit, 2) },
+        { k: 'الربح الفعلي', v: UI.money(r.actProfit, 2) },
+        { k: r.profitVar >= 0 ? 'الربح أعلى من المخطط بـ' : 'الربح أقل من المخطط بـ', v: UI.money(Math.abs(r.profitVar), 2) + ' (' + Calc.pct(Math.abs(r.profitPct), 1) + ')', total: true }
+      ]);
+    }
+    UI.wire(['planrev', 'actrev', 'plancost', 'actcost'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'انحراف الموازنة — حاسبات\n' +
+        'فرق الربح: ' + UI.money(last.profitVar, 2) + '\n' +
+        'انحراف الإيراد: ' + UI.money(last.revVar, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= مقارنة عرضين ================= */
+  Pages['salary-offer-compare'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.offerCompare({ a: UI.val('a'), b: UI.val('b'), insured: UI.val('insured') === '1' });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(Math.abs(r.diff), 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'العرض الأول: إجمالي / صافي', v: UI.money(r.a, 0) + ' / ' + UI.money(r.netA, 2) },
+        { k: 'العرض التاني: إجمالي / صافي', v: UI.money(r.b, 0) + ' / ' + UI.money(r.netB, 2) },
+        { k: 'فرق الإجمالي', v: UI.money(r.grossDiff, 2) },
+        { k: 'فرق الصافي الشهري', v: UI.money(Math.abs(r.diff), 2) },
+        { k: 'فرق الصافي السنوي', v: UI.money(Math.abs(r.diffAnnual), 2) },
+        { k: 'نسبة اللي وصل من فرق الإجمالي', v: r.grossDiff !== 0 ? Calc.pct(Math.abs(r.diff / r.grossDiff) * 100, 1) : '—' },
+        { k: 'الأفضل صافيًا', v: r.diff === 0 ? 'متساويين' : (r.best === 'B' ? 'العرض التاني' : 'العرض الأول'), total: true }
+      ]);
+    }
+    UI.wire(['a', 'b', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'مقارنة عرضين مرتب — حاسبات\n' +
+        'صافي الأول: ' + UI.money(last.netA, 2) + '\n' +
+        'صافي التاني: ' + UI.money(last.netB, 2) + '\n' +
+        'الفرق السنوي: ' + UI.money(Math.abs(last.diffAnnual), 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

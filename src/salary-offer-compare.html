@@ -1,0 +1,73 @@
+  <h1>حاسبة مقارنة عرضين مرتب</h1>
+  <p class="lede">عرضين شغل بإجماليين مختلفين: قارن الصافي الحقيقي كل شهر وفي السنة، مش الرقم الإجمالي.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="a">العرض الأول — الإجمالي الشهري (ج.م)</label>
+        <input id="a" type="number" inputmode="decimal" min="0" step="500" value="9000">
+      </div>
+      <div class="field">
+        <label for="b">العرض التاني — الإجمالي الشهري (ج.م)</label>
+        <input id="b" type="number" inputmode="decimal" min="0" step="500" value="12000">
+      </div>
+      <div class="field">
+        <label for="insured">فيه تأمينات؟</label>
+        <select id="insured">
+          <option value="1">أيوه (الاتنين)</option>
+          <option value="0">لأ (الاتنين)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق في الصافي الشهري</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · شرائح ضريبة كسب العمل والإعفاء الشخصي 20,000 جنيه (قانون 91 لسنة 2005 بعد تعديل 7 لسنة 2024)، والتأمينات 11٪ بحد أقصى أجر اشتراك 16,700 (2026).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 9,000 مقابل 12,000</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">العرض الأول</th><th class="n">العرض التاني</th></tr></thead>
+        <tbody>
+          <tr><td>الإجمالي الشهري</td><td class="n">9,000.00</td><td class="n">12,000.00</td></tr>
+          <tr><td>تأمينات العامل</td><td class="n">990.00</td><td class="n">1,320.00</td></tr>
+          <tr><td>ضريبة كسب العمل</td><td class="n">414.50</td><td class="n">948.50</td></tr>
+          <tr><td>الصافي الشهري</td><td class="n">7,595.50</td><td class="n">9,731.50</td></tr>
+          <tr><td>الصافي السنوي</td><td class="n">91,146.00</td><td class="n">116,778.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">فرق 3,000 جنيه إجمالي بين العرضين بيوصل 2,136 جنيه صافي في الشهر، يعني 25,632 جنيه في السنة. لاحظ إن نسبة اللي بيوصل بتقل مع المرتب الأعلى، وده السبب إن مقارنة العروض بالإجمالي مضللة.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات العرض الإجمالي مش بيقولها</h2>
+    <ul class="mistakes">
+      <li>مقارنة العروض بالإجمالي من غير حساب الصافي — الفرق الحقيقي أصغر من اللي بيبان.</li>
+      <li>تجاهل البدلات: بدل مواصلات أو سكن معفى بيغيّر الصافي من غير ما يغيّر الإجمالي.</li>
+      <li>نسيان إن التأمينات بتقف عند سقف أجر الاشتراك، فالعرض الأعلى بيفقد ميزة التأمينات الإضافية.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتقارن الإجمالي بس ومابتاخدش البدلات المعفاة ولا الحوافز ولا التأمين الصحي ولا عدد شهور البونص. أدخل البدلات في الإجمالي لو خاضعة، وراجع تفاصيل كل عرض قبل القرار.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح ضريبة كسب العمل والإعفاء الشخصي: قانون 91 لسنة 2005، المادتان 8 و13 بعد تعديل 7 لسنة 2024.</li>
+      <li>التأمينات 11٪ وحدود أجر الاشتراك 2,700–16,700: قانون 148 لسنة 2019 وإعلان الهيئة القومية للتأمين الاجتماعي لعام 2026.</li>
+      <li>للتفصيل: <a href="salary.html">حاسبة المرتب</a> و<a href="salary-increase.html">أثر الزيادة على الصافي</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

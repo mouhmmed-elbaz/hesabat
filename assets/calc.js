@@ -1194,6 +1194,86 @@
     };
   };
 
+  /* ---------------- استخراج الضريبة من الشامل ---------------- */
+  Calc.vatReverse = function (o) {
+    var total = Math.max(0, +o.total || 0);
+    var rate = String(o.rate) === 'custom' ? Math.max(0, +o.crate || 0) : Math.max(0, +o.rate || 0);
+    var net = rate > -100 ? total / (1 + rate / 100) : total;
+    return {
+      total: total, rate: rate, net: net, vat: total - net
+    };
+  };
+
+  /* ---------------- نقطة إعادة الطلب ---------------- */
+  Calc.reorderPoint = function (o) {
+    var daily = Math.max(0, +o.daily || 0);
+    var lead = Math.max(0, +o.lead || 0);
+    var vary = Math.max(0, +o.vary || 0);
+    var stock = Math.max(0, +o.stock || 0);
+    var safety = daily * vary;
+    var during = daily * lead;
+    var rop = during + safety;
+    return {
+      daily: daily, lead: lead, vary: vary, stock: stock,
+      safety: safety, duringLead: during, rop: rop,
+      gap: stock - rop,
+      coverDays: daily > 0 ? stock / daily : Infinity
+    };
+  };
+
+  /* ---------------- خصومات المرتب ---------------- */
+  Calc.payrollDeductions = function (o) {
+    var wage = Math.max(0, +o.wage || 0);
+    var basis = String(o.basis) === '26' ? 26 : 30;
+    var absent = Math.max(0, +o.absent || 0);
+    var lateh = Math.max(0, +o.lateh || 0);
+    var dayhours = Math.max(1, +o.dayhours || 8);
+    var advance = Math.max(0, +o.advance || 0);
+    var perDay = wage / basis;
+    var perHour = perDay / dayhours;
+    var absence = absent * perDay;
+    var late = lateh * perHour;
+    return {
+      wage: wage, basis: basis, perDay: perDay, perHour: perHour,
+      absence: absence, late: late, advance: advance,
+      deductions: absence + late,
+      net: Math.max(0, wage - absence - late),
+      netAfterAdvance: Math.max(0, wage - absence - late - advance)
+    };
+  };
+
+  /* ---------------- انحراف الموازنة ---------------- */
+  Calc.budgetVariance = function (o) {
+    var pr = +o.planrev || 0, ar = +o.actrev || 0;
+    var pc = +o.plancost || 0, ac = +o.actcost || 0;
+    var planProfit = pr - pc, actProfit = ar - ac;
+    return {
+      planRev: pr, actRev: ar, planCost: pc, actCost: ac,
+      revVar: ar - pr, revPct: pr !== 0 ? ((ar - pr) / Math.abs(pr)) * 100 : 0,
+      costVar: ac - pc, costPct: pc !== 0 ? ((ac - pc) / Math.abs(pc)) * 100 : 0,
+      planProfit: planProfit, actProfit: actProfit,
+      profitVar: actProfit - planProfit,
+      profitPct: planProfit !== 0 ? ((actProfit - planProfit) / Math.abs(planProfit)) * 100 : 0
+    };
+  };
+
+  /* ---------------- مقارنة عرضين ---------------- */
+  Calc.offerCompare = function (o) {
+    var a = Math.max(0, +o.a || 0), b = Math.max(0, +o.b || 0);
+    var insured = o.insured !== false;
+    var A = Calc.salary({ gross: a, insured: insured });
+    var B = Calc.salary({ gross: b, insured: insured });
+    return {
+      a: a, b: b,
+      netA: A.net, netB: B.net,
+      taxA: A.monthlyTax, taxB: B.monthlyTax,
+      insA: A.insurance, insB: B.insurance,
+      diff: B.net - A.net, diffAnnual: (B.net - A.net) * 12,
+      grossDiff: b - a,
+      best: B.net >= A.net ? 'B' : 'A'
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

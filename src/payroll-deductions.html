@@ -1,0 +1,87 @@
+  <h1>حاسبة خصومات الغياب والتأخير والسلف</h1>
+  <p class="lede">من الأجر الشهري للصافي بعد خصم أيام الغياب وساعات التأخير والسلفة، قبل التأمينات والضريبة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري الشامل (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="9000">
+      </div>
+      <div class="field">
+        <label for="basis">أساس الشهر</label>
+        <select id="basis">
+          <option value="30">30 يوم</option>
+          <option value="26">26 يوم عمل</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="absent">أيام غياب بدون أجر (يوم)</label>
+        <input id="absent" type="number" inputmode="decimal" min="0" step="0.5" value="2">
+      </div>
+      <div class="field">
+        <label for="lateh">ساعات تأخير (ساعة)</label>
+        <input id="lateh" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+        <div class="hint">لو الشركة بتخصم التأخير. سيبها صفر لو مفيش خصم.</div>
+      </div>
+      <div class="field">
+        <label for="dayhours">ساعات العمل في اليوم</label>
+        <input id="dayhours" type="number" inputmode="decimal" min="1" step="1" value="8">
+      </div>
+      <div class="field">
+        <label for="advance">سلفة مسددة الشهر ده (ج.م)</label>
+        <input id="advance" type="number" inputmode="decimal" min="0" step="100" value="0">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الصافي قبل التأمينات والضريبة</div>
+      <div class="big"><span class="num" id="rNet">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · أجر اليوم = الأجر الشهري ÷ أساس الشهر، وأجر الساعة = أجر اليوم ÷ ساعات العمل. الخصومات دي سياسة شركة مش نسبة قانونية.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 9,000 جنيه وغياب يومين وتأخير 3 ساعات</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الأجر الشهري</td><td class="n">9,000.00</td></tr>
+          <tr><td>أجر اليوم (÷30)</td><td class="n">300.00</td></tr>
+          <tr><td>خصم الغياب (يومين)</td><td class="n">−600.00</td></tr>
+          <tr><td>أجر الساعة</td><td class="n">37.50</td></tr>
+          <tr><td>خصم التأخير (3 ساعات)</td><td class="n">−112.50</td></tr>
+          <tr><td>سلفة</td><td class="n">−0.00</td></tr>
+          <tr><td>الصافي قبل التأمينات والضريبة</td><td class="n">8,287.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">بعد كده التأمينات والضريبة بتتحسب على الرقم الأخير (8,287.50)، مش على 9,000. لو حسبتها على الأجر الأصلي هتخصم تأمينات وضريبة أكبر من المستحق — وده أشهر خطأ في شيت المرتبات.</p>
+  </section>
+
+  <section class="card">
+    <h2>حاجات لازم تتظبط قبل الخصم</h2>
+    <ul class="mistakes">
+      <li>حساب التأمينات والضريبة على الأجر قبل الخصومات بدل بعده.</li>
+      <li>استخدام أساس 26 يوم للغياب و30 يوم للتأخير في نفس الشيت، فالأرقام متضاربة.</li>
+      <li>خصم السلفة قبل حساب التأمينات، والسلفة أصلها مش دخل — بتتخصم من الصافي بعد الاستحقاقات.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> نسبة خصم التأخير وسياسة الغياب بتحطها الشركة في لائحة الجزاءات، ومفيش نسبة موحدة. راجع اللائحة والعقد قبل التطبيق، وخد بالك إن قانون العمل 14 لسنة 2025 ليه ضوابط على الجزاءات المالية.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>أجر اليوم وأجر الساعة: قانون العمل 14 لسنة 2025 وتعريف الأجر في المادة 1.</li>
+      <li>لحساب التأمينات والضريبة على الصافي: <a href="salary.html">حاسبة المرتب</a> و<a href="payroll.html">حاسبة المرتبات</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

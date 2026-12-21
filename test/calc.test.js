@@ -366,5 +366,34 @@ eq('raise new net', SI.newNet, 15718, 1);
 eq('raise net diff', SI.diff, 3850.5, 1);
 eq('raise keep pct', SI.keepPct, 77.01, 0.5);
 
+
+// ---- vat reverse / reorder / payroll deductions / budget variance / offer compare
+const VRV = Calc.vatReverse({total:11400, rate:'14', crate:0});
+eq('vat reverse net', VRV.net, 10000, 0.01);
+eq('vat reverse vat', VRV.vat, 1400, 0.01);
+const VRV2 = Calc.vatReverse({total:10500, rate:'5', crate:0});
+eq('vat reverse 5pct net', VRV2.net, 10000, 0.01);
+const ROP = Calc.reorderPoint({daily:40, lead:10, vary:4, stock:600});
+eq('reorder safety', ROP.safety, 160, 0.01);
+eq('reorder during lead', ROP.duringLead, 400, 0.01);
+eq('reorder point', ROP.rop, 560, 0.01);
+eq('reorder gap', ROP.gap, 40, 0.01);
+const PDD = Calc.payrollDeductions({wage:9000, basis:'30', absent:2, lateh:3, dayhours:8, advance:0});
+eq('ded per day', PDD.perDay, 300, 0.01);
+eq('ded absence', PDD.absence, 600, 0.01);
+eq('ded per hour', PDD.perHour, 37.5, 0.01);
+eq('ded late', PDD.late, 112.5, 0.01);
+eq('ded net', PDD.net, 8287.5, 0.01);
+const BVX = Calc.budgetVariance({planrev:500000, actrev:460000, plancost:350000, actcost:340000});
+eq('budget rev var', BVX.revVar, -40000, 0.01);
+eq('budget cost var', BVX.costVar, -10000, 0.01);
+eq('budget profit var', BVX.profitVar, -30000, 0.01);
+eq('budget profit pct', BVX.profitPct, -20, 0.01);
+const OCX = Calc.offerCompare({a:9000, b:12000, insured:true});
+eq('offer net A', OCX.netA, 7595.5, 1);
+eq('offer net B', OCX.netB, 9731.5, 1);
+eq('offer diff', OCX.diff, 2136, 1);
+eq('offer best is B', OCX.best === 'B' ? 1 : 0, 1);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

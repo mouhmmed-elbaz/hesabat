@@ -1,0 +1,76 @@
+  <h1>حاسبة نقطة إعادة الطلب ومخزون الأمان</h1>
+  <p class="lede">امتى تطلب الصنف تاني قبل ما يخلص، ومخزون الأمان اللي بيحميك من تأخير المورد.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="daily">متوسط الاستهلاك اليومي (وحدة)</label>
+        <input id="daily" type="number" inputmode="decimal" min="0" step="1" value="40">
+      </div>
+      <div class="field">
+        <label for="lead">مدة التوريد من المورد (يوم)</label>
+        <input id="lead" type="number" inputmode="decimal" min="0" step="1" value="10">
+        <div class="hint">من لحظة الطلب لحد وصول البضاعة.</div>
+      </div>
+      <div class="field">
+        <label for="vary">أيام تأخير متوقعة من المورد (يوم)</label>
+        <input id="vary" type="number" inputmode="decimal" min="0" step="1" value="4">
+        <div class="hint">لو المورد بيتأخر، حط فرق التأخير هنا — ده مخزون الأمان.</div>
+      </div>
+      <div class="field">
+        <label for="stock">المخزون الحالي (وحدة)</label>
+        <input id="stock" type="number" inputmode="decimal" min="0" step="1" value="600">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">نقطة إعادة الطلب</div>
+      <div class="big"><span class="num" id="rRop">—</span><span class="unit">وحدة</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · نقطة الطلب = (الاستهلاك اليومي × مدة التوريد) + مخزون الأمان. مفيش نسبة قانونية هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 40 وحدة يوميًا ومدة توريد 10 أيام</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الاستهلاك اليومي</td><td class="n">40 وحدة</td></tr>
+          <tr><td>الاستهلاك خلال مدة التوريد</td><td class="n">400 وحدة</td></tr>
+          <tr><td>مخزون الأمان (4 أيام)</td><td class="n">160 وحدة</td></tr>
+          <tr><td>نقطة إعادة الطلب</td><td class="n">560 وحدة</td></tr>
+          <tr><td>المخزون الحالي</td><td class="n">600 وحدة</td></tr>
+          <tr><td>فوق نقطة الطلب بـ</td><td class="n">40 وحدة (يوم واحد)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">يعني المخزون كفاية ليوم واحد قبل ما توصل لنقطة الطلب. لو المورد اتأخر 4 أيام زي المعتاد، عندك 160 وحدة أمان = 4 أيام تغطي التأخير. لو المورد اتأخر أكتر من كده، المخزون هيخلص والبيع هيقف — وده اللي مخزون الأمان بيحمي منه.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تحدد مخزون الأمان؟</h2>
+    <ul class="mistakes">
+      <li>تحديد مخزون الأمان بالإحساس بدل قياس تأخير المورد الفعلي في آخر 6 شهور.</li>
+      <li>استخدام متوسط استهلاك السنة كلها مع موسمية عالية، فنقطة الطلب تطلع منخفضة في الموسم.</li>
+      <li>تجاهل الطلبات المؤكدة للعملاء (اللي لسه ما اتسلمتش) وهي بتستهلك المخزون فعليًا.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الحاسبة بتفترض استهلاك منتظم ومدة توريد ثابتة. لو الاستهلاك بيتغير كثير، استخدم أعلى استهلاك في الفترة، أو احسب بالانحراف المعياري لو عندك بيانات كافية.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>نقطة إعادة الطلب = (الاستهلاك اليومي × مدة التوريد) + مخزون الأمان. مفيش نسبة قانونية؛ الأرقام من مدخلاتك.</li>
+      <li>لقياس كفاءة المخزون: <a href="stock-turnover.html">حاسبة دوران المخزون</a> و<a href="inventory-cost.html">متوسط تكلفة المخزون</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
