@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة مخصص الديون المشكوك فيها — القيد السنوي</title>
+<meta name="description" content="احسب المخصص المطلوب على رصيد المدينين، والفرق عن الرصيد الحالي، وصافي المدينين بعد المخصص.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة مخصص الديون المشكوك فيها — القيد السنوي">
+<meta property="og:description" content="احسب المخصص المطلوب على رصيد المدينين، والفرق عن الرصيد الحالي، وصافي المدينين بعد المخصص.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة مخصص الديون المشكوك فيها — القيد السنوي","description":"احسب المخصص المطلوب على رصيد المدينين، والفرق عن الرصيد الحالي، وصافي المدينين بعد المخصص.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/bad-debt-provision.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"مخصص الديون","item":"https://mouhmmed-elbaz.github.io/hesabat/bad-debt-provision.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الفرق بين المخصص والشطب إيه؟","acceptedAnswer":{"@type":"Answer","text":"المخصص بيقلل صافي رصيد المدينين في الميزانية من غير ما يخرج الدين من الدفاتر. الشطب بيخرج الدين نفسه لما يتأكد إنه مش هيتحصل، وده بيتم بإجراءات وإثباتات."}},{"@type":"Question","name":"القيد بيتحسب إزاي؟","acceptedAnswer":{"@type":"Answer","text":"المخصص المطلوب ناقص الرصيد الحالي. الموجب مصروف على قائمة الدخل، والسالب رد مخصص بيروح إيراد."}},{"@type":"Question","name":"النسبة المفروضة كام؟","acceptedAnswer":{"@type":"Answer","text":"مفيش نسبة قانونية. النسبة سياسة داخلية أو مبنية على أعمار الديون، وأي رقم بتستخدمه محتاج تحقق مع مراجع الحسابات."}},{"@type":"Question","name":"المخصص مقبول ضريبيًا؟","acceptedAnswer":{"@type":"Answer","text":"مش تلقائيًا. قانون 91 لسنة 2005 بيحدد شروط للديون اللي تتحمل ضريبيًا، والباقي بيتضاف تاني في التسوية، فبتدفع ضريبة على ربح محاسبي أقل."}}]}</script>
+</head>
+<body data-page="bad-debt-provision">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة مخصص الديون المشكوك فيها</h1>
+  <p class="lede">المخصص مش شطب: بتكوّن مبلغ متوقع من رصيد المدينين، والفرق عن رصيد المخصص القديم هو القيد اللي بيتحمل على قائمة الدخل.</p>
+
+  <section class="card intro-card"><p class="intro">مخصص الديون المشكوك فيها مش شطب للدين، هو تقدير للمبلغ اللي مش متوقع تحصيله من رصيد المدينين. الحاسبة بتطلع المخصص المطلوب على أساس نسبة من الرصيد، والفرق بينه وبين رصيد المخصص الحالي هو القيد اللي بيتحمل على قائمة الدخل. الفرق ده هو اللي بيلخبط كتير من المحاسبين: لو المخصص المطلوب 25 ألف والرصيد القديم 10 آلاف، القيد مصروف 15 ألف مش 25 ألف. ولو الرصيد القديم 30 ألف، الفرق سالب 5 آلاف، وده رد مخصص بيروح إيراد مش مصروف. النسبة نفسها مش محددة في القانون، هي سياسة الشركة أو نتيجة تحليل أعمار الديون: كل ما الدين يقدم، النسبة تزيد. والمعالجة الضريبية مختلفة عن المحاسبية: المخصص المحاسبي مش بالضرورة مقبول ضريبيًا، والقانون بيحدد شروط للديون اللي تتحمل، فالتسوية السنوية بتفرق بين الرقمين. الحاسبة استرشادية وبتحسب على نسبة واحدة للرصيد كله.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="receivables">رصيد المدينين (ج.م)</label>
+        <input id="receivables" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="pct">نسبة المخصص (٪)</label>
+        <input id="pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5">
+        <div class="hint">نسبة تقديرية من سياسة الشركة أو من أعمار الديون، مش نسبة قانونية.</div>
+      </div>
+      <div class="field">
+        <label for="current">رصيد المخصص الحالي (ج.م)</label>
+        <input id="current" type="number" inputmode="decimal" min="0" step="1000" value="10000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة القيد المطلوب</div>
+      <div class="big"><span class="num" id="rCharge">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المخصص المطلوب = رصيد المدينين × النسبة، والقيد = المطلوب − الرصيد الحالي (بالسالب يعني رد جزء من المخصص).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مدينين 500 ألف بنسبة 5٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد المدينين</td><td class="n">500,000</td></tr>
+          <tr><td>نسبة المخصص</td><td class="n">5٪</td></tr>
+          <tr><td>المخصص المطلوب</td><td class="n">25,000</td></tr>
+          <tr><td>الرصيد الحالي</td><td class="n">10,000</td></tr>
+          <tr><td><b>قيد المخصص (مصروف)</b></td><td class="n"><b>15,000</b></td></tr>
+          <tr><td>صافي المدينين بعد المخصص</td><td class="n">475,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو الرصيد الحالي كان 30 ألف بدل 10 آلاف، المخصص المطلوب 25 ألف يبقى أقل من الموجود، والفارق 5 آلاف بيرجع إيرادًا (رد مخصص) مش مصروف. الخطأ الشائع إن المحاسب بيعمل قيد بكل المخصص المطلوب كل سنة من غير ما يخصم الرصيد القديم.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تكوين المخصص بقيمة الرصيد المطلوب كامل كل سنة بدل الفرق عن الرصيد الحالي.</li>
+      <li>الخلط بين المخصص والشطب: الشطب بيخرج الأصل من الدفاتر، المخصص بيقلل صافي الرصيد.</li>
+      <li>استخدام نسبة واحدة لرصيد كله بدل تحليل أعمار الديون (كل ما الدين يقدم النسبة تزيد).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معالجة المخصص كتقدير محاسبي وتحميله على قائمة الدخل: معايير المحاسبة المصرية، وقانون الضريبة على الدخل 91 لسنة 2005 لقبول المخصص ضريبيًا بشروط.</li>
+      <li>النسبة نفسها سياسة داخلية للشركة أو مبنية على أعمار الديون — مش نسبة محددة في القانون، وأي رقم بتستخدمه محتاج تحقق مع مراجع الحسابات.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تكوين المخصص بقيمة الرصيد المطلوب كامل كل سنة بدل الفرق.</li>
+      <li>الخلط بين المخصص والشطب.</li>
+      <li>استخدام نسبة واحدة لرصيد كله بدل تحليل أعمار الديون.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>الفرق بين المخصص والشطب إيه؟</summary>
+      <div class="a">المخصص بيقلل صافي رصيد المدينين في الميزانية من غير ما يخرج الدين من الدفاتر. الشطب بيخرج الدين نفسه لما يتأكد إنه مش هيتحصل، وده بيتم بإجراءات وإثباتات.</div>
+    </details>
+    <details class="qa">
+      <summary>القيد بيتحسب إزاي؟</summary>
+      <div class="a">المخصص المطلوب ناقص الرصيد الحالي. الموجب مصروف على قائمة الدخل، والسالب رد مخصص بيروح إيراد.</div>
+    </details>
+    <details class="qa">
+      <summary>النسبة المفروضة كام؟</summary>
+      <div class="a">مفيش نسبة قانونية. النسبة سياسة داخلية أو مبنية على أعمار الديون، وأي رقم بتستخدمه محتاج تحقق مع مراجع الحسابات.</div>
+    </details>
+    <details class="qa">
+      <summary>المخصص مقبول ضريبيًا؟</summary>
+      <div class="a">مش تلقائيًا. قانون 91 لسنة 2005 بيحدد شروط للديون اللي تتحمل ضريبيًا، والباقي بيتضاف تاني في التسوية، فبتدفع ضريبة على ربح محاسبي أقل.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="ar-aging.html">أعمار الديون</a> — توزيع المستحقات على فترات التأخير ومخصص الديون المشكوك فيها.</li>
+      <li><a href="dso-collection.html">متوسط فترة التحصيل (DSO)</a> — كام يوم بتستنى عشان تحصّل، والكاش المحبوس في المديونية.</li>
+      <li><a href="supplier-recon.html">مطابقة حساب المورد</a> — الرصيد المستحق من دفاترك مقابل كشف المورد، والفرق بالجنيه.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+      <a class="chip" href="annual-tax-trueup.html">تسوية الضريبة</a>
+      <a class="chip" href="ar-aging.html">أعمار الديون</a>
+      <a class="chip" href="breakeven.html">التعادل</a>
+      <a class="chip" href="margin-markup.html">الهامش</a>
+      <a class="chip" href="property-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="eos-provision.html">مخصص المكافأة</a>
+      <a class="chip" href="cash-discount.html">الخصم النقدي</a>
+      <a class="chip" href="stock-turnover.html">دوران المخزون</a>
+      <a class="chip" href="dso-collection.html">فترة التحصيل</a>
+      <a class="chip" href="cash-cycle.html">دورة النقد</a>
+      <a class="chip" href="leave-encashment.html">بدل الإجازات</a>
+      <a class="chip" href="salary-increase.html">أثر الزيادة</a>
+      <a class="chip" href="invoice-vat-reverse.html">استخراج الضريبة</a>
+      <a class="chip" href="reorder-point.html">نقطة الطلب</a>
+      <a class="chip" href="payroll-deductions.html">خصومات المرتب</a>
+      <a class="chip" href="budget-variance.html">انحراف الموازنة</a>
+      <a class="chip" href="salary-offer-compare.html">مقارنة عروض</a>
+      <a class="chip" href="employee-cost.html">تكلفة الموظف</a>
+      <a class="chip" href="corporate-tax.html">ضريبة الشركات</a>
+      <a class="chip" href="legal-reserve.html">الاحتياطي القانوني</a>
+      <a class="chip" href="property-transfer-tax.html">التصرفات العقارية</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bad-debt-provision">
+    <span>
+      <span class="t">شرح مخصص الديون المشكوك فيها على قناة المحاسبة</span><br>
+      <span class="s">المخصص مش شطب</span>
+    </span>
+    <span class="sub-btn">اشترك في القناة</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah?sub_confirmation=1">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>
