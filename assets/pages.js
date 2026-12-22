@@ -1541,6 +1541,137 @@
     run();
   };
 
+
+  /* ================= تكلفة الموظف على الشركة ================= */
+  Pages['employee-cost'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.employeeCost({ gross: UI.val('gross'), months: UI.val('months'), insured: UI.val('insured') === '1' });
+      last = r;
+      UI.setHTML('rCost', Calc.fmt(r.annualCost, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المرتب الإجمالي الشهري', v: UI.money(r.gross, 2) },
+        { k: 'أجر الاشتراك التأميني', v: UI.money(r.insWage, 2) + (r.capped ? ' (الحد الأقصى)' : '') },
+        { k: 'حصة العامل (11.5٪) — بتتخصم منه', v: UI.money(r.employeeIns, 2) },
+        { k: 'حصة صاحب العمل (19.25٪) — على الشركة', v: UI.money(r.employerIns, 2) },
+        { k: 'التكلفة الشهرية على الشركة', v: UI.money(r.monthlyCost, 2) },
+        { k: 'التكلفة على مدى ' + r.months + ' شهر', v: UI.money(r.annualCost, 2), total: true }
+      ]);
+    }
+    UI.wire(['gross', 'months', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة الموظف — حاسبات\n' +
+        'تكلفة شهرية: ' + UI.money(last.monthlyCost, 2) + '\n' +
+        'تكلفة ' + last.months + ' شهر: ' + UI.money(last.annualCost, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= ضريبة أرباح الشركات ================= */
+  Pages['corporate-tax'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.corporateTax({ revenue: UI.val('revenue'), expenses: UI.val('expenses'), carryLoss: UI.val('carryLoss') });
+      last = r;
+      UI.setHTML('rTax', Calc.fmt(r.tax, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الإيرادات السنوية', v: UI.money(r.revenue, 0) },
+        { k: 'المصروفات السنوية', v: UI.money(r.expenses, 0) },
+        { k: 'الربح قبل الخسائر المرحّلة', v: UI.money(r.beforeLoss, 0) },
+        { k: 'الخسائر المرحّلة المستخدمة', v: UI.money(r.usedLoss, 0) },
+        { k: 'الوعاء الخاضع للضريبة', v: UI.money(r.taxable, 0) },
+        { k: 'الضريبة بسعر ' + Calc.pct(r.rate * 100, 1), v: UI.money(r.tax, 2) },
+        { k: 'الربح بعد الضريبة', v: UI.money(r.net, 2), total: true }
+      ]);
+    }
+    UI.wire(['revenue', 'expenses', 'carryLoss'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ضريبة أرباح الشركات — حاسبات\n' +
+        'الوعاء: ' + UI.money(last.taxable, 0) + '\n' +
+        'الضريبة: ' + UI.money(last.tax, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الاحتياطي القانوني ================= */
+  Pages['legal-reserve'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.legalReserve({ profit: UI.val('profit'), capital: UI.val('capital'), current: UI.val('current') });
+      last = r;
+      UI.setHTML('rTransfer', Calc.fmt(r.transfer, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'صافي الربح', v: UI.money(r.profit, 0) },
+        { k: 'رأس المال المدفوع', v: UI.money(r.capital, 0) },
+        { k: 'حد الاحتياطي (50٪ من رأس المال)', v: UI.money(r.cap, 0) },
+        { k: 'رصيد الاحتياطي الحالي', v: UI.money(r.current, 0) },
+        { k: 'المطلوب هذا العام (5٪ من الربح)', v: UI.money(r.required, 2) },
+        { k: r.cappedThisYear ? 'المحوّل فعلًا (لحد السقف)' : 'المحوّل للاحتياطي', v: UI.money(r.transfer, 2) },
+        { k: 'الباقي للتوزيع', v: UI.money(r.distributable, 2), total: true }
+      ]);
+    }
+    UI.wire(['profit', 'capital', 'current'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الاحتياطي القانوني — حاسبات\n' +
+        'المحوّل: ' + UI.money(last.transfer, 2) + '\n' +
+        'للتوزيع: ' + UI.money(last.distributable, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= ضريبة التصرفات العقارية ================= */
+  Pages['property-transfer-tax'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.propertyTransferTax({ value: UI.val('value') });
+      last = r;
+      UI.setHTML('rTax', Calc.fmt(r.tax, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة التصرف (إجمالي الإيراد)', v: UI.money(r.value, 0) },
+        { k: 'سعر الضريبة', v: Calc.pct(r.rate * 100, 1) + ' على الإجمالي' },
+        { k: 'الضريبة المستحقة', v: UI.money(r.tax, 2) },
+        { k: 'الصافي للبائع قبل أي مصاريف تانية', v: UI.money(r.net, 2), total: true }
+      ]);
+    }
+    UI.wire(['value'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ضريبة التصرفات العقارية — حاسبات\n' +
+        'الضريبة: ' + UI.money(last.tax, 2) + '\n' +
+        'الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= مخصص الديون المشكوك فيها ================= */
+  Pages['bad-debt-provision'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.badDebtProvision({ receivables: UI.val('receivables'), pct: UI.val('pct'), current: UI.val('current') });
+      last = r;
+      UI.setHTML('rCharge', Calc.fmt(r.delta, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'رصيد المدينين', v: UI.money(r.receivables, 0) },
+        { k: 'نسبة المخصص', v: Calc.pct(r.pct, 1) },
+        { k: 'المخصص المطلوب', v: UI.money(r.required, 2) },
+        { k: 'رصيد المخصص الحالي', v: UI.money(r.current, 2) },
+        { k: r.delta >= 0 ? 'قيمة القيد المطلوب (مصروف)' : 'مبلغ يُرد للمخصص (إيراد)', v: UI.money(Math.abs(r.delta), 2), total: true },
+        { k: 'صافي المدينين بعد المخصص', v: UI.money(r.netReceivables, 2) }
+      ]);
+    }
+    UI.wire(['receivables', 'pct', 'current'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'مخصص الديون المشكوك فيها — حاسبات\n' +
+        'المخصص المطلوب: ' + UI.money(last.required, 2) + '\n' +
+        'القيد: ' + UI.money(last.delta, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

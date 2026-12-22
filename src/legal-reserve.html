@@ -1,0 +1,69 @@
+  <h1>حاسبة الاحتياطي القانوني</h1>
+  <p class="lede">5٪ من صافي الربح كل سنة لحد ما الاحتياطي يوصل 50٪ من رأس المال. بعد كده بيتوقف، والباقي يبقى قابل للتوزيع.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="profit">صافي الربح السنوي (ج.م)</label>
+        <input id="profit" type="number" inputmode="decimal" min="0" step="10000" value="400000">
+      </div>
+      <div class="field">
+        <label for="capital">رأس المال المدفوع (ج.م)</label>
+        <input id="capital" type="number" inputmode="decimal" min="0" step="100000" value="1000000">
+      </div>
+      <div class="field">
+        <label for="current">رصيد الاحتياطي الحالي (ج.م)</label>
+        <input id="current" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المحوّل للاحتياطي هذا العام</div>
+      <div class="big"><span class="num" id="rTransfer">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المطلوب = 5٪ من صافي الربح، بحد أقصى المتاح للوصول لـ50٪ من رأس المال.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: ربح 400 ألف ورأس مال مليون</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">رصيد 300,000</th><th class="n">رصيد 495,000</th></tr></thead>
+        <tbody>
+          <tr><td>صافي الربح</td><td class="n">400,000</td><td class="n">400,000</td></tr>
+          <tr><td>5٪ المطلوب</td><td class="n">20,000</td><td class="n">20,000</td></tr>
+          <tr><td>حد الـ50٪ من رأس المال</td><td class="n">500,000</td><td class="n">500,000</td></tr>
+          <tr><td>المتاح قبل الوصول للحد</td><td class="n">200,000</td><td class="n">5,000</td></tr>
+          <tr><td><b>المحوّل فعلًا</b></td><td class="n"><b>20,000</b></td><td class="n"><b>5,000</b></td></tr>
+          <tr><td>الباقي للتوزيع</td><td class="n">380,000</td><td class="n">395,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">في الحالة التانية الاحتياطي وصل السقف تقريبًا، فالمحوّل اتحدد بالمتاح (5,000) مش بالنسبة الكاملة. كتير من المحاسبين بيحوّلوا 5٪ كاملة كل سنة من غير ما يشوفوا السقف، فبيطلع الاحتياطي أكبر من الحد القانوني.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>الاستمرار في التحويل بعد وصول الاحتياطي لـ50٪ من رأس المال.</li>
+      <li>حساب الـ5٪ على الربح قبل الضريبة بدل صافي الربح بعدها.</li>
+      <li>نسيان إن الاحتياطي بيتحوّل بقرار من الجمعية العامة، مش تلقائيًا من المحاسب لوحده.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>الاحتياطي القانوني 5٪ سنويًا من صافي الربح لحد 50٪ من رأس المال: قانون الشركات 159 لسنة 1981، المادة 40، والنظام الأساسي النموذجي.</li>
+      <li>قواعد توزيع الأرباح وحجز الاحتياطي: قانون 159 لسنة 1981 واللائحة التنفيذية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

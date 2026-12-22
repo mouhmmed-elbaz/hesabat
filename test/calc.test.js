@@ -395,5 +395,34 @@ eq('offer net B', OCX.netB, 9683.5, 1);
 eq('offer diff', OCX.diff, 2124, 1);
 eq('offer best is B', OCX.best === 'B' ? 1 : 0, 1);
 
+
+// ---- تكلفة الموظف / ضريبة الشركات / الاحتياطي / التصرفات / المخصص
+const EC = Calc.employeeCost({gross:20000, months:12, insured:true});
+eq('emp ins wage capped', EC.insWage, 19300);
+eq('emp employee share', EC.employeeIns, 2219.50, 0.01);
+eq('emp employer share', EC.employerIns, 3715.25, 0.01);
+eq('emp monthly cost', EC.monthlyCost, 23715.25, 0.01);
+eq('emp annual cost', EC.annualCost, 284583, 0.01);
+eq('emp 8500 load pct', Calc.employeeCost({gross:8500, months:12, insured:true}).loadPct, 19.25, 0.01);
+const CT = Calc.corporateTax({revenue:2000000, expenses:1400000, carryLoss:0});
+eq('corp taxable', CT.taxable, 600000);
+eq('corp tax', CT.tax, 135000, 0.01);
+eq('corp net', CT.net, 465000, 0.01);
+eq('corp with loss tax', Calc.corporateTax({revenue:2000000, expenses:1400000, carryLoss:100000}).tax, 112500, 0.01);
+const LR = Calc.legalReserve({profit:400000, capital:1000000, current:300000});
+eq('reserve transfer', LR.transfer, 20000, 0.01);
+eq('reserve distributable', LR.distributable, 380000, 0.01);
+const LRc = Calc.legalReserve({profit:400000, capital:1000000, current:495000});
+eq('reserve capped transfer', LRc.transfer, 5000, 0.01);
+eq('reserve capped flag', LRc.cappedThisYear ? 1 : 0, 1);
+const PTTR = Calc.propertyTransferTax({value:2000000});
+eq('ptt tax', PTTR.tax, 50000, 0.01);
+eq('ptt net', PTTR.net, 1950000, 0.01);
+const BDP = Calc.badDebtProvision({receivables:500000, pct:5, current:10000});
+eq('bad debt required', BDP.required, 25000, 0.01);
+eq('bad debt delta', BDP.delta, 15000, 0.01);
+eq('bad debt net receivables', BDP.netReceivables, 475000, 0.01);
+eq('bad debt release', Calc.badDebtProvision({receivables:500000, pct:5, current:30000}).delta, -5000, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

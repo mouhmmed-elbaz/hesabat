@@ -1,0 +1,71 @@
+  <h1>حاسبة تكلفة الموظف على الشركة</h1>
+  <p class="lede">الإجمالي اللي في العقد مش التكلفة الحقيقية: حصة صاحب العمل في التأمينات بتتضاف عليه، والرقم السنوي بيفرق كتير في الموازنة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="gross">المرتب الإجمالي الشهري (ج.م)</label>
+        <input id="gross" type="number" inputmode="decimal" min="0" step="500" value="20000">
+        <div class="hint">الإجمالي قبل خصم حصة العامل.</div>
+      </div>
+      <div class="field">
+        <label for="months">عدد الشهور</label>
+        <input id="months" type="number" inputmode="numeric" min="1" max="12" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="insured">مؤمّن عليه؟</label>
+        <select id="insured">
+          <option value="1">أيوه</option>
+          <option value="0">لأ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">التكلفة على الشركة</div>
+      <div class="big"><span class="num" id="rCost">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة = الإجمالي + حصة صاحب العمل (19.25٪) على أجر الاشتراك المحدود بـ3,200–19,300 ج.م، وحصة العامل (11.5٪) بتتخصم منه مش من الشركة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: موظف بإجمالي 20,000 ج.م</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">شهري</th><th class="n">12 شهر</th></tr></thead>
+        <tbody>
+          <tr><td>المرتب الإجمالي</td><td class="n">20,000.00</td><td class="n">240,000.00</td></tr>
+          <tr><td>حصة العامل 11.5٪ (على سقف 19,300)</td><td class="n">2,219.50</td><td class="n">26,634.00</td></tr>
+          <tr><td>حصة صاحب العمل 19.25٪</td><td class="n">3,715.25</td><td class="n">44,583.00</td></tr>
+          <tr><td><b>تكلفة الشركة</b></td><td class="n"><b>23,715.25</b></td><td class="n"><b>284,583.00</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفارق بين اللي بيكتبه في العقد واللي بيدفعه فعلًا 44,583 جنيه في السنة، حوالي 18.6٪ زيادة على الإجمالي. على مرتب 8,500 النسبة تطلع 19.25٪ بالكامل لأن الأجر أقل من السقف، فحصة صاحب العمل بتتحسب على الإجمالي كله.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء بتتكرر في حساب التكلفة</h2>
+    <ul class="mistakes">
+      <li>تحسب التكلفة = الإجمالي، وتنسى حصة صاحب العمل اللي بتتسدد للهيئة كل شهر.</li>
+      <li>تفترض إن حصة العامل تكلفة على الشركة — هي بتتخصم من مرتبه، الشركة بتوردها بس.</li>
+      <li>تحسب التأمينات على الإجمالي فوق السقف، فبتطلع تكلفة أعلى من الحقيقية للمرتبات الكبيرة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حصة صاحب العمل 19.25٪ وحصة العامل 11.5٪ من يناير 2027: المادة 19 من قانون التأمينات الاجتماعية والمعاشات 148 لسنة 2019.</li>
+      <li>حدود أجر الاشتراك 3,200 – 19,300 ج.م من يناير 2027: الهيئة القومية للتأمين الاجتماعي، نوفمبر 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,70 @@
+  <h1>حاسبة مخصص الديون المشكوك فيها</h1>
+  <p class="lede">المخصص مش شطب: بتكوّن مبلغ متوقع من رصيد المدينين، والفرق عن رصيد المخصص القديم هو القيد اللي بيتحمل على قائمة الدخل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="receivables">رصيد المدينين (ج.م)</label>
+        <input id="receivables" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="pct">نسبة المخصص (٪)</label>
+        <input id="pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5">
+        <div class="hint">نسبة تقديرية من سياسة الشركة أو من أعمار الديون، مش نسبة قانونية.</div>
+      </div>
+      <div class="field">
+        <label for="current">رصيد المخصص الحالي (ج.م)</label>
+        <input id="current" type="number" inputmode="decimal" min="0" step="1000" value="10000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة القيد المطلوب</div>
+      <div class="big"><span class="num" id="rCharge">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المخصص المطلوب = رصيد المدينين × النسبة، والقيد = المطلوب − الرصيد الحالي (بالسالب يعني رد جزء من المخصص).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مدينين 500 ألف بنسبة 5٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد المدينين</td><td class="n">500,000</td></tr>
+          <tr><td>نسبة المخصص</td><td class="n">5٪</td></tr>
+          <tr><td>المخصص المطلوب</td><td class="n">25,000</td></tr>
+          <tr><td>الرصيد الحالي</td><td class="n">10,000</td></tr>
+          <tr><td><b>قيد المخصص (مصروف)</b></td><td class="n"><b>15,000</b></td></tr>
+          <tr><td>صافي المدينين بعد المخصص</td><td class="n">475,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو الرصيد الحالي كان 30 ألف بدل 10 آلاف، المخصص المطلوب 25 ألف يبقى أقل من الموجود، والفارق 5 آلاف بيرجع إيرادًا (رد مخصص) مش مصروف. الخطأ الشائع إن المحاسب بيعمل قيد بكل المخصص المطلوب كل سنة من غير ما يخصم الرصيد القديم.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تكوين المخصص بقيمة الرصيد المطلوب كامل كل سنة بدل الفرق عن الرصيد الحالي.</li>
+      <li>الخلط بين المخصص والشطب: الشطب بيخرج الأصل من الدفاتر، المخصص بيقلل صافي الرصيد.</li>
+      <li>استخدام نسبة واحدة لرصيد كله بدل تحليل أعمار الديون (كل ما الدين يقدم النسبة تزيد).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معالجة المخصص كتقدير محاسبي وتحميله على قائمة الدخل: معايير المحاسبة المصرية، وقانون الضريبة على الدخل 91 لسنة 2005 لقبول المخصص ضريبيًا بشروط.</li>
+      <li>النسبة نفسها سياسة داخلية للشركة أو مبنية على أعمار الديون — مش نسبة محددة في القانون، وأي رقم بتستخدمه محتاج تحقق مع مراجع الحسابات.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

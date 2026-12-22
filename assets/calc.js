@@ -1274,6 +1274,94 @@
     };
   };
 
+
+  /* ---------------- تكلفة الموظف على الشركة ---------------- */
+  Calc.employeeCost = function (o) {
+    var gross = Math.max(0, +o.gross || 0);
+    var months = Math.max(1, Math.round(+o.months || 12));
+    var insured = o.insured !== false;
+    var S = DATA.salary;
+    var insWage = insured ? Math.min(Math.max(gross, S.insurance.minWage), S.insurance.maxWage) : 0;
+    var empIns = insWage * S.insurance.employeeRate;
+    var erIns = insWage * (S.insurance.employerRate || 0.1925);
+    var monthly = gross + erIns;
+    return {
+      gross: gross, months: months, insWage: insWage,
+      employeeIns: empIns, employerIns: erIns,
+      monthlyCost: monthly, annualCost: monthly * months,
+      annualGross: gross * months,
+      loadPct: gross > 0 ? (erIns / gross) * 100 : 0,
+      capped: insured && gross > S.insurance.maxWage,
+      floored: insured && gross < S.insurance.minWage
+    };
+  };
+
+  /* ---------------- ضريبة أرباح الأشخاص الاعتبارية ---------------- */
+  Calc.corporateTax = function (o) {
+    var rev = Math.max(0, +o.revenue || 0);
+    var exp = Math.max(0, +o.expenses || 0);
+    var loss = Math.max(0, +o.carryLoss || 0);
+    var rate = (DATA.corporateTax && DATA.corporateTax.rate) || 0.225;
+    var beforeLoss = rev - exp;
+    var taxable = Math.max(0, beforeLoss - loss);
+    var usedLoss = Math.min(loss, Math.max(0, beforeLoss));
+    var tax = taxable * rate;
+    return {
+      revenue: rev, expenses: exp, beforeLoss: beforeLoss,
+      carryLoss: loss, usedLoss: usedLoss, taxable: taxable,
+      rate: rate, tax: tax, net: taxable - tax,
+      effectivePct: rev > 0 ? (tax / rev) * 100 : 0
+    };
+  };
+
+  /* ---------------- الاحتياطي القانوني ---------------- */
+  Calc.legalReserve = function (o) {
+    var profit = Math.max(0, +o.profit || 0);
+    var capital = Math.max(0, +o.capital || 0);
+    var current = Math.max(0, +o.current || 0);
+    var R = (DATA.legalReserve && DATA.legalReserve) || { rate: 0.05, capRatio: 0.5 };
+    var cap = capital * R.capRatio;
+    var required = profit * R.rate;
+    var room = Math.max(0, cap - current);
+    var transfer = Math.min(required, room);
+    return {
+      profit: profit, capital: capital, current: current,
+      cap: cap, room: room, required: required, transfer: transfer,
+      distributable: profit - transfer,
+      reachedCap: room <= 0,
+      cappedThisYear: required > room,
+      remainingToCap: Math.max(0, cap - current - transfer)
+    };
+  };
+
+  /* ---------------- ضريبة التصرفات العقارية ---------------- */
+  Calc.propertyTransferTax = function (o) {
+    var value = Math.max(0, +o.value || 0);
+    var rate = (DATA.propertyTransfer && DATA.propertyTransfer.rate) || 0.025;
+    var tax = value * rate;
+    return {
+      value: value, rate: rate, tax: tax,
+      net: value - tax,
+      effectivePct: value > 0 ? (tax / value) * 100 : 0
+    };
+  };
+
+  /* ---------------- مخصص الديون المشكوك فيها ---------------- */
+  Calc.badDebtProvision = function (o) {
+    var receivables = Math.max(0, +o.receivables || 0);
+    var pct = Math.max(0, +o.pct || 0) / 100;
+    var current = Math.max(0, +o.current || 0);
+    var required = receivables * pct;
+    var delta = required - current;
+    return {
+      receivables: receivables, pct: pct * 100, current: current,
+      required: required, delta: delta,
+      charge: delta > 0 ? delta : 0,
+      release: delta < 0 ? -delta : 0,
+      netReceivables: receivables - required
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

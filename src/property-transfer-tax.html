@@ -1,0 +1,59 @@
+  <h1>حاسبة ضريبة التصرفات العقارية</h1>
+  <p class="lede">2.5٪ على إجمالي قيمة البيع، بغير أي تخفيض — مش على الربح. الحاسبة بتطلع الضريبة والصافي للبائع.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="value">قيمة التصرف (إجمالي الإيراد) ج.م</label>
+        <input id="value" type="number" inputmode="decimal" min="0" step="10000" value="2000000">
+        <div class="hint">إجمالي المبلغ اللي في عقد البيع، مش صافي الربح.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الضريبة المستحقة</div>
+      <div class="big"><span class="num" id="rTax">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الضريبة = 2.5٪ × إجمالي قيمة التصرف، بدون حد أقصى وبدون خصم تكاليف.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: شقة اتباعت بـ2 مليون</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة التصرف</td><td class="n">2,000,000</td></tr>
+          <tr><td>الضريبة 2.5٪</td><td class="n">50,000</td></tr>
+          <tr><td><b>الصافي قبل مصاريف الشهر العقاري</b></td><td class="n"><b>1,950,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الضريبة بتتحسب على الإجمالي حتى لو البيع بخسارة. يعني لو اشتريت بـ2.2 مليون وبعت بـ2 مليون، لسه بتدفع 50 ألف على قيمة البيع، والخسارة مش بتقلل الضريبة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الضريبة على الربح بدل إجمالي قيمة التصرف.</li>
+      <li>خصم تكاليف التشطيب أو السمسرة من الوعاء قبل حساب الضريبة.</li>
+      <li>افتراض إن فيه حد أقصى للضريبة — مفيش، النسبة ماشية على أي قيمة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>ضريبة 2.5٪ على إجمالي الإيرادات من التصرف في العقارات المبنية والأراضي داخل كردون المدن: قانون الضريبة على الدخل 91 لسنة 2005، المادة 42.</li>
+      <li>استمرار العمل بالنسبة 2.5٪ دون حد أقصى: بيان مصلحة الضرائب المصرية على eta.gov.eg.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

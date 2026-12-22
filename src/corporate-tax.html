@@ -1,0 +1,69 @@
+  <h1>حاسبة ضريبة أرباح الشركات</h1>
+  <p class="lede">سعر واحد 22.5٪ على صافي الربح، بس الوعاء هو اللي بيتحكم في الرقم: خسائر مرحّلة ومصروفات غير مقبولة بتغيّر النتيجة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="revenue">الإيرادات السنوية (ج.م)</label>
+        <input id="revenue" type="number" inputmode="decimal" min="0" step="10000" value="2000000">
+      </div>
+      <div class="field">
+        <label for="expenses">المصروفات السنوية (ج.م)</label>
+        <input id="expenses" type="number" inputmode="decimal" min="0" step="10000" value="1400000">
+      </div>
+      <div class="field">
+        <label for="carryLoss">خسائر مرحّلة من سنوات سابقة (ج.م)</label>
+        <input id="carryLoss" type="number" inputmode="decimal" min="0" step="10000" value="0">
+        <div class="hint">الخسارة المرحّلة بتتخصم من ربح السنة الحالية.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الضريبة المستحقة</div>
+      <div class="big"><span class="num" id="rTax">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الضريبة = 22.5٪ × (الإيرادات − المصروفات − الخسائر المرحّلة)، بحد أدنى صفر للوعاء.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: إيراد 2 مليون ومصروف 1.4 مليون</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">بدون خسائر مرحّلة</th><th class="n">بخسارة مرحّلة 100,000</th></tr></thead>
+        <tbody>
+          <tr><td>الإيرادات</td><td class="n">2,000,000</td><td class="n">2,000,000</td></tr>
+          <tr><td>المصروفات</td><td class="n">1,400,000</td><td class="n">1,400,000</td></tr>
+          <tr><td>الوعاء الخاضع</td><td class="n">600,000</td><td class="n">500,000</td></tr>
+          <tr><td>الضريبة 22.5٪</td><td class="n">135,000</td><td class="n">112,500</td></tr>
+          <tr><td><b>الربح بعد الضريبة</b></td><td class="n"><b>465,000</b></td><td class="n"><b>387,500</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الخسارة المرحّلة وفّرت 22,500 جنيه ضريبة، بس الربح بعد الضريبة قل 77,500 جنيه — لأن الخسارة نفسها خسارة. الفرق بين الوعاء المحاسبي والوعاء الضريبي هو اللي بيحدد الرقم الأخير، مش سعر الضريبة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تطبيق 22.5٪ على الإيراد بدل الربح، فتطلع ضريبة أكبر من الحقيقية بكتير.</li>
+      <li>تجاهل الخسائر المرحّلة، فبتدفع ضريبة على ربح مش موجود.</li>
+      <li>اعتبار كل مصروف مقبول ضريبيًا من غير مراجعة البنود غير المقبولة (غرامات، مصروفات شخصية).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>سعر 22.5٪ على صافي أرباح الأشخاص الاعتبارية: قانون الضريبة على الدخل 91 لسنة 2005، المادتان 49 و50 (ساري، ومؤكد في دليل Andersen مصر 2026).</li>
+      <li>قواعد الخسائر المرحّلة والمصروفات المقبولة: قانون 91 لسنة 2005 والبند 9 من المادة 50 بعد تعديل القانون 151 لسنة 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
