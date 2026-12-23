@@ -1,0 +1,70 @@
+  <h1>حاسبة تسوية العهدة النقدية</h1>
+  <p class="lede">العهدة مظبوطة ولا فيها عجز؟ الحاسبة بتقارن النقدية الفعلية بالمفروض، وبتطلع المبلغ اللي محتاجه لاستكمال العهدة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="imprest">قيمة العهدة (ج.م)</label>
+        <input id="imprest" type="number" inputmode="decimal" min="0" step="500" value="10000">
+      </div>
+      <div class="field">
+        <label for="spent">المصروفات الموثقة (ج.م)</label>
+        <input id="spent" type="number" inputmode="decimal" min="0" step="100" value="6500">
+        <div class="hint">المصروفات اللي ليها فواتير أو إيصالات.</div>
+      </div>
+      <div class="field">
+        <label for="cash">النقدية الفعلية الموجودة (ج.م)</label>
+        <input id="cash" type="number" inputmode="decimal" min="0" step="100" value="3400">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق بين الفعلي والمفروض</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · النقدية المفروض = العهدة − المصروفات الموثقة، والفرق = الفعلي − المفروض.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: عهدة 10,000 فيها عجز 100 جنيه</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة العهدة</td><td class="n">10,000.00</td></tr>
+          <tr><td>مصروفات موثقة</td><td class="n">6,500.00</td></tr>
+          <tr><td>النقدية المفروض موجودة</td><td class="n">3,500.00</td></tr>
+          <tr><td>النقدية الفعلية</td><td class="n">3,400.00</td></tr>
+          <tr><td><b>عجز</b></td><td class="n"><b>100.00</b></td></tr>
+          <tr><td>المطلوب لاستكمال العهدة</td><td class="n">6,600.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الاستكمال بيتحسب على النقدية الفعلية (10,000 − 3,400 = 6,600)، مش على المصروفات. والعجز 100 جنيه بيتحمل على المسؤول عن العهدة أو بيتسجل فرق جرد حسب سياسة الشركة — مش بيتغطى باستكمال أكبر من المفروض.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>استكمال العهدة بقيمة المصروفات بدل النقص في النقدية، فالعهدة بتكبر كل شهر.</li>
+      <li>قبول مصروفات من غير مستند، فالعجز بيظهر في آخر السنة بحجم أكبر.</li>
+      <li>الخلط بين العهدة الثابتة (imprest) والعهدة المستديمة اللي بتتقفل وبتتفتح كل فترة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>نظام العهدة الثابتة (imprest system) واستكمالها بقيمة المصروفات الموثقة: ممارسة محاسبية معتمدة في الرقابة الداخلية على النقدية.</li>
+      <li>معالجة فروق العجز والزيادة: سياسة الشركة وحدود الصلاحيات، ومفيش نسبة قانونية محددة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

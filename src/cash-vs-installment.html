@@ -1,0 +1,76 @@
+  <h1>حاسبة كاش ولا تقسيط</h1>
+  <p class="lede">خصم الكاش بيبان صغير، لكن الفرق بينه وبين التقسيط بيتحول لفايدة سنوية حقيقية. الحاسبة بتطلع الفرق بالجنيه والفايدة الضمنية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="price">السعر الأصلي (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="500" value="20000">
+      </div>
+      <div class="field">
+        <label for="discount">خصم الكاش (٪)</label>
+        <input id="discount" type="number" inputmode="decimal" min="0" max="90" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="down">المقدم في التقسيط (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="500" value="4000">
+      </div>
+      <div class="field">
+        <label for="monthly">القسط الشهري (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="100" value="1000">
+      </div>
+      <div class="field">
+        <label for="months">عدد الشهور</label>
+        <input id="months" type="number" inputmode="numeric" min="1" max="60" step="1" value="18">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق اللي بتدفعه مقابل التقسيط</div>
+      <div class="big"><span class="num" id="rExtra">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الكاش = السعر − خصم الكاش، والتقسيط = المقدم + القسط × الشهور. الفايدة الضمنية بتتحسب على التدفقات الفعلية.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 20 ألف بخصم كاش 10٪ مقابل تقسيط 18 شهر</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">كاش</th><th class="n">تقسيط</th></tr></thead>
+        <tbody>
+          <tr><td>السعر</td><td class="n">20,000</td><td class="n">20,000</td></tr>
+          <tr><td>خصم الكاش 10٪</td><td class="n">−2,000</td><td class="n">—</td></tr>
+          <tr><td>المقدم</td><td class="n">18,000</td><td class="n">4,000</td></tr>
+          <tr><td>الأقساط (1,000 × 18)</td><td class="n">—</td><td class="n">18,000</td></tr>
+          <tr><td><b>الإجمالي المدفوع</b></td><td class="n"><b>18,000</b></td><td class="n"><b>22,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفرق 4,000 جنيه، يعني 22.2٪ فوق سعر الكاش. لكن لما تحسبه على أساس إنك بتسدد على 18 شهر، الفايدة الضمنية تطلع حوالي 39٪ سنويًا — وده الرقم اللي تقارنه بأي قرض أو شهادة. لو الفرق نفسه اتحسب كنسبة واحدة على المبلغ كله هتقلل من حجم التكلفة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة إجمالي التقسيط بسعر الكاش من غير حساب الفايدة الضمنية السنوية.</li>
+      <li>تجاهل خصم الكاش أصلًا واعتبار السعر المعلن هو سعر الكاش.</li>
+      <li>الخلط بين القسط الثابت والمتناقص في عروض التقسيط.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب الفايدة الضمنية بطريقة معدل العائد الداخلي على التدفقات الشهرية: طريقة مالية قياسية.</li>
+      <li>نسب الخصم والتقسيط بتتحدد من البائع أو الممول، والرقم اللي بتدخله هو العرض المطبق عليك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

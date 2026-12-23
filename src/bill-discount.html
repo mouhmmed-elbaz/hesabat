@@ -1,0 +1,72 @@
+  <h1>حاسبة خصم الكمبيالة</h1>
+  <p class="lede">خصم الكمبيالة عند البنك مش مجرد نسبة × المبلغ: الأيام هي اللي بتحدد الخصم، والعمولة بترفع التكلفة الحقيقية فوق السعر المعلن.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">قيمة الكمبيالة (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="1000" value="100000">
+      </div>
+      <div class="field">
+        <label for="rate">سعر الخصم السنوي (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="22">
+      </div>
+      <div class="field">
+        <label for="days">أيام الاستحقاق المتبقية</label>
+        <input id="days" type="number" inputmode="numeric" min="0" max="365" step="1" value="90">
+      </div>
+      <div class="field">
+        <label for="commission">عمولة ومصاريف التحصيل (ج.م)</label>
+        <input id="commission" type="number" inputmode="decimal" min="0" step="50" value="150">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الصافي اللي بيوصلك</div>
+      <div class="big"><span class="num" id="rNet">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الخصم = القيمة × السعر × (الأيام ÷ 365)، والصافي = القيمة − الخصم − العمولة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: كمبيالة 100 ألف تستحق بعد 90 يوم</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة الكمبيالة</td><td class="n">100,000.00</td></tr>
+          <tr><td>خصم البنك 22٪ لمدة 90 يوم</td><td class="n">5,424.66</td></tr>
+          <tr><td>عمولة ومصاريف</td><td class="n">150.00</td></tr>
+          <tr><td><b>الصافي</b></td><td class="n"><b>94,425.34</b></td></tr>
+          <tr><td>التكلفة الفعلية السنوية</td><td class="n">23.9٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">السعر المعلن 22٪، لكن التكلفة الحقيقية 23.9٪ سنويًا، لأن العمولة بتتخصم من مبلغ أصغر ولفترة قصيرة. ولو نفس الكمبيالة تستحق بعد 30 يوم بس، الخصم ينزل لحوالي 1,808 جنيه، لكن التكلفة السنوية تطلع أعلى بكتير — لأن نفس العمولة بتتوزع على شهر واحد.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الخصم على عدد الشهور بدل الأيام، فبتطلع فروق كبيرة في الكمبيالات قصيرة الأجل.</li>
+      <li>مقارنة سعر الخصم المعلن بتكلفة قرض بنكي من غير حساب التكلفة الفعلية السنوية.</li>
+      <li>نسيان العمولة ومصاريف التحصيل وهي بتتحسب على كل كمبيالة لوحدها.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>طريقة حساب الخصم على أساس الأيام الفعلية ÷ 365: العرف المصرفي المصري في خصم الأوراق التجارية.</li>
+      <li>سعر الخصم والعمولة بيتحددوا من البنك وقت العملية، والرقم اللي بتدخله هو السعر المطبق على العميل.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

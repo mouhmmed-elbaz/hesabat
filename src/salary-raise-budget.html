@@ -1,0 +1,68 @@
+  <h1>حاسبة تكلفة زيادة عامة على الشيت</h1>
+  <p class="lede">زيادة 10٪ على الشيت مش 10٪ على التكلفة: حصة صاحب العمل في التأمينات بتزيد معاها، والرقم الشهري الإضافي بيفرق في الموازنة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="payroll">إجمالي الشيت الشهري (ج.م)</label>
+        <input id="payroll" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="raise">نسبة الزيادة (٪)</label>
+        <input id="raise" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10">
+      </div>
+      <div class="field">
+        <label for="insuredShare">نسبة الشيت المؤمّن عليه (٪)</label>
+        <input id="insuredShare" type="number" inputmode="decimal" min="0" max="100" step="5" value="100">
+        <div class="hint">لو كل الموظفين مؤمّن عليهم سيبها 100.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">التكلفة الشهرية الإضافية</div>
+      <div class="big"><span class="num" id="rAdd">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة الإضافية = الزيادة في الإجمالي + الزيادة في حصة صاحب العمل (19.25٪ على الجزء المؤمّن).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: شيت 500 ألف وزيادة 10٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">قبل</th><th class="n">بعد</th></tr></thead>
+        <tbody>
+          <tr><td>إجمالي الشيت</td><td class="n">500,000</td><td class="n">550,000</td></tr>
+          <tr><td>حصة صاحب العمل 19.25٪</td><td class="n">96,250</td><td class="n">105,875</td></tr>
+          <tr><td><b>تكلفة الشركة الشهرية</b></td><td class="n"><b>596,250</b></td><td class="n"><b>655,875</b></td></tr>
+          <tr><td>الفرق</td><td class="n">—</td><td class="n">59,625</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الزيادة في الإجمالي 50,000 جنيه، لكن التكلفة زادت 59,625 لأن حصة صاحب العمل زادت 9,625 جنيه كمان. على مدار السنة الرقم يوصل 715,500 جنيه. الحاسبة بتفترض إن كل الشيت تحت سقف أجر الاشتراك (19,300 جنيه)، فلو عندك مرتبات فوق السقف الزيادة الحقيقية في التأمينات أقل.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الزيادة على الإجمالي بس ونسيان حصة صاحب العمل في التأمينات.</li>
+      <li>تطبيق نسبة التأمينات على كامل الشيت من غير مراعاة سقف أجر الاشتراك.</li>
+      <li>إغفال أثر الزيادة على بدلات ومزايا مربوطة بالإجمالي (تأمين صحي، حوافز).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حصة صاحب العمل 19.25٪ من يناير 2027: المادة 19 من قانون التأمينات الاجتماعية والمعاشات 148 لسنة 2019.</li>
+      <li>سقف أجر الاشتراك 19,300 جنيه من يناير 2027: الهيئة القومية للتأمين الاجتماعي، نوفمبر 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

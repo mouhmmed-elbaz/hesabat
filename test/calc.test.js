@@ -424,5 +424,30 @@ eq('bad debt delta', BDP.delta, 15000, 0.01);
 eq('bad debt net receivables', BDP.netReceivables, 475000, 0.01);
 eq('bad debt release', Calc.badDebtProvision({receivables:500000, pct:5, current:30000}).delta, -5000, 0.01);
 
+
+// ---- خصم الكمبيالة / العهدة / الفاقد / كاش-تقسيط / زيادة الشيت
+const BL = Calc.billDiscount({amount:100000, rate:22, days:90, commission:150});
+eq('bill discount', BL.discount, 5424.66, 0.02);
+eq('bill net', BL.net, 94425.34, 0.02);
+eq('bill effective annual', BL.effectiveAnnual, 23.94, 0.05);
+const PC = Calc.pettyCash({imprest:10000, spent:6500, cash:3400});
+eq('petty expected', PC.expected, 3500, 0.01);
+eq('petty diff', PC.diff, -100, 0.01);
+eq('petty replenish', PC.replenish, 6600, 0.01);
+const SH = Calc.inventoryShrinkage({stockIn:1000, stockOut:850, counted:135, unitCost:25});
+eq('shrink expected', SH.expected, 150);
+eq('shrink pct', SH.pct, 10, 0.01);
+eq('shrink cost', SH.cost, 375, 0.01);
+const CI = Calc.cashVsInstallment({price:20000, discount:10, down:4000, monthly:1000, months:18});
+eq('cvi cash net', CI.cashNet, 18000, 0.01);
+eq('cvi extra', CI.extra, 4000, 0.01);
+eq('cvi implied annual ~39', CI.impliedAnnual, 39.1, 1);
+eq('cvi implied annual 2nd', Calc.cashVsInstallment({price:50000, discount:0, down:10000, monthly:2000, months:24}).impliedAnnual, 19.75, 0.6);
+const RBG = Calc.salaryRaiseBudget({payroll:500000, raise:10, insuredShare:100});
+eq('raise add gross', RBG.addGross, 50000, 0.01);
+eq('raise add ins', RBG.addIns, 9625, 0.01);
+eq('raise add monthly', RBG.addMonthly, 59625, 0.01);
+eq('raise add annual', RBG.addAnnual, 715500, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

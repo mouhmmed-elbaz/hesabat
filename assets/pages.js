@@ -1672,6 +1672,141 @@
     run();
   };
 
+
+  /* ================= خصم الكمبيالة ================= */
+  Pages['bill-discount'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.billDiscount({ amount: UI.val('amount'), rate: UI.val('rate'), days: UI.val('days'), commission: UI.val('commission') });
+      last = r;
+      UI.setHTML('rNet', Calc.fmt(r.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الكمبيالة', v: UI.money(r.amount, 2) },
+        { k: 'أيام الاستحقاق المتبقية', v: String(r.days) + ' يوم' },
+        { k: 'خصم البنك (' + Calc.pct(r.rate, 2) + ' سنويًا)', v: UI.money(r.discount, 2) },
+        { k: 'عمولة ومصاريف التحصيل', v: UI.money(r.commission, 2) },
+        { k: 'الصافي اللي بيوصلك', v: UI.money(r.net, 2), total: true },
+        { k: 'التكلفة الفعلية السنوية', v: Calc.pct(r.effectiveAnnual, 1) }
+      ]);
+    }
+    UI.wire(['amount', 'rate', 'days', 'commission'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'خصم الكمبيالة — حاسبات\n' +
+        'الصافي: ' + UI.money(last.net, 2) + '\n' +
+        'التكلفة السنوية: ' + Calc.pct(last.effectiveAnnual, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تسوية العهدة النقدية ================= */
+  Pages['petty-cash-reconciliation'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.pettyCash({ imprest: UI.val('imprest'), spent: UI.val('spent'), cash: UI.val('cash') });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(r.diff, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة العهدة', v: UI.money(r.imprest, 2) },
+        { k: 'المصروفات الموثقة', v: UI.money(r.spent, 2) },
+        { k: 'النقدية المفروض موجودة', v: UI.money(r.expected, 2) },
+        { k: 'النقدية الفعلية', v: UI.money(r.cash, 2) },
+        { k: r.diff === 0 ? 'العهدة مظبوطة' : (r.diff < 0 ? 'عجز في العهدة' : 'زيادة في العهدة'), v: UI.money(Math.abs(r.diff), 2), total: true },
+        { k: 'المبلغ المطلوب لاستكمال العهدة', v: UI.money(r.replenish, 2) }
+      ]);
+    }
+    UI.wire(['imprest', 'spent', 'cash'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تسوية العهدة — حاسبات\n' +
+        'الفرق: ' + UI.money(last.diff, 2) + '\n' +
+        'الاستكمال: ' + UI.money(last.replenish, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= نسبة الهالك والفاقد ================= */
+  Pages['inventory-shrinkage'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.inventoryShrinkage({ stockIn: UI.val('stockIn'), stockOut: UI.val('stockOut'), counted: UI.val('counted'), unitCost: UI.val('unitCost') });
+      last = r;
+      UI.setHTML('rPct', Calc.fmt(r.pct, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الداخل للمخزن', v: UI.fmt(r.stockIn, 0) + ' وحدة' },
+        { k: 'المنصرف (مبيعات ومستخدم)', v: UI.fmt(r.stockOut, 0) + ' وحدة' },
+        { k: 'المفروض موجود', v: UI.fmt(r.expected, 0) + ' وحدة' },
+        { k: 'الجرد الفعلي', v: UI.fmt(r.counted, 0) + ' وحدة' },
+        { k: 'الفاقد بالوحدات', v: UI.fmt(r.shortage, 0) + ' وحدة' },
+        { k: 'نسبة الفاقد', v: Calc.pct(r.pct, 2) },
+        { k: 'تكلفة الفاقد', v: UI.money(r.cost, 2), total: true }
+      ]);
+    }
+    UI.wire(['stockIn', 'stockOut', 'counted', 'unitCost'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الفاقد في المخزون — حاسبات\n' +
+        'النسبة: ' + Calc.pct(last.pct, 2) + '\n' +
+        'التكلفة: ' + UI.money(last.cost, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= كاش بخصم مقابل تقسيط ================= */
+  Pages['cash-vs-installment'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.cashVsInstallment({ price: UI.val('price'), discount: UI.val('discount'), down: UI.val('down'), monthly: UI.val('monthly'), months: UI.val('months') });
+      last = r;
+      UI.setHTML('rExtra', Calc.fmt(r.extra, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'السعر الأصلي', v: UI.money(r.price, 0) },
+        { k: 'صافي الكاش بعد خصم ' + Calc.pct(r.discount, 1), v: UI.money(r.cashNet, 2) },
+        { k: 'المقدم في التقسيط', v: UI.money(r.down, 2) },
+        { k: 'إجمالي التقسيط (' + r.months + ' شهر)', v: UI.money(r.totalInstall, 2) },
+        { k: 'الفرق اللي بتدفعه مقابل التقسيط', v: UI.money(r.extra, 2), total: true },
+        { k: 'نسبة الزيادة على الكاش', v: Calc.pct(r.extraPct, 1) },
+        { k: 'الفايدة السنوية الضمنية', v: Calc.pct(r.impliedAnnual, 1) }
+      ]);
+    }
+    UI.wire(['price', 'discount', 'down', 'monthly', 'months'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'كاش ولا تقسيط — حاسبات\n' +
+        'فرق التقسيط: ' + UI.money(last.extra, 2) + '\n' +
+        'فايدة ضمنية: ' + Calc.pct(last.impliedAnnual, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة زيادة عامة على الشيت ================= */
+  Pages['salary-raise-budget'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.salaryRaiseBudget({ payroll: UI.val('payroll'), raise: UI.val('raise'), insuredShare: UI.val('insuredShare') });
+      last = r;
+      UI.setHTML('rAdd', Calc.fmt(r.addMonthly, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي الشيت الحالي', v: UI.money(r.payroll, 0) },
+        { k: 'نسبة الزيادة', v: Calc.pct(r.raise, 1) },
+        { k: 'الزيادة في الإجمالي', v: UI.money(r.addGross, 2) },
+        { k: 'الشيت بعد الزيادة', v: UI.money(r.newPayroll, 2) },
+        { k: 'حصة صاحب العمل قبل الزيادة', v: UI.money(r.baseIns, 2) },
+        { k: 'الزيادة في حصة صاحب العمل', v: UI.money(r.addIns, 2) },
+        { k: 'التكلفة الشهرية الإضافية', v: UI.money(r.addMonthly, 2), total: true },
+        { k: 'التكلفة السنوية الإضافية', v: UI.money(r.addAnnual, 2) }
+      ]);
+    }
+    UI.wire(['payroll', 'raise', 'insuredShare'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة زيادة الشيت — حاسبات\n' +
+        'زيادة شهرية: ' + UI.money(last.addMonthly, 2) + '\n' +
+        'سنويًا: ' + UI.money(last.addAnnual, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

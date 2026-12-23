@@ -668,6 +668,71 @@
    "ctaTitle": "شرح مخصص الديون المشكوك فيها على قناة المحاسبة",
    "ctaSub": "المخصص مش شطب",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bad-debt-provision"
+  },
+  {
+   "slug": "bill-discount",
+   "nav": "خصم الكمبيالة",
+   "icon": "✎",
+   "homeTitle": "خصم الكمبيالة",
+   "homeBlurb": "الخصم والصافي والتكلفة الفعلية السنوية.",
+   "title": "حاسبة خصم الكمبيالة — الصافي والتكلفة السنوية",
+   "description": "احسب خصم البنك على الكمبيالة بالأيام والعمولة، والصافي اللي بيوصلك، والتكلفة الفعلية السنوية.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح خصم الكمبيالة على قناة المحاسبة",
+   "ctaSub": "السعر المعلن مش التكلفة الحقيقية",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bill-discount"
+  },
+  {
+   "slug": "petty-cash-reconciliation",
+   "nav": "تسوية العهدة",
+   "icon": "◍",
+   "homeTitle": "تسوية العهدة النقدية",
+   "homeBlurb": "عجز ولا زيادة، والمبلغ المطلوب للاستكمال.",
+   "title": "حاسبة تسوية العهدة النقدية — العجز والاستكمال",
+   "description": "قارن النقدية الفعلية بالمفروض في العهدة، واعرف العجز أو الزيادة والمبلغ المطلوب لاستكمال العهدة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح العهدة النقدية على قناة المحاسبة",
+   "ctaSub": "ليه العهدة بتكبر كل شهر",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=petty-cash-reconciliation"
+  },
+  {
+   "slug": "inventory-shrinkage",
+   "nav": "الفاقد",
+   "icon": "▽",
+   "homeTitle": "نسبة الهالك والفاقد",
+   "homeBlurb": "الفرق بين المفروض والجرد، ونسبته وتكلفته.",
+   "title": "حاسبة نسبة الهالك والفاقد في المخزون",
+   "description": "احسب الفاقد بين المفروض موجود والجرد الفعلي، ونسبته من المخزون، وتكلفته بالجنيه.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الهالك والفاقد على قناة المحاسبة",
+   "ctaSub": "15 وحدة من 150 يعني إيه",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=inventory-shrinkage"
+  },
+  {
+   "slug": "cash-vs-installment",
+   "nav": "كاش ولا تقسيط",
+   "icon": "⇄",
+   "homeTitle": "كاش ولا تقسيط",
+   "homeBlurb": "الفرق بالجنيه والفايدة الضمنية السنوية.",
+   "title": "حاسبة كاش ولا تقسيط — الفرق والفايدة الضمنية",
+   "description": "قارن الشراء كاش بخصم مع التقسيط، واعرف الفرق بالجنيه والفايدة السنوية الضمنية اللي بتدفعها.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الكاش والتقسيط على قناة المحاسبة",
+   "ctaSub": "خصم 10٪ مقابل 18 شهر",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cash-vs-installment"
+  },
+  {
+   "slug": "salary-raise-budget",
+   "nav": "زيادة الشيت",
+   "icon": "↑",
+   "homeTitle": "تكلفة زيادة الشيت",
+   "homeBlurb": "الزيادة على الإجمالي + حصة صاحب العمل.",
+   "title": "حاسبة تكلفة زيادة عامة على شيت المرتبات 2027",
+   "description": "احسب التكلفة الشهرية والسنوية لزيادة بنسبة معينة على إجمالي شيت المرتبات، بما فيها حصة صاحب العمل.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة زيادة المرتبات على قناة المحاسبة",
+   "ctaSub": "زيادة 10٪ مش 10٪ على التكلفة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=salary-raise-budget"
   }
  ]
 }

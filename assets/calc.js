@@ -1362,6 +1362,111 @@
     };
   };
 
+
+  /* ---------------- خصم الكمبيالة ---------------- */
+  Calc.billDiscount = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var days = Math.max(0, +o.days || 0);
+    var commission = Math.max(0, +o.commission || 0);
+    var discount = amount * rate * (days / 365);
+    var net = amount - discount - commission;
+    var cost = discount + commission;
+    return {
+      amount: amount, rate: rate * 100, days: days,
+      discount: discount, commission: commission, net: net,
+      cost: cost,
+      effectivePct: net > 0 ? (cost / net) * 100 : 0,
+      effectiveAnnual: net > 0 && days > 0 ? (cost / net) * (365 / days) * 100 : 0
+    };
+  };
+
+  /* ---------------- تسوية العهدة النقدية ---------------- */
+  Calc.pettyCash = function (o) {
+    var imprest = Math.max(0, +o.imprest || 0);
+    var spent = Math.max(0, +o.spent || 0);
+    var cash = Math.max(0, +o.cash || 0);
+    var expected = imprest - spent;
+    var diff = cash - expected;
+    return {
+      imprest: imprest, spent: spent, cash: cash,
+      expected: expected, diff: diff,
+      replenish: imprest - cash,
+      short: diff < 0 ? -diff : 0,
+      over: diff > 0 ? diff : 0
+    };
+  };
+
+  /* ---------------- نسبة الهالك والفاقد ---------------- */
+  Calc.inventoryShrinkage = function (o) {
+    var stockIn = Math.max(0, +o.stockIn || 0);
+    var stockOut = Math.max(0, +o.stockOut || 0);
+    var counted = Math.max(0, +o.counted || 0);
+    var unitCost = Math.max(0, +o.unitCost || 0);
+    var expected = Math.max(0, stockIn - stockOut);
+    var shortage = expected - counted;
+    return {
+      stockIn: stockIn, stockOut: stockOut, counted: counted, unitCost: unitCost,
+      expected: expected, shortage: shortage,
+      pct: expected > 0 ? (shortage / expected) * 100 : 0,
+      cost: shortage * unitCost,
+      countedValue: counted * unitCost
+    };
+  };
+
+  /* ---------------- كاش بخصم مقابل تقسيط ---------------- */
+  Calc.cashVsInstallment = function (o) {
+    var price = Math.max(0, +o.price || 0);
+    var discPct = Math.max(0, +o.discount || 0) / 100;
+    var down = Math.max(0, +o.down || 0);
+    var monthly = Math.max(0, +o.monthly || 0);
+    var months = Math.max(1, Math.round(+o.months || 12));
+    var cashNet = price * (1 - discPct);
+    var financed = Math.max(0, cashNet - down);
+    var totalInstall = down + monthly * months;
+    var extra = totalInstall - cashNet;
+    // معدل الفايدة الشهري الضمني (IRR) على الفرق بين الكاش والتقسيط
+    var lo = 0, hi = 1;
+    function npv(r) {
+      if (r === 0) return financed - monthly * months;
+      return financed - monthly * (1 - Math.pow(1 + r, -months)) / r;
+    }
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      // npv موجب يعني معدل الخصم عالي (القيمة الحالية للدفعات أقل من الممول) → نقلل الحد الأعلى
+      if (npv(mid) > 0) hi = mid; else lo = mid;
+    }
+    var monthlyRate = (lo + hi) / 2;
+    return {
+      price: price, discount: discPct * 100, cashNet: cashNet, down: down,
+      monthly: monthly, months: months, totalInstall: totalInstall,
+      extra: extra, extraPct: cashNet > 0 ? (extra / cashNet) * 100 : 0,
+      impliedMonthly: monthlyRate * 100,
+      impliedAnnual: (Math.pow(1 + monthlyRate, 12) - 1) * 100
+    };
+  };
+
+  /* ---------------- تكلفة زيادة عامة على الشيت ---------------- */
+  Calc.salaryRaiseBudget = function (o) {
+    var payroll = Math.max(0, +o.payroll || 0);
+    var raise = (+o.raise || 0) / 100;
+    var insuredShare = Math.min(100, Math.max(0, +o.insuredShare == null ? 100 : +o.insuredShare)) / 100;
+    var S = DATA.salary;
+    var newPayroll = payroll * (1 + raise);
+    var addGross = newPayroll - payroll;
+    var baseIns = payroll * insuredShare * (S.insurance.employerRate || 0.1925);
+    var newIns = newPayroll * insuredShare * (S.insurance.employerRate || 0.1925);
+    var addIns = newIns - baseIns;
+    return {
+      payroll: payroll, raise: raise * 100, insuredShare: insuredShare * 100,
+      newPayroll: newPayroll, addGross: addGross,
+      baseIns: baseIns, newIns: newIns, addIns: addIns,
+      addMonthly: addGross + addIns,
+      addAnnual: (addGross + addIns) * 12,
+      newMonthlyCost: newPayroll + newIns
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
