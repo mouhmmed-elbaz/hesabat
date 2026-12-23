@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باكج شيتات الباز: 7 ملفات إكسل جاهزة بـ 249 جنيه</title>
+<meta name="description" content="7 ملفات إكسل و37 ورقة جاهزة: شيت مرتبات كامل، ميزانية فرح، مصاريف وأقساط، أرباح متجر، CRM فريلانسر، خطة محتوى 30 يوم، ومذاكرة. 249 جنيه، والطلب على واتساب.">
+<meta property="og:title" content="باكج شيتات الباز: 7 ملفات إكسل جاهزة">
+<meta property="og:description" content="شيت مرتبات كامل + 6 قوالب جاهزة. 249 جنيه بدل 923. الطلب على واتساب والتسليم على إيميلك.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#14212b; --ink2:#55636e; --line:#e4e9ef; --bg:#f3f5f9;
+    --brand:#1a237e; --brand2:#263238; --wa:#1faa53; --gold:#b45309;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:17px;line-height:1.75;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  a{color:var(--brand)}
+  /* hero */
+  .hero{
+    background:linear-gradient(160deg,#1b2a35 0%,#14212b 60%,#1a237e 140%);
+    color:#fff;padding:30px 0 26px;text-align:center;
+  }
+  .chip{
+    display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    color:#e8eef4;border-radius:999px;padding:5px 14px;font-size:13px;margin-bottom:16px;
+  }
+  .hero h1{font-size:27px;line-height:1.45;margin:0 0 12px;font-weight:800}
+  .hero p.lead{font-size:16px;color:#c9d6e2;margin:0 auto 20px;max-width:620px}
+  .pricerow{display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:8px}
+  .price{font-size:38px;font-weight:800;letter-spacing:-.5px}
+  .price small{font-size:17px;font-weight:600}
+  .was{font-size:14.5px;color:#a9bccd;margin-top:2px}
+  .was b{color:#8ea4b8;font-weight:600;text-decoration:line-through;unicode-bidi:isolate}
+  .was s{color:#8fa3b6}
+  .hero .note{font-size:13px;color:#a9bccd;margin:8px 0 20px}
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:17px;
+    padding:15px 26px;border-radius:12px;min-height:52px;box-shadow:0 6px 18px rgba(31,170,83,.28);
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1.5px solid #c7cde8;box-shadow:none}
+  .btn.wide{width:100%;max-width:420px}
+  /* sections */
+  section{padding:30px 0 6px}
+  h2{font-size:21px;margin:0 0 6px;font-weight:800}
+  .sub{color:var(--ink2);font-size:15px;margin:0 0 18px}
+  /* item cards */
+  .item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(20,33,43,.05);
+  }
+  .item .head{display:flex;align-items:flex-start;gap:11px}
+  .num{
+    flex:none;width:32px;height:32px;border-radius:9px;background:#eef1fb;color:var(--brand);
+    font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;
+  }
+  .item h3{font-size:17px;margin:0 0 3px;font-weight:800}
+  .item .who{font-size:13.5px;color:var(--ink2);margin:0}
+  .item ul{margin:10px 0 8px;padding:0 18px 0 0;font-size:15px;color:#2c3a45}
+  .item ul li{margin:4px 0}
+  .meta{font-size:12.5px;color:#6b7883;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+  /* plain lists */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+  .panel ul{margin:0;padding:0 18px 0 0;font-size:15.5px}
+  .panel ul li{margin:7px 0}
+  /* price card */
+  .offer{background:#fff;border:2px solid var(--brand);border-radius:16px;padding:20px;margin:6px 0 14px;text-align:center}
+  .offer .top{font-size:14px;color:var(--brand);font-weight:700;letter-spacing:.2px}
+  .offer .big{font-size:42px;font-weight:800;line-height:1.2;margin:6px 0 0}
+  .offer .big small{font-size:18px;font-weight:700}
+  .offer .save{font-size:14px;color:var(--gold);font-weight:700;margin:2px 0 14px}
+  .offer ul{list-style:none;margin:0 auto 18px;padding:0;max-width:460px;text-align:right;font-size:15.5px}
+  .offer ul li{padding:7px 26px 7px 0;position:relative;border-bottom:1px solid #f0f3f7}
+  .offer ul li:last-child{border-bottom:0}
+  .offer ul li::before{content:"✓";position:absolute;right:0;color:var(--wa);font-weight:800}
+  /* steps */
+  .step{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px}
+  .step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;font-size:15.5px}
+  .step span{font-size:14.5px;color:var(--ink2)}
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:9px}
+  details summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:15.5px;list-style:none;position:relative}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";position:absolute;left:16px;top:12px;color:var(--brand);font-size:20px;font-weight:700}
+  details[open] summary::after{content:"–"}
+  details .ans{padding:0 16px 14px;font-size:15px;color:#2c3a45;border-top:1px solid #f0f3f7;margin-top:0}
+  /* free card */
+  .free{background:#fffdf5;border:1px solid #f0e0b8;border-radius:var(--radius);padding:16px;margin:0 0 12px}
+  .free b{display:block;font-size:16px;margin-bottom:4px}
+  .free p{font-size:14.5px;color:#5b5443;margin:0 0 12px}
+  footer{padding:26px 0 110px;text-align:center;font-size:13.5px;color:#6b7883}
+  footer a{color:var(--brand);text-decoration:none;font-weight:600}
+  /* sticky cta */
+  .sticky{
+    position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.96);
+    border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center;
+    justify-content:space-between;backdrop-filter:blur(6px);z-index:9;
+  }
+  .sticky .p{font-size:13px;color:var(--ink2);line-height:1.35}
+  .sticky .p b{display:block;font-size:17px;color:var(--ink)}
+  .sticky .btn{padding:12px 20px;font-size:15.5px;min-height:46px;box-shadow:none}
+  @media(min-width:700px){
+    .hero h1{font-size:34px}
+    .hero{padding:46px 0 38px}
+    .sticky{display:none}
+    footer{padding-bottom:40px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="chip">درس محاسبة مع الباز</span>
+    <h1>7 شيتات إكسل جاهزة<br>تفتحها وتشتغل بيها النهاردة</h1>
+    <p class="lead">شيت مرتبات كامل لشركة صغيرة، و6 قوالب معمولة بنفس الطريقة: ورقة تعليمات، ومعادلات جاهزة، ونسخة فاضية ونسخة بأرقام تجريبية توضّحلك كل خانة.</p>
+    <div class="pricerow">
+      <div class="price">249 <small>جنيه</small></div>
+      <div class="was">بدل <b>923 جنيه</b> لو اشتريت كل ملف لوحده</div>
+    </div>
+    <p class="note">دفعة واحدة، والملفات بتيجي على إيميلك.</p>
+    <a class="btn" href="https://wa.me/201014163739?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D8%A8%D8%A7%D9%83%D8%AC+%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA+%D8%A7%D9%84%D8%A8%D8%A7%D8%B2+%287+%D9%85%D9%84%D9%81%D8%A7%D8%AA+%D8%A5%D9%83%D8%B3%D9%84%29+%D8%A8%D9%80+249+%D8%AC%D9%86%D9%8A%D9%87." rel="noopener">اطلب على واتساب</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="inside">
+    <h2>إيه اللي جوه الباكج</h2>
+    <p class="sub">7 ملفات إكسل، 37 ورقة. كل ملف فيه ورقة «تعليمات» بتقولك ابدأ منين في 5 خطوات.</p>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">1</div>
+        <div>
+          <h3>شيت المرتبات: من العقد للصافي</h3>
+          <p class="who">لمحاسب شركة صغيرة أو مكتب محاسبة بيعمل مرتبات كل شهر.</p>
+        </div>
+      </div>
+      <ul>
+        <li>ورقة <b>الموظفين</b>: تكتبها مرة واحدة (كود، أجر أساسي ومتغير، رقم تأميني، تاريخ تعيين).</li>
+        <li>ورقة <b>المرتب</b>: 25 عمود من البدلات والإضافي والغياب والجزاءات والسلف لحد التأمين والضريبة والصافي.</li>
+        <li>ورقة <b>الإعدادات</b>: تغيّر السنة، والنسب والشرائح والحد التأميني بتتغير معاها لوحدها.</li>
+        <li>ورقة <b>ملخص الشهر</b>: إجمالي الأجور، تأمين الموظفين وتأمين الشركة، ضريبة كسب العمل، وتكلفة الشركة.</li>
+      </ul>
+      <div class="meta">5 أوراق · شرائح ضريبة كسب العمل على قانون 7 لسنة 2024 وقاعدة سقوط الشرائح · تنبيهات جوه الشيت لما رقم يطلع غلط</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">2</div>
+        <div>
+          <h3>ميزانية الفرح وجهاز العروسة</h3>
+          <p class="who">للعروسة أو أهلها، أو أي حد بيساعد في التجهيز.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>لوحة تحكم</b> بـ4 خانات بس تتكتب: تاريخ الفرح والميزانية، والباقي بيتحسب.</li>
+        <li><b>المشتريات والأجهزة</b>: كل بند بكميته وسعره، والمتبقي على كل حاجة.</li>
+        <li><b>الحسابات والدفعات</b>: القاعة والمصور والفستان، وكل دفعة بتاريخها والأيام المتبقية عليها.</li>
+        <li><b>المهام والمواعيد</b>: أي مهمة عدّى معادها ولسه مش «تم» بتتلون أحمر لوحدها.</li>
+      </ul>
+      <div class="meta">5 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">3</div>
+        <div>
+          <h3>الميزانية الشخصية والأقساط والجمعيات</h3>
+          <p class="who">لأي حد مرتبه بيخلص قبل آخر الشهر، أو عنده أقساط وجمعيات.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>المصاريف اليومية</b> و<b>الدخل</b>: كل سطر بتاريخه، ومفتاح الشهر بيتحسب لوحده.</li>
+        <li><b>الأقساط والجمعيات والديون</b>: المبلغ الشهري، عدد الأقساط، المدفوع، والمتبقي على كل التزام.</li>
+        <li><b>ميزانية التصنيفات</b>: حد شهري لكل تصنيف، وتحذير لما تقرب تتعداه.</li>
+        <li><b>لوحة تحكم</b>: تغيّر الشهر بس وتشوف دخلك ومصروفك والصافي ونسبة الادخار.</li>
+      </ul>
+      <div class="meta">6 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">4</div>
+        <div>
+          <h3>أرباح المتجر الإلكتروني والمرتجعات</h3>
+          <p class="who">لصاحب صفحة أو متجر أونلاين عايز يعرف بيكسب كام فعلًا من كل أوردر.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>الطلبات</b>: الكمية وسعر البيع وتكلفة المنتج والشحن، و«مرتجع» و«ملغي» بيتعاملوا بطريقة مختلفة.</li>
+        <li><b>المصروفات التشغيلية</b>: الإعلانات والتغليف، وبتتخصم مرة واحدة من أرباح كل الأوردرات.</li>
+        <li><b>تحليل المحافظات</b>: أي محافظة بتاكل شحن أكتر وبتعمل مرتجعات أكتر.</li>
+        <li><b>لوحة تحكم</b>: مبيعات مسلّمة، تكلفة، شحن، مصاريف، وصافي ربح.</li>
+      </ul>
+      <div class="meta">5 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">5</div>
+        <div>
+          <h3>CRM للفريلانسرز</h3>
+          <p class="who">لفريلانسر عنده أكتر من عميل ومشروع، وبيضيع مين عليه متابعة.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>العملاء</b>: حالة كل عميل، آخر تواصل، والتواصل الجاي وإمتى.</li>
+        <li><b>المشاريع والعروض</b>: القيمة والمدفوع والمتبقي، وتأخير التسليم بيتعلّم لوحده.</li>
+        <li><b>سجل المتابعات</b>: كل مكالمة أو رسالة ونتيجتها، والمتابعة اللي بعدها.</li>
+        <li><b>لوحة تحكم</b>: مين محتاج متابعة، وقيمة الشغل المفتوح، وإجمالي اللي لسه متحصّلش.</li>
+      </ul>
+      <div class="meta">5 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">6</div>
+        <div>
+          <h3>مصنع المحتوى وجدولة 30 يوم</h3>
+          <p class="who">لصاحب قناة أو صفحة عايز ينشر بانتظام من غير ما يقعد يفكر كل يوم.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>بنك الأفكار</b>: 30 يوم، كل يوم بفكرته وهوكه ومنصته وحالته.</li>
+        <li>تاريخ النشر والأسبوع بيتحسبوا لوحدهم من تاريخ البداية.</li>
+        <li><b>الجدول الأسبوعي</b>: مخطط واتنشر ونسبة الإنجاز والمتأخر، أسبوع بأسبوع.</li>
+        <li><b>لوحة تحكم</b>: أيام مخططة، اللي اتنشر، ونسبة الإنجاز.</li>
+      </ul>
+      <div class="meta">5 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+
+    <article class="item">
+      <div class="head">
+        <div class="num">7</div>
+        <div>
+          <h3>المذاكرة بتكرار متباعد</h3>
+          <p class="who">لطالب أو أي حد بيذاكر لامتحان ومحتاج يعرف يراجع إمتى.</p>
+        </div>
+      </div>
+      <ul>
+        <li><b>المواد والامتحانات</b>: لكل مادة عدد فصولها ونسبة جاهزيتها والأيام المتبقية للامتحان.</li>
+        <li><b>الفصول والمراجعة</b>: كل فصل بتاريخ أول مذاكرة وتقييم فهمك.</li>
+        <li><b>إعدادات الفترات</b>: مواعيد المراجعة (يوم، يومين، 4 أيام، 7 أيام) وتقدر تعدّلها.</li>
+        <li><b>سجل المراجعات</b>: كل مرة تراجع، والفصل اللي فات معاده بيتعلّم «متأخرة».</li>
+      </ul>
+      <div class="meta">6 أوراق · نسخة فاضية + نسخة بأرقام تجريبية</div>
+    </article>
+  </section>
+
+  <section id="who">
+    <h2>الباكج ده لمين؟</h2>
+    <div class="panel">
+      <ul>
+        <li><b>محاسب</b> بيعمل مرتبات، أو عايز شيت مرتبات يشتغل عليه من أول يوم.</li>
+        <li><b>صاحب مشروع صغير</b> أو صفحة أونلاين، ومحتاج يعرف مكسبه الحقيقي فين.</li>
+        <li><b>فريلانسر</b> عملاءه كتروا ومحتاج يتابعهم من مكان واحد.</li>
+        <li><b>أي حد</b> عنده أقساط وجمعيات ومرتبه بيخلص قبل الشهر.</li>
+        <li><b>مقبل على فرح</b> ومحتاج يلم كل المصاريف والدفعات في ملف واحد.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>ليه تشتريهم بدل ما تعملهم بنفسك؟</h2>
+    <div class="panel">
+      <ul>
+        <li><b>كل ملف بنسختين:</b> فاضية تشتغل عليها، وواحدة بأرقام تجريبية توريك كل خانة بتتعامل إزاي.</li>
+        <li><b>ورقة تعليمات</b> في كل ملف: 5 خطوات بالترتيب، من غير ما تدور على فيديو.</li>
+        <li><b>المعادلات جاهزة</b>: مفيش خانات بتتحسب بإيدك، وخانات الحالة والتنبيه بتتحدّث لوحدها.</li>
+        <li><b>بيفتحوا على إكسل وجوجل شيتس وLibreOffice</b>، وتقدر تعدّل فيهم براحتك.</li>
+        <li><b>أي مشكلة في ملف</b>، ابعتها على واتساب وأنا أظبطها أو أبعتهالك تاني.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="price">
+    <h2>السعر</h2>
+    <div class="offer">
+      <div class="top">سعر الإطلاق</div>
+      <div class="big">249 <small>جنيه</small></div>
+      <div class="save">بدل 923 جنيه لو اشتريت كل ملف لوحده</div>
+      <ul>
+        <li>شيت المرتبات: 5 أوراق · 199 جنيه</li>
+        <li>ميزانية الفرح: 5 أوراق · 149 جنيه</li>
+        <li>الميزانية الشخصية والأقساط: 6 أوراق · 99 جنيه</li>
+        <li>أرباح المتجر الإلكتروني: 5 أوراق · 149 جنيه</li>
+        <li>CRM الفريلانسر: 5 أوراق · 149 جنيه</li>
+        <li>مصنع المحتوى 30 يوم: 5 أوراق · 99 جنيه</li>
+        <li>المذاكرة بتكرار متباعد: 6 أوراق · 79 جنيه</li>
+      </ul>
+      <a class="btn wide" href="https://wa.me/201014163739?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D8%A8%D8%A7%D9%83%D8%AC+%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA+%D8%A7%D9%84%D8%A8%D8%A7%D8%B2+%287+%D9%85%D9%84%D9%81%D8%A7%D8%AA+%D8%A5%D9%83%D8%B3%D9%84%29+%D8%A8%D9%80+249+%D8%AC%D9%86%D9%8A%D9%87." rel="noopener">اطلب الباكج كامل</a>
+      <p style="font-size:13.5px;color:#55636e;margin:12px 0 0">محتاج ملف واحد بس؟ قوللي على واتساب وأبعتلك سعره.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>إزاي تطلب</h2>
+    <div class="step">
+      <div class="n">1</div>
+      <div><b>ابعت على واتساب</b><span>اضغط الزرار، والرسالة بتتكتب لوحدها. قوللي اسمك وإيميلك.</span></div>
+    </div>
+    <div class="step">
+      <div class="n">2</div>
+      <div><b>أرد عليك بطريقة الدفع</b><span>إنستاباي أو تحويل بنكي أو كاش، حسب اللي يريحك.</span></div>
+    </div>
+    <div class="step">
+      <div class="n">3</div>
+      <div><b>الملفات توصلك على إيميلك</b><span>7 ملفات إكسل، تفتحها على إكسل أو ترفعها على جوجل شيتس.</span></div>
+    </div>
+  </section>
+
+  <section id="free">
+    <h2>لسه مش متأكد؟</h2>
+    <div class="free">
+      <b>جرّب شيت إقفال الشهر مجانًا</b>
+      <p>ملف إكسل بيقفل دفاتر شركة صغيرة في 12 خطوة: قايمة متابعة، 5 قيود تسوية جاهزة، وميزان مراجعة بيقفل لوحده. مجاني بالكامل، بتكتب إيميلك وبيظهرلك لينك التحميل على طول.</p>
+      <a class="btn ghost" href="https://mouhmmed-elbaz.github.io/tools/eqfal/" rel="noopener">خد الشيت المجاني</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>أسئلة بتتكرر</h2>
+    <details>
+      <summary>الملفات بتشتغل على إكسل ولا جوجل شيتس؟</summary>
+      <div class="ans">الملفات بصيغة xlsx، وبتفتح على إكسل وجوجل شيتس وLibreOffice. لو ظهرت أي مشكلة في معادلة على نسختك، ابعتها على واتساب وأنا أظبطها.</div>
+    </details>
+    <details>
+      <summary>الأرقام اللي جوه حقيقية؟</summary>
+      <div class="ans">الأرقام في النسخ التجريبية وهمية، معمولة بس عشان توريك كل خانة بتشتغل إزاي، وبتمسحها وتكتب أرقامك. النسب والشرائح في شيت المرتبات على قانون 7 لسنة 2024 والحدود التأمينية، ومكتوب جوه الشيت مصدرها.</div>
+    </details>
+    <details>
+      <summary>شيت المرتبات بيحسب كام موظف؟</summary>
+      <div class="ans">الشيت معمول لـ100 موظف. لو عندك أكثر، قوللي وأوسّعه.</div>
+    </details>
+    <details>
+      <summary>بيشتغل على الموبايل؟</summary>
+      <div class="ans">بيفتح على تطبيق إكسل، بس الشغل الحقيقي أسهل من لابتوب أو كمبيوتر، خصوصًا في شيت المرتبات.</div>
+    </details>
+    <details>
+      <summary>الدفع إزاي؟ ومفيش بوابة دفع على الموقع؟</summary>
+      <div class="ans">الطلب كله على واتساب. بعد ما تبعتلي، أرد عليك بطريقة الدفع (إنستاباي أو تحويل بنكي أو كاش) وأبعتلك الملفات على إيميلك.</div>
+    </details>
+    <details>
+      <summary>أقدر أشتري ملف واحد بس؟</summary>
+      <div class="ans">أيوه. أسعار الملفات لوحدها مكتوبة فوق، وابعتلي على واتساب بالملف اللي عايزه.</div>
+    </details>
+    <details>
+      <summary>الملفات بتتحدّث؟</summary>
+      <div class="ans">لو غيّرت حاجة في ملف بعد ما تشتريه (زي شرائح ضريبة جديدة أو سنة جديدة في شيت المرتبات)، ابعتلي وأبعتهولك محدّث.</div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <p>باكج شيتات الباز · من قناة <a href="https://www.youtube.com/@ElbazAccounting" rel="noopener">درس محاسبة مع الباز</a></p>
+  <p>شيتات القناة المجانية: <a href="https://mouhmmed-elbaz.github.io/tools/sheets/" rel="noopener">كل شيتات الباز</a> · للتواصل: <a href="mailto:mouhmmedibrahim2@gmail.com">mouhmmedibrahim2@gmail.com</a></p>
+</footer>
+
+<div class="sticky">
+  <div class="p">باكج شيتات الباز<b>249 جنيه</b></div>
+  <a class="btn" href="https://wa.me/201014163739?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B7%D9%84%D8%A8+%D8%A8%D8%A7%D9%83%D8%AC+%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA+%D8%A7%D9%84%D8%A8%D8%A7%D8%B2+%287+%D9%85%D9%84%D9%81%D8%A7%D8%AA+%D8%A5%D9%83%D8%B3%D9%84%29+%D8%A8%D9%80+249+%D8%AC%D9%86%D9%8A%D9%87." rel="noopener">اطلب</a>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"باكج شيتات الباز","description":"7 ملفات إكسل و37 ورقة جاهزة: شيت مرتبات كامل، ميزانية فرح، ميزانية شخصية وأقساط، أرباح متجر إلكتروني، CRM فريلانسر، خطة محتوى 30 يوم، ومذاكرة بتكرار متباعد.","offers":{"@type":"Offer","price":"249","priceCurrency":"EGP","availability":"https://schema.org/InStock","seller":{"@type":"Person","name":"محمد الباز"}}}
+</script>
+</body>
+</html>
