@@ -1,0 +1,72 @@
+  <h1>حاسبة توزيع التكاليف غير المباشرة</h1>
+  <p class="lede">إيجار وكهربا ومرتبات إدارية: الحاسبة بتوزعها على الأقسام بأساس واضح بدل ما تتحمل على قسم واحد أو تفضل من غير توزيع.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="total">إجمالي التكاليف غير المباشرة (ج.م)</label>
+        <input id="total" type="number" inputmode="decimal" min="0" step="1000" value="120000">
+      </div>
+      <div class="field">
+        <label for="baseA">أساس التوزيع — القسم الأول</label>
+        <input id="baseA" type="number" inputmode="decimal" min="0" step="10000" value="400000">
+        <div class="hint">مبيعات أو ساعات عمل أو عدد موظفين، حسب أنسب أساس.</div>
+      </div>
+      <div class="field">
+        <label for="baseB">أساس التوزيع — القسم التاني</label>
+        <input id="baseB" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+      <div class="field">
+        <label for="baseC">أساس التوزيع — القسم التالت</label>
+        <input id="baseC" type="number" inputmode="decimal" min="0" step="10000" value="100000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">نصيب القسم الأول</div>
+      <div class="big"><span class="num" id="rFirst">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · نصيب كل قسم = (أساسه ÷ مجموع الأساسات) × إجمالي التكاليف.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 120 ألف على 3 أقسام</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>القسم</th><th class="n">الأساس</th><th class="n">النسبة</th><th class="n">النصيب</th></tr></thead>
+        <tbody>
+          <tr><td>الأول</td><td class="n">400,000</td><td class="n">50٪</td><td class="n">60,000</td></tr>
+          <tr><td>التاني</td><td class="n">300,000</td><td class="n">37.5٪</td><td class="n">45,000</td></tr>
+          <tr><td>التالت</td><td class="n">100,000</td><td class="n">12.5٪</td><td class="n">15,000</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>800,000</b></td><td class="n"><b>100٪</b></td><td class="n"><b>120,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الأساس هو اللي بيحدد عدالة التوزيع. لو وزعت بالمبيعات، القسم اللي بيبيع أكتر بيتحمل أكتر حتى لو مش هو اللي مستخدم المخزن أو الإدارة. اختار الأساس اللي بيقيس الاستهلاك الفعلي للخدمة: ساعات العمل للعمالة، المساحة للإيجار، عدد الفواتير للمحاسبة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>توزيع كل التكاليف غير المباشرة على أساس المبيعات مهما كان نوعها.</li>
+      <li>عدم توزيع أي تكاليف، فتظهر الأقسام كلها مربحة والإجمالي خاسر.</li>
+      <li>تغيير أساس التوزيع كل شهر، فالمقارنة بين الشهور بتبقى بلا معنى.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>طرق توزيع التكاليف غير المباشرة (المبيعات، ساعات العمل، المساحة، عدد الموظفين): المحاسبة الإدارية ومعايير التكاليف.</li>
+      <li>اختيار الأساس سياسة إدارية داخلية، ومفيش نسبة محددة في القانون.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

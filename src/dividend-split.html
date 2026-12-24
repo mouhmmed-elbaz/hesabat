@@ -1,0 +1,77 @@
+  <h1>حاسبة توزيع الأرباح على الشركاء</h1>
+  <p class="lede">بعد الاحتياطي والضرائب، الباقي بيتوزع على الحصص. الحاسبة بتطلع نصيب كل شريك بعد حجز الاحتياطي.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="profit">صافي الربح القابل للتوزيع (ج.م)</label>
+        <input id="profit" type="number" inputmode="decimal" min="0" step="10000" value="600000">
+      </div>
+      <div class="field">
+        <label for="reserve">المحوّل للاحتياطي (ج.م)</label>
+        <input id="reserve" type="number" inputmode="decimal" min="0" step="5000" value="30000">
+      </div>
+      <div class="field">
+        <label for="share1">حصة الشريك الأول (٪)</label>
+        <input id="share1" type="number" inputmode="decimal" min="0" max="100" step="5" value="50">
+      </div>
+      <div class="field">
+        <label for="share2">حصة الشريك التاني (٪)</label>
+        <input id="share2" type="number" inputmode="decimal" min="0" max="100" step="5" value="30">
+      </div>
+      <div class="field">
+        <label for="share3">حصة الشريك التالت (٪)</label>
+        <input id="share3" type="number" inputmode="decimal" min="0" max="100" step="5" value="20">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المتاح للتوزيع</div>
+      <div class="big"><span class="num" id="rDist">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المتاح للتوزيع = الربح − الاحتياطي، ونصيب كل شريك = المتاح × نسبته.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: ربح 600 ألف وثلاثة شركاء</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">النسبة</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>صافي الربح</td><td class="n">—</td><td class="n">600,000</td></tr>
+          <tr><td>الاحتياطي</td><td class="n">5٪</td><td class="n">30,000</td></tr>
+          <tr><td>المتاح للتوزيع</td><td class="n">—</td><td class="n">570,000</td></tr>
+          <tr><td>الشريك الأول</td><td class="n">50٪</td><td class="n">285,000</td></tr>
+          <tr><td>الشريك التاني</td><td class="n">30٪</td><td class="n">171,000</td></tr>
+          <tr><td>الشريك التالت</td><td class="n">20٪</td><td class="n">114,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">التوزيع بيتم على المتاح بعد الاحتياطي، مش على صافي الربح كامل. ولو الحصص مش جمع 100٪، الحاسبة بتوزع بنسبة الحصص المدخلة (بتقسم على مجموعها) عشان تبان النسب الحقيقية — لكن في الواقع لازم حصص الشركاء تجمع 100٪ في عقد الشركة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>توزيع الربح قبل حجز الاحتياطي القانوني وقبل سداد الضريبة.</li>
+      <li>توزيع أرباح في وجود خسائر مرحّلة أو التزامات مستحقة.</li>
+      <li>الخلط بين حصة الشريك في رأس المال وحصته في الأرباح لو العقد بينص على غير كده.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حجز الاحتياطي القانوني قبل التوزيع: قانون الشركات 159 لسنة 1981، المادة 40 (5٪ لحد 50٪ من رأس المال).</li>
+      <li>توزيع الأرباح على الشركاء حسب حصصهم في العقد: قانون 159 لسنة 1981 وعقد الشركة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

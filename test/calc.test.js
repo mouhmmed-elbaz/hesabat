@@ -449,5 +449,38 @@ eq('raise add ins', RBG.addIns, 9625, 0.01);
 eq('raise add monthly', RBG.addMonthly, 59625, 0.01);
 eq('raise add annual', RBG.addAnnual, 715500, 0.01);
 
+// ---- دفعة 11: NPV/IRR / مقارنة تمويل / أمر شغل / توزيع تكاليف / توزيع أرباح
+const NPVI = Calc.npvIrr({initial:200000, cashflow:60000, years:5, rate:15});
+eq('npv value', NPVI.npv, 1129.31, 0.5);
+eq('npv irr', NPVI.irr, 15.24, 0.05);
+eq('npv profit', NPVI.profit, 100000, 0.01);
+eq('npv payback', NPVI.payback, 3.3333, 0.01);
+eq('npv negative at 16', Calc.npvIrr({initial:200000, cashflow:60000, years:5, rate:16}).npv, -3542.38, 1);
+const LCP = Calc.loanComparison({amount:200000, years:4, rateA:22, rateB:19});
+eq('lc inst a', LCP.instA, 6301.22, 0.5);
+eq('lc inst b', LCP.instB, 5980.02, 0.5);
+eq('lc interest a', LCP.interestA, 102458.35, 2);
+eq('lc interest b', LCP.interestB, 87041.13, 2);
+eq('lc diff total', LCP.diffTotal, 15417.21, 2);
+eq('lc best is B', LCP.best === 'B' ? 1 : 0, 1);
+const JBC = Calc.jobCosting({materials:40000, labor:15000, overhead:20, quantity:500, margin:25});
+eq('job direct', JBC.direct, 55000, 0.01);
+eq('job overhead', JBC.overhead, 11000, 0.01);
+eq('job total', JBC.total, 66000, 0.01);
+eq('job unit', JBC.unitCost, 132, 0.01);
+eq('job price', JBC.suggestedPrice, 165, 0.01);
+eq('job profit', JBC.profit, 16500, 0.01);
+const OVA = Calc.overheadAllocation({total:120000, baseA:400000, baseB:300000, baseC:100000});
+eq('oh a', OVA.rows[0].amount, 60000, 0.01);
+eq('oh b', OVA.rows[1].amount, 45000, 0.01);
+eq('oh c', OVA.rows[2].amount, 15000, 0.01);
+eq('oh share b', OVA.rows[1].share, 37.5, 0.01);
+const DVS = Calc.dividendSplit({profit:600000, reserve:30000, share1:50, share2:30, share3:20});
+eq('div distributable', DVS.distributable, 570000, 0.01);
+eq('div p1', DVS.partners[0].amount, 285000, 0.01);
+eq('div p2', DVS.partners[1].amount, 171000, 0.01);
+eq('div p3', DVS.partners[2].amount, 114000, 0.01);
+eq('div reserve capped by profit', Calc.dividendSplit({profit:20000, reserve:50000, share1:100}).distributable, 0, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

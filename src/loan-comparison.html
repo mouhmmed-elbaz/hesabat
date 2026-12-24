@@ -1,0 +1,85 @@
+  <h1>حاسبة مقارنة عرضي تمويل</h1>
+  <p class="lede">عرضين بنفس المبلغ ومدة مختلفة في السعر أو الطريقة؟ الفرق الحقيقي في إجمالي الفوايد، مش في القسط الشهري.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">مبلغ التمويل (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="10000" value="200000">
+      </div>
+      <div class="field">
+        <label for="years">المدة (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="15" step="1" value="4">
+      </div>
+      <div class="field">
+        <label for="rateA">العرض الأول: السعر (٪)</label>
+        <input id="rateA" type="number" inputmode="decimal" min="0" step="0.5" value="22">
+      </div>
+      <div class="field">
+        <label for="methodA">العرض الأول: الطريقة</label>
+        <select id="methodA">
+          <option value="declining">فايدة متناقصة</option>
+          <option value="flat">فايدة ثابتة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rateB">العرض التاني: السعر (٪)</label>
+        <input id="rateB" type="number" inputmode="decimal" min="0" step="0.5" value="19">
+      </div>
+      <div class="field">
+        <label for="methodB">العرض التاني: الطريقة</label>
+        <select id="methodB">
+          <option value="declining">فايدة متناقصة</option>
+          <option value="flat">فايدة ثابتة</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">فرق إجمالي الفوايد بين العرضين</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الفايدة المتناقصة بتتحسب على الرصيد المتبقي، والثابتة على المبلغ كله من أول يوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 200 ألف على 4 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">عرض 22٪ متناقص</th><th class="n">عرض 19٪ متناقص</th></tr></thead>
+        <tbody>
+          <tr><td>القسط الشهري</td><td class="n">6,301.22</td><td class="n">5,980.02</td></tr>
+          <tr><td>إجمالي المدفوع</td><td class="n">302,458.35</td><td class="n">287,041.13</td></tr>
+          <tr><td>إجمالي الفوايد</td><td class="n">102,458.35</td><td class="n">87,041.13</td></tr>
+          <tr><td><b>الفرق</b></td><td class="n">—</td><td class="n"><b>15,417.21 أوفر</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">فرق القسط 321 جنيه في الشهر، لكن الفرق الحقيقي 15,417 جنيه على مدى 4 سنين. وخد بالك من الفايدة الثابتة: عرض 15٪ «ثابتة» بيساوي تقريبًا 26٪ متناقصة، فالمقارنة بالسعر من غير النظر للطريقة بتضلل.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة عرض فايدة ثابتة بعرض متناقصة على أساس السعر المكتوب.</li>
+      <li>الاختيار على أساس القسط الأقل من غير حساب إجمالي الفوايد.</li>
+      <li>نسيان المصاريف الإدارية والتأمين على الحياة اللي بتتضاف على القسط.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>طريقة حساب الفايدة المتناقصة والثابتة: ممارسة البنوك المصرية في تمويل الأفراد.</li>
+      <li>الأسعار والمصاريف بتتحدد من كل بنك، والرقم اللي بتدخله هو العرض المطبق عليك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

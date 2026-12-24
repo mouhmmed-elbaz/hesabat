@@ -1,0 +1,76 @@
+  <h1>حاسبة تكلفة أمر شغل</h1>
+  <p class="lede">مواد وأجور وتكاليف غير مباشرة: الحاسبة بتطلع تكلفة الوحدة الحقيقية وسعر البيع اللي يحقق الهامش اللي عايزه.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="materials">المواد المباشرة (ج.م)</label>
+        <input id="materials" type="number" inputmode="decimal" min="0" step="1000" value="40000">
+      </div>
+      <div class="field">
+        <label for="labor">الأجور المباشرة (ج.م)</label>
+        <input id="labor" type="number" inputmode="decimal" min="0" step="1000" value="15000">
+      </div>
+      <div class="field">
+        <label for="overhead">التكاليف غير المباشرة (٪ من المباشرة)</label>
+        <input id="overhead" type="number" inputmode="decimal" min="0" max="200" step="5" value="20">
+      </div>
+      <div class="field">
+        <label for="quantity">عدد الوحدات</label>
+        <input id="quantity" type="number" inputmode="numeric" min="1" step="10" value="500">
+      </div>
+      <div class="field">
+        <label for="margin">الهامش المطلوب (٪)</label>
+        <input id="margin" type="number" inputmode="decimal" min="0" step="5" value="25">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة الوحدة</div>
+      <div class="big"><span class="num" id="rUnit">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة = المواد + الأجور + التكاليف غير المباشرة، وتكلفة الوحدة = التكلفة ÷ عدد الوحدات.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أمر بـ40 ألف مواد و15 ألف أجور</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">الإجمالي</th><th class="n">للوحدة (500)</th></tr></thead>
+        <tbody>
+          <tr><td>مواد مباشرة</td><td class="n">40,000</td><td class="n">80.00</td></tr>
+          <tr><td>أجور مباشرة</td><td class="n">15,000</td><td class="n">30.00</td></tr>
+          <tr><td>تكاليف غير مباشرة 20٪</td><td class="n">11,000</td><td class="n">22.00</td></tr>
+          <tr><td><b>التكلفة</b></td><td class="n"><b>66,000</b></td><td class="n"><b>132.00</b></td></tr>
+          <tr><td>سعر البيع بهامش 25٪</td><td class="n">82,500</td><td class="n">165.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو حسبت السعر على المواد والأجور بس (110 جنيه للوحدة) هتبيع بـ137.50 وتفتكر إنك كسبت، والحقيقة إنك بتخسر 22 جنيه في كل وحدة من التكاليف غير المباشرة. التكاليف غير المباشرة هي اللي بتفرق بين تكلفة «الفاتورة» وتكلفة المنتج الحقيقية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسعير المنتج على المواد والأجور بس من غير تحميل التكاليف غير المباشرة.</li>
+      <li>توزيع التكاليف غير المباشرة بنسبة واحدة على كل الأوامر مهما اختلفت.</li>
+      <li>حساب الهامش على التكلفة بدل سعر البيع، فالنتيجة بتبان أعلى من الحقيقة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>نظام تكلفة الأمر (job order costing) وتحميل التكاليف غير المباشرة بمعدل تحميل: معايير المحاسبة المصرية والمحاسبة الإدارية.</li>
+      <li>معدل التحميل ونسبة الهامش بيحددهم النشاط نفسه، والرقم اللي بتدخله هو سياستك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

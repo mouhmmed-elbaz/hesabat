@@ -1,0 +1,75 @@
+  <h1>حاسبة صافي القيمة الحالية ومعدل العائد</h1>
+  <p class="lede">مشروع بمليون جنيه ومكسب سنوي؟ الحكم مش على المكسب، الحكم على القيمة الحالية للتدفقات بعد خصم تكلفة الفلوس.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="initial">الاستثمار المبدئي (ج.م)</label>
+        <input id="initial" type="number" inputmode="decimal" min="0" step="10000" value="200000">
+      </div>
+      <div class="field">
+        <label for="cashflow">التدفق النقدي السنوي (ج.م)</label>
+        <input id="cashflow" type="number" inputmode="decimal" min="0" step="5000" value="60000">
+      </div>
+      <div class="field">
+        <label for="years">عدد السنوات</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="5">
+      </div>
+      <div class="field">
+        <label for="rate">معدل الخصم (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="1" value="15">
+        <div class="hint">تكلفة الفلوس عندك: فايدة قرض أو عائد بديل.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">صافي القيمة الحالية</div>
+      <div class="big"><span class="num" id="rNpv">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · NPV = مجموع التدفقات مخصومة بمعدل الخصم ناقص الاستثمار المبدئي. IRR هو المعدل اللي بيخلي NPV = صفر.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 200 ألف استثمار و60 ألف في السنة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>السنة</th><th class="n">التدفق</th><th class="n">القيمة الحالية (15٪)</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td class="n">−200,000</td><td class="n">−200,000</td></tr>
+          <tr><td>1</td><td class="n">60,000</td><td class="n">52,173.91</td></tr>
+          <tr><td>2</td><td class="n">60,000</td><td class="n">45,368.62</td></tr>
+          <tr><td>3</td><td class="n">60,000</td><td class="n">39,450.97</td></tr>
+          <tr><td>4</td><td class="n">60,000</td><td class="n">34,305.19</td></tr>
+          <tr><td>5</td><td class="n">60,000</td><td class="n">29,830.60</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>100,000 مكسب</b></td><td class="n"><b>+1,129.31</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">المشروع بيكسب 100 ألف على الورق، لكن بعد خصم 15٪ سنويًا صافي القيمة الحالية 1,129 جنيه بس، ومعدل العائد الداخلي 15.24٪ — أي إنه بالعافية بيغطي تكلفة الفلوس. لو معدل الخصم 16٪، المشروع يبقى خاسر. ده الفرق بين «مكسب» و«مشروع يستاهل».</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>جمع التدفقات من غير خصم، فالمشروع بيبان مربح وهو مش كده.</li>
+      <li>استخدام معدل خصم عشوائي بدل تكلفة الفلوس الحقيقية عندك.</li>
+      <li>مقارنة IRR بمعدل الفايدة البنكية من غير مراعاة المخاطرة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة صافي القيمة الحالية ومعدل العائد الداخلي: أساسيات التمويل والمحاسبة الإدارية.</li>
+      <li>معدل الخصم بيتحدد من تكلفة التمويل أو العائد البديل، والرقم اللي بتدخله هو افتراضك وبيغيّر النتيجة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

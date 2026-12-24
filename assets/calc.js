@@ -1467,6 +1467,116 @@
     };
   };
 
+  /* ---------------- صافي القيمة الحالية ومعدل العائد ---------------- */
+  Calc.npvIrr = function (o) {
+    var initial = Math.max(0, +o.initial || 0);
+    var cf = +o.cashflow || 0;
+    var years = Math.max(1, Math.round(+o.years || 5));
+    var rate = (+o.rate || 0) / 100;
+    var flows = [], npv = -initial, cum = -initial, payback = null;
+    for (var t = 1; t <= years; t++) {
+      var pv = cf / Math.pow(1 + rate, t);
+      npv += pv;
+      flows.push({ year: t, cf: cf, pv: pv });
+      if (payback === null && cf > 0) {
+        if (cum + cf >= 0) payback = t - 1 + (-cum / cf);
+      }
+      cum += cf;
+    }
+    var lo = -0.9, hi = 5;
+    function f(r) {
+      var v = -initial;
+      for (var t = 1; t <= years; t++) v += cf / Math.pow(1 + r, t);
+      return v;
+    }
+    var hasIrr = f(lo) * f(hi) < 0;
+    for (var i = 0; i < 100 && hasIrr; i++) {
+      var mid = (lo + hi) / 2;
+      if (f(mid) > 0) lo = mid; else hi = mid;
+    }
+    var irr = hasIrr ? ((lo + hi) / 2) * 100 : null;
+    return {
+      initial: initial, cashflow: cf, years: years, rate: rate * 100,
+      npv: npv, flows: flows, irr: irr,
+      totalIn: cf * years, profit: cf * years - initial,
+      pi: initial > 0 ? (npv + initial) / initial : 0,
+      payback: payback
+    };
+  };
+
+  /* ---------------- مقارنة عرضي تمويل ---------------- */
+  Calc.loanComparison = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var years = Math.max(0, +o.years || 0);
+    var a = Calc.loan({ amount: amount, down: 0, years: years, rate: +o.rateA || 0, method: o.methodA || 'declining' });
+    var b = Calc.loan({ amount: amount, down: 0, years: years, rate: +o.rateB || 0, method: o.methodB || 'declining' });
+    if (!a || !b) return null;
+    return {
+      amount: amount, years: years,
+      instA: a.installment, totalA: a.totalPaid, interestA: a.totalInterest, rateA: +o.rateA || 0,
+      instB: b.installment, totalB: b.totalPaid, interestB: b.totalInterest, rateB: +o.rateB || 0,
+      diffMonthly: a.installment - b.installment,
+      diffTotal: a.totalPaid - b.totalPaid,
+      best: b.totalPaid <= a.totalPaid ? 'B' : 'A'
+    };
+  };
+
+  /* ---------------- تكلفة أمر شغل ---------------- */
+  Calc.jobCosting = function (o) {
+    var materials = Math.max(0, +o.materials || 0);
+    var labor = Math.max(0, +o.labor || 0);
+    var overheadPct = Math.max(0, +o.overhead || 0) / 100;
+    var qty = Math.max(0, +o.quantity || 0);
+    var marginPct = Math.max(0, +o.margin || 0) / 100;
+    var direct = materials + labor;
+    var overhead = direct * overheadPct;
+    var total = direct + overhead;
+    var unit = qty > 0 ? total / qty : 0;
+    var price = unit * (1 + marginPct);
+    return {
+      materials: materials, labor: labor, direct: direct,
+      overheadPct: overheadPct * 100, overhead: overhead, total: total,
+      quantity: qty, unitCost: unit,
+      marginPct: marginPct * 100, suggestedPrice: price,
+      revenue: price * qty, profit: (price - unit) * qty,
+      directPct: total > 0 ? (direct / total) * 100 : 0
+    };
+  };
+
+  /* ---------------- توزيع التكاليف غير المباشرة ---------------- */
+  Calc.overheadAllocation = function (o) {
+    var total = Math.max(0, +o.total || 0);
+    var a = Math.max(0, +o.baseA || 0), b = Math.max(0, +o.baseB || 0), c = Math.max(0, +o.baseC || 0);
+    var sum = a + b + c;
+    var rows = [
+      { name: 'القسم الأول', base: a },
+      { name: 'القسم التاني', base: b },
+      { name: 'القسم التالت', base: c }
+    ].map(function (r) {
+      var share = sum > 0 ? r.base / sum : 0;
+      return { name: r.name, base: r.base, share: share * 100, amount: total * share };
+    });
+    return { total: total, sum: sum, rows: rows };
+  };
+
+  /* ---------------- توزيع الأرباح على الشركاء ---------------- */
+  Calc.dividendSplit = function (o) {
+    var profit = Math.max(0, +o.profit || 0);
+    var reserve = Math.min(profit, Math.max(0, +o.reserve || 0));
+    var distributable = profit - reserve;
+    var shares = [+o.share1 || 0, +o.share2 || 0, +o.share3 || 0];
+    var sum = shares.reduce(function (s, x) { return s + Math.max(0, x); }, 0);
+    var partners = shares.map(function (s, i) {
+      var pct = sum > 0 ? Math.max(0, s) / sum : 0;
+      return { name: 'شريك ' + (i + 1), share: pct * 100, amount: distributable * pct };
+    });
+    return {
+      profit: profit, reserve: reserve, distributable: distributable,
+      sharesSum: sum, partners: partners,
+      reservePct: profit > 0 ? (reserve / profit) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

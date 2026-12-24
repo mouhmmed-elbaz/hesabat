@@ -733,6 +733,71 @@
    "ctaTitle": "شرح تكلفة زيادة المرتبات على قناة المحاسبة",
    "ctaSub": "زيادة 10٪ مش 10٪ على التكلفة",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=salary-raise-budget"
+  },
+  {
+   "slug": "npv-irr",
+   "nav": "NPV وIRR",
+   "icon": "∑",
+   "homeTitle": "صافي القيمة الحالية",
+   "homeBlurb": "NPV وIRR وفترة الاسترداد لمشروع.",
+   "title": "حاسبة صافي القيمة الحالية ومعدل العائد NPV وIRR",
+   "description": "احسب صافي القيمة الحالية ومعدل العائد الداخلي وفترة الاسترداد لأي مشروع، واعرف لو يستاهل الاستثمار.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح NPV وIRR على قناة المحاسبة",
+   "ctaSub": "المكسب مش معناه إن المشروع يستاهل",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=npv-irr"
+  },
+  {
+   "slug": "loan-comparison",
+   "nav": "مقارنة تمويل",
+   "icon": "⇋",
+   "homeTitle": "مقارنة عرضي تمويل",
+   "homeBlurb": "القسط وإجمالي الفوايد لكل عرض والفرق.",
+   "title": "حاسبة مقارنة عرضي تمويل — الفايدة الثابتة والمتناقصة",
+   "description": "قارن عرضين تمويل بنفس المبلغ والمدة: القسط وإجمالي الفوايد والفرق الحقيقي بينهم.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح مقارنة عروض التمويل على قناة المحاسبة",
+   "ctaSub": "15٪ ثابتة تساوي 26٪ متناقصة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=loan-comparison"
+  },
+  {
+   "slug": "job-costing",
+   "nav": "أمر شغل",
+   "icon": "▣",
+   "homeTitle": "تكلفة أمر شغل",
+   "homeBlurb": "المواد والأجور والتحميل، وتكلفة الوحدة وسعر البيع.",
+   "title": "حاسبة تكلفة أمر شغل — التكلفة الكاملة وسعر البيع",
+   "description": "احسب تكلفة أمر شغل كاملة (مواد وأجور وتكاليف غير مباشرة)، وتكلفة الوحدة، وسعر البيع بالهامش المطلوب.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة أمر الشغل على قناة المحاسبة",
+   "ctaSub": "التكلفة مش فاتورة المواد",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=job-costing"
+  },
+  {
+   "slug": "overhead-allocation",
+   "nav": "توزيع التكاليف",
+   "icon": "◫",
+   "homeTitle": "توزيع التكاليف غير المباشرة",
+   "homeBlurb": "توزيع الإيجار والمرتبات الإدارية على الأقسام.",
+   "title": "حاسبة توزيع التكاليف غير المباشرة على الأقسام",
+   "description": "وزّع التكاليف غير المباشرة على الأقسام بأساس واضح (مبيعات أو ساعات عمل)، واعرف نصيب كل قسم.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح توزيع التكاليف على قناة المحاسبة",
+   "ctaSub": "ليه قسم بيبان مربح والإجمالي خاسر",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=overhead-allocation"
+  },
+  {
+   "slug": "dividend-split",
+   "nav": "توزيع الأرباح",
+   "icon": "◑",
+   "homeTitle": "توزيع الأرباح",
+   "homeBlurb": "المتاح بعد الاحتياطي ونصيب كل شريك.",
+   "title": "حاسبة توزيع الأرباح على الشركاء بعد الاحتياطي",
+   "description": "احسب المتاح للتوزيع بعد الاحتياطي القانوني، ونصيب كل شريك حسب حصته في عقد الشركة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح توزيع الأرباح على قناة المحاسبة",
+   "ctaSub": "الربح مش بيتوزع كله",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=dividend-split"
   }
  ]
 }

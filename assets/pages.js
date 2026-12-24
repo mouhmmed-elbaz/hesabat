@@ -1807,6 +1807,158 @@
     run();
   };
 
+  /* ================= صافي القيمة الحالية وIRR ================= */
+  Pages['npv-irr'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.npvIrr({ initial: UI.val('initial'), cashflow: UI.val('cashflow'), years: UI.val('years'), rate: UI.val('rate') });
+      last = r;
+      UI.setHTML('rNpv', Calc.fmt(r.npv, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الاستثمار المبدئي', v: UI.money(r.initial, 0) },
+        { k: 'التدفق السنوي', v: UI.money(r.cashflow, 0) },
+        { k: 'إجمالي التدفقات', v: UI.money(r.totalIn, 0) },
+        { k: 'الربح على الورق (من غير خصم)', v: UI.money(r.profit, 0) },
+        { k: 'معدل العائد الداخلي IRR', v: r.irr == null ? '—' : Calc.pct(r.irr, 2) },
+        { k: 'مؤشر الربحية PI', v: Calc.fmt(r.pi, 2) },
+        { k: 'فترة الاسترداد', v: r.payback == null ? 'أكتر من المدة' : Calc.fmt(r.payback, 1) + ' سنة' },
+        { k: 'الحكم بمعدل الخصم المدخل', v: r.npv >= 0 ? 'مشروع مقبول' : 'مشروع خاسر', total: true }
+      ]);
+    }
+    UI.wire(['initial', 'cashflow', 'years', 'rate'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'صافي القيمة الحالية — حاسبات\n' +
+        'NPV: ' + UI.money(last.npv, 0) + '\n' +
+        'IRR: ' + (last.irr == null ? '—' : Calc.pct(last.irr, 2)) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= مقارنة عرضي تمويل ================= */
+  Pages['loan-comparison'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.loanComparison({
+        amount: UI.val('amount'), years: UI.val('years'),
+        rateA: UI.val('rateA'), methodA: UI.val('methodA'),
+        rateB: UI.val('rateB'), methodB: UI.val('methodB')
+      });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(Math.abs(r.diffTotal), 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'العرض الأول — القسط', v: UI.money(r.instA, 2) },
+        { k: 'العرض الأول — إجمالي الفوايد', v: UI.money(r.interestA, 2) },
+        { k: 'العرض الأول — إجمالي المدفوع', v: UI.money(r.totalA, 2) },
+        { k: 'العرض التاني — القسط', v: UI.money(r.instB, 2) },
+        { k: 'العرض التاني — إجمالي الفوايد', v: UI.money(r.interestB, 2) },
+        { k: 'العرض التاني — إجمالي المدفوع', v: UI.money(r.totalB, 2) },
+        { k: 'فرق القسط الشهري', v: UI.money(Math.abs(r.diffMonthly), 2) },
+        { k: 'الأوفر على المدى كله', v: (r.best === 'B' ? 'العرض التاني' : 'العرض الأول') + ' بفرق ' + UI.money(Math.abs(r.diffTotal), 0), total: true }
+      ]);
+    }
+    UI.wire(['amount', 'years', 'rateA', 'methodA', 'rateB', 'methodB'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'مقارنة عرضي تمويل — حاسبات\n' +
+        'قسط أول: ' + UI.money(last.instA, 0) + ' / قسط تاني: ' + UI.money(last.instB, 0) + '\n' +
+        'الفرق: ' + UI.money(Math.abs(last.diffTotal), 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة أمر شغل ================= */
+  Pages['job-costing'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.jobCosting({
+        materials: UI.val('materials'), labor: UI.val('labor'), overhead: UI.val('overhead'),
+        quantity: UI.val('quantity'), margin: UI.val('margin')
+      });
+      last = r;
+      UI.setHTML('rUnit', Calc.fmt(r.unitCost, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المواد المباشرة', v: UI.money(r.materials, 2) },
+        { k: 'الأجور المباشرة', v: UI.money(r.labor, 2) },
+        { k: 'التكلفة المباشرة', v: UI.money(r.direct, 2) },
+        { k: 'التكاليف غير المباشرة المحملة (' + Calc.pct(r.overheadPct, 0) + ')', v: UI.money(r.overhead, 2) },
+        { k: 'إجمالي تكلفة الأمر', v: UI.money(r.total, 2) },
+        { k: 'عدد الوحدات', v: Calc.fmt(r.quantity, 0) },
+        { k: 'تكلفة الوحدة', v: UI.money(r.unitCost, 2), total: true },
+        { k: 'سعر البيع المقترح (هامش ' + Calc.pct(r.marginPct, 0) + ')', v: UI.money(r.suggestedPrice, 2) },
+        { k: 'الربح المتوقع من الأمر', v: UI.money(r.profit, 2) }
+      ]);
+    }
+    UI.wire(['materials', 'labor', 'overhead', 'quantity', 'margin'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة أمر شغل — حاسبات\n' +
+        'تكلفة الوحدة: ' + UI.money(last.unitCost, 2) + '\n' +
+        'سعر البيع: ' + UI.money(last.suggestedPrice, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= توزيع التكاليف غير المباشرة ================= */
+  Pages['overhead-allocation'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.overheadAllocation({ total: UI.val('total'), baseA: UI.val('baseA'), baseB: UI.val('baseB'), baseC: UI.val('baseC') });
+      last = r;
+      UI.setHTML('rFirst', Calc.fmt(r.rows[0].amount, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي التكاليف غير المباشرة', v: UI.money(r.total, 0) },
+        { k: 'مجموع الأساس', v: Calc.fmt(r.sum, 0) },
+        { k: 'القسم الأول — نصيبه', v: UI.money(r.rows[0].amount, 0) + ' (' + Calc.pct(r.rows[0].share, 1) + ')' },
+        { k: 'القسم التاني — نصيبه', v: UI.money(r.rows[1].amount, 0) + ' (' + Calc.pct(r.rows[1].share, 1) + ')' },
+        { k: 'القسم التالت — نصيبه', v: UI.money(r.rows[2].amount, 0) + ' (' + Calc.pct(r.rows[2].share, 1) + ')' },
+        { k: 'أكبر قسم في التحميل', v: (function () {
+            var m = r.rows[0];
+            r.rows.forEach(function (x) { if (x.amount > m.amount) m = x; });
+            return m.name;
+          })(), total: true }
+      ]);
+    }
+    UI.wire(['total', 'baseA', 'baseB', 'baseC'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'توزيع التكاليف غير المباشرة — حاسبات\n' +
+        'القسم الأول: ' + UI.money(last.rows[0].amount, 0) + '\n' +
+        'القسم التاني: ' + UI.money(last.rows[1].amount, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= توزيع الأرباح ================= */
+  Pages['dividend-split'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.dividendSplit({
+        profit: UI.val('profit'), reserve: UI.val('reserve'),
+        share1: UI.val('share1'), share2: UI.val('share2'), share3: UI.val('share3')
+      });
+      last = r;
+      UI.setHTML('rDist', Calc.fmt(r.distributable, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'صافي الربح', v: UI.money(r.profit, 0) },
+        { k: 'الاحتياطي المحجوز (' + Calc.pct(r.reservePct, 1) + ')', v: UI.money(r.reserve, 0) },
+        { k: 'المتاح للتوزيع', v: UI.money(r.distributable, 0), total: true },
+        { k: 'شريك 1 (' + Calc.pct(r.partners[0].share, 1) + ')', v: UI.money(r.partners[0].amount, 0) },
+        { k: 'شريك 2 (' + Calc.pct(r.partners[1].share, 1) + ')', v: UI.money(r.partners[1].amount, 0) },
+        { k: 'شريك 3 (' + Calc.pct(r.partners[2].share, 1) + ')', v: UI.money(r.partners[2].amount, 0) },
+        { k: 'مجموع الحصص المدخلة', v: Calc.pct(r.sharesSum, 1) }
+      ]);
+    }
+    UI.wire(['profit', 'reserve', 'share1', 'share2', 'share3'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'توزيع الأرباح — حاسبات\n' +
+        'المتاح: ' + UI.money(last.distributable, 0) + '\n' +
+        'شريك 1: ' + UI.money(last.partners[0].amount, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 
