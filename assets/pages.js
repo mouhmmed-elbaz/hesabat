@@ -1959,6 +1959,149 @@
     run();
   };
 
+  /* ================= تسوية كشف البنك ================= */
+  Pages['bank-reconciliation'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.bankReconciliation({
+        statement: UI.val('statement'), deposits: UI.val('deposits'), checks: UI.val('checks'),
+        book: UI.val('book'), fees: UI.val('fees'), interest: UI.val('interest')
+      });
+      last = r;
+      UI.setHTML('rAdjusted', Calc.fmt(r.adjBank, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'رصيد كشف البنك', v: UI.money(r.statement, 2) },
+        { k: 'إيداعات في الطريق (+)', v: UI.money(r.deposits, 2) },
+        { k: 'شيكات صادرة مش مصروفة (−)', v: UI.money(r.checks, 2) },
+        { k: 'رصيد البنك المعدّل', v: UI.money(r.adjBank, 2) },
+        { k: 'رصيد الدفاتر', v: UI.money(r.book, 2) },
+        { k: 'مصاريف بنكية (−)', v: UI.money(r.fees, 2) },
+        { k: 'فوائد دائنة (+)', v: UI.money(r.interest, 2) },
+        { k: 'رصيد الدفاتر المعدّل', v: UI.money(r.adjBook, 2) },
+        { k: 'الفرق بعد التسوية', v: r.matched ? 'صفر — متطابق' : UI.money(r.diff, 2), total: true }
+      ]);
+    }
+    UI.wire(['statement', 'deposits', 'checks', 'book', 'fees', 'interest'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تسوية كشف البنك — حاسبات\n' +
+        'رصيد البنك المعدّل: ' + UI.money(last.adjBank, 2) + '\n' +
+        'الفرق: ' + UI.money(last.diff, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= رأس المال العامل ================= */
+  Pages['working-capital'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.workingCapital({ currentAssets: UI.val('currentAssets'), inventory: UI.val('inventory'), currentLiabilities: UI.val('currentLiabilities') });
+      last = r;
+      UI.setHTML('rWc', Calc.fmt(r.workingCapital, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الأصول المتداولة', v: UI.money(r.currentAssets, 0) },
+        { k: 'منها مخزون', v: UI.money(r.inventory, 0) + ' (' + Calc.pct(r.inventoryShare, 1) + ')' },
+        { k: 'الالتزامات المتداولة', v: UI.money(r.currentLiabilities, 0) },
+        { k: 'رأس المال العامل', v: UI.money(r.workingCapital, 0), total: true },
+        { k: 'النسبة الجارية', v: Calc.fmt(r.currentRatio, 2) },
+        { k: 'النسبة السريعة (بدون مخزون)', v: Calc.fmt(r.quickRatio, 2) },
+        { k: 'الحكم', v: r.currentRatio >= 2 ? 'سيولة مريحة' : (r.currentRatio >= 1 ? 'مقبول لكن مش مريح' : 'في خطر سيولة') }
+      ]);
+    }
+    UI.wire(['currentAssets', 'inventory', 'currentLiabilities'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'رأس المال العامل — حاسبات\n' +
+        'رأس المال العامل: ' + UI.money(last.workingCapital, 0) + '\n' +
+        'النسبة الجارية: ' + Calc.fmt(last.currentRatio, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= الإيراد المقدم ================= */
+  Pages['deferred-revenue'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.deferredRevenue({ contract: UI.val('contract'), months: UI.val('months'), elapsed: UI.val('elapsed') });
+      last = r;
+      UI.setHTML('rDeferred', Calc.fmt(r.deferred, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة العقد', v: UI.money(r.contract, 2) },
+        { k: 'مدة العقد', v: Calc.fmt(r.months, 0) + ' شهر' },
+        { k: 'الاستحقاق الشهري', v: UI.money(r.monthly, 2) },
+        { k: 'الشهور المنقضية', v: Calc.fmt(r.elapsed, 0) },
+        { k: 'الإيراد المستحق (بيتحسب في الأرباح)', v: UI.money(r.earned, 2) + ' (' + Calc.pct(r.earnedPct, 1) + ')' },
+        { k: 'الإيراد المقدم (التزام)', v: UI.money(r.deferred, 2), total: true },
+        { k: 'الشهور الباقية', v: Calc.fmt(r.remainingMonths, 0) }
+      ]);
+    }
+    UI.wire(['contract', 'months', 'elapsed'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الإيراد المقدم — حاسبات\n' +
+        'مستحق: ' + UI.money(last.earned, 2) + '\n' +
+        'مقدم: ' + UI.money(last.deferred, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= بيع أصل ثابت ================= */
+  Pages['asset-disposal'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.assetDisposal({ cost: UI.val('cost'), accumulated: UI.val('accumulated'), price: UI.val('price') });
+      last = r;
+      UI.setHTML('rGain', Calc.fmt(Math.abs(r.gain), 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'تكلفة الأصل', v: UI.money(r.cost, 2) },
+        { k: 'مجمع الإهلاك', v: UI.money(r.accumulated, 2) + ' (' + Calc.pct(r.depreciatedPct, 1) + ')' },
+        { k: 'القيمة الدفترية', v: UI.money(r.bookValue, 2), total: true },
+        { k: 'سعر البيع', v: UI.money(r.price, 2) },
+        { k: r.isGain ? 'ربح رأسمالي' : 'خسارة رأسمالية', v: UI.money(Math.abs(r.gain), 2) },
+        { k: 'نسبة الربح/الخسارة من القيمة الدفترية', v: Calc.pct(r.gainPct, 1) }
+      ]);
+    }
+    UI.wire(['cost', 'accumulated', 'price'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'بيع أصل ثابت — حاسبات\n' +
+        'القيمة الدفترية: ' + UI.money(last.bookValue, 2) + '\n' +
+        (last.isGain ? 'ربح: ' : 'خسارة: ') + UI.money(Math.abs(last.gain), 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= عمولة المبيعات ================= */
+  Pages['sales-commission'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.salesCommission({
+        sales: UI.val('sales'), rate: UI.val('rate'), target: UI.val('target'),
+        bonus: UI.val('bonus'), deductions: UI.val('deductions')
+      });
+      last = r;
+      UI.setHTML('rComm', Calc.fmt(r.total, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إجمالي المبيعات', v: UI.money(r.sales, 2) },
+        { k: 'نسبة العمولة', v: Calc.pct(r.rate, 2) },
+        { k: 'العمولة', v: UI.money(r.commission, 2) },
+        { k: 'الهدف الشهري', v: UI.money(r.target, 0) },
+        { k: 'الحافز', v: r.reached ? UI.money(r.bonus, 2) + ' (اتحقق)' : 'مش مستحق — ناقص ' + UI.money(r.toTarget, 0) },
+        { k: 'خصومات', v: UI.money(r.deductions, 2) },
+        { k: 'صافي المستحق للمندوب', v: UI.money(r.total, 2), total: true },
+        { k: 'النسبة الفعلية من المبيعات', v: Calc.pct(r.effectivePct, 2) }
+      ]);
+    }
+    UI.wire(['sales', 'rate', 'target', 'bonus', 'deductions'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'عمولة المبيعات — حاسبات\n' +
+        'العمولة: ' + UI.money(last.commission, 2) + '\n' +
+        'الصافي: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

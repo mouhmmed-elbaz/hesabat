@@ -1577,6 +1577,88 @@
     };
   };
 
+  /* ---------------- تسوية كشف البنك ---------------- */
+  Calc.bankReconciliation = function (o) {
+    var statement = +o.statement || 0, deposits = +o.deposits || 0, checks = +o.checks || 0;
+    var fees = Math.max(0, +o.fees || 0), interest = Math.max(0, +o.interest || 0);
+    var book = +o.book || 0;
+    var adjBank = statement + deposits - checks;
+    var adjBook = book - fees + interest;
+    var diff = adjBank - adjBook;
+    return {
+      statement: statement, deposits: deposits, checks: checks, book: book,
+      fees: fees, interest: interest,
+      adjBank: adjBank, adjBook: adjBook, diff: diff,
+      matched: Math.abs(diff) < 0.5,
+      gapBefore: statement - book
+    };
+  };
+
+  /* ---------------- رأس المال العامل والنسب ---------------- */
+  Calc.workingCapital = function (o) {
+    var ca = Math.max(0, +o.currentAssets || 0);
+    var inv = Math.min(ca, Math.max(0, +o.inventory || 0));
+    var cl = Math.max(0, +o.currentLiabilities || 0);
+    return {
+      currentAssets: ca, inventory: inv, currentLiabilities: cl,
+      workingCapital: ca - cl,
+      currentRatio: cl > 0 ? ca / cl : 0,
+      quickRatio: cl > 0 ? (ca - inv) / cl : 0,
+      inventoryShare: ca > 0 ? (inv / ca) * 100 : 0,
+      cashShare: ca > 0 ? ((ca - inv) / ca) * 100 : 0
+    };
+  };
+
+  /* ---------------- الإيراد المقدم والاستحقاق ---------------- */
+  Calc.deferredRevenue = function (o) {
+    var contract = Math.max(0, +o.contract || 0);
+    var months = Math.max(1, Math.round(+o.months || 12));
+    var elapsed = Math.min(months, Math.max(0, Math.round(+o.elapsed || 0)));
+    var monthly = contract / months;
+    var earned = monthly * elapsed;
+    return {
+      contract: contract, months: months, elapsed: elapsed,
+      monthly: monthly, earned: earned, deferred: contract - earned,
+      earnedPct: contract > 0 ? (earned / contract) * 100 : 0,
+      remainingMonths: months - elapsed
+    };
+  };
+
+  /* ---------------- بيع أصل ثابت ---------------- */
+  Calc.assetDisposal = function (o) {
+    var cost = Math.max(0, +o.cost || 0);
+    var acc = Math.min(cost, Math.max(0, +o.accumulated || 0));
+    var price = Math.max(0, +o.price || 0);
+    var bookValue = cost - acc;
+    var gain = price - bookValue;
+    return {
+      cost: cost, accumulated: acc, price: price,
+      bookValue: bookValue, gain: gain,
+      gainPct: bookValue > 0 ? (gain / bookValue) * 100 : 0,
+      depreciatedPct: cost > 0 ? (acc / cost) * 100 : 0,
+      isGain: gain >= 0
+    };
+  };
+
+  /* ---------------- عمولة المبيعات ---------------- */
+  Calc.salesCommission = function (o) {
+    var sales = Math.max(0, +o.sales || 0);
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var target = Math.max(0, +o.target || 0);
+    var bonus = Math.max(0, +o.bonus || 0);
+    var deductions = Math.max(0, +o.deductions || 0);
+    var commission = sales * rate;
+    var reached = target > 0 && sales >= target;
+    var total = commission + (reached ? bonus : 0) - deductions;
+    return {
+      sales: sales, rate: rate * 100, commission: commission,
+      target: target, reached: reached, bonus: reached ? bonus : 0,
+      deductions: deductions, total: total,
+      effectivePct: sales > 0 ? (total / sales) * 100 : 0,
+      toTarget: Math.max(0, target - sales)
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

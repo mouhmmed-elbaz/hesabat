@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة تسوية كشف البنك — رصيد البنك والدفاتر</title>
+<meta name="description" content="سوّي كشف البنك مع الدفاتر: إيداعات في الطريق وشيكات مش مصروفة ومصاريف بنكية، واعرف الفرق.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة تسوية كشف البنك — رصيد البنك والدفاتر">
+<meta property="og:description" content="سوّي كشف البنك مع الدفاتر: إيداعات في الطريق وشيكات مش مصروفة ومصاريف بنكية، واعرف الفرق.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة تسوية كشف البنك — رصيد البنك والدفاتر","description":"سوّي كشف البنك مع الدفاتر: إيداعات في الطريق وشيكات مش مصروفة ومصاريف بنكية، واعرف الفرق.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/bank-reconciliation.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"تسوية البنك","item":"https://mouhmmed-elbaz.github.io/hesabat/bank-reconciliation.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"إزاي أبدأ التسوية؟","acceptedAnswer":{"@type":"Answer","text":"ابدأ من رصيد كشف البنك: ضيف الإيداعات اللي في الطريق واشيل الشيكات اللي لسه ما اتصرفتش، وبعدين قارن برصيد الدفاتر بعد تعديله بالمصاريف والفوائد."}},{"@type":"Question","name":"الفرق بين الرصيدين خطأ مين؟","acceptedAnswer":{"@type":"Answer","text":"مش بالضرورة خطأ حد. أغلب الفروق بنود توقيت أو مصاريف البنك اللي لسه ما اتسجلتش. لو الفرق فضل بعد التعديلات، يبقى فيه بند ناقص في الدفاتر."}},{"@type":"Question","name":"الشيك اللي رجع مرتجع بيتسجل إزاي؟","acceptedAnswer":{"@type":"Answer","text":"بترجّع القيد: بتشيل الفلوس من البنك وترجّع المبلغ على العميل مدين، وبعدها الشيك يبقى مطلوب من العميل تاني."}},{"@type":"Question","name":"كل قد إيه أعمل تسوية؟","acceptedAnswer":{"@type":"Answer","text":"كل شهر، وقبل قفل السنة. التسوية الشهرية بتخلي الفروق صغيرة ومحدودة، والتسوية السنوية بتخليها كتلة واحدة صعب تفكها."}}]}</script>
+</head>
+<body data-page="bank-reconciliation">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة تسوية كشف البنك</h1>
+  <p class="lede">رصيد البنك مش زي رصيد الدفاتر، والفرق مش دايمًا خطأ. الفرق بينهم ليه أسباب معروفة، والحاسبة بتفصلها.</p>
+
+  <section class="card intro-card"><p class="intro">رصيد البنك في الكشف مش هو رصيدك في الدفاتر، والفرق بينهم في الغالب مش خطأ. فيه بنود معلقة: شيكات صادرتها ومحدش صرفها لسه، وإيداعات وصفت للبنك ولسه مجتش في الكشف، ومصاريف بنكية وفوائد البنك سجلها وانت لسه. التسوية هي اللي بتفصل الأسباب دي وتطلع الرصيد الحقيقي. الحاسبة بتعدّل رصيد الكشف بالبنود المعلقة، وتعدّل رصيد الدفاتر بالمصاريف والفوائد، وتوريك الفرق. في المثال: كشف 250 ألف، إيداعات في الطريق 30 ألف، شيكات مش مصروفة 18 ألف، يبقى رصيد البنك المعدّل 262 ألف. والدفاتر 261,500 ناقص مصاريف بنكية 500 وزايد فوائد 1,000، تبقى 262 ألف برضه. الفرق صفر، يعني التسوية اتظبطت. لو الفرق فضل موجود، فيه بند مش متسجل في أي من الاتنين. والحاسبة استرشادية وبتشتغل على حساب واحد؛ لو عندك أكتر من حساب بنكي، اعمل تسوية لكل حساب لوحده، وابدأ دايمًا من كشف البنك مش من الدفاتر، لأن الكشف هو اللي جاي من بره.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="statement">رصيد كشف البنك (ج.م)</label>
+        <input id="statement" type="number" inputmode="decimal" min="0" step="1000" value="250000">
+      </div>
+      <div class="field">
+        <label for="deposits">إيداعات في الطريق (ج.م)</label>
+        <input id="deposits" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+        <div class="hint">إيداعات اتسجلت في الدفاتر ولسه مجتش في الكشف.</div>
+      </div>
+      <div class="field">
+        <label for="checks">شيكات صادرة مش مصروفة (ج.م)</label>
+        <input id="checks" type="number" inputmode="decimal" min="0" step="1000" value="18000">
+        <div class="hint">شيكات صرفت من الدفاتر ولسه المورد مصروفهاش.</div>
+      </div>
+      <div class="field">
+        <label for="book">رصيد الدفاتر (ج.م)</label>
+        <input id="book" type="number" inputmode="decimal" min="0" step="1000" value="261500">
+      </div>
+      <div class="field">
+        <label for="fees">مصاريف بنكية مش مسجلة (ج.م)</label>
+        <input id="fees" type="number" inputmode="decimal" min="0" step="100" value="500">
+      </div>
+      <div class="field">
+        <label for="interest">فوائد دائنة مش مسجلة (ج.م)</label>
+        <input id="interest" type="number" inputmode="decimal" min="0" step="100" value="1000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">رصيد البنك المعدّل</div>
+      <div class="big"><span class="num" id="rAdjusted">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التسوية بتقارن رصيد الكشف بعد تعديل البنود المعلقة برصيد الدفاتر بعد تعديل المصاريف والفوائد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: كشف 250 ألف ودفاتر 261,500</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد كشف البنك</td><td class="n">250,000</td></tr>
+          <tr><td>+ إيداعات في الطريق</td><td class="n">30,000</td></tr>
+          <tr><td>− شيكات مش مصروفة</td><td class="n">18,000</td></tr>
+          <tr><td><b>رصيد البنك المعدّل</b></td><td class="n"><b>262,000</b></td></tr>
+          <tr><td>رصيد الدفاتر</td><td class="n">261,500</td></tr>
+          <tr><td>− مصاريف بنكية</td><td class="n">500</td></tr>
+          <tr><td>+ فوائد دائنة</td><td class="n">1,000</td></tr>
+          <tr><td><b>رصيد الدفاتر المعدّل</b></td><td class="n"><b>262,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الاتنين اتساووا على 262 ألف، والتسوية خلصت. لو الفرق فضل موجود بعد التعديلات، يبقى فيه بند مش متسجل في الدفاتر أو في الكشف — مش «خطأ بنك» تلقائيًا. البنود المعلقة (شيكات مش مصروفة وإيداعات في الطريق) مش غلط، هي بس توقيت. أما المصاريف والفوائد فلازم تتسجل في الدفاتر، وإلا رصيدك الدفتري غلط كل شهر.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تعديل رصيد الدفاتر بشيكات مش مصروفة — دي بتتعدل على رصيد البنك بس.</li>
+      <li>نسيان المصاريف البنكية والفوائد، فالفرق يفضل يتكرر كل شهر.</li>
+      <li>إدخال نفس الشيك مرتين لما يرجع من المورد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قواعد التسوية البنكية: البنود المعلقة بتتعدل على رصيد الكشف، والبنود اللي البنك سجلها وانت لسه بتتعدل على رصيد الدفاتر.</li>
+      <li>الحاسبة استرشادية وبتشتغل على رصيد واحد؛ لو فيه أكتر من حساب بنكي، سوي كل حساب لوحده.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تعديل رصيد الدفاتر بالشيكات اللي لسه ما اتصرفتش.</li>
+      <li>نسيان المصاريف البنكية والفوائد في الدفاتر، فالفرق يتكرر كل شهر.</li>
+      <li>تسجيل نفس الشيك مرتين لما يرجع من المورد.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>إزاي أبدأ التسوية؟</summary>
+      <div class="a">ابدأ من رصيد كشف البنك: ضيف الإيداعات اللي في الطريق واشيل الشيكات اللي لسه ما اتصرفتش، وبعدين قارن برصيد الدفاتر بعد تعديله بالمصاريف والفوائد.</div>
+    </details>
+    <details class="qa">
+      <summary>الفرق بين الرصيدين خطأ مين؟</summary>
+      <div class="a">مش بالضرورة خطأ حد. أغلب الفروق بنود توقيت أو مصاريف البنك اللي لسه ما اتسجلتش. لو الفرق فضل بعد التعديلات، يبقى فيه بند ناقص في الدفاتر.</div>
+    </details>
+    <details class="qa">
+      <summary>الشيك اللي رجع مرتجع بيتسجل إزاي؟</summary>
+      <div class="a">بترجّع القيد: بتشيل الفلوس من البنك وترجّع المبلغ على العميل مدين، وبعدها الشيك يبقى مطلوب من العميل تاني.</div>
+    </details>
+    <details class="qa">
+      <summary>كل قد إيه أعمل تسوية؟</summary>
+      <div class="a">كل شهر، وقبل قفل السنة. التسوية الشهرية بتخلي الفروق صغيرة ومحدودة، والتسوية السنوية بتخليها كتلة واحدة صعب تفكها.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="petty-cash-reconciliation.html">تسوية العهدة النقدية</a> — عجز ولا زيادة، والمبلغ المطلوب للاستكمال.</li>
+      <li><a href="cash-cycle.html">دورة التحويل النقدي</a> — كام يوم فلوسك محبوسة، والكاش اللي محتاجه النشاط.</li>
+      <li><a href="dso-collection.html">متوسط فترة التحصيل (DSO)</a> — كام يوم بتستنى عشان تحصّل، والكاش المحبوس في المديونية.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+      <a class="chip" href="annual-tax-trueup.html">تسوية الضريبة</a>
+      <a class="chip" href="ar-aging.html">أعمار الديون</a>
+      <a class="chip" href="breakeven.html">التعادل</a>
+      <a class="chip" href="margin-markup.html">الهامش</a>
+      <a class="chip" href="property-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="eos-provision.html">مخصص المكافأة</a>
+      <a class="chip" href="cash-discount.html">الخصم النقدي</a>
+      <a class="chip" href="stock-turnover.html">دوران المخزون</a>
+      <a class="chip" href="dso-collection.html">فترة التحصيل</a>
+      <a class="chip" href="cash-cycle.html">دورة النقد</a>
+      <a class="chip" href="leave-encashment.html">بدل الإجازات</a>
+      <a class="chip" href="salary-increase.html">أثر الزيادة</a>
+      <a class="chip" href="invoice-vat-reverse.html">استخراج الضريبة</a>
+      <a class="chip" href="reorder-point.html">نقطة الطلب</a>
+      <a class="chip" href="payroll-deductions.html">خصومات المرتب</a>
+      <a class="chip" href="budget-variance.html">انحراف الموازنة</a>
+      <a class="chip" href="salary-offer-compare.html">مقارنة عروض</a>
+      <a class="chip" href="employee-cost.html">تكلفة الموظف</a>
+      <a class="chip" href="corporate-tax.html">ضريبة الشركات</a>
+      <a class="chip" href="legal-reserve.html">الاحتياطي القانوني</a>
+      <a class="chip" href="property-transfer-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="bad-debt-provision.html">مخصص الديون</a>
+      <a class="chip" href="bill-discount.html">خصم الكمبيالة</a>
+      <a class="chip" href="petty-cash-reconciliation.html">تسوية العهدة</a>
+      <a class="chip" href="inventory-shrinkage.html">الفاقد</a>
+      <a class="chip" href="cash-vs-installment.html">كاش ولا تقسيط</a>
+      <a class="chip" href="salary-raise-budget.html">زيادة الشيت</a>
+      <a class="chip" href="npv-irr.html">NPV وIRR</a>
+      <a class="chip" href="loan-comparison.html">مقارنة تمويل</a>
+      <a class="chip" href="job-costing.html">أمر شغل</a>
+      <a class="chip" href="overhead-allocation.html">توزيع التكاليف</a>
+      <a class="chip" href="dividend-split.html">توزيع الأرباح</a>
+      <a class="chip" href="working-capital.html">رأس المال العامل</a>
+      <a class="chip" href="deferred-revenue.html">إيراد مقدم</a>
+      <a class="chip" href="asset-disposal.html">بيع أصل</a>
+      <a class="chip" href="sales-commission.html">عمولة مبيعات</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bank-reconciliation">
+    <span>
+      <span class="t">شرح تسوية البنك على قناة المحاسبة</span><br>
+      <span class="s">الفرق مش دايمًا خطأ</span>
+    </span>
+    <span class="sub-btn">اشترك في القناة</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah?sub_confirmation=1">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

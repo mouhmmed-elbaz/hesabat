@@ -1,0 +1,68 @@
+  <h1>حاسبة بيع أصل ثابت والربح أو الخسارة</h1>
+  <p class="lede">بعت العربية بـ150 ألف وهي قيمتها الدفترية 120 ألف؟ الربح 30 ألف، والضريبة عليها حساب تاني.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="cost">تكلفة الأصل (ج.م)</label>
+        <input id="cost" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="accumulated">مجمع الإهلاك (ج.م)</label>
+        <input id="accumulated" type="number" inputmode="decimal" min="0" step="10000" value="380000">
+      </div>
+      <div class="field">
+        <label for="price">سعر البيع (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="5000" value="150000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الربح أو الخسارة من البيع</div>
+      <div class="big"><span class="num" id="rGain">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الربح/الخسارة = سعر البيع − القيمة الدفترية (التكلفة − مجمع الإهلاك).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أصل بـ500 ألف ومجمع إهلاك 380 ألف اتباع بـ150 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>التكلفة</td><td class="n">500,000</td></tr>
+          <tr><td>− مجمع الإهلاك</td><td class="n">380,000</td></tr>
+          <tr><td><b>القيمة الدفترية</b></td><td class="n"><b>120,000</b></td></tr>
+          <tr><td>سعر البيع</td><td class="n">150,000</td></tr>
+          <tr><td><b>ربح رأسمالي</b></td><td class="n"><b>30,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الربح هنا مش فلوس كاش زيادة، هو الفرق بين سعر البيع والقيمة اللي لسه واقفة في الدفاتر. لو بعت بـ100 ألف، تبقى خسارة 20 ألف. ولازم تتأكد إن الإهلاك محسوب لحد تاريخ البيع، وإلا القيمة الدفترية تطلع أعلى والربح يطلع أقل من الحقيقي. البيع نفسه عليه ضريبة قيمة مضافة على السلعة لو الأصل كان خاضع، والربح الرأسمالي بيدخل في وعاء ضريبة الأرباح حسب شكل الشركة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الربح من التكلفة الأصلية بدل القيمة الدفترية.</li>
+      <li>نسيان إهلاك الشهور اللي قبل البيع.</li>
+      <li>تسجيل البيع في الدفاتر من غير إخراج الأصل ومجمع إهلاكه.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>القيمة الدفترية = التكلفة − مجمع الإهلاك، والربح أو الخسارة = سعر البيع − القيمة الدفترية (أساسيات المحاسبة المالية).</li>
+      <li>معاملة الضريبة على البيع بتختلف حسب نوع الأصل وشكل الشركة — راجع محاسبك قبل التسجيل.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -798,6 +798,71 @@
    "ctaTitle": "شرح توزيع الأرباح على قناة المحاسبة",
    "ctaSub": "الربح مش بيتوزع كله",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=dividend-split"
+  },
+  {
+   "slug": "bank-reconciliation",
+   "nav": "تسوية البنك",
+   "icon": "⇄",
+   "homeTitle": "تسوية كشف البنك",
+   "homeBlurb": "رصيد البنك مقابل الدفاتر والبنود المعلقة.",
+   "title": "حاسبة تسوية كشف البنك — رصيد البنك والدفاتر",
+   "description": "سوّي كشف البنك مع الدفاتر: إيداعات في الطريق وشيكات مش مصروفة ومصاريف بنكية، واعرف الفرق.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تسوية البنك على قناة المحاسبة",
+   "ctaSub": "الفرق مش دايمًا خطأ",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bank-reconciliation"
+  },
+  {
+   "slug": "working-capital",
+   "nav": "رأس المال العامل",
+   "icon": "◧",
+   "homeTitle": "رأس المال العامل",
+   "homeBlurb": "النسبة الجارية والسريعة والسيولة.",
+   "title": "حاسبة رأس المال العامل والنسبة الجارية والسريعة",
+   "description": "احسب رأس المال العامل والنسبة الجارية والسريعة، واعرف لو شركتك قادرة تسدد التزاماتها القصيرة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح السيولة ورأس المال العامل على قناة المحاسبة",
+   "ctaSub": "بتكسب وبتقف عن السداد؟",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=working-capital"
+  },
+  {
+   "slug": "deferred-revenue",
+   "nav": "إيراد مقدم",
+   "icon": "◷",
+   "homeTitle": "الإيراد المقدم",
+   "homeBlurb": "المستحق شهريًا والباقي كالتزام.",
+   "title": "حاسبة الإيراد المقدم والاستحقاق الشهري",
+   "description": "قسّم قيمة العقد على مدته: الإيراد المستحق كل شهر والإيراد المقدم اللي بيفضل التزام عليك.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الإيراد المقدم على قناة المحاسبة",
+   "ctaSub": "الفلوس مش إيراد",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=deferred-revenue"
+  },
+  {
+   "slug": "asset-disposal",
+   "nav": "بيع أصل",
+   "icon": "⌫",
+   "homeTitle": "بيع أصل ثابت",
+   "homeBlurb": "القيمة الدفترية والربح أو الخسارة.",
+   "title": "حاسبة بيع أصل ثابت — الربح أو الخسارة",
+   "description": "احسب القيمة الدفترية لأصل ثابت والربح أو الخسارة من بيعه، قبل ما تسجل القيد.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح بيع الأصول الثابتة على قناة المحاسبة",
+   "ctaSub": "الربح من القيمة الدفترية",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=asset-disposal"
+  },
+  {
+   "slug": "sales-commission",
+   "nav": "عمولة مبيعات",
+   "icon": "％",
+   "homeTitle": "عمولة المبيعات",
+   "homeBlurb": "العمولة والحافز وصافي المستحق.",
+   "title": "حاسبة عمولة المبيعات وصافي مستحق المندوب",
+   "description": "احسب عمولة المبيعات والحافز والخصومات، وصافي المستحق للمندوب والنسبة الفعلية من المبيعات.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح عمولات المبيعات على قناة المحاسبة",
+   "ctaSub": "النسبة المكتوبة مش التكلفة الحقيقية",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=sales-commission"
   }
  ]
 }

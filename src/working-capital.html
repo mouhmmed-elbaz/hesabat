@@ -1,0 +1,69 @@
+  <h1>حاسبة رأس المال العامل والنسبة الجارية</h1>
+  <p class="lede">شركة بتكسب وبتقف عن السداد؟ ده مش تناقض، ده نقص في رأس المال العامل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="currentAssets">الأصول المتداولة (ج.م)</label>
+        <input id="currentAssets" type="number" inputmode="decimal" min="0" step="10000" value="800000">
+        <div class="hint">نقدية + مخزون + عملاء.</div>
+      </div>
+      <div class="field">
+        <label for="inventory">منها مخزون (ج.م)</label>
+        <input id="inventory" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+      <div class="field">
+        <label for="currentLiabilities">الالتزامات المتداولة (ج.م)</label>
+        <input id="currentLiabilities" type="number" inputmode="decimal" min="0" step="10000" value="400000">
+        <div class="hint">موردين + قروض قصيرة + مستحقات.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">رأس المال العامل</div>
+      <div class="big"><span class="num" id="rWc">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · رأس المال العامل = الأصول المتداولة − الالتزامات المتداولة. النسبة الجارية = الأصول ÷ الالتزامات، والسريعة بتشيل المخزون.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أصول 800 ألف والتزامات 400 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>المؤشر</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>رأس المال العامل</td><td class="n">400,000</td></tr>
+          <tr><td>النسبة الجارية</td><td class="n">2.00</td></tr>
+          <tr><td>النسبة السريعة</td><td class="n">1.25</td></tr>
+          <tr><td>نصيب المخزون من الأصول المتداولة</td><td class="n">37.5٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">النسبة الجارية 2.00 معناها إن كل جنيه التزام قصير وراه جنيهين أصول متداولة، وده مريح. لكن النسبة السريعة 1.25 هي الأهم لو المخزون بطيء الحركة، لأنها بتشيل المخزون من الحساب. شركة بمخزون راكد ممكن نسبةها الجارية تبان ممتازة وهي مش قادرة تدفع مرتبات الشهر. القاعدة العملية: النسبة الجارية لوحدها مش كفاية، شوف حركة المخزون وفترة التحصيل قبل ما تحكم.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>الحكم على السيولة من النسبة الجارية بس من غير النظر للمخزون.</li>
+      <li>مقارنة النسب بين شركتين في نشاطين مختلفين.</li>
+      <li>حساب أصول متداولة تشمل مخزون راكد أو عملاء معدومين.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>مؤشرات السيولة القياسية: النسبة الجارية والنسبة السريعة من أساسيات التحليل المالي.</li>
+      <li>الحدود الشائعة (2 للنسبة الجارية و1 للسريعة) استرشادية وبتختلف بالنشاط.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

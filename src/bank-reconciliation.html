@@ -1,0 +1,85 @@
+  <h1>حاسبة تسوية كشف البنك</h1>
+  <p class="lede">رصيد البنك مش زي رصيد الدفاتر، والفرق مش دايمًا خطأ. الفرق بينهم ليه أسباب معروفة، والحاسبة بتفصلها.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="statement">رصيد كشف البنك (ج.م)</label>
+        <input id="statement" type="number" inputmode="decimal" min="0" step="1000" value="250000">
+      </div>
+      <div class="field">
+        <label for="deposits">إيداعات في الطريق (ج.م)</label>
+        <input id="deposits" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+        <div class="hint">إيداعات اتسجلت في الدفاتر ولسه مجتش في الكشف.</div>
+      </div>
+      <div class="field">
+        <label for="checks">شيكات صادرة مش مصروفة (ج.م)</label>
+        <input id="checks" type="number" inputmode="decimal" min="0" step="1000" value="18000">
+        <div class="hint">شيكات صرفت من الدفاتر ولسه المورد مصروفهاش.</div>
+      </div>
+      <div class="field">
+        <label for="book">رصيد الدفاتر (ج.م)</label>
+        <input id="book" type="number" inputmode="decimal" min="0" step="1000" value="261500">
+      </div>
+      <div class="field">
+        <label for="fees">مصاريف بنكية مش مسجلة (ج.م)</label>
+        <input id="fees" type="number" inputmode="decimal" min="0" step="100" value="500">
+      </div>
+      <div class="field">
+        <label for="interest">فوائد دائنة مش مسجلة (ج.م)</label>
+        <input id="interest" type="number" inputmode="decimal" min="0" step="100" value="1000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">رصيد البنك المعدّل</div>
+      <div class="big"><span class="num" id="rAdjusted">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التسوية بتقارن رصيد الكشف بعد تعديل البنود المعلقة برصيد الدفاتر بعد تعديل المصاريف والفوائد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: كشف 250 ألف ودفاتر 261,500</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>رصيد كشف البنك</td><td class="n">250,000</td></tr>
+          <tr><td>+ إيداعات في الطريق</td><td class="n">30,000</td></tr>
+          <tr><td>− شيكات مش مصروفة</td><td class="n">18,000</td></tr>
+          <tr><td><b>رصيد البنك المعدّل</b></td><td class="n"><b>262,000</b></td></tr>
+          <tr><td>رصيد الدفاتر</td><td class="n">261,500</td></tr>
+          <tr><td>− مصاريف بنكية</td><td class="n">500</td></tr>
+          <tr><td>+ فوائد دائنة</td><td class="n">1,000</td></tr>
+          <tr><td><b>رصيد الدفاتر المعدّل</b></td><td class="n"><b>262,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الاتنين اتساووا على 262 ألف، والتسوية خلصت. لو الفرق فضل موجود بعد التعديلات، يبقى فيه بند مش متسجل في الدفاتر أو في الكشف — مش «خطأ بنك» تلقائيًا. البنود المعلقة (شيكات مش مصروفة وإيداعات في الطريق) مش غلط، هي بس توقيت. أما المصاريف والفوائد فلازم تتسجل في الدفاتر، وإلا رصيدك الدفتري غلط كل شهر.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تعديل رصيد الدفاتر بشيكات مش مصروفة — دي بتتعدل على رصيد البنك بس.</li>
+      <li>نسيان المصاريف البنكية والفوائد، فالفرق يفضل يتكرر كل شهر.</li>
+      <li>إدخال نفس الشيك مرتين لما يرجع من المورد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قواعد التسوية البنكية: البنود المعلقة بتتعدل على رصيد الكشف، والبنود اللي البنك سجلها وانت لسه بتتعدل على رصيد الدفاتر.</li>
+      <li>الحاسبة استرشادية وبتشتغل على رصيد واحد؛ لو فيه أكتر من حساب بنكي، سوي كل حساب لوحده.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

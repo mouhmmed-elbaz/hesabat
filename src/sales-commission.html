@@ -1,0 +1,78 @@
+  <h1>حاسبة عمولة المبيعات وصافي المستحق للمندوب</h1>
+  <p class="lede">عمولة 2.5٪ على 400 ألف تطلع 10 آلاف، بس المندوب بياخد أكتر أو أقل حسب الحافز والخصومات.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="sales">إجمالي المبيعات (ج.م)</label>
+        <input id="sales" type="number" inputmode="decimal" min="0" step="10000" value="400000">
+      </div>
+      <div class="field">
+        <label for="rate">نسبة العمولة (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.25" value="2.5">
+      </div>
+      <div class="field">
+        <label for="target">الهدف الشهري (ج.م)</label>
+        <input id="target" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+        <div class="hint">لو المبيعات أقل من الهدف، الحافز مش بيستحق.</div>
+      </div>
+      <div class="field">
+        <label for="bonus">الحافز (ج.م)</label>
+        <input id="bonus" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="deductions">خصومات (ج.م)</label>
+        <input id="deductions" type="number" inputmode="decimal" min="0" step="100" value="1000">
+        <div class="hint">سلف أو مبيعات مرتجعة أو غرامات.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">صافي المستحق للمندوب</div>
+      <div class="big"><span class="num" id="rComm">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · العمولة = المبيعات × النسبة. الحافز بيتضاف لو الهدف اتحقق، والخصومات بتتشال.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مبيعات 400 ألف بنسبة 2.5٪ وهدف 300 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>العمولة (400,000 × 2.5٪)</td><td class="n">10,000</td></tr>
+          <tr><td>+ الحافز (الهدف اتحقق)</td><td class="n">5,000</td></tr>
+          <tr><td>− خصومات</td><td class="n">1,000</td></tr>
+          <tr><td><b>الصافي</b></td><td class="n"><b>14,000</b></td></tr>
+          <tr><td>النسبة الفعلية من المبيعات</td><td class="n">3.5٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">العمولة على المبيعات المحصلة مش المفوترة هي الأعدل للشركة، لأن المبيعات اللي مش هتتحصل مش هتجيب كاش تدفع منه العمولة. ولو فيه مرتجعات، لازم تتشال من أساس الحساب قبل ما تضرب في النسبة. والنسبة الفعلية (3.5٪ هنا) هي الرقم اللي بيوريك التكلفة الحقيقية للعمولة على الشركة، وبيفيدك وانت بتحدد النسبة للسنة الجاية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب العمولة على المبيعات المفوترة بدل المحصلة.</li>
+      <li>نسيان خصم المرتجعات من أساس الحساب.</li>
+      <li>دفع الحافز قبل التأكد من تحقق شرط الهدف.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب العمولات والحوافز: سياسة الأجور الداخلية للشركة، والحاسبة بتطبق المعادلة اللي بتدخلها.</li>
+      <li>عمولة المبيعات بتدخل في وعاء ضريبة المرتبات لو بتتصرف كأجر — راجع محاسبك في التصنيف.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

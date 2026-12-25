@@ -482,5 +482,37 @@ eq('div p2', DVS.partners[1].amount, 171000, 0.01);
 eq('div p3', DVS.partners[2].amount, 114000, 0.01);
 eq('div reserve capped by profit', Calc.dividendSplit({profit:20000, reserve:50000, share1:100}).distributable, 0, 0.01);
 
+// ---- دفعة 12: تسوية البنك / رأس المال العامل / إيراد مقدم / بيع أصل / عمولة مبيعات
+const BRC = Calc.bankReconciliation({statement:250000, deposits:30000, checks:18000, book:261500, fees:500, interest:1000});
+eq('bank adj bank', BRC.adjBank, 262000, 0.01);
+eq('bank adj book', BRC.adjBook, 262000, 0.01);
+eq('bank diff', BRC.diff, 0, 0.01);
+eq('bank matched', BRC.matched ? 1 : 0, 1);
+eq('bank unmatched diff', Calc.bankReconciliation({statement:100000, book:100000, fees:250}).diff, 250, 0.01);
+const WKC = Calc.workingCapital({currentAssets:800000, inventory:300000, currentLiabilities:400000});
+eq('wc value', WKC.workingCapital, 400000, 0.01);
+eq('wc current ratio', WKC.currentRatio, 2, 0.001);
+eq('wc quick ratio', WKC.quickRatio, 1.25, 0.001);
+eq('wc inventory share', WKC.inventoryShare, 37.5, 0.01);
+const DFR = Calc.deferredRevenue({contract:120000, months:12, elapsed:5});
+eq('deferred monthly', DFR.monthly, 10000, 0.01);
+eq('deferred earned', DFR.earned, 50000, 0.01);
+eq('deferred balance', DFR.deferred, 70000, 0.01);
+eq('deferred remaining', DFR.remainingMonths, 7);
+eq('deferred elapsed capped', Calc.deferredRevenue({contract:120000, months:12, elapsed:20}).deferred, 0, 0.01);
+const ADS = Calc.assetDisposal({cost:500000, accumulated:380000, price:150000});
+eq('disposal book value', ADS.bookValue, 120000, 0.01);
+eq('disposal gain', ADS.gain, 30000, 0.01);
+eq('disposal gain pct', ADS.gainPct, 25, 0.01);
+eq('disposal loss', Calc.assetDisposal({cost:500000, accumulated:380000, price:100000}).gain, -20000, 0.01);
+eq('disposal accum capped', Calc.assetDisposal({cost:100000, accumulated:150000, price:0}).bookValue, 0, 0.01);
+const SCM = Calc.salesCommission({sales:400000, rate:2.5, target:300000, bonus:5000, deductions:1000});
+eq('comm commission', SCM.commission, 10000, 0.01);
+eq('comm bonus added', SCM.bonus, 5000, 0.01);
+eq('comm total', SCM.total, 14000, 0.01);
+eq('comm effective pct', SCM.effectivePct, 3.5, 0.01);
+eq('comm target missed', Calc.salesCommission({sales:200000, rate:2.5, target:300000, bonus:5000, deductions:0}).total, 5000, 0.01);
+eq('comm to target', Calc.salesCommission({sales:200000, rate:2.5, target:300000}).toTarget, 100000, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);
