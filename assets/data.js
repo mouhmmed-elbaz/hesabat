@@ -3,7 +3,7 @@
 (function (root) {
   var DATA = {
     reviewed: '2026-12-18',
-    reviewedAr: '21 ديسمبر 2026',
+    reviewedAr: '25 ديسمبر 2026',
 
     // أسعار الكهرباء للاستخدام المنزلي — بيان وزارة الكهرباء 1 أغسطس 2026
     electricity: {
