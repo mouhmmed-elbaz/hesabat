@@ -1,0 +1,83 @@
+  <h1>حاسبة فاتورة الكهربا</h1>
+  <p class="lede">اكتب استهلاكك الشهري بالكيلووات ساعة، واعرف فاتورتك على شرائح 2026، وخد بالك من قفزة الشرائح اللي بتخلي الفاتورة تنط.</p>
+
+  <section class="card">
+    <div class="field">
+      <label for="kwh">الاستهلاك الشهري (ك.و.س)</label>
+      <input id="kwh" type="number" inputmode="decimal" min="0" step="10" value="300">
+      <div class="hint">الفرق بين قراءة العداد الحالية واللي قبلها.</div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفاتورة التقديرية</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <details>
+      <summary>تفصيل الحساب</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>البند</th><th class="n">سعر الكيلو</th><th class="n">القيمة</th></tr></thead>
+          <tbody id="partsBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div class="note" id="jumpNote" hidden></div>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الأسعار من بيان وزارة الكهرباء 1 أغسطس 2026، ومقابل خدمة العملاء من جدول جهاز تنظيم مرفق الكهرباء. الاستهلاك المعروض مثال افتراضي.</p>
+  </section>
+
+  <section class="card">
+    <h2>شرائح 2026</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الشريحة</th><th class="n">الاستهلاك (ك.و.س)</th><th class="n">سعر الكيلو</th><th class="n">خدمة العملاء</th></tr></thead>
+        <tbody>
+          <tr><td>الشريحة الأولى</td><td class="n">0 – 50</td><td class="n">0.68</td><td class="n">3</td></tr>
+          <tr><td>الشريحة التانية</td><td class="n">51 – 100</td><td class="n">0.8736</td><td class="n">6</td></tr>
+          <tr><td>الشريحة التالتة</td><td class="n">101 – 200</td><td class="n">1.064</td><td class="n">12</td></tr>
+          <tr><td>الشريحة الرابعة</td><td class="n">201 – 350</td><td class="n">1.736</td><td class="n">20</td></tr>
+          <tr><td>الشريحة الخامسة</td><td class="n">351 – 650</td><td class="n">2.184</td><td class="n">50</td></tr>
+          <tr><td>الشريحة السادسة</td><td class="n">651 – 1000</td><td class="n">2.352</td><td class="n">60</td></tr>
+          <tr><td>الشريحة السابعة</td><td class="n">أكثر من 1000</td><td class="n">2.89</td><td class="n">100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:10px">الأسعار المعمول بها من 1 أغسطس 2026، ومقابل خدمة العملاء من جدول جهاز تنظيم مرفق الكهرباء.</p>
+  </section>
+
+  <section class="card">
+    <h2>الحساب إزاي؟</h2>
+    <p>الشرائح مش كلها بتراكم. أول 50 ك.و.س بسعرها والتانية للي بعدهم، لكن أول ما تعدّي 100 ك.و.س الحساب بيرجع من الصفر على سعر الشريحة التالتة، وكذلك أول ما تعدّي 650 وألف. ده سبب معظم قفزات الفواتير.</p>
+    <ul class="small">
+      <li>لحد 100 ك.و.س: أول 50 كيلو بسعر 0.68، والباقي بسعر 0.8736.</li>
+      <li>من 101 لـ 200: كل الكيلوات بسعر 1.064، والحساب بيبدأ من الصفر.</li>
+      <li>من 201 لـ 350: أول 200 كيلو بسعر 1.064، والباقي بسعر 1.736.</li>
+      <li>من 351 لـ 650: أول 200 كيلو بسعر 1.064، والـ150 اللي بعدهم بسعر 1.736، والباقي بسعر 2.184.</li>
+      <li>فوق 650: كل الكيلوات بسعر 2.352، وفوق 1000: كل الكيلوات بسعر 2.89.</li>
+    </ul>
+    <p class="small" style="margin:0">وبعد كده بيتزاد مقابل خدمة العملاء حسب شريحتك، وبيتبقى على فاتورتك الحقيقية رسوم ودمغات تانية صغيرة بتختلف من محافظة لمحافظة، والحاسبة مش بتحسبها.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال</h2>
+    <p class="small" style="margin:0">300 ك.و.س: أول 200 كيلو بسعر 1.064 يعني <span class="num">212.80</span> ج.م، والـ100 اللي بعدهم بسعر 1.736 يعني <span class="num">173.60</span> ج.م، الإجمالي <span class="num">386.40</span> ج.م، زائد <span class="num">20</span> ج.م خدمة عملاء، تبقى الفاتورة <span class="num">406.40</span> ج.م.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>أسعار الشرائح من 1 أغسطس 2026: بيان وزارة الكهرباء والطاقة المتجددة، زي ما نشرته <a href="https://enterpriseam.com/egypt/2026/08/02/household-electricity-tariffs-hiked-by-an-average-of-12/">Enterprise Egypt في 2 أغسطس 2026</a> (0.68 / 0.87 / 1.06 / 1.74 / 2.18 / 2.35 / 2.89 جنيه).</li>
+      <li>مقابل خدمة العملاء (3 / 6 / 12 / 20 / 50 / 60 / 100 ج.م): بيان وزارة الكهرباء 31 يوليو 2026 كما نشره <a href="https://www.vetogate.com/5706622">فيتو في 4 أغسطس 2026</a>، ورسوم تعريفة إبريل 2026 (1 / 2 / 6 / 11 / 15 / 25 / 40) على <a href="https://egyptera.org/ar/TarrifApril2026.aspx">جدول جهاز تنظيم مرفق الكهرباء</a>.</li>
+      <li>طريقة الحساب (أول 100 ك.و.س تراكمية، وبعد كده الحساب بيرجع من الصفر): أمثلة الشركة القابضة لكهرباء مصر المنشورة في <a href="https://www.elwatannews.com/news/details/8293997">الوطن، 1 يونيو 2026</a>.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

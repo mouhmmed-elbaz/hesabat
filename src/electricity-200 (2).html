@@ -1,0 +1,97 @@
+  <h1>حاسبة فاتورة كهربا 200 كيلوواط</h1>
+  <p class="lede">200 كيلوواط في الشهر بتطلع فاتورة كام؟ اعرف قيمة الاستهلاك بالشرائح ومقابل خدمة العملاء، وشوف الفرق لما الاستهلاك يزيد شوية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="kwh">الاستهلاك في الشهر (كيلوواط ساعة)</label>
+        <input id="kwh" type="number" inputmode="decimal" min="0" step="10" value="200">
+        <div class="hint">من الفاتورة أو من العداد.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الفاتورة</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · شرائح الكهربا المنزلية من بيان وزارة الكهرباء 1 أغسطس 2026، ومقابل خدمة العملاء من جدول جهاز تنظيم مرفق الكهرباء.</p>
+  </section>
+
+  <section class="card">
+    <h2>200 كيلوواط بتطلع كام؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة الاستهلاك (200 × 1.064)</td><td class="n">212.80</td></tr>
+          <tr><td>مقابل خدمة العملاء</td><td class="n">12.00</td></tr>
+          <tr><td><b>إجمالي الفاتورة</b></td><td class="n"><b>224.80</b></td></tr>
+          <tr><td>متوسط سعر الكيلوواط</td><td class="n">1.12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">200 كيلوواط هي آخر نقطة في الشريحة التالتة (حتى 200 كيلو بسعر 1.064 للكيلو). يعني انت على حد الشريحة بالظبط، وأي زيادة صغيرة بعد كده بتدخل بسعر أعلى.</p>
+  </section>
+
+  <section class="card">
+    <h2>الزيادة الصغيرة بتكلف كام؟</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الاستهلاك</th><th class="n">الفاتورة</th><th class="n">الزيادة عن 200</th></tr></thead>
+        <tbody>
+          <tr><td>150 كيلوواط</td><td class="n">171.60</td><td class="n">−53.20</td></tr>
+          <tr><td>200 كيلوواط</td><td class="n">224.80</td><td class="n">—</td></tr>
+          <tr><td>201 كيلوواط</td><td class="n">234.54</td><td class="n">+9.74</td></tr>
+          <tr><td>250 كيلوواط</td><td class="n">319.60</td><td class="n">+94.80</td></tr>
+          <tr><td>300 كيلوواط</td><td class="n">406.40</td><td class="n">+181.60</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">كيلوواط واحد زيادة عن 200 بيكلف 9.74 جنيه، لأن الكيلو الزيادة بيتحاسب بـ1.736 (سعر الشريحة الرابعة) ومقابل خدمة العملاء بيزيد من 12 لـ20 جنيه. من 200 لـ250 الفاتورة بتزيد 94.80 جنيه، يعني الزيادة مش خطية، وكل ما تدخل شريحة أعلى السعر بيعلى.</p>
+  </section>
+
+  <section class="card">
+    <h2>شرائح الكهربا المنزلية</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الشريحة</th><th class="n">حتى (كيلوواط)</th><th class="n">سعر الكيلو</th><th class="n">مقابل خدمة العملاء</th></tr></thead>
+        <tbody>
+          <tr><td>الأولى</td><td class="n">50</td><td class="n">0.68</td><td class="n">3</td></tr>
+          <tr><td>التانية</td><td class="n">100</td><td class="n">0.8736</td><td class="n">6</td></tr>
+          <tr><td>التالتة</td><td class="n">200</td><td class="n">1.064</td><td class="n">12</td></tr>
+          <tr><td>الرابعة</td><td class="n">350</td><td class="n">1.736</td><td class="n">20</td></tr>
+          <tr><td>الخامسة</td><td class="n">650</td><td class="n">2.184</td><td class="n">50</td></tr>
+          <tr><td>السادسة</td><td class="n">1000</td><td class="n">2.352</td><td class="n">60</td></tr>
+          <tr><td>السابعة</td><td class="n">أكثر من 1000</td><td class="n">2.89</td><td class="n">100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الأسعار دي من بيان وزارة الكهرباء في 1 أغسطس 2026، ومقابل خدمة العملاء من جدول جهاز تنظيم مرفق الكهرباء.</p>
+  </section>
+
+  <section class="card">
+    <h2>إزاي تنزل تحت 200 كيلوواط؟</h2>
+    <ul class="mistakes">
+      <li>التكييف هو أكبر بند في الصيف. كل درجة حرارة أقل بتزود الاستهلاك، وضبطه على 25 درجة أرخص من 20.</li>
+      <li>السخان الكهربائي بيستهلك كتير لو شغال طول اليوم. شغله قبل الاستخدام بس.</li>
+      <li>الأجهزة القديمة (تلاجة أو غسالة قديمة) بتستهلك أكتر من الجديدة. لو الاستهلاك عالي من غير سبب واضح، ابدأ بالأجهزة القديمة.</li>
+    </ul>
+    <p class="small" style="margin:0"><b>محتاج تحقق:</b> الفاتورة الفعلية ممكن يكون فيها رسوم أو دمغة أو فروق قراءة غير قيمة الاستهلاك. لو الرقم مختلف عن الحاسبة، راجع تفاصيل الفاتورة عندك.</p>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شرائح الكهربا المنزلية: بيان وزارة الكهرباء، 1 أغسطس 2026.</li>
+      <li>مقابل خدمة العملاء (3 / 6 / 12 / 20 / 50 / 60 / 100): بيان وزارة الكهرباء 31 يوليو 2026، كما نشره فيتو في 4 أغسطس 2026.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
