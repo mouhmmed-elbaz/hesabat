@@ -104,7 +104,7 @@
       }).join('') + '<tr><td>مقابل خدمة العملاء</td><td class="n">—</td><td class="n">' +
         Calc.fmt(res.fee, 2) + '</td></tr><tr class="hl"><td>الإجمالي (' + Calc.fmt(res.kwh, 0) +
         ' ك.و.س)</td><td class="n">—</td><td class="n">' + Calc.fmt(res.total, 2) + '</td></tr>');
-      if (res.next && res.kwh > 0) {
+      if (res.next && res.kwh > 0 && isFinite(res.next.upTo)) {
         var top = res.next.upTo;
         var atTop = Calc.electricity(top).total;
         var after = Calc.electricity(top + 1).total;
@@ -560,7 +560,7 @@
         Calc.fmt(res.price, 2) + '</td><td class="n">' + Calc.fmt(res.energy, 2) + '</td></tr>' +
         '<tr><td>مقابل خدمة العملاء</td><td class="n">—</td><td class="n">' + Calc.fmt(res.fee, 2) + '</td></tr>' +
         '<tr class="hl"><td>الإجمالي</td><td class="n">—</td><td class="n">' + Calc.fmt(res.total, 2) + '</td></tr>');
-      if (res.next && res.kwh > 0) {
+      if (res.next && res.kwh > 0 && isFinite(res.next.upTo)) {
         var top = res.next.upTo;
         var atTop = Calc.shopElectricity(top).total;
         var after = Calc.shopElectricity(top + 1).total;

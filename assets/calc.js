@@ -210,7 +210,7 @@
       total: total,
       avgPrice: k > 0 ? total / k : 0,
       parts: parts,
-      next: next ? { upTo: next.upTo, name: next.name } : null
+      next: next ? { upTo: slab.upTo, name: next.name } : null
     };
   };
 

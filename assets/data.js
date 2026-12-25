@@ -9,13 +9,13 @@
     electricity: {
       effectiveAr: '1 أغسطس 2026',
       slabs: [
-        { upTo: 50,    price: 0.68, fee: 1,  name: 'الشريحة الأولى' },
-        { upTo: 100,   price: 0.87, fee: 2,  name: 'الشريحة التانية' },
-        { upTo: 200,   price: 1.06, fee: 6,  name: 'الشريحة التالتة' },
-        { upTo: 350,   price: 1.74, fee: 11, name: 'الشريحة الرابعة' },
-        { upTo: 650,   price: 2.18, fee: 15, name: 'الشريحة الخامسة' },
-        { upTo: 1000,  price: 2.35, fee: 25, name: 'الشريحة السادسة' },
-        { upTo: Infinity, price: 2.89, fee: 40, name: 'الشريحة السابعة' }
+        { upTo: 50,    price: 0.68,   fee: 3,   name: 'الشريحة الأولى' },
+        { upTo: 100,   price: 0.8736, fee: 6,   name: 'الشريحة التانية' },
+        { upTo: 200,   price: 1.064,  fee: 12,  name: 'الشريحة التالتة' },
+        { upTo: 350,   price: 1.736,  fee: 20,  name: 'الشريحة الرابعة' },
+        { upTo: 650,   price: 2.184,  fee: 50,  name: 'الشريحة الخامسة' },
+        { upTo: 1000,  price: 2.352,  fee: 60,  name: 'الشريحة السادسة' },
+        { upTo: Infinity, price: 2.89, fee: 100, name: 'الشريحة السابعة' }
       ]
     },
 
