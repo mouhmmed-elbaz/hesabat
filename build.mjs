@@ -63,6 +63,7 @@ function head(p) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify(clean(schema))}</script>
 <script type="application/ld+json">${JSON.stringify(clean(crumbs))}</script>
 ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(clean(faqSchema))}</script>` : ''}
@@ -100,7 +101,8 @@ function related(current) {
 function footer() {
   return `<footer>
     <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
-    <p><a href="all.html">كل الحاسبات</a> · <a href="${subUrl(site.channel)}">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="package.html">باكج شيتات الباز (7 ملفات إكسل)</a> · <a href="${subUrl(site.channel)}">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+    <p class="foot-sites">مواقع تانية: <a href="https://mohamed-elbaz-accountant.netlify.app/">محمد الباز · محاسب</a> · <a href="https://mouhmmed-elbaz.github.io/hesabat/">حاسبات مالية</a> · <a href="https://mouhmmed-elbaz.github.io/tools/">أدوات مجانية</a> · <a href="https://mouhmmed-elbaz.github.io/library/">مكتبة الباز</a> · <a href="https://mouhmmed-elbaz.github.io/cinema/">سينما الباز</a></p>
   </footer>
 `;
 }
@@ -204,6 +206,7 @@ const home = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -228,6 +231,11 @@ ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
   </div>
 
   <div class="card" style="margin-top:16px">
+    <h2>شيتات إكسل جاهزة</h2>
+    <p class="small" style="margin:0">لو بتدير حسابات شركة صغيرة: <a href="package.html">باكج شيتات الباز</a> — 7 ملفات إكسل و37 ورقة جاهزة، بمرتبات وميزانية وأقساط وأرباح متجر.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
     <h2>الأرقام منين؟</h2>
     <p class="small" style="margin-bottom:8px">كل رقم رسمي في الموقع مكتوب تحته مصدره وتاريخ آخر مراجعة: الضريبة والتأمينات من قانون الضريبة على الدخل والقانون 7 لسنة 2024 وحدود أجر الاشتراك من الهيئة القومية للتأمين الاجتماعي، وأسعار الكهربا من بيان وزارة الكهرباء في أغسطس 2026، والغاز من قرار تسعير المنتجات البترولية في مارس 2026، والنصاب من دار الإفتاء المصرية.</p>
     <p class="tiny" style="margin:0">آخر مراجعة لكل الصفحات: <span class="reviewed"></span></p>
@@ -235,7 +243,7 @@ ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
 
   <div class="card">
     <h2>بياناتك</h2>
-    <p class="small" style="margin:0">مفيش تسجيل، ومفيش أرقام بتتبعت لأي سيرفر، ومفيش تحليلات أو كوكيز تتبعت. اللي بتكتبه بيفضل في متصفحك.</p>
+    <p class="small" style="margin:0">مفيش تسجيل، والأرقام اللي بتكتبها مش بتتبعت لأي سيرفر. بنعدّ الزيارات بعدّاد بسيط من غير كوكيز ومن غير أي بيانات شخصية. اللي بتكتبه بيفضل في متصفحك.</p>
   </div>
 
 ${cta()}${footer()}
@@ -260,12 +268,13 @@ const all = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body data-page="all">
 ${header()}
 <main class="wrap">
   <h1>كل الحاسبات</h1>
-  <p class="lede">تسع حاسبات + جدول الشرائح. كلها مجانية وبتشتغل في متصفحك.</p>
+  <p class="lede">${pages.length} حاسبة + جدول الشرائح. كلها مجانية وبتشتغل في متصفحك.</p>
   <div class="grid">
 ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
       <div class="ico">${p.icon}</div>
