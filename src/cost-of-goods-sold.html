@@ -1,0 +1,74 @@
+  <h1>حاسبة تكلفة المبيعات والربح الإجمالي</h1>
+  <p class="lede">المبيعات مش ربح. تكلفة المبيعات هي اللي بتحدد الربح الإجمالي، ومنها تبدأ كل تحليل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="opening">مخزون أول الفترة (ج.م)</label>
+        <input id="opening" type="number" inputmode="decimal" min="0" step="10000" value="200000">
+      </div>
+      <div class="field">
+        <label for="purchases">المشتريات خلال الفترة (ج.م)</label>
+        <input id="purchases" type="number" inputmode="decimal" min="0" step="10000" value="600000">
+      </div>
+      <div class="field">
+        <label for="closing">مخزون آخر الفترة (ج.م)</label>
+        <input id="closing" type="number" inputmode="decimal" min="0" step="10000" value="250000">
+      </div>
+      <div class="field">
+        <label for="sales">المبيعات (ج.م)</label>
+        <input id="sales" type="number" inputmode="decimal" min="0" step="10000" value="800000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة المبيعات</div>
+      <div class="big"><span class="num" id="rCogs">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تكلفة المبيعات = مخزون أول الفترة + المشتريات − مخزون آخر الفترة.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مخزون 200 ألف ومشتريات 600 ألف ومخزون آخر 250 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>مخزون أول الفترة</td><td class="n">200,000</td></tr>
+          <tr><td>+ المشتريات</td><td class="n">600,000</td></tr>
+          <tr><td>= المتاح للبيع</td><td class="n">800,000</td></tr>
+          <tr><td>− مخزون آخر الفترة</td><td class="n">250,000</td></tr>
+          <tr><td><b>تكلفة المبيعات</b></td><td class="n"><b>550,000</b></td></tr>
+          <tr><td>المبيعات</td><td class="n">800,000</td></tr>
+          <tr><td><b>الربح الإجمالي</b></td><td class="n"><b>250,000 (31.3٪)</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الربح الإجمالي 250 ألف بنسبة 31.3٪ من المبيعات، وده الرقم اللي بيغطي المصاريف الإدارية والبيعية وبعدها يطلع الربح الصافي. لو مخزون آخر الفترة متقدّر بأعلى من حقيقته، تكلفة المبيعات تقل والربح يطلع أكبر من الحقيقي — وده أشهر باب لتضخيم الأرباح. جرد آخر الفترة لازم يكون فعلي، والتقييم بطريقة ثابتة من سنة للتانية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تقدير مخزون آخر الفترة بأعلى من حقيقته لتجميل الربح.</li>
+      <li>نسيان المشتريات المرتجعة أو المشتريات اللي لسه في الطريق.</li>
+      <li>تغيير طريقة تقييم المخزون من سنة للتانية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة تكلفة المبيعات وتقييم المخزون: معايير المحاسبة المصرية وأساسيات المحاسبة المالية.</li>
+      <li>الحاسبة استرشادية وبتشتغل على فترة واحدة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

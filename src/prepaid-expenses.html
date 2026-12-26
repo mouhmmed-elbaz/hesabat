@@ -1,0 +1,67 @@
+  <h1>حاسبة المصروفات المقدمة</h1>
+  <p class="lede">دفعت تأمين سنة كاملة مرة واحدة؟ مش مصروف الشهر كله. بيتوزع على مدته، والباقي أصل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="total">المبلغ المدفوع مقدمًا (ج.م)</label>
+        <input id="total" type="number" inputmode="decimal" min="0" step="5000" value="120000">
+      </div>
+      <div class="field">
+        <label for="months">مدة التوزيع (شهور)</label>
+        <input id="months" type="number" inputmode="numeric" min="1" max="60" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="elapsed">الشهور المنقضية</label>
+        <input id="elapsed" type="number" inputmode="numeric" min="0" max="60" step="1" value="4">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المتبقي (مصروف مقدم)</div>
+      <div class="big"><span class="num" id="rPrepaid">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الحمل الشهري = المبلغ ÷ المدة. المتبقي = المبلغ − (الحمل الشهري × الشهور المنقضية).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: تأمين 120 ألف لمدة سنة، عدّى 4 شهور</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>المدفوع مقدمًا</td><td class="n">120,000</td></tr>
+          <tr><td>الحمل الشهري</td><td class="n">10,000</td></tr>
+          <tr><td>اتحمّل على المصروف (4 شهور)</td><td class="n">40,000</td></tr>
+          <tr><td><b>مصروف مقدم (أصل)</b></td><td class="n"><b>80,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو حمّلت الـ120 ألف كلها على مصروف الشهر اللي دفعت فيه، الشهر ده هيبان خاسر والبقية هتبان مربحة بلا سبب. الصح: 10 آلاف كل شهر، والـ80 ألف تفضل في الأصول المتداولة كـ«مصروف مقدم». نفس القاعدة على الإيجار المدفوع مقدمًا، واشتراكات البرامج السنوية، وقطع الغيار اللي هتستهلك على شهور.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تحميل المبلغ كله على شهر الدفع.</li>
+      <li>نسيان تعديل رصيد المصروف المقدم آخر السنة.</li>
+      <li>خلط المصروف المقدم (أصل) بالإيراد المقدم (التزام).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>أساس الاستحقاق وتوزيع المصروف على الفترات المستفيدة (معايير المحاسبة المصرية).</li>
+      <li>الحاسبة استرشادية وبتفترض توزيع متساوي على المدة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

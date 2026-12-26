@@ -1659,6 +1659,89 @@
     };
   };
 
+  /* ---------------- المصروفات المستحقة ---------------- */
+  Calc.accruedExpenses = function (o) {
+    var monthly = Math.max(0, +o.monthly || 0);
+    var months = Math.max(1, Math.round(+o.months || 1));
+    var paid = Math.max(0, +o.paid || 0);
+    var due = monthly * months;
+    var accrued = Math.max(0, due - paid);
+    return {
+      monthly: monthly, months: months, paid: paid, due: due,
+      accrued: accrued, overpaid: Math.max(0, paid - due),
+      paidPct: due > 0 ? Math.min(100, (paid / due) * 100) : 0,
+      monthlyAfter: months > 0 ? accrued / months : 0
+    };
+  };
+
+  /* ---------------- المصروفات المقدمة ---------------- */
+  Calc.prepaidExpenses = function (o) {
+    var total = Math.max(0, +o.total || 0);
+    var months = Math.max(1, Math.round(+o.months || 12));
+    var elapsed = Math.min(months, Math.max(0, Math.round(+o.elapsed || 0)));
+    var monthly = total / months;
+    var consumed = monthly * elapsed;
+    return {
+      total: total, months: months, elapsed: elapsed, monthly: monthly,
+      consumed: consumed, remaining: total - consumed,
+      consumedPct: total > 0 ? (consumed / total) * 100 : 0,
+      remainingMonths: months - elapsed
+    };
+  };
+
+  /* ---------------- تكلفة المبيعات ---------------- */
+  Calc.costOfGoodsSold = function (o) {
+    var opening = Math.max(0, +o.opening || 0);
+    var purchases = Math.max(0, +o.purchases || 0);
+    var closing = Math.max(0, +o.closing || 0);
+    var sales = Math.max(0, +o.sales || 0);
+    var cogs = opening + purchases - closing;
+    var gross = sales - cogs;
+    return {
+      opening: opening, purchases: purchases, closing: closing, sales: sales,
+      available: opening + purchases, cogs: cogs, gross: gross,
+      grossPct: sales > 0 ? (gross / sales) * 100 : 0,
+      cogsPct: sales > 0 ? (cogs / sales) * 100 : 0,
+      closingPct: cogs > 0 ? (closing / cogs) * 100 : 0
+    };
+  };
+
+  /* ---------------- تسوية وردية الكاشير ---------------- */
+  Calc.cashierShift = function (o) {
+    var opening = Math.max(0, +o.opening || 0);
+    var cashSales = Math.max(0, +o.cashSales || 0);
+    var expenses = Math.max(0, +o.expenses || 0);
+    var payouts = Math.max(0, +o.payouts || 0);
+    var counted = Math.max(0, +o.counted || 0);
+    var expected = opening + cashSales - expenses - payouts;
+    var diff = counted - expected;
+    return {
+      opening: opening, cashSales: cashSales, expenses: expenses, payouts: payouts,
+      counted: counted, expected: expected, diff: diff,
+      balanced: Math.abs(diff) < 0.5,
+      diffPct: expected > 0 ? (diff / expected) * 100 : 0
+    };
+  };
+
+  /* ---------------- سلفة الموظف ---------------- */
+  Calc.employeeAdvance = function (o) {
+    var advance = Math.max(0, +o.advance || 0);
+    var deduction = Math.max(0, +o.deduction || 0);
+    var salary = Math.max(0, +o.salary || 0);
+    var paidMonths = Math.max(0, Math.round(+o.paidMonths || 0));
+    var repaid = Math.min(advance, deduction * paidMonths);
+    var remaining = advance - repaid;
+    var thisMonth = remaining > 0 ? Math.min(deduction, remaining) : 0;
+    return {
+      advance: advance, deduction: deduction, salary: salary, paidMonths: paidMonths,
+      repaid: repaid, remaining: remaining,
+      monthsLeft: deduction > 0 ? Math.ceil(remaining / deduction) : 0,
+      thisMonth: thisMonth,
+      netSalary: salary - thisMonth,
+      repaidPct: advance > 0 ? (repaid / advance) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,67 @@
+  <h1>حاسبة المصروفات المستحقة</h1>
+  <p class="lede">الكهربا والمرتبات والإيجار بتتستهلك كل شهر، والدفع بيتأخر. الفرق بين المستحق والمدفوع هو التزام لازم يبان.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="monthly">المصروف الشهري (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="1000" value="20000">
+      </div>
+      <div class="field">
+        <label for="months">عدد الشهور</label>
+        <input id="months" type="number" inputmode="numeric" min="1" max="36" step="1" value="3">
+      </div>
+      <div class="field">
+        <label for="paid">اللي اتدفع فعلًا (ج.م)</label>
+        <input id="paid" type="number" inputmode="decimal" min="0" step="1000" value="35000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المصروف المستحق (التزام)</div>
+      <div class="big"><span class="num" id="rAccrued">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المستحق = (المصروف الشهري × الشهور) − اللي اتدفع فعلًا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مصروف 20 ألف شهريًا لمدة 3 شهور ودفعت 35 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>المصروف الشهري</td><td class="n">20,000</td></tr>
+          <tr><td>× 3 شهور</td><td class="n">60,000</td></tr>
+          <tr><td>− المدفوع</td><td class="n">35,000</td></tr>
+          <tr><td><b>المستحق (التزام)</b></td><td class="n"><b>25,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الـ25 ألف مش مصروف جديد، هو مصروف اتستهلك ولسه ماتدفعش. لازم يتسجل في آخر الشهر كقيد استحقاق، وإلا الربح يطلع أعلى من الحقيقي والميزانية تطلع ناقصة التزام. ولما تدفع، القيد بيتعكس ومحدش يحسبه مصروف تاني — أشهر غلطة في المحاسبة هي حساب المصروف مرتين: مرة استحقاق ومرة دفع.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسجيل المصروف لما يتدفع بس، فالربح يطلع أعلى من الحقيقي.</li>
+      <li>حساب المصروف مرتين: مرة استحقاق ومرة دفع.</li>
+      <li>نسيان استحقاق المرتبات وآخر فاتورة كهربا قبل قفل السنة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>أساس الاستحقاق: المصروف بيتحسب في الفترة اللي اتستهلك فيها، مش لما يتدفع (معايير المحاسبة المصرية).</li>
+      <li>الحاسبة استرشادية؛ لو المصروف بيتغير من شهر للتاني، احسب كل شهر لوحده.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

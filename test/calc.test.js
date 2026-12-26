@@ -45,7 +45,7 @@ eq('no-insurance 10000 net', Sno.net, 9187.50);
 console.log('     no-ins net=' + Sno.net.toFixed(2));
 
 // ---- electricity
-const cases = [[50,35],[100,79.5],[101,101*1.06+6],[200,200*1.06+6],[300,200*1.06+100*1.74+11],[350,200*1.06+150*1.74+11],[500,200*1.06+150*1.74+150*2.18+15],[650,200*1.06+150*1.74+300*2.18+15],[651,651*2.35+25],[1000,1000*2.35+25],[1001,1001*2.89+40]];
+const cases = [[50,37],[100,83.68],[101,119.46],[200,224.8],[300,406.4],[350,493.2],[500,850.8],[650,1178.4],[651,1591.15],[1000,2412],[1001,2992.89]];
 cases.forEach(([k,w]) => eq('electricity ' + k + ' kWh', Calc.electricity(k).total, w, 0.02));
 eq('electricity 0', Calc.electricity(0).total, 0);
 
@@ -204,10 +204,10 @@ eq('gas 30 m3', Calc.gas(30).total, 180, 0.01);
 eq('gas 60 m3', Calc.gas(60).total, 420, 0.01);
 eq('gas 80 m3', Calc.gas(80).total, 660, 0.01);
 
-eq('elec 200 kwh', Calc.electricity(200).total, 218, 0.01);
-eq('elec 201 kwh', Calc.electricity(201).total, 224.74, 0.01);
-eq('elec 250 kwh', Calc.electricity(250).total, 310, 0.01);
-eq('elec 150 kwh', Calc.electricity(150).total, 165, 0.01);
+eq('elec 200 kwh', Calc.electricity(200).total, 224.8, 0.01);
+eq('elec 201 kwh', Calc.electricity(201).total, 234.54, 0.01);
+eq('elec 250 kwh', Calc.electricity(250).total, 319.6, 0.01);
+eq('elec 150 kwh', Calc.electricity(150).total, 171.6, 0.01);
 
 const PI = Calc.installment({price:40000, down:4000, months:12, adminPct:3, fixedFee:100});
 eq('phone 12m monthly', PI.monthly, 3098.33, 0.01);
@@ -513,6 +513,37 @@ eq('comm total', SCM.total, 14000, 0.01);
 eq('comm effective pct', SCM.effectivePct, 3.5, 0.01);
 eq('comm target missed', Calc.salesCommission({sales:200000, rate:2.5, target:300000, bonus:5000, deductions:0}).total, 5000, 0.01);
 eq('comm to target', Calc.salesCommission({sales:200000, rate:2.5, target:300000}).toTarget, 100000, 0.01);
+
+// ---- دفعة 13: مصروفات مستحقة / مقدمة / تكلفة مبيعات / وردية كاشير / سلفة موظف
+const ACR = Calc.accruedExpenses({monthly:20000, months:3, paid:35000});
+eq('accrued due', ACR.due, 60000, 0.01);
+eq('accrued balance', ACR.accrued, 25000, 0.01);
+eq('accrued paid pct', ACR.paidPct, 58.333, 0.01);
+eq('accrued overpaid', Calc.accruedExpenses({monthly:10000, months:2, paid:25000}).overpaid, 5000, 0.01);
+eq('accrued zero when paid', Calc.accruedExpenses({monthly:10000, months:2, paid:25000}).accrued, 0, 0.01);
+const PRP = Calc.prepaidExpenses({total:120000, months:12, elapsed:4});
+eq('prepaid monthly', PRP.monthly, 10000, 0.01);
+eq('prepaid consumed', PRP.consumed, 40000, 0.01);
+eq('prepaid remaining', PRP.remaining, 80000, 0.01);
+eq('prepaid remaining months', PRP.remainingMonths, 8);
+eq('prepaid elapsed capped', Calc.prepaidExpenses({total:120000, months:12, elapsed:20}).remaining, 0, 0.01);
+const CGS = Calc.costOfGoodsSold({opening:200000, purchases:600000, closing:250000, sales:800000});
+eq('cogs available', CGS.available, 800000, 0.01);
+eq('cogs value', CGS.cogs, 550000, 0.01);
+eq('cogs gross', CGS.gross, 250000, 0.01);
+eq('cogs gross pct', CGS.grossPct, 31.25, 0.01);
+const CSH = Calc.cashierShift({opening:2000, cashSales:18500, expenses:1200, payouts:800, counted:18200});
+eq('shift expected', CSH.expected, 18500, 0.01);
+eq('shift diff', CSH.diff, -300, 0.01);
+eq('shift not balanced', CSH.balanced ? 1 : 0, 0);
+eq('shift balanced case', Calc.cashierShift({opening:1000, cashSales:5000, expenses:0, payouts:0, counted:6000}).balanced ? 1 : 0, 1);
+const EAV = Calc.employeeAdvance({advance:10000, deduction:2000, salary:15000, paidMonths:3});
+eq('advance repaid', EAV.repaid, 6000, 0.01);
+eq('advance remaining', EAV.remaining, 4000, 0.01);
+eq('advance months left', EAV.monthsLeft, 2);
+eq('advance net salary', EAV.netSalary, 13000, 0.01);
+eq('advance last month partial', Calc.employeeAdvance({advance:5000, deduction:3000, salary:15000, paidMonths:1}).thisMonth, 2000, 0.01);
+eq('advance fully paid', Calc.employeeAdvance({advance:4000, deduction:2000, salary:15000, paidMonths:5}).remaining, 0, 0.01);
 
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

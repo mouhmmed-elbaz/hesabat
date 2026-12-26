@@ -1,0 +1,72 @@
+  <h1>حاسبة سلفة الموظف والخصم من المرتب</h1>
+  <p class="lede">السلفة مش مكافأة، هي أصل عليك تحصّله. الحاسبة بتوريك المتبقي وشهور السداد وصافي المرتب بعد الخصم.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="advance">قيمة السلفة (ج.م)</label>
+        <input id="advance" type="number" inputmode="decimal" min="0" step="500" value="10000">
+      </div>
+      <div class="field">
+        <label for="deduction">الخصم الشهري (ج.م)</label>
+        <input id="deduction" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      </div>
+      <div class="field">
+        <label for="salary">المرتب الإجمالي (ج.م)</label>
+        <input id="salary" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+      <div class="field">
+        <label for="paidMonths">شهور اتخصمت</label>
+        <input id="paidMonths" type="number" inputmode="numeric" min="0" max="36" step="1" value="3">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الباقي على الموظف</div>
+      <div class="big"><span class="num" id="rRemaining">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المسدد = الخصم الشهري × الشهور، والباقي = السلفة − المسدد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: سلفة 10 آلاف بخصم 2,000 شهريًا ومرتب 15 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>السلفة</td><td class="n">10,000</td></tr>
+          <tr><td>اتخصم في 3 شهور</td><td class="n">6,000</td></tr>
+          <tr><td><b>الباقي</b></td><td class="n"><b>4,000</b></td></tr>
+          <tr><td>خصم الشهر الجاي</td><td class="n">2,000</td></tr>
+          <tr><td>صافي المرتب</td><td class="n">13,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">السلفة لازم تتسجل كأصل (مدين: سلفة موظف) مش مصروف، وبتتخفض مع كل خصم من المرتب لحد ما تتصفر. لو الموظف مشي والباقي عليه، بيتحصّل أو بيتخصم من مستحقاته. خد بالك إن الخصم من المرتب ليه حدود قانونية — الخصم اللي بيخلي صافي المرتب أقل من الحد الأدنى أو بيزيد عن نسبة معينة بيتعرض للرفض في التفتيش.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسجيل السلفة كمصروف بدل أصل.</li>
+      <li>الخصم من المرتب بنسبة أكبر من الحد المسموح.</li>
+      <li>نسيان متابعة الرصيد فالسلفة القديمة تنسى.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تصنيف السلفة كأصل ومتابعتها: أساسيات المحاسبة المالية.</li>
+      <li>حدود الخصم من المرتب: قانون العمل 12/2003 واللوائح المنفذة — «محتاج تحقق» من المحامي أو مكتب العمل قبل التطبيق.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة تسوية وردية الكاشير والعجز</title>
+<meta name="description" content="احسب النقدية المتوقعة في الدرج ومقارنتها بالعدّ الفعلي، واعرف العجز أو الزيادة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة تسوية وردية الكاشير والعجز">
+<meta property="og:description" content="احسب النقدية المتوقعة في الدرج ومقارنتها بالعدّ الفعلي، واعرف العجز أو الزيادة.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة تسوية وردية الكاشير والعجز","description":"احسب النقدية المتوقعة في الدرج ومقارنتها بالعدّ الفعلي، واعرف العجز أو الزيادة.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/cashier-shift.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"تسوية كاشير","item":"https://mouhmmed-elbaz.github.io/hesabat/cashier-shift.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الفرق بين المتوقع والعدّ بيتسجل إزاي؟","acceptedAnswer":{"@type":"Answer","text":"العجز بيتحمل على المسؤول أو يتحمل كمصروف بعد اعتماد، والزيادة بتتحفظ كالتزام لحد ما تتحل."}},{"@type":"Question","name":"إيه أحسن وقت للعدّ؟","acceptedAnswer":{"@type":"Answer","text":"آخر الوردية مع حضور المسؤول، وبعد ترحيل كل الحركات النقدية."}},{"@type":"Question","name":"لو الفرق صغير جدًا؟","acceptedAnswer":{"@type":"Answer","text":"الفرق الصغير المتكرر مش تفصيلة؛ تراكمه بيبان آخر الشهر، فسجله كل مرة حتى لو 5 جنيه."}},{"@type":"Question","name":"الكاشير بيخصم من مرتبه؟","acceptedAnswer":{"@type":"Answer","text":"حسب لائحة العمل والتحقيق، والخدش من المرتب ليه حدود قانونية — راجع محاميك."}}]}</script>
+</head>
+<body data-page="cashier-shift">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة تسوية وردية الكاشير</h1>
+  <p class="lede">الدرج لازم يساوي الافتتاحي + مبيعات الكاش − المصاريف. أي فرق بيتحسب على الكاشير، فلازم يتحسب بدقة.</p>
+
+  <section class="card intro-card"><p class="intro">الدرج في آخر الوردية لازم يساوي النقدية الافتتاحية زايد مبيعات الكاش ناقص المصاريف والمدفوعات. أي فرق هو عجز أو زيادة، والاتنين محتاجين تفسير. الحاسبة بتطلع المتوقع وتقارنه بالعدّ الفعلي. في المثال: افتتاحي 2,000، مبيعات كاش 18,500، مصاريف 1,200، مدفوعات 800، يبقى المتوقع 18,500. العدّ الفعلي 18,200 يعني عجز 300 جنيه، أي 1.6٪ من المتوقع. قبل ما تحمّل الكاشير، راجع المصاريف الصغيرة اللي ممكن تكون اتسجلتش، والمرتجعات، وأي فكة اتصرفت من غير إيصال. والأهم: التسوية كل وردية مش آخر الشهر، لأن عجز صغير كل يوم بيبقى رقم كبير آخر الشهر ومحدش يعرف مصدره. ولازم تفصل مبيعات الفيزا والمحافظ عن الكاش، وتخلي المصاريف النقدية بإيصال دايمًا. الحاسبة استرشادية وبتشتغل على وردية واحدة.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="opening">النقدية الافتتاحية (ج.م)</label>
+        <input id="opening" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      </div>
+      <div class="field">
+        <label for="cashSales">مبيعات الكاش (ج.م)</label>
+        <input id="cashSales" type="number" inputmode="decimal" min="0" step="100" value="18500">
+      </div>
+      <div class="field">
+        <label for="expenses">مصاريف نقدية (ج.م)</label>
+        <input id="expenses" type="number" inputmode="decimal" min="0" step="100" value="1200">
+      </div>
+      <div class="field">
+        <label for="payouts">مدفوعات ومستقطعات (ج.م)</label>
+        <input id="payouts" type="number" inputmode="decimal" min="0" step="100" value="800">
+      </div>
+      <div class="field">
+        <label for="counted">اللي اتعد في الدرج (ج.م)</label>
+        <input id="counted" type="number" inputmode="decimal" min="0" step="100" value="18200">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق بين المتوقع والعدّ</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المتوقع = النقدية الافتتاحية + مبيعات الكاش − المصاريف النقدية − المدفوعات.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: افتتاحي 2,000 ومبيعات 18,500 ومصاريف 2,000</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>النقدية الافتتاحية</td><td class="n">2,000</td></tr>
+          <tr><td>+ مبيعات الكاش</td><td class="n">18,500</td></tr>
+          <tr><td>− مصاريف نقدية</td><td class="n">1,200</td></tr>
+          <tr><td>− مدفوعات</td><td class="n">800</td></tr>
+          <tr><td><b>المتوقع</b></td><td class="n"><b>18,500</b></td></tr>
+          <tr><td>العدّ الفعلي</td><td class="n">18,200</td></tr>
+          <tr><td><b>عجز</b></td><td class="n"><b>300</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">عجز 300 جنيه على مبيعات 18,500 يعني 1.6٪، وده مش رقم صغير على وردية واحدة. قبل ما تحمّل الكاشير، راجع المصاريف الصغيرة اللي ممكن تكون اتسجلتش، والمرتجعات، وأي فكة اتصرفت من غير إيصال. التسوية اليومية هي اللي بتمنع التراكم، لأن عجز صغير كل يوم بيبقى رقم كبير آخر الشهر ومحدش عارف مصدره.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسوية الوردية آخر الشهر بدل كل وردية.</li>
+      <li>قبول مصاريف من غير إيصال أو مستند.</li>
+      <li>خلط مبيعات الفيزا مع الكاش في نفس الدرج.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قواعد الأمانة النقدية والتسوية اليومية: إجراءات الرقابة الداخلية.</li>
+      <li>الحاسبة استرشادية وبتشتغل على وردية واحدة؛ اعمل تسوية لكل وردية لوحدها.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>تسوية الوردية آخر الشهر بدل كل وردية.</li>
+      <li>قبول مصاريف من غير إيصال أو مستند.</li>
+      <li>خلط مبيعات الفيزا مع الكاش في نفس الدرج.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>الفرق بين المتوقع والعدّ بيتسجل إزاي؟</summary>
+      <div class="a">العجز بيتحمل على المسؤول أو يتحمل كمصروف بعد اعتماد، والزيادة بتتحفظ كالتزام لحد ما تتحل.</div>
+    </details>
+    <details class="qa">
+      <summary>إيه أحسن وقت للعدّ؟</summary>
+      <div class="a">آخر الوردية مع حضور المسؤول، وبعد ترحيل كل الحركات النقدية.</div>
+    </details>
+    <details class="qa">
+      <summary>لو الفرق صغير جدًا؟</summary>
+      <div class="a">الفرق الصغير المتكرر مش تفصيلة؛ تراكمه بيبان آخر الشهر، فسجله كل مرة حتى لو 5 جنيه.</div>
+    </details>
+    <details class="qa">
+      <summary>الكاشير بيخصم من مرتبه؟</summary>
+      <div class="a">حسب لائحة العمل والتحقيق، والخدش من المرتب ليه حدود قانونية — راجع محاميك.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="petty-cash-reconciliation.html">تسوية العهدة النقدية</a> — عجز ولا زيادة، والمبلغ المطلوب للاستكمال.</li>
+      <li><a href="bank-reconciliation.html">تسوية كشف البنك</a> — رصيد البنك مقابل الدفاتر والبنود المعلقة.</li>
+      <li><a href="sales-commission.html">عمولة المبيعات</a> — العمولة والحافز وصافي المستحق.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+      <a class="chip" href="annual-tax-trueup.html">تسوية الضريبة</a>
+      <a class="chip" href="ar-aging.html">أعمار الديون</a>
+      <a class="chip" href="breakeven.html">التعادل</a>
+      <a class="chip" href="margin-markup.html">الهامش</a>
+      <a class="chip" href="property-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="eos-provision.html">مخصص المكافأة</a>
+      <a class="chip" href="cash-discount.html">الخصم النقدي</a>
+      <a class="chip" href="stock-turnover.html">دوران المخزون</a>
+      <a class="chip" href="dso-collection.html">فترة التحصيل</a>
+      <a class="chip" href="cash-cycle.html">دورة النقد</a>
+      <a class="chip" href="leave-encashment.html">بدل الإجازات</a>
+      <a class="chip" href="salary-increase.html">أثر الزيادة</a>
+      <a class="chip" href="invoice-vat-reverse.html">استخراج الضريبة</a>
+      <a class="chip" href="reorder-point.html">نقطة الطلب</a>
+      <a class="chip" href="payroll-deductions.html">خصومات المرتب</a>
+      <a class="chip" href="budget-variance.html">انحراف الموازنة</a>
+      <a class="chip" href="salary-offer-compare.html">مقارنة عروض</a>
+      <a class="chip" href="employee-cost.html">تكلفة الموظف</a>
+      <a class="chip" href="corporate-tax.html">ضريبة الشركات</a>
+      <a class="chip" href="legal-reserve.html">الاحتياطي القانوني</a>
+      <a class="chip" href="property-transfer-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="bad-debt-provision.html">مخصص الديون</a>
+      <a class="chip" href="bill-discount.html">خصم الكمبيالة</a>
+      <a class="chip" href="petty-cash-reconciliation.html">تسوية العهدة</a>
+      <a class="chip" href="inventory-shrinkage.html">الفاقد</a>
+      <a class="chip" href="cash-vs-installment.html">كاش ولا تقسيط</a>
+      <a class="chip" href="salary-raise-budget.html">زيادة الشيت</a>
+      <a class="chip" href="npv-irr.html">NPV وIRR</a>
+      <a class="chip" href="loan-comparison.html">مقارنة تمويل</a>
+      <a class="chip" href="job-costing.html">أمر شغل</a>
+      <a class="chip" href="overhead-allocation.html">توزيع التكاليف</a>
+      <a class="chip" href="dividend-split.html">توزيع الأرباح</a>
+      <a class="chip" href="bank-reconciliation.html">تسوية البنك</a>
+      <a class="chip" href="working-capital.html">رأس المال العامل</a>
+      <a class="chip" href="deferred-revenue.html">إيراد مقدم</a>
+      <a class="chip" href="asset-disposal.html">بيع أصل</a>
+      <a class="chip" href="sales-commission.html">عمولة مبيعات</a>
+      <a class="chip" href="accrued-expenses.html">مصروف مستحق</a>
+      <a class="chip" href="prepaid-expenses.html">مصروف مقدم</a>
+      <a class="chip" href="cost-of-goods-sold.html">تكلفة المبيعات</a>
+      <a class="chip" href="employee-advance.html">سلفة موظف</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cashier-shift">
+    <span>
+      <span class="t">شرح تسوية الكاشير على قناة المحاسبة</span><br>
+      <span class="s">الفرق بيتحسب على مين</span>
+    </span>
+    <span class="sub-btn">اشترك في القناة</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="https://www.youtube.com/@ahsibhasah?sub_confirmation=1">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

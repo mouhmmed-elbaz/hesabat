@@ -2102,6 +2102,153 @@
     run();
   };
 
+  /* ================= المصروفات المستحقة ================= */
+  Pages['accrued-expenses'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.accruedExpenses({ monthly: UI.val('monthly'), months: UI.val('months'), paid: UI.val('paid') });
+      last = r;
+      UI.setHTML('rAccrued', Calc.fmt(r.accrued, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المصروف الشهري', v: UI.money(r.monthly, 2) },
+        { k: 'عدد الشهور', v: Calc.fmt(r.months, 0) },
+        { k: 'إجمالي المستحق عليك', v: UI.money(r.due, 2) },
+        { k: 'اللي اتدفع فعلًا', v: UI.money(r.paid, 2) + ' (' + Calc.pct(r.paidPct, 1) + ')' },
+        { k: 'المصروف المستحق (التزام)', v: UI.money(r.accrued, 2), total: true },
+        { k: 'زيادة دفع', v: r.overpaid > 0 ? UI.money(r.overpaid, 2) : 'مفيش' },
+        { k: 'متوسط الاستحقاق الشهري', v: UI.money(r.monthlyAfter, 2) }
+      ]);
+    }
+    UI.wire(['monthly', 'months', 'paid'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'المصروفات المستحقة — حاسبات\n' +
+        'إجمالي مستحق: ' + UI.money(last.due, 2) + '\n' +
+        'لسه مستحق: ' + UI.money(last.accrued, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= المصروفات المقدمة ================= */
+  Pages['prepaid-expenses'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.prepaidExpenses({ total: UI.val('total'), months: UI.val('months'), elapsed: UI.val('elapsed') });
+      last = r;
+      UI.setHTML('rPrepaid', Calc.fmt(r.remaining, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ المدفوع مقدمًا', v: UI.money(r.total, 2) },
+        { k: 'مدة التوزيع', v: Calc.fmt(r.months, 0) + ' شهر' },
+        { k: 'الحمل الشهري', v: UI.money(r.monthly, 2) },
+        { k: 'الشهور المنقضية', v: Calc.fmt(r.elapsed, 0) },
+        { k: 'اللي اتحمّل على المصروف', v: UI.money(r.consumed, 2) + ' (' + Calc.pct(r.consumedPct, 1) + ')' },
+        { k: 'المتبقي (مصروف مقدم)', v: UI.money(r.remaining, 2), total: true },
+        { k: 'الشهور الباقية', v: Calc.fmt(r.remainingMonths, 0) }
+      ]);
+    }
+    UI.wire(['total', 'months', 'elapsed'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'المصروفات المقدمة — حاسبات\n' +
+        'اتحمل: ' + UI.money(last.consumed, 2) + '\n' +
+        'متبقي: ' + UI.money(last.remaining, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة المبيعات ================= */
+  Pages['cost-of-goods-sold'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.costOfGoodsSold({
+        opening: UI.val('opening'), purchases: UI.val('purchases'),
+        closing: UI.val('closing'), sales: UI.val('sales')
+      });
+      last = r;
+      UI.setHTML('rCogs', Calc.fmt(r.cogs, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'مخزون أول الفترة', v: UI.money(r.opening, 2) },
+        { k: '+ المشتريات', v: UI.money(r.purchases, 2) },
+        { k: '= المتاح للبيع', v: UI.money(r.available, 2) },
+        { k: '− مخزون آخر الفترة', v: UI.money(r.closing, 2) },
+        { k: 'تكلفة المبيعات', v: UI.money(r.cogs, 2), total: true },
+        { k: 'المبيعات', v: UI.money(r.sales, 2) },
+        { k: 'الربح الإجمالي', v: UI.money(r.gross, 2) + ' (' + Calc.pct(r.grossPct, 1) + ')' },
+        { k: 'نسبة تكلفة المبيعات', v: Calc.pct(r.cogsPct, 1) }
+      ]);
+    }
+    UI.wire(['opening', 'purchases', 'closing', 'sales'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة المبيعات — حاسبات\n' +
+        'تكلفة المبيعات: ' + UI.money(last.cogs, 2) + '\n' +
+        'الربح الإجمالي: ' + UI.money(last.gross, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تسوية وردية الكاشير ================= */
+  Pages['cashier-shift'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.cashierShift({
+        opening: UI.val('opening'), cashSales: UI.val('cashSales'), expenses: UI.val('expenses'),
+        payouts: UI.val('payouts'), counted: UI.val('counted')
+      });
+      last = r;
+      UI.setHTML('rDiff', Calc.fmt(Math.abs(r.diff), 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'النقدية الافتتاحية', v: UI.money(r.opening, 2) },
+        { k: '+ مبيعات كاش', v: UI.money(r.cashSales, 2) },
+        { k: '− مصاريف نقدية', v: UI.money(r.expenses, 2) },
+        { k: '− مدفوعات ومستقطعات', v: UI.money(r.payouts, 2) },
+        { k: 'المتوقع في الدرج', v: UI.money(r.expected, 2), total: true },
+        { k: 'اللي اتعد فعلًا', v: UI.money(r.counted, 2) },
+        { k: 'الفرق', v: r.balanced ? 'صفر — متطابق' : (r.diff > 0 ? 'زيادة ' + UI.money(r.diff, 2) : 'عجز ' + UI.money(Math.abs(r.diff), 2)) },
+        { k: 'الفرق كنسبة', v: Calc.pct(r.diffPct, 2) }
+      ]);
+    }
+    UI.wire(['opening', 'cashSales', 'expenses', 'payouts', 'counted'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تسوية وردية الكاشير — حاسبات\n' +
+        'المتوقع: ' + UI.money(last.expected, 2) + '\n' +
+        'الفرق: ' + UI.money(last.diff, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= سلفة الموظف ================= */
+  Pages['employee-advance'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.employeeAdvance({
+        advance: UI.val('advance'), deduction: UI.val('deduction'),
+        salary: UI.val('salary'), paidMonths: UI.val('paidMonths')
+      });
+      last = r;
+      UI.setHTML('rRemaining', Calc.fmt(r.remaining, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة السلفة', v: UI.money(r.advance, 2) },
+        { k: 'الخصم الشهري', v: UI.money(r.deduction, 2) },
+        { k: 'الشهور اللي اتخصمت', v: Calc.fmt(r.paidMonths, 0) },
+        { k: 'اللي اتسدد', v: UI.money(r.repaid, 2) + ' (' + Calc.pct(r.repaidPct, 1) + ')' },
+        { k: 'الباقي على الموظف', v: UI.money(r.remaining, 2), total: true },
+        { k: 'شهور باقية للسداد', v: Calc.fmt(r.monthsLeft, 0) },
+        { k: 'خصم الشهر الجاي', v: UI.money(r.thisMonth, 2) },
+        { k: 'صافي المرتب بعد الخصم', v: UI.money(r.netSalary, 2) + ' من ' + UI.money(r.salary, 0) }
+      ]);
+    }
+    UI.wire(['advance', 'deduction', 'salary', 'paidMonths'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'سلفة الموظف — حاسبات\n' +
+        'اتسدد: ' + UI.money(last.repaid, 2) + '\n' +
+        'باقي: ' + UI.money(last.remaining, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

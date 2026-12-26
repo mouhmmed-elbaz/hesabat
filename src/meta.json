@@ -863,6 +863,71 @@
    "ctaTitle": "شرح عمولات المبيعات على قناة المحاسبة",
    "ctaSub": "النسبة المكتوبة مش التكلفة الحقيقية",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=sales-commission"
+  },
+  {
+   "slug": "accrued-expenses",
+   "nav": "مصروف مستحق",
+   "icon": "◔",
+   "homeTitle": "المصروفات المستحقة",
+   "homeBlurb": "المستهلك اللي لسه ماتدفعش.",
+   "title": "حاسبة المصروفات المستحقة والالتزامات",
+   "description": "احسب المصروف المستحق عليك من المصروف الشهري وعدد الشهور والمدفوع فعلًا.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الاستحقاقات على قناة المحاسبة",
+   "ctaSub": "المصروف مش لما تدفع",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=accrued-expenses"
+  },
+  {
+   "slug": "prepaid-expenses",
+   "nav": "مصروف مقدم",
+   "icon": "◕",
+   "homeTitle": "المصروفات المقدمة",
+   "homeBlurb": "توزيع المدفوع مقدمًا على شهوره.",
+   "title": "حاسبة المصروفات المقدمة والحمل الشهري",
+   "description": "وزّع المبلغ المدفوع مقدمًا على مدته، واعرف الحمل الشهري والمتبقي في الأصول.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح المصروفات المقدمة على قناة المحاسبة",
+   "ctaSub": "الدفعة مش مصروف شهر واحد",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=prepaid-expenses"
+  },
+  {
+   "slug": "cost-of-goods-sold",
+   "nav": "تكلفة المبيعات",
+   "icon": "▤",
+   "homeTitle": "تكلفة المبيعات",
+   "homeBlurb": "المخزون والمشتريات والربح الإجمالي.",
+   "title": "حاسبة تكلفة المبيعات والربح الإجمالي",
+   "description": "احسب تكلفة المبيعات من المخزون والمشتريات، والربح الإجمالي ونسبته من المبيعات.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة المبيعات على قناة المحاسبة",
+   "ctaSub": "المبيعات مش ربح",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cost-of-goods-sold"
+  },
+  {
+   "slug": "cashier-shift",
+   "nav": "تسوية كاشير",
+   "icon": "▥",
+   "homeTitle": "تسوية وردية الكاشير",
+   "homeBlurb": "المتوقع في الدرج والفرق.",
+   "title": "حاسبة تسوية وردية الكاشير والعجز",
+   "description": "احسب النقدية المتوقعة في الدرج ومقارنتها بالعدّ الفعلي، واعرف العجز أو الزيادة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تسوية الكاشير على قناة المحاسبة",
+   "ctaSub": "الفرق بيتحسب على مين",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cashier-shift"
+  },
+  {
+   "slug": "employee-advance",
+   "nav": "سلفة موظف",
+   "icon": "⇢",
+   "homeTitle": "سلفة الموظف",
+   "homeBlurb": "المسدد والباقي وصافي المرتب.",
+   "title": "حاسبة سلفة الموظف والخصم من المرتب",
+   "description": "احسب المتبقي من سلفة الموظف وشهور السداد وصافي المرتب بعد الخصم.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح سلف الموظفين على قناة المحاسبة",
+   "ctaSub": "السلفة أصل مش مصروف",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=employee-advance"
   }
  ]
 }

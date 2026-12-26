@@ -1,0 +1,78 @@
+  <h1>حاسبة تسوية وردية الكاشير</h1>
+  <p class="lede">الدرج لازم يساوي الافتتاحي + مبيعات الكاش − المصاريف. أي فرق بيتحسب على الكاشير، فلازم يتحسب بدقة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="opening">النقدية الافتتاحية (ج.م)</label>
+        <input id="opening" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      </div>
+      <div class="field">
+        <label for="cashSales">مبيعات الكاش (ج.م)</label>
+        <input id="cashSales" type="number" inputmode="decimal" min="0" step="100" value="18500">
+      </div>
+      <div class="field">
+        <label for="expenses">مصاريف نقدية (ج.م)</label>
+        <input id="expenses" type="number" inputmode="decimal" min="0" step="100" value="1200">
+      </div>
+      <div class="field">
+        <label for="payouts">مدفوعات ومستقطعات (ج.م)</label>
+        <input id="payouts" type="number" inputmode="decimal" min="0" step="100" value="800">
+      </div>
+      <div class="field">
+        <label for="counted">اللي اتعد في الدرج (ج.م)</label>
+        <input id="counted" type="number" inputmode="decimal" min="0" step="100" value="18200">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الفرق بين المتوقع والعدّ</div>
+      <div class="big"><span class="num" id="rDiff">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المتوقع = النقدية الافتتاحية + مبيعات الكاش − المصاريف النقدية − المدفوعات.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: افتتاحي 2,000 ومبيعات 18,500 ومصاريف 2,000</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>النقدية الافتتاحية</td><td class="n">2,000</td></tr>
+          <tr><td>+ مبيعات الكاش</td><td class="n">18,500</td></tr>
+          <tr><td>− مصاريف نقدية</td><td class="n">1,200</td></tr>
+          <tr><td>− مدفوعات</td><td class="n">800</td></tr>
+          <tr><td><b>المتوقع</b></td><td class="n"><b>18,500</b></td></tr>
+          <tr><td>العدّ الفعلي</td><td class="n">18,200</td></tr>
+          <tr><td><b>عجز</b></td><td class="n"><b>300</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">عجز 300 جنيه على مبيعات 18,500 يعني 1.6٪، وده مش رقم صغير على وردية واحدة. قبل ما تحمّل الكاشير، راجع المصاريف الصغيرة اللي ممكن تكون اتسجلتش، والمرتجعات، وأي فكة اتصرفت من غير إيصال. التسوية اليومية هي اللي بتمنع التراكم، لأن عجز صغير كل يوم بيبقى رقم كبير آخر الشهر ومحدش عارف مصدره.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسوية الوردية آخر الشهر بدل كل وردية.</li>
+      <li>قبول مصاريف من غير إيصال أو مستند.</li>
+      <li>خلط مبيعات الفيزا مع الكاش في نفس الدرج.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قواعد الأمانة النقدية والتسوية اليومية: إجراءات الرقابة الداخلية.</li>
+      <li>الحاسبة استرشادية وبتشتغل على وردية واحدة؛ اعمل تسوية لكل وردية لوحدها.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
