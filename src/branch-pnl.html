@@ -1,0 +1,71 @@
+  <h1>حاسبة ربحية الفرع</h1>
+  <p class="lede">الفرع بيبيع 900 ألف ويطلع ربح 150 ألف؟ اعرف ده كويس ولا بيغطي تكاليفه المحملة بالعافية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="revenue">إيراد الفرع (ج.م)</label>
+        <input id="revenue" type="number" inputmode="decimal" min="0" step="10000" value="900000">
+      </div>
+      <div class="field">
+        <label for="direct">التكلفة المباشرة (ج.م)</label>
+        <input id="direct" type="number" inputmode="decimal" min="0" step="10000" value="600000">
+        <div class="hint">تكلفة المبيعات + مصاريف الفرع المباشرة.</div>
+      </div>
+      <div class="field">
+        <label for="overhead">المصاريف المحملة على الفرع (ج.م)</label>
+        <input id="overhead" type="number" inputmode="decimal" min="0" step="5000" value="150000">
+        <div class="hint">إيجار الإدارة، مرتبات مركزية، إعلانات مشتركة.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">ربح الفرع</div>
+      <div class="big"><span class="num" id="rProfit">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الربح = الإيراد − التكلفة المباشرة − المصاريف المحملة. هامش المساهمة = (الإيراد − المباشر) ÷ الإيراد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: إيراد 900 ألف وتكلفة مباشرة 600 ألف وتحميل 150 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>الإيراد</td><td class="n">900,000</td></tr>
+          <tr><td>− التكلفة المباشرة</td><td class="n">600,000</td></tr>
+          <tr><td>= هامش المساهمة</td><td class="n">300,000 (33.3٪)</td></tr>
+          <tr><td>− المصاريف المحملة</td><td class="n">150,000</td></tr>
+          <tr><td><b>ربح الفرع</b></td><td class="n"><b>150,000 (16.7٪)</b></td></tr>
+          <tr><td>إيراد التعادل</td><td class="n">450,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفرع بيغطي مصاريفه المحملة ويطلع ربح 150 ألف، وهامش المساهمة 33.3٪ معناه إن كل جنيه زيادة في الإيراد بيضيف 33 قرش على ربح الفرع. وإيراد التعادل 450 ألف — تحت الرقم ده الفرع بيبقى خاسر بعد التحميل. ولاحظ الفرق بين قرارين: لو بتقرر تقفل الفرع، شوف هامش المساهمة (المصاريف المحملة هتفضل موجودة على الشركة)، ولو بتقيس أداء الفرع، شوف الربح بعد التحميل. خلط القرارين هو أشهر غلطة في تحليل الفروع.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>الحكم على الفرع من الإيراد من غير التكلفة المباشرة.</li>
+      <li>الخلط بين قرار الإغلاق (هامش المساهمة) وتقييم الأداء (بعد التحميل).</li>
+      <li>توزيع المصاريف المركزية بأساس عشوائي مش بيقيس الاستفادة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تحليل ربحية الفروع وهامش المساهمة: المحاسبة الإدارية.</li>
+      <li>أساس تحميل المصاريف المركزية قرار إداري، والحاسبة بتستخدم الرقم اللي بتدخله.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

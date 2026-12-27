@@ -1742,6 +1742,93 @@
     };
   };
 
+  /* ---------------- زيادة الإيجار السنوية ---------------- */
+  Calc.rentEscalation = function (o) {
+    var rent = Math.max(0, +o.rent || 0);
+    var pct = (+o.increase || 0) / 100;
+    var years = Math.max(1, Math.min(20, Math.round(+o.years || 3)));
+    var rows = [], total = 0, cur = rent;
+    for (var y = 1; y <= years; y++) {
+      var annual = cur * 12;
+      rows.push({ year: y, monthly: cur, annual: annual });
+      total += annual;
+      cur = cur * (1 + pct);
+    }
+    return {
+      rent: rent, increasePct: pct * 100, years: years, rows: rows,
+      total: total, averageMonthly: total / (years * 12),
+      lastMonthly: rows[rows.length - 1].monthly,
+      extraVsFlat: total - rent * 12 * years
+    };
+  };
+
+  /* ---------------- دفعة مقدمة لمورد ---------------- */
+  Calc.supplierAdvance = function (o) {
+    var advance = Math.max(0, +o.advance || 0);
+    var invoice = Math.max(0, +o.invoice || 0);
+    var applied = Math.min(advance, invoice);
+    return {
+      advance: advance, invoice: invoice, applied: applied,
+      remainingAdvance: advance - applied,
+      dueToSupplier: Math.max(0, invoice - advance),
+      advancePct: advance > 0 ? (applied / advance) * 100 : 0,
+      settled: Math.abs(advance - invoice) < 0.5
+    };
+  };
+
+  /* ---------------- تحصيل دين مشطوب ---------------- */
+  Calc.badDebtRecovery = function (o) {
+    var debt = Math.max(0, +o.debt || 0);
+    var recovered = Math.max(0, +o.recovered || 0);
+    var got = Math.min(debt, recovered);
+    return {
+      debt: debt, recovered: got,
+      remaining: debt - got,
+      recoveryPct: debt > 0 ? (got / debt) * 100 : 0,
+      isFull: debt > 0 && Math.abs(debt - got) < 0.5
+    };
+  };
+
+  /* ---------------- ربحية الفرع ---------------- */
+  Calc.branchPnl = function (o) {
+    var revenue = Math.max(0, +o.revenue || 0);
+    var direct = Math.max(0, +o.direct || 0);
+    var overhead = Math.max(0, +o.overhead || 0);
+    var gross = revenue - direct;
+    var profit = gross - overhead;
+    return {
+      revenue: revenue, direct: direct, overhead: overhead,
+      gross: gross, profit: profit,
+      grossPct: revenue > 0 ? (gross / revenue) * 100 : 0,
+      profitPct: revenue > 0 ? (profit / revenue) * 100 : 0,
+      overheadPct: revenue > 0 ? (overhead / revenue) * 100 : 0,
+      breakEvenRevenue: (revenue > 0 && gross > 0) ? (overhead / (gross / revenue)) : 0
+    };
+  };
+
+  /* ---------------- قرض بفترة سماح ---------------- */
+  Calc.loanGrace = function (o) {
+    var amount = Math.max(0, +o.amount || 0);
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var grace = Math.max(0, Math.round(+o.graceMonths || 0));
+    var years = Math.max(1, Math.round(+o.years || 5));
+    var monthlyRate = rate / 12;
+    var graceInterest = amount * rate * (grace / 12);
+    var principal = amount + graceInterest;
+    var n = years * 12;
+    var installment = monthlyRate > 0
+      ? principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -n))
+      : principal / n;
+    var totalPaid = installment * n;
+    return {
+      amount: amount, rate: rate * 100, graceMonths: grace, years: years,
+      graceInterest: graceInterest, principal: principal,
+      installment: installment, months: n, totalPaid: totalPaid,
+      totalInterest: totalPaid - principal,
+      costVsNoGrace: graceInterest + (totalPaid - principal)
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

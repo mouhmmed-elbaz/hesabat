@@ -2249,6 +2249,142 @@
     run();
   };
 
+  /* ================= زيادة الإيجار ================= */
+  Pages['rent-escalation'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.rentEscalation({ rent: UI.val('rent'), increase: UI.val('increase'), years: UI.val('years') });
+      last = r;
+      UI.setHTML('rTotal', Calc.fmt(r.total, 0));
+      var rows = [{ k: 'الإيجار الشهري الحالي', v: UI.money(r.rent, 0) }, { k: 'نسبة الزيادة السنوية', v: Calc.pct(r.increasePct, 1) }];
+      r.rows.forEach(function (x) {
+        rows.push({ k: 'سنة ' + x.year + ' — شهري ' + UI.money(x.monthly, 0), v: UI.money(x.annual, 0) });
+      });
+      rows.push({ k: 'إجمالي العقد', v: UI.money(r.total, 0), total: true });
+      rows.push({ k: 'متوسط شهري على المدة', v: UI.money(r.averageMonthly, 0) });
+      rows.push({ k: 'زيادة عن عقد ثابت', v: UI.money(r.extraVsFlat, 0) });
+      UI.setRows(UI.$('rows'), rows);
+    }
+    UI.wire(['rent', 'increase', 'years'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة عقد الإيجار — حاسبات\n' +
+        'إجمالي المدة: ' + UI.money(last.total, 0) + '\n' +
+        'متوسط شهري: ' + UI.money(last.averageMonthly, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= دفعة مقدمة لمورد ================= */
+  Pages['supplier-advance'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.supplierAdvance({ advance: UI.val('advance'), invoice: UI.val('invoice') });
+      last = r;
+      UI.setHTML('rAdv', Calc.fmt(r.remainingAdvance, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الدفعة المقدمة', v: UI.money(r.advance, 2) },
+        { k: 'قيمة الفاتورة', v: UI.money(r.invoice, 2) },
+        { k: 'المستخدم من الدفعة', v: UI.money(r.applied, 2) + ' (' + Calc.pct(r.advancePct, 1) + ' من الدفعة)' },
+        { k: 'الباقي ليك عند المورد', v: UI.money(r.remainingAdvance, 2), total: true },
+        { k: 'مستحق على الشركة للمورد', v: UI.money(r.dueToSupplier, 2) },
+        { k: 'الحالة', v: r.settled ? 'الدفعة والفاتورة متساويين' : (r.dueToSupplier > 0 ? 'فيه باقي مستحق للمورد' : 'فيه رصيد دفعة ليك') }
+      ]);
+    }
+    UI.wire(['advance', 'invoice'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الدفعة المقدمة للمورد — حاسبات\n' +
+        'مستخدم: ' + UI.money(last.applied, 2) + '\n' +
+        'باقي دفعة: ' + UI.money(last.remainingAdvance, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تحصيل دين مشطوب ================= */
+  Pages['bad-debt-recovery'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.badDebtRecovery({ debt: UI.val('debt'), recovered: UI.val('recovered') });
+      last = r;
+      UI.setHTML('rRec', Calc.fmt(r.recovered, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ المشطوب', v: UI.money(r.debt, 2) },
+        { k: 'اللي اتحصل', v: UI.money(r.recovered, 2) },
+        { k: 'نسبة التحصيل', v: Calc.pct(r.recoveryPct, 1) },
+        { k: 'الباقي مشطوب', v: UI.money(r.remaining, 2), total: true },
+        { k: 'الحالة', v: r.isFull ? 'اتحصل بالكامل' : 'تحصيل جزئي' }
+      ]);
+    }
+    UI.wire(['debt', 'recovered'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تحصيل دين مشطوب — حاسبات\n' +
+        'اتحصل: ' + UI.money(last.recovered, 2) + '\n' +
+        'باقي مشطوب: ' + UI.money(last.remaining, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= ربحية الفرع ================= */
+  Pages['branch-pnl'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.branchPnl({ revenue: UI.val('revenue'), direct: UI.val('direct'), overhead: UI.val('overhead') });
+      last = r;
+      UI.setHTML('rProfit', Calc.fmt(r.profit, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إيراد الفرع', v: UI.money(r.revenue, 0) },
+        { k: 'التكلفة المباشرة', v: UI.money(r.direct, 0) },
+        { k: 'هامش المساهمة', v: UI.money(r.gross, 0) + ' (' + Calc.pct(r.grossPct, 1) + ')' },
+        { k: 'المصاريف المحملة', v: UI.money(r.overhead, 0) + ' (' + Calc.pct(r.overheadPct, 1) + ')' },
+        { k: 'ربح الفرع', v: UI.money(r.profit, 0), total: true },
+        { k: 'نسبة ربح الفرع', v: Calc.pct(r.profitPct, 1) },
+        { k: 'إيراد التعادل بعد التحميل', v: UI.money(r.breakEvenRevenue, 0) },
+        { k: 'الحكم', v: r.profit > 0 ? 'الفرع مغطي تكاليفه المحملة' : 'الفرع مش مغطي التكاليف المحملة' }
+      ]);
+    }
+    UI.wire(['revenue', 'direct', 'overhead'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ربحية الفرع — حاسبات\n' +
+        'هامش المساهمة: ' + UI.money(last.gross, 0) + '\n' +
+        'ربح الفرع: ' + UI.money(last.profit, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= قرض بفترة سماح ================= */
+  Pages['loan-grace'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.loanGrace({
+        amount: UI.val('amount'), rate: UI.val('rate'),
+        graceMonths: UI.val('graceMonths'), years: UI.val('years')
+      });
+      last = r;
+      UI.setHTML('rInstall', Calc.fmt(r.installment, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'مبلغ القرض', v: UI.money(r.amount, 2) },
+        { k: 'شهور السماح', v: Calc.fmt(r.graceMonths, 0) },
+        { k: 'فوايد فترة السماح', v: UI.money(r.graceInterest, 2) },
+        { k: 'الأصل بعد الرسملة', v: UI.money(r.principal, 2) },
+        { k: 'القسط الشهري', v: UI.money(r.installment, 2), total: true },
+        { k: 'عدد الأقساط', v: Calc.fmt(r.months, 0) },
+        { k: 'إجمالي المدفوع', v: UI.money(r.totalPaid, 2) },
+        { k: 'إجمالي الفوايد', v: UI.money(r.totalInterest, 2) }
+      ]);
+    }
+    UI.wire(['amount', 'rate', 'graceMonths', 'years'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'قرض بفترة سماح — حاسبات\n' +
+        'القسط: ' + UI.money(last.installment, 2) + '\n' +
+        'إجمالي المدفوع: ' + UI.money(last.totalPaid, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

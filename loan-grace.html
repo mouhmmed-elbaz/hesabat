@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة القرض بفترة سماح — القسط والفوايد</title>
+<meta name="description" content="احسب فوايد فترة السماح والقسط الشهري بعد رسملتها، وإجمالي المدفوع.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة القرض بفترة سماح — القسط والفوايد">
+<meta property="og:description" content="احسب فوايد فترة السماح والقسط الشهري بعد رسملتها، وإجمالي المدفوع.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة القرض بفترة سماح — القسط والفوايد","description":"احسب فوايد فترة السماح والقسط الشهري بعد رسملتها، وإجمالي المدفوع.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/loan-grace.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"قرض بسماح","item":"https://mouhmmed-elbaz.github.io/hesabat/loan-grace.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"فترة السماح بتبقى مجانية؟","acceptedAnswer":{"@type":"Answer","text":"لأ في الغالب. الفوايد بتتراكم وبتترسمل أو بتتدفع شهريًا، والاتنين بيكلفوك."}},{"@type":"Question","name":"القسط بيتحسب على إيه؟","acceptedAnswer":{"@type":"Answer","text":"على الأصل بعد إضافة فوايد السماح لو اترسمّلت، وعلى مدة السداد المتفق عليها."}},{"@type":"Question","name":"أقارن عرضين إزاي؟","acceptedAnswer":{"@type":"Answer","text":"بإجمالي المدفوع على المدة كاملة، مع المصاريف، مش بالقسط الشهري."}},{"@type":"Question","name":"أقدر أسدد قبل الميعاد؟","acceptedAnswer":{"@type":"Answer","text":"غالبًا أيوه، وبتحتاج تعرف شرط تعويض السداد المبكر في العقد — «محتاج تحقق» من البنك."}}]}</script>
+</head>
+<body data-page="loan-grace">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة القرض بفترة سماح</h1>
+  <p class="lede">قرض بفترة سماح 6 شهور؟ الفوايد بتتراكم في الفترة دي وبتتضاف على الأصل، فالقسط بعدها بيطلع أعلى.</p>
+
+  <section class="card intro-card"><p class="intro">قرض بفترة سماح 6 شهور بيبان مريح في الأول، لكن الفوايد بتتراكم في الفترة دي وبتتضاف على الأصل، فالقسط بعدها بيطلع أعلى. الحاسبة بتطلع فوايد السماح والقسط الحقيقي. في المثال: 500 ألف بفايدة 18٪ وسماح 6 شهور، فوايد الفترة 45 ألف، والأصل بعد الرسملة 545 ألف، والقسط على 5 سنين 13,839.42، وإجمالي المدفوع 830,365، يعني فوايد 285,365. لو البنك بيحصّل فوايد السماح شهريًا بدل رسملتها، الأصل يفضل 500 ألف والقسط يقل — وده بند لازم تتأكد منه في العقد. وفيه فرق تاني مهم: هل فترة السماح بتأجل السداد كله بنفس المدة، ولا بتأجل الأصل بس والفوايد بتتدفع؟ الاتنين بيغيروا الرقم. اطلب جدول سداد مكتوب من البنك وقارنه بالحساب قبل التوقيع، وخد بالك من المصاريف الإدارية والتأمين على الحياة. الحاسبة استرشادية وبتفترض رسملة فوايد السماح.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">مبلغ القرض (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="18">
+      </div>
+      <div class="field">
+        <label for="graceMonths">شهور السماح</label>
+        <input id="graceMonths" type="number" inputmode="numeric" min="0" max="36" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="years">مدة السداد بعد السماح (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="15" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري بعد السماح</div>
+      <div class="big"><span class="num" id="rInstall">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · فوايد فترة السماح = المبلغ × النسبة × (شهور السماح ÷ 12)، وبتتضاف على الأصل قبل حساب القسط.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 500 ألف بفايدة 18٪ وسماح 6 شهور وسداد 5 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>مبلغ القرض</td><td class="n">500,000</td></tr>
+          <tr><td>فوايد فترة السماح (6 شهور)</td><td class="n">45,000</td></tr>
+          <tr><td>الأصل بعد رسملة الفوايد</td><td class="n">545,000</td></tr>
+          <tr><td><b>القسط الشهري</b></td><td class="n"><b>13,839.42</b></td></tr>
+          <tr><td>إجمالي المدفوع</td><td class="n">830,365.08</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">فترة السماح مش مجانية: 45 ألف فايدة اتراكمت في 6 شهور واتضافت على الأصل، فالقسط اتحسب على 545 ألف مش 500. لو الفايدة بتتدفع شهريًا في فترة السماح بدل رسملتها، الأصل يفضل 500 ألف والقسط يقل — وده بند لازم تتأكد منه في العقد. وإجمالي المدفوع 830 ألف يعني الفوايد كلها 330 ألف تقريبًا، منها 45 ألف من فترة السماح. اطلب من البنك جدول سداد مكتوب وقارنه بالحساب قبل التوقيع.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>افتراض إن فترة السماح بلا فايدة.</li>
+      <li>مقارنة عرض بسماح بعرض بدون سماح على أساس القسط بس.</li>
+      <li>إهمال المصاريف الإدارية والتأمين على الحياة في المقارنة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب القسط المتناقص: معادلة الأقساط المتساوية على الرصيد المتناقص.</li>
+      <li>رسملة فوايد فترة السماح أو دفعها شهريًا: بند تعاقدي، والحاسبة بتفترض الرسملة. النسب الفعلية من البنك «محتاج تحقق».</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>افتراض إن فترة السماح بلا فايدة.</li>
+      <li>مقارنة عرض بسماح بعرض بدون سماح على أساس القسط بس.</li>
+      <li>إهمال المصاريف الإدارية والتأمين على الحياة.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>فترة السماح بتبقى مجانية؟</summary>
+      <div class="a">لأ في الغالب. الفوايد بتتراكم وبتترسمل أو بتتدفع شهريًا، والاتنين بيكلفوك.</div>
+    </details>
+    <details class="qa">
+      <summary>القسط بيتحسب على إيه؟</summary>
+      <div class="a">على الأصل بعد إضافة فوايد السماح لو اترسمّلت، وعلى مدة السداد المتفق عليها.</div>
+    </details>
+    <details class="qa">
+      <summary>أقارن عرضين إزاي؟</summary>
+      <div class="a">بإجمالي المدفوع على المدة كاملة، مع المصاريف، مش بالقسط الشهري.</div>
+    </details>
+    <details class="qa">
+      <summary>أقدر أسدد قبل الميعاد؟</summary>
+      <div class="a">غالبًا أيوه، وبتحتاج تعرف شرط تعويض السداد المبكر في العقد — «محتاج تحقق» من البنك.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="loan.html">قسط القرض</a> — القسط الشهري، وإجمالي الفايدة، وجدول السداد شهر بشهر، وكام توفر لو زوّدت القسط.</li>
+      <li><a href="loan-comparison.html">مقارنة عرضي تمويل</a> — القسط وإجمالي الفوايد لكل عرض والفرق.</li>
+      <li><a href="car-loan.html">تمويل السيارة</a> — قسط العربية على 3 و5 و7 سنين، وإجمالي الفايدة، والفرق بين التقسيط وسعر الكاش.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+      <a class="chip" href="annual-tax-trueup.html">تسوية الضريبة</a>
+      <a class="chip" href="ar-aging.html">أعمار الديون</a>
+      <a class="chip" href="breakeven.html">التعادل</a>
+      <a class="chip" href="margin-markup.html">الهامش</a>
+      <a class="chip" href="property-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="eos-provision.html">مخصص المكافأة</a>
+      <a class="chip" href="cash-discount.html">الخصم النقدي</a>
+      <a class="chip" href="stock-turnover.html">دوران المخزون</a>
+      <a class="chip" href="dso-collection.html">فترة التحصيل</a>
+      <a class="chip" href="cash-cycle.html">دورة النقد</a>
+      <a class="chip" href="leave-encashment.html">بدل الإجازات</a>
+      <a class="chip" href="salary-increase.html">أثر الزيادة</a>
+      <a class="chip" href="invoice-vat-reverse.html">استخراج الضريبة</a>
+      <a class="chip" href="reorder-point.html">نقطة الطلب</a>
+      <a class="chip" href="payroll-deductions.html">خصومات المرتب</a>
+      <a class="chip" href="budget-variance.html">انحراف الموازنة</a>
+      <a class="chip" href="salary-offer-compare.html">مقارنة عروض</a>
+      <a class="chip" href="employee-cost.html">تكلفة الموظف</a>
+      <a class="chip" href="corporate-tax.html">ضريبة الشركات</a>
+      <a class="chip" href="legal-reserve.html">الاحتياطي القانوني</a>
+      <a class="chip" href="property-transfer-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="bad-debt-provision.html">مخصص الديون</a>
+      <a class="chip" href="bill-discount.html">خصم الكمبيالة</a>
+      <a class="chip" href="petty-cash-reconciliation.html">تسوية العهدة</a>
+      <a class="chip" href="inventory-shrinkage.html">الفاقد</a>
+      <a class="chip" href="cash-vs-installment.html">كاش ولا تقسيط</a>
+      <a class="chip" href="salary-raise-budget.html">زيادة الشيت</a>
+      <a class="chip" href="npv-irr.html">NPV وIRR</a>
+      <a class="chip" href="loan-comparison.html">مقارنة تمويل</a>
+      <a class="chip" href="job-costing.html">أمر شغل</a>
+      <a class="chip" href="overhead-allocation.html">توزيع التكاليف</a>
+      <a class="chip" href="dividend-split.html">توزيع الأرباح</a>
+      <a class="chip" href="bank-reconciliation.html">تسوية البنك</a>
+      <a class="chip" href="working-capital.html">رأس المال العامل</a>
+      <a class="chip" href="deferred-revenue.html">إيراد مقدم</a>
+      <a class="chip" href="asset-disposal.html">بيع أصل</a>
+      <a class="chip" href="sales-commission.html">عمولة مبيعات</a>
+      <a class="chip" href="accrued-expenses.html">مصروف مستحق</a>
+      <a class="chip" href="prepaid-expenses.html">مصروف مقدم</a>
+      <a class="chip" href="cost-of-goods-sold.html">تكلفة المبيعات</a>
+      <a class="chip" href="cashier-shift.html">تسوية كاشير</a>
+      <a class="chip" href="employee-advance.html">سلفة موظف</a>
+      <a class="chip" href="rent-escalation.html">زيادة الإيجار</a>
+      <a class="chip" href="supplier-advance.html">دفعة لمورد</a>
+      <a class="chip" href="bad-debt-recovery.html">تحصيل مشطوب</a>
+      <a class="chip" href="branch-pnl.html">ربحية فرع</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=loan-grace">
+    <span>
+      <span class="t">شرح فترة السماح على قناة المحاسبة</span><br>
+      <span class="s">السماح مش مجاني</span>
+    </span>
+    <span class="sub-btn">اشترك في القناة</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="package.html">باكج شيتات الباز (7 ملفات إكسل)</a> · <a href="https://www.youtube.com/@ahsibhasah?sub_confirmation=1">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+    <p class="foot-sites">مواقع تانية: <a href="https://mohamed-elbaz-accountant.netlify.app/">محمد الباز · محاسب</a> · <a href="https://mouhmmed-elbaz.github.io/hesabat/">حاسبات مالية</a> · <a href="https://mouhmmed-elbaz.github.io/tools/">أدوات مجانية</a> · <a href="https://mouhmmed-elbaz.github.io/library/">مكتبة الباز</a> · <a href="https://mouhmmed-elbaz.github.io/cinema/">سينما الباز</a></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

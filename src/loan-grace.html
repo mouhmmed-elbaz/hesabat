@@ -1,0 +1,72 @@
+  <h1>حاسبة القرض بفترة سماح</h1>
+  <p class="lede">قرض بفترة سماح 6 شهور؟ الفوايد بتتراكم في الفترة دي وبتتضاف على الأصل، فالقسط بعدها بيطلع أعلى.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="amount">مبلغ القرض (ج.م)</label>
+        <input id="amount" type="number" inputmode="decimal" min="0" step="10000" value="500000">
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="18">
+      </div>
+      <div class="field">
+        <label for="graceMonths">شهور السماح</label>
+        <input id="graceMonths" type="number" inputmode="numeric" min="0" max="36" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="years">مدة السداد بعد السماح (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="15" step="1" value="5">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري بعد السماح</div>
+      <div class="big"><span class="num" id="rInstall">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · فوايد فترة السماح = المبلغ × النسبة × (شهور السماح ÷ 12)، وبتتضاف على الأصل قبل حساب القسط.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 500 ألف بفايدة 18٪ وسماح 6 شهور وسداد 5 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>مبلغ القرض</td><td class="n">500,000</td></tr>
+          <tr><td>فوايد فترة السماح (6 شهور)</td><td class="n">45,000</td></tr>
+          <tr><td>الأصل بعد رسملة الفوايد</td><td class="n">545,000</td></tr>
+          <tr><td><b>القسط الشهري</b></td><td class="n"><b>13,839.42</b></td></tr>
+          <tr><td>إجمالي المدفوع</td><td class="n">830,365.08</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">فترة السماح مش مجانية: 45 ألف فايدة اتراكمت في 6 شهور واتضافت على الأصل، فالقسط اتحسب على 545 ألف مش 500. لو الفايدة بتتدفع شهريًا في فترة السماح بدل رسملتها، الأصل يفضل 500 ألف والقسط يقل — وده بند لازم تتأكد منه في العقد. وإجمالي المدفوع 830 ألف يعني الفوايد كلها 330 ألف تقريبًا، منها 45 ألف من فترة السماح. اطلب من البنك جدول سداد مكتوب وقارنه بالحساب قبل التوقيع.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>افتراض إن فترة السماح بلا فايدة.</li>
+      <li>مقارنة عرض بسماح بعرض بدون سماح على أساس القسط بس.</li>
+      <li>إهمال المصاريف الإدارية والتأمين على الحياة في المقارنة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب القسط المتناقص: معادلة الأقساط المتساوية على الرصيد المتناقص.</li>
+      <li>رسملة فوايد فترة السماح أو دفعها شهريًا: بند تعاقدي، والحاسبة بتفترض الرسملة. النسب الفعلية من البنك «محتاج تحقق».</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

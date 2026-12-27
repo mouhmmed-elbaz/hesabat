@@ -1,0 +1,63 @@
+  <h1>حاسبة تحصيل دين مشطوب</h1>
+  <p class="lede">شطبت دين 50 ألف من سنة، والعميل رجع دفع 30 ألف. الفلوس دي إيراد الشهر ده، مش تصحيح للسنة اللي فاتت.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="debt">المبلغ المشطوب (ج.م)</label>
+        <input id="debt" type="number" inputmode="decimal" min="0" step="1000" value="50000">
+      </div>
+      <div class="field">
+        <label for="recovered">اللي اتحصل فعلًا (ج.م)</label>
+        <input id="recovered" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المبلغ المحصل</div>
+      <div class="big"><span class="num" id="rRec">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المحصل = الأقل بين المبلغ المشطوب واللي رجع فعلًا، والباقي = المشطوب − المحصل.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: دين مشطوب 50 ألف واتحصل 30 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>الدين المشطوب</td><td class="n">50,000</td></tr>
+          <tr><td>اتحصل</td><td class="n">30,000</td></tr>
+          <tr><td>نسبة التحصيل</td><td class="n">60٪</td></tr>
+          <tr><td><b>الباقي مشطوب</b></td><td class="n"><b>20,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">المحصل بيتسجل إيراد في الفترة اللي اتحصل فيها (أو بيخفض مخصص الديون لو المخصص لسه موجود)، مش بيرجع يعدل قوائم السنة اللي اتشطب فيها. لو المخصص لسه موجود، القيد بيكون مدين نقدية ودائن مخصص؛ ولو المخصص اتقفل، بيتسجل إيراد تحصيل دين مشطوب. النقطة المهمة للضريبة: هل التحصيل ده دخل خاضع ولا بيخصم من مصروف سبق خصمه؟ الإجابة بتحدد المعالجة، ومحتاجة مراجعة محاسبك.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>إعادة تسجيل الدين كمدين جديد بعد تحصيله.</li>
+      <li>تعديل قوائم سنة سابقة بدل تسجيل التحصيل في السنة الحالية.</li>
+      <li>تسجيل التحصيل إيراد من غير مراجعة معالجة الضريبة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معالجة الديون المشطوبة وتحصيلها لاحقًا: معايير المحاسبة المصرية وأساسيات المحاسبة المالية.</li>
+      <li>المعالجة الضريبية للتحصيل بعد الشطب «محتاج تحقق» من محاسب أو مستشار ضريبي.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

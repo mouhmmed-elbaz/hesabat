@@ -1,0 +1,67 @@
+  <h1>حاسبة زيادة الإيجار السنوية وتكلفة العقد</h1>
+  <p class="lede">عقد إيجار بزيادة 10٪ كل سنة؟ اعرف تكلفة العقد كله من أول يوم، مش إيجار السنة الأولى.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="rent">الإيجار الشهري الحالي (ج.م)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+      <div class="field">
+        <label for="increase">نسبة الزيادة السنوية (٪)</label>
+        <input id="increase" type="number" inputmode="decimal" min="0" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="years">مدة العقد (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="20" step="1" value="3">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">إجمالي الإيجار على مدة العقد</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · السنة الأولى = الإيجار الشهري × 12، وكل سنة بعدها بتزيد بالنسبة المتفق عليها.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: إيجار 15 ألف شهريًا بزيادة 10٪ لمدة 3 سنين</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>السنة</th><th class="n">الإيجار الشهري</th><th class="n">السنوي</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="n">15,000</td><td class="n">180,000</td></tr>
+          <tr><td>2</td><td class="n">16,500</td><td class="n">198,000</td></tr>
+          <tr><td>3</td><td class="n">18,150</td><td class="n">217,800</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>—</b></td><td class="n"><b>595,800</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">العقد بيكلفك 595,800 جنيه على 3 سنين، بمتوسط شهري 16,550، وده أكتر من إيجار السنة الأولى. الفرق عن عقد ثابت بـ15 ألف (540 ألف) هو 55,800 جنيه — ده اللي بتدفعه مقابل الزيادة. لو بتقارن مكانين، قارن الإجمالي مش إيجار السنة الأولى، لأن عرض بإيجار أقل وزيادة أعلى ممكن يطلع أغلى في الآخر. وكمان خد بالك من بند الزيادة: هل النسبة على الإيجار الحالي ولا على إيجار السنة الأولى؟ فيه فرق كبير لما المدة تطول.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة العروض بإيجار السنة الأولى بس.</li>
+      <li>الخلط بين الزيادة على الإيجار الحالي والزيادة التراكمية على إيجار السنة الأولى.</li>
+      <li>نسيان مصاريف الصيانة والتأمين والودائع في حساب تكلفة العقد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب الزيادة السنوية: معادلة رياضية على شروط العقد المكتوبة، والحاسبة بتطبق النسبة اللي بتدخلها.</li>
+      <li>قانون العلاقة الإيجارية 4/1996 والقوانين المعدلة — الزيادة لازم تكون مكتوبة في العقد، والحدود القانونية «محتاج تحقق» حسب نوع العقد وتاريخه.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

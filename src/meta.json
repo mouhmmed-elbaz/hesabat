@@ -928,6 +928,71 @@
    "ctaTitle": "شرح سلف الموظفين على قناة المحاسبة",
    "ctaSub": "السلفة أصل مش مصروف",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=employee-advance"
+  },
+  {
+   "slug": "rent-escalation",
+   "nav": "زيادة الإيجار",
+   "icon": "⌂",
+   "homeTitle": "زيادة الإيجار السنوية",
+   "homeBlurb": "تكلفة العقد كله مش السنة الأولى.",
+   "title": "حاسبة زيادة الإيجار السنوية وتكلفة العقد",
+   "description": "احسب إيجار كل سنة بزيادة سنوية وإجمالي تكلفة العقد على مدته، وقارنه بعقد ثابت.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح عقود الإيجار على قناة المحاسبة",
+   "ctaSub": "السنة الأولى مش التكلفة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=rent-escalation"
+  },
+  {
+   "slug": "supplier-advance",
+   "nav": "دفعة لمورد",
+   "icon": "⇥",
+   "homeTitle": "الدفعة المقدمة للمورد",
+   "homeBlurb": "المستخدم والباقي ليك عند المورد.",
+   "title": "حاسبة الدفعة المقدمة للمورد وتسويتها",
+   "description": "احسب المستخدم من الدفعة المقدمة والباقي ليك عند المورد والمستحق عليه بعد الفاتورة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الدفعات المقدمة على قناة المحاسبة",
+   "ctaSub": "الدفعة أصل مش مصروف",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=supplier-advance"
+  },
+  {
+   "slug": "bad-debt-recovery",
+   "nav": "تحصيل مشطوب",
+   "icon": "↺",
+   "homeTitle": "تحصيل دين مشطوب",
+   "homeBlurb": "اللي رجع من الدين المشطوب.",
+   "title": "حاسبة تحصيل الدين المشطوب",
+   "description": "احسب المبلغ المحصل من دين مشطوب ونسبة التحصيل والباقي، قبل تسجيل القيد.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح الديون المشطوبة على قناة المحاسبة",
+   "ctaSub": "الفلوس رجعت — تتسجل إزاي",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bad-debt-recovery"
+  },
+  {
+   "slug": "branch-pnl",
+   "nav": "ربحية فرع",
+   "icon": "⌸",
+   "homeTitle": "ربحية الفرع",
+   "homeBlurb": "هامش المساهمة والربح بعد التحميل.",
+   "title": "حاسبة ربحية الفرع وهامش المساهمة",
+   "description": "احسب هامش مساهمة الفرع وربحه بعد تحميل المصاريف، وإيراد التعادل.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح ربحية الفروع على قناة المحاسبة",
+   "ctaSub": "الفرع بيغطي ولا بيخسر",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=branch-pnl"
+  },
+  {
+   "slug": "loan-grace",
+   "nav": "قرض بسماح",
+   "icon": "◷",
+   "homeTitle": "قرض بفترة سماح",
+   "homeBlurb": "فوايد السماح والقسط الحقيقي.",
+   "title": "حاسبة القرض بفترة سماح — القسط والفوايد",
+   "description": "احسب فوايد فترة السماح والقسط الشهري بعد رسملتها، وإجمالي المدفوع.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح فترة السماح على قناة المحاسبة",
+   "ctaSub": "السماح مش مجاني",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=loan-grace"
   }
  ]
 }

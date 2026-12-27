@@ -1,0 +1,64 @@
+  <h1>حاسبة الدفعة المقدمة للمورد وتسويتها</h1>
+  <p class="lede">دفعت 100 ألف مقدمًا وبعدين وصلت فاتورة بـ60 ألف؟ لازم تعرف الباقي من حقك عند المورد كام.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="advance">الدفعة المقدمة (ج.م)</label>
+        <input id="advance" type="number" inputmode="decimal" min="0" step="5000" value="100000">
+      </div>
+      <div class="field">
+        <label for="invoice">قيمة الفاتورة المستلمة (ج.م)</label>
+        <input id="invoice" type="number" inputmode="decimal" min="0" step="5000" value="60000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الباقي من الدفعة المقدمة</div>
+      <div class="big"><span class="num" id="rAdv">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المستخدم من الدفعة = الأقل بين الدفعة والفاتورة، والباقي = الدفعة − المستخدم.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: دفعة 100 ألف وفاتورة 60 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>الدفعة المقدمة</td><td class="n">100,000</td></tr>
+          <tr><td>الفاتورة المستلمة</td><td class="n">60,000</td></tr>
+          <tr><td>المستخدم من الدفعة</td><td class="n">60,000</td></tr>
+          <tr><td><b>الباقي ليك عند المورد</b></td><td class="n"><b>40,000</b></td></tr>
+          <tr><td>مستحق على الشركة للمورد</td><td class="n">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الـ40 ألف دي أصل عندك (دفعة مقدمة لمورد) مش مصروف، وبتفضل في الميزانية لحد ما تتحول لمخزون أو مصروف. لو الفاتورة كانت 250 ألف، الدفعة تتستخدم كلها والمستحق على الشركة 150 ألف. الغلط الشائع إن الدفعة تتسجل مصروف على طول، فتكلفة الشهر تطلع عالية والفاتورة بعد كده تتسجل مرتين. ولازم كل دفعة مقدمة يكون لها مستند ومطابقة مع المورد، خصوصًا في آخر السنة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسجيل الدفعة المقدمة كمصروف بدل أصل.</li>
+      <li>تسجيل الفاتورة كاملة من غير خصم الدفعة، فالالتزام يطلع مضاعف.</li>
+      <li>عدم مطابقة رصيد الدفعات مع كشف المورد آخر السنة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تصنيف الدفعات المقدمة كأصل ومطابقتها مع الموردين: أساسيات المحاسبة المالية.</li>
+      <li>الحاسبة استرشادية وبتشتغل على دفعة واحدة وفاتورة واحدة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
