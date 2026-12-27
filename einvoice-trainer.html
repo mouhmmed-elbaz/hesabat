@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكي الفاتورة الإلكترونية — تدريب</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --brand:#0f766e; --brand-2:#115e59; --accent:#f59e0b; --danger:#b91c1c; --ok:#15803d;
+  --soft:#f8fafc;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
+  background:linear-gradient(180deg,#0f172a 0,#1e293b 220px,#f1f5f9 220px,#f1f5f9 100%);
+  color:var(--ink); min-height:100vh; padding-bottom:96px;
+}
+header{color:#e2e8f0;padding:18px 16px 10px;max-width:640px;margin:0 auto}
+header h1{font-size:19px;margin:0 0 4px;font-weight:700}
+header p{margin:0;font-size:12.5px;line-height:1.6;color:#94a3b8}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px}
+.bar{display:flex;gap:6px;margin:10px 0 14px}
+.bar i{flex:1;height:5px;border-radius:9px;background:#334155}
+.bar i.on{background:var(--accent)}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 6px 24px rgba(15,23,42,.10);margin-bottom:12px}
+h2{font-size:16.5px;margin:0 0 4px}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+label small{font-weight:400;color:var(--muted);font-size:11.5px}
+input,select{
+  width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:11px;
+  font-size:15px;font-family:inherit;background:#fff;color:var(--ink)
+}
+input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+input[inputmode="decimal"]{direction:ltr;text-align:right}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{
+  display:block;width:100%;padding:14px;border-radius:13px;border:0;font-size:16px;
+  font-family:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:#fff
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#e2e8f0;color:#0f172a}
+.btn.small{padding:10px;font-size:13.5px;font-weight:600}
+.btn:disabled{opacity:.45}
+nav.foot{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:10px;max-width:640px;margin:0 auto}
+nav.foot .btn{flex:1}
+nav.foot .btn.ghost{flex:0 0 96px}
+.hide{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:600;font-size:11.5px}
+td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.tot b{direction:ltr;font-variant-numeric:tabular-nums}
+.tot.grand{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:16px;font-weight:800}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:10px 12px;border-radius:11px;font-size:12.5px;line-height:1.7}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;padding:12px;border-radius:12px;font-size:13.5px;line-height:1.8}
+.err b{display:block;margin-bottom:6px}
+.err ul{margin:0;padding-inline-start:18px}
+.okbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;text-align:center}
+.okbox .lbl{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.okbox .uuid{direction:ltr;font-size:15px;font-weight:800;word-break:break-all;margin:6px 0 4px;color:#065f46;font-family:ui-monospace,Menlo,monospace}
+.chip{display:inline-block;background:#e0f2fe;color:#075985;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700;margin:2px 0}
+.line{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px;background:var(--soft)}
+.line h3{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.line h3 span{font-size:11.5px;color:var(--muted);font-weight:500}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-size:11px;overflow:auto;max-height:320px;direction:ltr;text-align:left;line-height:1.5}
+.steps-mini{font-size:12px;color:var(--muted);margin:0 0 10px}
+a{color:var(--brand)}
+details{margin-top:10px}
+summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--brand-2)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>محاكي الفاتورة الإلكترونية — تدريب</h1>
+  <p>نسخة تدريب مبنية على دليل المستخدم الرسمي ومواصفات الفاتورة v1.0 الصادرة من مصلحة الضرائب المصرية. دي <b>مش</b> المنظومة نفسها، وأي فاتورة تطلع منها مالهاش أي أثر ضريبي.</p>
+  <button id="demoBtn" type="button" style="margin-top:10px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:12.5px;cursor:pointer">املا بيانات تجريبية</button>
+</header>
+
+<div class="wrap">
+  <div class="bar" id="bar"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- STEP 1 -->
+  <section class="card step" data-step="0">
+    <h2>١. بيانات البائع</h2>
+    <p class="sub">دي بيانات شركتك زي ما هي مسجلة في المصلحة. رقم التسجيل الضريبي لازم يطابق اللي في ملف الممول، وإلا الفاتورة ترفض.</p>
+
+    <label>رقم التسجيل الضريبي <small>(أرقام فقط)</small></label>
+    <input id="s_trn" inputmode="numeric" placeholder="مثال: 10201020102">
+
+    <label>اسم الشركة</label>
+    <input id="s_name" placeholder="مثال: العلمية للحوم">
+
+    <div class="row">
+      <div>
+        <label>كود الفرع <small>(إلزامي)</small></label>
+        <input id="s_branch" inputmode="numeric" placeholder="0">
+      </div>
+      <div>
+        <label>كود النشاط <small>(رقم النشاط الضريبي)</small></label>
+        <input id="s_activity" inputmode="numeric" placeholder="مثال: 1010">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>المحافظة</label>
+        <input id="s_gov" placeholder="الشرقية">
+      </div>
+      <div>
+        <label>المدينة</label>
+        <input id="s_city" placeholder="الزقازيق">
+      </div>
+    </div>
+
+    <label>الشارع</label>
+    <input id="s_street" placeholder="شارع ...">
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card step hide" data-step="1">
+    <h2>٢. بيانات المشتري</h2>
+    <p class="sub">لو الفاتورة لممول مسجل (B2B) لازم رقمه الضريبي. لو بيع لمستهلك نهائي، اختار «فاتورة بسيطة» وسيب بيانات المشتري فاضية.</p>
+
+    <label>نوع الفاتورة</label>
+    <select id="i_kind">
+      <option value="b2b">فاتورة ضريبية لممول مسجل (B2B)</option>
+      <option value="b2c">فاتورة بسيطة لمستهلك نهائي (B2C)</option>
+    </select>
+
+    <div id="buyerFields">
+      <label>رقم التسجيل الضريبي للمشتري</label>
+      <input id="b_trn" inputmode="numeric" placeholder="أرقام فقط">
+
+      <label>اسم المشتري</label>
+      <input id="b_name" placeholder="اسم الشركة المشترية">
+
+      <div class="row">
+        <div>
+          <label>المحافظة</label>
+          <input id="b_gov" placeholder="القاهرة">
+        </div>
+        <div>
+          <label>المدينة</label>
+          <input id="b_city" placeholder="مدينة نصر">
+        </div>
+      </div>
+
+      <label>الشارع</label>
+      <input id="b_street" placeholder="شارع ...">
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card step hide" data-step="2">
+    <h2>٣. بيانات الفاتورة</h2>
+    <p class="sub">رقم الفاتورة الداخلي هو اللي بيربط فاتورتك بدفاترك. لازم يكون مختلف عن أي فاتورة تانية سجلتها قبل كده.</p>
+
+    <label>رقم الفاتورة الداخلي <small>(internalId)</small></label>
+    <input id="i_internal" placeholder="مثال: 2026/1452">
+
+    <label>تاريخ ووقت الإصدار <small>(بتوقيت UTC — مش بتوقيت مصر)</small></label>
+    <input id="i_date" type="datetime-local">
+
+    <div class="note" style="margin-top:12px">
+      وقت الإصدار لازم يكون في الماضي، والتوقيت بتاعه UTC. لو كتبت وقت مصر زي ما هو، الفاتورة تطلع بفرق ساعتين وتترفض «تاريخ في المستقبل».
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card step hide" data-step="3">
+    <h2>٤. بنود الفاتورة</h2>
+    <p class="sub">كل سطر لازم كود صنف (GS1 أو EGS) ونوع ضريبة. من غير كود الصنف المنظومة بترفض الفاتورة.</p>
+
+    <div id="lines"></div>
+    <button class="btn ghost small" id="addLine" type="button">+ إضافة بند</button>
+
+    <details>
+      <summary>أنواع الضرائب وأكوادها</summary>
+      <table style="margin-top:8px">
+        <tr><th>الاختيار</th><th>الكود</th><th>النوع الفرعي</th></tr>
+        <tr><td>ض.ق.م 14%</td><td>T1</td><td>V009</td></tr>
+        <tr><td>ض.ق.م 5%</td><td>T1</td><td>V010</td></tr>
+        <tr><td>معفاة</td><td>T1</td><td>V003</td></tr>
+        <tr><td>غير خاضعة</td><td>T1</td><td>V004</td></tr>
+        <tr><td>خصم وإضافة</td><td>T4</td><td>W001 / W002 / W004 / W010</td></tr>
+      </table>
+      <p class="sub" style="margin-top:8px">الكودين ونسبهم من جدول «Tax Types» الرسمي في SDK المصلحة. نسبة الخصم والإضافة بيحددها نوع التعامل، فاكتبها انت.</p>
+    </details>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="card step hide" data-step="4">
+    <h2>٥. مراجعة قبل الإرسال</h2>
+    <p class="sub">المنظومة بتحسب الضريبة والإجمالي لوحدها من البنود. راجع الأرقام قبل ما تبعت.</p>
+    <div id="review"></div>
+    <div id="reviewErr"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card hide" id="resultCard"></section>
+
+  <section class="card hide" id="jsonCard">
+    <h2>الملف اللي بيتبعت للمنظومة</h2>
+    <p class="sub">ده نفس شكل الفاتورة بصيغة JSON اللي بيتبعت على <span style="direction:ltr;display:inline-block">POST /api/v1.0/documentsubmissions/</span> (بدون التوقيع الرقمي، لأن التوقيع بيتم بالختم الإلكتروني على جهازك).</p>
+    <pre id="jsonOut"></pre>
+    <button class="btn ghost small" id="copyJson" type="button">نسخ الملف</button>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>أشهر أسباب رفض الفاتورة على المنظومة</summary>
+      <ul style="font-size:13.5px;line-height:1.9;padding-inline-start:18px;margin:10px 0 0">
+        <li>رقم التسجيل الضريبي للبائع أو المشتري مش مطابق للمسجل في المصلحة.</li>
+        <li>كود صنف ناقص أو مش منشور على المنظومة (GS1 أو EGS).</li>
+        <li>نسبة ضريبة مش مطابقة لنوع السلعة.</li>
+        <li>الإجمالي مش مطابق لمجموع البنود والضرائب.</li>
+        <li>تاريخ الإصدار في المستقبل أو بتوقيت غلط.</li>
+        <li>رقم فاتورة داخلي مكرر على فاتورة اتسجلت قبل كده.</li>
+        <li>فاتورة ملغاة أو إشعار دائن بدون مرجع للفاتورة الأصلية.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<nav class="foot" id="foot">
+  <button class="btn ghost" id="prev" type="button">السابق</button>
+  <button class="btn" id="next" type="button">التالي</button>
+</nav>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const STEPS = 5;
+let step = 0;
+
+const TAX_OPTIONS = [
+  {v:"T1|V009|14", t:"ض.ق.م 14% (سلع عامة)", rate:14, type:"T1", sub:"V009"},
+  {v:"T1|V010|5",  t:"ض.ق.م 5% (نسب أخرى)", rate:5,  type:"T1", sub:"V010"},
+  {v:"T1|V003|0",  t:"معفاة",               rate:0,  type:"T1", sub:"V003"},
+  {v:"T1|V004|0",  t:"غير خاضعة للضريبة",    rate:0,  type:"T1", sub:"V004"},
+  {v:"T4|W001|1",  t:"خصم وإضافة — مقاولات", rate:1,  type:"T4", sub:"W001"},
+  {v:"T4|W002|1",  t:"خصم وإضافة — توريدات", rate:1,  type:"T4", sub:"W002"},
+  {v:"T4|W004|3",  t:"خصم وإضافة — خدمات",   rate:3,  type:"T4", sub:"W004"},
+  {v:"T4|W010|5",  t:"خصم وإضافة — أتعاب مهنية", rate:5, type:"T4", sub:"W010"}
+];
+const UNITS = [["EA","عدد"],["KG","كيلو"],["LTR","لتر"],["MTR","متر"],["MTQ","متر مكعب"],["HUR","ساعة"],["DAY","يوم"],["TNE","طن"],["SET","طقم"]];
+
+let lines = [ newLine() ];
+function newLine(){ return {desc:"", schema:"EGS", code:"", unit:"EA", qty:"", price:"", disc:"0", tax:TAX_OPTIONS[0].v}; }
+
+/* ---------- rendering ---------- */
+function renderLines(){
+  const box = $("lines");
+  box.innerHTML = "";
+  lines.forEach((l,i)=>{
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `
+      <h3>بند ${i+1} <span>${i>0?'<button type="button" class="del" data-i="'+i+'" style="border:0;background:none;color:#b91c1c;font-size:12px;cursor:pointer">حذف</button>':''}</span></h3>
+      <label>وصف الصنف</label>
+      <input data-i="${i}" data-f="desc" value="${esc(l.desc)}" placeholder="مثال: لحمة بقري مفرومة">
+      <div class="row">
+        <div>
+          <label>نظام التكويد</label>
+          <select data-i="${i}" data-f="schema">
+            <option value="EGS"${l.schema==="EGS"?" selected":""}>EGS (كود محلي)</option>
+            <option value="GS1"${l.schema==="GS1"?" selected":""}>GS1 (باركود عالمي)</option>
+          </select>
+        </div>
+        <div>
+          <label>كود الصنف</label>
+          <input data-i="${i}" data-f="code" value="${esc(l.code)}" placeholder="مثال: 10001234">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>الوحدة</label>
+          <select data-i="${i}" data-f="unit">
+            ${UNITS.map(u=>`<option value="${u[0]}"${l.unit===u[0]?" selected":""}>${u[0]} — ${u[1]}</option>`).join("")}
+          </select>
+        </div>
+        <div>
+          <label>الكمية</label>
+          <input data-i="${i}" data-f="qty" inputmode="decimal" value="${esc(l.qty)}" placeholder="0">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>سعر الوحدة (جنيه)</label>
+          <input data-i="${i}" data-f="price" inputmode="decimal" value="${esc(l.price)}" placeholder="0.00">
+        </div>
+        <div>
+          <label>خصم %</label>
+          <input data-i="${i}" data-f="disc" inputmode="decimal" value="${esc(l.disc)}" placeholder="0">
+        </div>
+      </div>
+      <label>نوع الضريبة</label>
+      <select data-i="${i}" data-f="tax">
+        ${TAX_OPTIONS.map(t=>`<option value="${t.v}"${l.tax===t.v?" selected":""}>${t.t}</option>`).join("")}
+      </select>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll("input,select").forEach(el=>{
+    el.addEventListener("input", e=>{
+      const i = +e.target.dataset.i, f = e.target.dataset.f;
+      lines[i][f] = e.target.value;
+      if(f==="tax"){ /* keep */ }
+      save();
+    });
+  });
+  box.querySelectorAll(".del").forEach(b=>b.addEventListener("click", e=>{
+    lines.splice(+e.target.dataset.i,1); renderLines(); save();
+  }));
+}
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------- collect + validate ---------- */
+function readForm(){
+  return {
+    seller:{
+      trn:$("s_trn").value.trim(), name:$("s_name").value.trim(), branchId:$("s_branch").value.trim(),
+      activity:$("s_activity").value.trim(), gov:$("s_gov").value.trim(), city:$("s_city").value.trim(),
+      street:$("s_street").value.trim()
+    },
+    kind:$("i_kind").value,
+    buyer:{
+      trn:$("b_trn").value.trim(), name:$("b_name").value.trim(),
+      gov:$("b_gov").value.trim(), city:$("b_city").value.trim(), street:$("b_street").value.trim()
+    },
+    inv:{ internal:$("i_internal").value.trim(), date:$("i_date").value }
+  };
+}
+
+function validate(d){
+  const e = [];
+  const digits = s => /^\d+$/.test(s);
+  if(!d.seller.trn) e.push("رقم التسجيل الضريبي للبائع مطلوب.");
+  else if(!digits(d.seller.trn)) e.push("رقم التسجيل الضريبي للبائع لازم أرقام فقط، من غير شرطات أو مسافات.");
+  if(!d.seller.name) e.push("اسم الشركة (البائع) مطلوب.");
+  if(!d.seller.branchId) e.push("كود الفرع مطلوب للبائع المسجل كشركة.");
+  if(!d.seller.gov || !d.seller.city || !d.seller.street) e.push("عنوان البائع ناقص (محافظة/مدينة/شارع).");
+  if(!d.inv.internal) e.push("رقم الفاتورة الداخلي مطلوب، ولازم يكون مختلف عن أي فاتورة سابقة.");
+  if(!d.inv.date) e.push("تاريخ ووقت الإصدار مطلوب.");
+  else {
+    const t = new Date(d.inv.date + ":00Z");
+    if(isNaN(t)) e.push("تاريخ الإصدار غير صحيح.");
+    else if(t.getTime() > Date.now() + 60000) e.push("تاريخ الإصدار في المستقبل — المنظومة بترفض الوقت اللي لسه مجاش (الوقت هنا UTC).");
+  }
+  if(d.kind === "b2b"){
+    if(!d.buyer.trn) e.push("رقم التسجيل الضريبي للمشتري مطلوب في الفاتورة الضريبية (B2B).");
+    else if(!digits(d.buyer.trn)) e.push("رقم التسجيل الضريبي للمشتري لازم أرقام فقط.");
+    if(!d.buyer.name) e.push("اسم المشتري مطلوب.");
+    if(!d.buyer.gov || !d.buyer.city || !d.buyer.street) e.push("عنوان المشتري ناقص.");
+  }
+  if(!lines.length) e.push("الفاتورة لازم يكون فيها بند واحد على الأقل.");
+  lines.forEach((l,i)=>{
+    const n = i+1;
+    if(!l.desc) e.push(`البند ${n}: الوصف مطلوب.`);
+    if(!l.code) e.push(`البند ${n}: كود الصنف مطلوب (GS1 أو EGS) — من غيره الفاتورة ترفض.`);
+    const q = num(l.qty), p = num(l.price), ds = num(l.disc);
+    if(!(q > 0)) e.push(`البند ${n}: الكمية لازم أكبر من صفر.`);
+    if(!(p >= 0) || l.price === "") e.push(`البند ${n}: سعر الوحدة مطلوب.`);
+    if(ds < 0 || ds > 100) e.push(`البند ${n}: نسبة الخصم لازم بين 0 و100.`);
+    if(decimals(l.price) > 5) e.push(`البند ${n}: سعر الوحدة بخانات عشرية أكتر من 5 — المنظومة بتقبل 5 بحد أقصى.`);
+    if(!l.tax) e.push(`البند ${n}: نوع الضريبة مطلوب.`);
+  });
+  return e;
+}
+function num(v){ const n = parseFloat(String(v).replace(/[^\d.\-]/g,"")); return isNaN(n)?0:n; }
+function decimals(v){ const s = String(v); const i = s.indexOf("."); return i<0?0:(s.length-i-1); }
+const TAX_LABEL = {T1:"ض.ق.م (T1)", T4:"خصم وإضافة (T4)"};
+const r5 = n => Math.round(n*1e5)/1e5;
+const money = n => n.toLocaleString("en-EG",{minimumFractionDigits:2, maximumFractionDigits:2});
+
+function compute(d){
+  const rows = lines.map(l=>{
+    const t = TAX_OPTIONS.find(x=>x.v===l.tax) || TAX_OPTIONS[0];
+    const q = num(l.qty), p = num(l.price), ds = num(l.disc);
+    const salesTotal = r5(q*p);
+    const discAmt = r5(salesTotal*ds/100);
+    const netTotal = r5(salesTotal-discAmt);
+    const taxAmt = r5(netTotal*t.rate/100);
+    return {desc:l.desc, code:l.code, schema:l.schema, unit:l.unit, qty:q, price:p, discRate:ds,
+            salesTotal, discAmt, netTotal, taxType:t.type, sub:t.sub, rate:t.rate, taxAmt,
+            total: r5(netTotal+taxAmt)};
+  });
+  const totalSales = r5(rows.reduce((a,r)=>a+r.salesTotal,0));
+  const totalDisc  = r5(rows.reduce((a,r)=>a+r.discAmt,0));
+  const netAmount  = r5(totalSales-totalDisc);
+  const byType = {};
+  rows.forEach(r=>{ byType[r.taxType] = r5((byType[r.taxType]||0) + r.taxAmt); });
+  const taxSum = r5(Object.values(byType).reduce((a,b)=>a+b,0));
+  return {rows, totalSales, totalDisc, netAmount, byType, taxSum, totalAmount: r5(netAmount+taxSum)};
+}
+
+/* ---------- review ---------- */
+function renderReview(){
+  const d = readForm();
+  const errs = validate(d);
+  const c = compute(d);
+  const ee = $("reviewErr");
+  ee.innerHTML = errs.length ? `<div class="err"><b>لسه فيه ${errs.length} حاجة ناقصة:</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  const rowsHtml = c.rows.map((r,i)=>`
+    <tr>
+      <td>${i+1}. ${esc(r.desc||"—")}<br><small style="color:#64748b">${esc(r.schema)} ${esc(r.code||"—")} · ${r.qty} ${esc(r.unit)} × ${money(r.price)}</small></td>
+      <td class="num">${money(r.netTotal)}</td>
+      <td class="num">${r.rate}%<br><small>${money(r.taxAmt)}</small></td>
+      <td class="num">${money(r.total)}</td>
+    </tr>`).join("");
+  $("review").innerHTML = `
+    <div class="chip">${d.kind==="b2b"?"فاتورة ضريبية B2B":"فاتورة بسيطة B2C"}</div>
+    <table>
+      <tr><th>البند</th><th>الصافي</th><th>الضريبة</th><th>الإجمالي</th></tr>
+      ${rowsHtml || `<tr><td colspan="4" style="color:#b91c1c">مفيش بنود</td></tr>`}
+    </table>
+    <div style="margin-top:14px">
+      <div class="tot"><span>إجمالي المبيعات</span><b>${money(c.totalSales)}</b></div>
+      <div class="tot"><span>إجمالي الخصم</span><b>${money(c.totalDisc)}</b></div>
+      <div class="tot"><span>الصافي</span><b>${money(c.netAmount)}</b></div>
+      ${Object.entries(c.byType).map(([k,v])=>`<div class="tot"><span>${TAX_LABEL[k]||k}</span><b>${money(v)}</b></div>`).join("")}
+      <div class="tot grand"><span>الإجمالي المستحق</span><b>${money(c.totalAmount)} ج.م</b></div>
+    </div>
+    <div class="note" style="margin-top:12px">
+      البائع: ${esc(d.seller.name||"—")} · ${esc(d.seller.trn||"—")}<br>
+      المشتري: ${esc(d.kind==="b2b"?(d.buyer.name||"—"):"مستهلك نهائي")}<br>
+      رقم الفاتورة: ${esc(d.inv.internal||"—")}
+    </div>`;
+  $("next").disabled = errs.length > 0;
+  $("next").textContent = errs.length ? "فيه بيانات ناقصة" : "إرسال الفاتورة";
+}
+
+/* ---------- submit ---------- */
+function uuid(){
+  if(crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{
+    const r = Math.random()*16|0; return (c==="x"?r:(r&0x3|0x8)).toString(16);
+  });
+}
+
+function usedIds(){
+  try{ return JSON.parse(localStorage.getItem("einvoice-used")||"[]"); }catch(e){ return []; }
+}
+function rememberId(x){
+  const u = usedIds(); if(!u.includes(x)) u.push(x);
+  try{ localStorage.setItem("einvoice-used", JSON.stringify(u.slice(-50))); }catch(e){}
+}
+function submit(){
+  const d = readForm();
+  const errs = validate(d);
+  if(errs.length){ renderReview(); return; }
+
+  // رقم داخلي مكرر = رفض من المنظومة
+  if(usedIds().includes(d.inv.internal)){
+    $("resultCard").classList.remove("hide");
+    $("jsonCard").classList.add("hide");
+    $("resultCard").innerHTML = `
+      <div class="err"><b>الفاتورة اترفضت</b>
+      <ul><li>رقم الفاتورة الداخلي «${esc(d.inv.internal)}» اتسجل قبل كده على فاتورة تانية. المنظومة بترفض التكرار لأنها بتعتمد عليه في منع تسجيل نفس الفاتورة مرتين.</li></ul></div>
+      <p class="sub" style="margin-top:12px">الحل: رقم داخلي جديد (مثال: زوّد /2 في الآخر)، وبعدها ابعت تاني.</p>
+      <button class="btn" type="button" onclick="document.getElementById('resultCard').classList.add('hide');show(2)">غيّر الرقم الداخلي</button>`;
+    $("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+
+  const c = compute(d);
+  const id = uuid();
+  const iso = new Date(d.inv.date + ":00Z").toISOString().replace(".000Z","Z");
+
+  const doc = {
+    issuer:{ type:"B", id:d.seller.trn, name:d.seller.name,
+      address:{ branchId:d.seller.branchId, country:"EG", governate:d.seller.gov, regionCity:d.seller.city, street:d.seller.street } },
+    receiver: d.kind==="b2b" ? { type:"B", id:d.buyer.trn, name:d.buyer.name,
+      address:{ country:"EG", governate:d.buyer.gov, regionCity:d.buyer.city, street:d.buyer.street } } : {},
+    documentType:"i", documentTypeVersion:"1.0", dateTimeIssued:iso,
+    taxpayerActivityCode: d.seller.activity || undefined,
+    internalId: d.inv.internal,
+    invoiceLines: c.rows.map(r=>({
+      description:r.desc, itemType:r.schema, itemCode:r.code, unitType:r.unit,
+      quantity:r.qty, unitValue:{currencySold:"EGP", amountEGP:r.price},
+      salesTotal:r.salesTotal, discount:r.discAmt?{rate:r.discRate, amount:r.discAmt}:undefined,
+      netTotal:r.netTotal, total:r.total,
+      taxableItems:[{taxType:r.taxType, subType:r.sub, rate:r.rate, amount:r.taxAmt}]
+    })),
+    totalSalesAmount:c.totalSales, totalDiscountAmount:c.totalDisc, netAmount:c.netAmount,
+    taxTotals:Object.entries(c.byType).map(([k,v])=>({taxType:k, amount:v})),
+    totalAmount:c.totalAmount,
+    signatures:[{type:"I", value:"SIGNATURE_PLACEHOLDER"}]
+  };
+
+  $("resultCard").classList.remove("hide");
+  $("resultCard").innerHTML = `
+    <div class="okbox">
+      <div class="lbl">الفاتورة اتقبلت — UUID</div>
+      <div class="uuid">${id}</div>
+      <div class="lbl">الحالة: Submitted · رقم الفاتورة ${esc(d.inv.internal)} · الإجمالي ${money(c.totalAmount)} ج.م</div>
+    </div>
+    <p class="sub" style="margin-top:12px">في المنظومة الحقيقية الـ UUID ده هو اللي المصلحة بترجعه بعد الاستلام، وبيه بتتابع حالة الفاتورة (مقبولة/مرفوضة/ملغاة). هنا رقم تدريبي مش مسجل عند حد.</p>
+    <div class="note">الخطوة اللي بعدها في الشغل الحقيقي: تسجيل الفاتورة على المنظومة، ثم متابعة إشعار القبول أو الرفض، ولو مرفوضة تصلح السبب وتبعت من جديد برقم داخلي جديد.</div>`;
+  $("jsonCard").classList.remove("hide");
+  $("jsonOut").textContent = JSON.stringify({documents:[doc]}, null, 2);
+  $("resultCard").innerHTML += `<button class="btn ghost" type="button" onclick="resetAll()" style="margin-top:12px">فاتورة جديدة من الأول</button>`;
+  rememberId(d.inv.internal);
+  $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  $("next").disabled = true;
+  $("next").textContent = "اتبعتت";
+}
+
+/* ---------- navigation ---------- */
+function show(i){
+  step = Math.max(0, Math.min(STEPS-1, i));
+  document.querySelectorAll(".step").forEach(s=>s.classList.toggle("hide", +s.dataset.step !== step));
+  [...$("bar").children].forEach((b,k)=>b.classList.toggle("on", k<=step));
+  $("prev").style.visibility = step===0 ? "hidden" : "visible";
+  $("next").textContent = step===STEPS-1 ? "إرسال الفاتورة" : "التالي";
+  $("next").disabled = false;
+  if(step===STEPS-1) renderReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("next").addEventListener("click", ()=>{
+  if(step < STEPS-1){
+    if(step===3 && !lines.length){ lines.push(newLine()); renderLines(); }
+    show(step+1);
+  } else submit();
+});
+$("prev").addEventListener("click", ()=> show(step-1));
+window.resetAll = function(){
+  lines = [newLine()]; renderLines();
+  ["i_internal","b_trn","b_name","b_gov","b_city","b_street"].forEach(id=>{ if($(id)) $(id).value=""; });
+  $("resultCard").classList.add("hide"); $("jsonCard").classList.add("hide");
+  save(); show(2);
+};
+$("addLine").addEventListener("click", ()=>{ lines.push(newLine()); renderLines(); save(); });
+$("i_kind").addEventListener("change", e=>{
+  $("buyerFields").style.display = e.target.value==="b2c" ? "none" : "block";
+  save();
+});
+$("copyJson").addEventListener("click", async ()=>{
+  try{ await navigator.clipboard.writeText($("jsonOut").textContent); $("copyJson").textContent="اتنسخ"; }
+  catch(e){ $("copyJson").textContent="اختار النص وانسخه يدوي"; }
+});
+
+/* ---------- persistence ---------- */
+const KEY = "einvoice-trainer-v1";
+function save(){
+  const d = {f:{}, lines};
+  ["s_trn","s_name","s_branch","s_activity","s_gov","s_city","s_street","i_kind","b_trn","b_name","b_gov","b_city","b_street","i_internal","i_date"].forEach(id=>d.f[id]=$(id).value);
+  try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){}
+}
+function load(){
+  let d=null; try{ d = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!d) return;
+  Object.entries(d.f||{}).forEach(([id,v])=>{ if($(id)) $(id).value = v; });
+  if(Array.isArray(d.lines) && d.lines.length) lines = d.lines;
+  $("buyerFields").style.display = $("i_kind").value==="b2c" ? "none" : "block";
+}
+
+/* ---------- demo fill (also used for screenshots) ---------- */
+function demo(){
+  $("s_trn").value="10201020102"; $("s_name").value="شركة العلمية للحوم"; $("s_branch").value="0";
+  $("s_activity").value="1010"; $("s_gov").value="الشرقية"; $("s_city").value="الزقازيق"; $("s_street").value="شارع الجيش";
+  $("i_kind").value="b2b"; $("buyerFields").style.display="block";
+  $("b_trn").value="201045678"; $("b_name").value="شركة النيل للتجارة";
+  $("b_gov").value="القاهرة"; $("b_city").value="مدينة نصر"; $("b_street").value="شارع عباس العقاد";
+  $("i_internal").value="2026/1452";
+  $("i_date").value = new Date(Date.now()-3600e3).toISOString().slice(0,16);
+  lines = [
+    {desc:"لحمة بقري مفرومة", schema:"EGS", code:"10001234", unit:"KG", qty:"25", price:"180", disc:"0", tax:TAX_OPTIONS[0].v},
+    {desc:"تغليف وكراتين", schema:"EGS", code:"20004567", unit:"EA", qty:"40", price:"12.5", disc:"5", tax:TAX_OPTIONS[0].v}
+  ];
+  renderLines(); save();
+}
+
+document.addEventListener("DOMContentLoaded", ()=>{
+  load();
+  if(!lines.length) lines=[newLine()];
+  renderLines();
+  const now = new Date(Date.now() - 3600e3);
+  if(!$("i_date").value) $("i_date").value = now.toISOString().slice(0,16);
+
+  $("demoBtn").addEventListener("click", ()=>{ demo(); show(0); });
+
+  const h = (location.hash||"").replace("#","");
+  if(h){ demo(); }
+  if(h==="review"){ show(4); }
+  else if(h==="result"){ show(4); submit(); }
+  else if(h==="lines"){ show(3); }
+  else { show(0); }
+});
+</script>
+</body>
+</html>
