@@ -579,15 +579,17 @@ eq('grace total paid', LNG.totalPaid, 830365.08, 1);
 eq('grace total interest', LNG.totalInterest, 285365.08, 1);
 eq('grace zero months', Calc.loanGrace({amount:500000, rate:18, graceMonths:0, years:5}).graceInterest, 0, 0.01);
 
-// ---- دفعة 15: حوافز الضريبة العقارية السنوية
+
+// ---- دفعة 15: حافز تقديم إقرار الضريبة العقارية (من غير جمع الحافزين)
 const PTI = Calc.propertyTaxIncentive({annualTax:1200, unitType:'res', underAccount:'yes', marketValue:5000000});
-eq('pti pct res+under', PTI.pct, 30, 0.01);
-eq('pti discount', PTI.discount, 360, 0.01);
-eq('pti net', PTI.net, 840, 0.01);
+eq('pti base pct res', PTI.basePct, 25, 0.01);
+eq('pti base discount', PTI.baseDiscount, 300, 0.01);
+eq('pti net after base', PTI.netAfterBase, 900, 0.01);
+eq('pti extra announced', PTI.extraAnnounced, 5, 0.01);
 eq('pti eligible', PTI.eligibleExemption ? 1 : 0, 1);
-eq('pti res only', Calc.propertyTaxIncentive({annualTax:1200, unitType:'res', underAccount:'no', marketValue:100}).pct, 25, 0.01);
-eq('pti non+under', Calc.propertyTaxIncentive({annualTax:1200, unitType:'non', underAccount:'yes', marketValue:100}).net, 1020, 0.01);
-eq('pti non only', Calc.propertyTaxIncentive({annualTax:1200, unitType:'non', underAccount:'no', marketValue:100}).pct, 10, 0.01);
+eq('pti non base pct', Calc.propertyTaxIncentive({annualTax:1200, unitType:'non', underAccount:'yes', marketValue:100}).basePct, 10, 0.01);
+eq('pti non net', Calc.propertyTaxIncentive({annualTax:1200, unitType:'non', underAccount:'no', marketValue:100}).netAfterBase, 1080, 0.01);
+eq('pti extra off when no under-account', Calc.propertyTaxIncentive({annualTax:1200, unitType:'res', underAccount:'no', marketValue:100}).extraAnnounced, 0, 0.01);
 eq('pti limit inclusive', Calc.propertyTaxIncentive({annualTax:1000, marketValue:8000000}).eligibleExemption ? 1 : 0, 1);
 eq('pti above limit', Calc.propertyTaxIncentive({annualTax:1000, marketValue:8000001}).eligibleExemption ? 1 : 0, 0);
 

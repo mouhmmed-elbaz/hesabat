@@ -2394,14 +2394,14 @@
         underAccount: UI.val('underAccount'), marketValue: UI.val('marketValue')
       });
       last = r;
-      UI.setHTML('rNet', Calc.fmt(r.net, 2));
+      UI.setHTML('rNet', Calc.fmt(r.netAfterBase, 2));
       UI.setRows(UI.$('rows'), [
         { k: 'الضريبة السنوية المستحقة', v: UI.money(r.annualTax, 2) },
         { k: 'حافز تقديم الإقرار في الموعد', v: Calc.pct(r.basePct, 0) },
-        { k: 'حافز السداد تحت الحساب', v: r.extraPct ? Calc.pct(r.extraPct, 0) : 'مش مستخدم' },
-        { k: 'إجمالي الخصم', v: Calc.pct(r.pct, 0) },
-        { k: 'قيمة الخصم', v: UI.money(r.discount, 2) },
-        { k: 'الصافي بعد الحوافز', v: UI.money(r.net, 2), total: true },
+        { k: 'قيمة الحافز', v: UI.money(r.baseDiscount, 2) },
+        { k: 'الضريبة بعد حافز الإقرار', v: UI.money(r.netAfterBase, 2), total: true },
+        { k: 'حافز السداد تحت الحساب', v: r.extraAnnounced ? '٥٪ إضافية (مش محسوبة هنا)' : 'مش مستخدم' },
+        { k: 'نص المصدر عن الحافزين مع بعض', v: 'الإجمالي يصل إلى ٣٠٪ سكني و١٥٪ غير سكني' },
         { k: 'القيمة السوقية للوحدة', v: UI.money(r.marketValue, 0) },
         { k: 'إعفاء السكن الرئيسي', v: r.eligibleExemption ? 'مؤهل لطلب إعفاء إلكتروني (لحد 8 مليون)' : 'فوق حد الإعفاء (8 مليون)' }
       ]);
@@ -2410,8 +2410,8 @@
     UI.bindShare(function () {
       if (!last) return '';
       return 'الضريبة العقارية السنوية — حاسبات\n' +
-        'الخصم: ' + Calc.pct(last.pct, 0) + '\n' +
-        'الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+        'حافز الإقرار: ' + Calc.pct(last.basePct, 0) + '\n' +
+        'بعد الحافز: ' + UI.money(last.netAfterBase, 2) + UI.siteUrl();
     });
     run();
   };
