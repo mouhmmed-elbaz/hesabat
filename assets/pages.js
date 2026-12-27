@@ -2385,6 +2385,37 @@
     run();
   };
 
+  /* ================= الضريبة العقارية السنوية ================= */
+  Pages['property-tax-annual'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.propertyTaxIncentive({
+        annualTax: UI.val('annualTax'), unitType: UI.val('unitType'),
+        underAccount: UI.val('underAccount'), marketValue: UI.val('marketValue')
+      });
+      last = r;
+      UI.setHTML('rNet', Calc.fmt(r.net, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الضريبة السنوية المستحقة', v: UI.money(r.annualTax, 2) },
+        { k: 'حافز تقديم الإقرار في الموعد', v: Calc.pct(r.basePct, 0) },
+        { k: 'حافز السداد تحت الحساب', v: r.extraPct ? Calc.pct(r.extraPct, 0) : 'مش مستخدم' },
+        { k: 'إجمالي الخصم', v: Calc.pct(r.pct, 0) },
+        { k: 'قيمة الخصم', v: UI.money(r.discount, 2) },
+        { k: 'الصافي بعد الحوافز', v: UI.money(r.net, 2), total: true },
+        { k: 'القيمة السوقية للوحدة', v: UI.money(r.marketValue, 0) },
+        { k: 'إعفاء السكن الرئيسي', v: r.eligibleExemption ? 'مؤهل لطلب إعفاء إلكتروني (لحد 8 مليون)' : 'فوق حد الإعفاء (8 مليون)' }
+      ]);
+    }
+    UI.wire(['annualTax', 'unitType', 'underAccount', 'marketValue'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الضريبة العقارية السنوية — حاسبات\n' +
+        'الخصم: ' + Calc.pct(last.pct, 0) + '\n' +
+        'الصافي: ' + UI.money(last.net, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

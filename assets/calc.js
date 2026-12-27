@@ -1829,6 +1829,24 @@
     };
   };
 
+  /* ---------------- حوافز الضريبة العقارية ---------------- */
+  Calc.propertyTaxIncentive = function (o) {
+    var tax = Math.max(0, +o.annualTax || 0);
+    var res = (o.unitType || 'res') === 'res';
+    var under = (o.underAccount || 'yes') === 'yes';
+    var pct = (res ? 25 : 10) + (under ? 5 : 0);
+    var discount = tax * pct / 100;
+    var marketValue = Math.max(0, +o.marketValue || 0);
+    return {
+      annualTax: tax, unitType: res ? 'res' : 'non', underAccount: under,
+      basePct: res ? 25 : 10, extraPct: under ? 5 : 0, pct: pct,
+      discount: discount, net: tax - discount,
+      marketValue: marketValue,
+      eligibleExemption: marketValue > 0 && marketValue <= 8000000,
+      exemptionLimit: 8000000
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
