@@ -593,5 +593,34 @@ eq('pti extra off when no under-account', Calc.propertyTaxIncentive({annualTax:1
 eq('pti limit inclusive', Calc.propertyTaxIncentive({annualTax:1000, marketValue:8000000}).eligibleExemption ? 1 : 0, 1);
 eq('pti above limit', Calc.propertyTaxIncentive({annualTax:1000, marketValue:8000001}).eligibleExemption ? 1 : 0, 0);
 
+// ---- دفعة 16: تكلفة كيلومتر / تسعير توصيل / تارجت محل / استحقاق فاتورة / تكلفة ساعة
+const CPK = Calc.costPerKm({km:3000, fuel:6000, maintenance:1500, insurance:800, depreciation:2500, other:700, days:26});
+eq('cpk total', CPK.total, 11500, 0.01);
+eq('cpk per km', CPK.perKm, 3.8333, 0.001);
+eq('cpk per day', CPK.perDay, 442.31, 0.01);
+eq('cpk fuel share', CPK.fuelShare, 52.17, 0.01);
+const DLP = Calc.deliveryPricing({distance:12, perKm:4, extra:12, margin:25});
+eq('delivery cost', DLP.tripCost, 60, 0.01);
+eq('delivery price', DLP.price, 75, 0.01);
+eq('delivery profit', DLP.profit, 15, 0.01);
+eq('delivery profit per km', DLP.profitPerKm, 1.25, 0.01);
+const SDT = Calc.shopDailyTarget({rent:15000, salaries:20000, other:5000, days:26, margin:30});
+eq('target fixed', SDT.fixed, 40000, 0.01);
+eq('target daily cost', SDT.dailyCost, 1538.46, 0.01);
+eq('target daily sales', SDT.dailySales, 5128.21, 0.01);
+eq('target monthly sales', SDT.monthlySales, 133333.33, 0.5);
+const IDD = Calc.invoiceDueDate({date:'2026-12-01', terms:30, today:'2026-12-28'});
+eq('due date', IDD.dueDate === '2026-12-31' ? 1 : 0, 1);
+eq('due days left', IDD.daysLeft, 3);
+eq('due overdue flag', IDD.overdue ? 1 : 0, 0);
+eq('due 60 days', Calc.invoiceDueDate({date:'2026-12-01', terms:60, today:'2026-12-28'}).dueDate === '2027-01-30' ? 1 : 0, 1);
+eq('due overdue case', Calc.invoiceDueDate({date:'2026-12-01', terms:10, today:'2026-12-28'}).overdue ? 1 : 0, 1);
+const CPH = Calc.costPerHour({salary:15000, insurance:2000, workDays:26, hours:8, leaveDays:21});
+eq('hour annual cost', CPH.annualCost, 204000, 0.01);
+eq('hour productive days', CPH.productiveDays, 291);
+eq('hour productive hours', CPH.productiveHours, 2328);
+eq('hour cost', CPH.costPerHour, 87.63, 0.01);
+eq('hour cost per day', CPH.costPerDay, 701.03, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

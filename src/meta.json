@@ -1006,6 +1006,71 @@
    "ctaTitle": "شرح الضريبة العقارية على قناة المحاسبة",
    "ctaSub": "الإقرار قبل 31 ديسمبر",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=property-tax-annual"
+  },
+  {
+   "slug": "cost-per-km",
+   "nav": "تكلفة الكيلومتر",
+   "icon": "⛟",
+   "homeTitle": "تكلفة الكيلومتر",
+   "homeBlurb": "بنزين وصيانة وإهلاك في رقم واحد.",
+   "title": "حاسبة تكلفة الكيلومتر للعربية",
+   "description": "احسب تكلفة الكيلومتر الحقيقية: بنزين وصيانة وتأمين وإهلاك ومصاريف، وتكلفة يوم العمل.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة التشغيل على قناة المحاسبة",
+   "ctaSub": "البنزين مش كل التكلفة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cost-per-km"
+  },
+  {
+   "slug": "delivery-pricing",
+   "nav": "تسعير توصيل",
+   "icon": "➤",
+   "homeTitle": "تسعير التوصيل",
+   "homeBlurb": "تكلفة الرحلة والهامش والسعر.",
+   "title": "حاسبة تسعير رحلة التوصيل",
+   "description": "احسب تكلفة رحلة التوصيل من المسافة وتكلفة الكيلومتر، والسعر اللي يحقق الهامش.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تسعير التوصيل على قناة المحاسبة",
+   "ctaSub": "كل أوردر بياخد من ربحك",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=delivery-pricing"
+  },
+  {
+   "slug": "shop-daily-target",
+   "nav": "تارجت المحل",
+   "icon": "◈",
+   "homeTitle": "التارجت اليومي للمحل",
+   "homeBlurb": "كام لازم تبيع في اليوم عشان تغطي.",
+   "title": "حاسبة التارجت اليومي للمحل ونقطة التعادل",
+   "description": "احسب مبيعات التعادل اليومية لمحلك من الإيجار والمرتبات والهامش وأيام العمل.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح التارجت اليومي على قناة المحاسبة",
+   "ctaSub": "تعرف تغطي ولا لأ",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=shop-daily-target"
+  },
+  {
+   "slug": "invoice-due-date",
+   "nav": "استحقاق فاتورة",
+   "icon": "▤",
+   "homeTitle": "تاريخ استحقاق الفاتورة",
+   "homeBlurb": "شروط 30/60/90 والأيام الباقية.",
+   "title": "حاسبة تاريخ استحقاق الفاتورة",
+   "description": "احسب تاريخ استحقاق الفاتورة من تاريخها ومدة الدفع، وشوف كام يوم باقي أو متأخر.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح شروط الدفع على قناة المحاسبة",
+   "ctaSub": "إمتى الفاتورة بقت متأخرة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=invoice-due-date"
+  },
+  {
+   "slug": "cost-per-hour",
+   "nav": "تكلفة الساعة",
+   "icon": "◔",
+   "homeTitle": "تكلفة ساعة العمل",
+   "homeBlurb": "المرتب والتأمينات والإجازات.",
+   "title": "حاسبة تكلفة ساعة العمل الفعلية",
+   "description": "احسب تكلفة ساعة العمل الحقيقية من المرتب والتأمينات وأيام العمل والإجازات.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة العمالة على قناة المحاسبة",
+   "ctaSub": "المرتب مش التكلفة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cost-per-hour"
   }
  ]
 }

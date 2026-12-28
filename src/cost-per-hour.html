@@ -1,0 +1,76 @@
+  <h1>حاسبة تكلفة ساعة العمل</h1>
+  <p class="lede">مرتب 15 ألف مش تكلفة الموظف الحقيقية. التأمينات والإجازات بتقلل الساعات المنتجة وترفع تكلفة الساعة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="salary">المرتب الشهري (ج.م)</label>
+        <input id="salary" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+      <div class="field">
+        <label for="insurance">حصة صاحب العمل من التأمينات (ج.م)</label>
+        <input id="insurance" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      </div>
+      <div class="field">
+        <label for="workDays">أيام العمل في الشهر</label>
+        <input id="workDays" type="number" inputmode="numeric" min="1" max="31" step="1" value="26">
+      </div>
+      <div class="field">
+        <label for="hours">ساعات العمل في اليوم</label>
+        <input id="hours" type="number" inputmode="numeric" min="1" max="16" step="1" value="8">
+      </div>
+      <div class="field">
+        <label for="leaveDays">أيام الإجازات السنوية</label>
+        <input id="leaveDays" type="number" inputmode="numeric" min="0" max="60" step="1" value="21">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة ساعة العمل الفعلية</div>
+      <div class="big"><span class="num" id="rHour">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة السنوية = (المرتب + التأمينات) × 12، والساعات المنتجة = (أيام العمل × 12 − الإجازات) × ساعات اليوم.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مرتب 15 ألف + تأمينات 2 ألف و21 يوم إجازة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>التكلفة السنوية</td><td class="n">204,000</td></tr>
+          <tr><td>الأيام المنتجة (291)</td><td class="n">—</td></tr>
+          <tr><td>الساعات المنتجة</td><td class="n">2,328</td></tr>
+          <tr><td><b>تكلفة الساعة</b></td><td class="n"><b>87.63</b></td></tr>
+          <tr><td>تكلفة يوم العمل</td><td class="n">701.03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">تكلفة الساعة 87.63 جنيه مش 85.23 (اللي هي 15 ألف ÷ 176 ساعة)، لأن التأمينات بتتضاف والإجازات بتقلل الساعات اللي بتشتغلها فعلًا. الرقم ده هو اللي بتسعّر بيه ساعة العمل لو بتقدم خدمة، أو بتقارن بيه تكلفة التوظيف مقابل الاستعانة بمصادر خارجية. ولو الموظف بيشتغل ساعات إضافية، تكلفة الساعة الإضافية أعلى من العادية لأنها بتتضاف على نفس التكلفة الثابتة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب تكلفة الساعة من المرتب الأساسي بس.</li>
+      <li>نسيان التأمينات وحصة صاحب العمل.</li>
+      <li>حساب الساعات بأيام الشهر كلها بدل أيام العمل الفعلية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب تكلفة العمالة: الأجر + مساهمات صاحب العمل ÷ الساعات المنتجة، من محاسبة التكاليف.</li>
+      <li>حصة صاحب العمل من التأمينات 19.25٪ وحدود أجر الاشتراك 3,200–19,300 من يناير 2027 (قانون 148/2019 م 19) — «محتاج تحقق» لو الوضع التأميني للموظف مختلف.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

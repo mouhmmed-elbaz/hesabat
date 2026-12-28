@@ -1,0 +1,76 @@
+  <h1>حاسبة التارجت اليومي للمحل</h1>
+  <p class="lede">المحل بيفتح كل يوم ويصرف إيجار ومرتبات. اعرف كام لازم يبيع في اليوم عشان يغطي مصاريفه بس.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="rent">الإيجار الشهري (ج.م)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="1000" value="15000">
+      </div>
+      <div class="field">
+        <label for="salaries">المرتبات الشهرية (ج.م)</label>
+        <input id="salaries" type="number" inputmode="decimal" min="0" step="1000" value="20000">
+      </div>
+      <div class="field">
+        <label for="other">مصاريف تانية (كهربا، نت، نقل) (ج.م)</label>
+        <input id="other" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="days">أيام العمل في الشهر</label>
+        <input id="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="26">
+      </div>
+      <div class="field">
+        <label for="margin">نسبة الربح الإجمالي (٪)</label>
+        <input id="margin" type="number" inputmode="decimal" min="0" step="1" value="30">
+        <div class="hint">الفرق بين سعر البيع والتكلفة كنسبة من البيع.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">مبيعات التعادل اليومية</div>
+      <div class="big"><span class="num" id="rDaily">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة اليومية = المصاريف الشهرية ÷ أيام العمل، ومبيعات التعادل = التكلفة اليومية ÷ نسبة الربح الإجمالي.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مصاريف 40 ألف شهريًا وهامش 30٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>إيجار + مرتبات + تانية</td><td class="n">40,000</td></tr>
+          <tr><td>التكلفة اليومية (÷26)</td><td class="n">1,538.46</td></tr>
+          <tr><td><b>مبيعات التعادل اليومية</b></td><td class="n"><b>5,128.21</b></td></tr>
+          <tr><td>مبيعات التعادل الشهرية</td><td class="n">133,333.33</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لازم تبيع بـ5,128 جنيه كل يوم عمل عشان تغطي مصاريفك بس، من غير أي ربح. أي يوم أقل من كده بياكل من أيام أحسن. الرقم ده كمان مفيد في تقييم الإيجار: لو الإيجار أعلى بـ5 آلاف في الشهر، التارجت اليومي يزيد 641 جنيه. والهامش هو أخطر رقم في المعادلة، لأن هامش 25٪ بدل 30٪ بيرفع التارجت اليومي لأكتر من 6 آلاف.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة الإيجار بالدخل من غير حساب التارجت اليومي.</li>
+      <li>استخدام نسبة ربح على التكلفة بدل نسبة على البيع.</li>
+      <li>حساب الأيام بأيام الشهر كلها بدل أيام العمل الفعلية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة نقطة التعادل بالهامش: أساسيات المحاسبة الإدارية.</li>
+      <li>المصاريف والأيام والهامش كلها أرقامك، والحاسبة استرشادية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

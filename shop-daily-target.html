@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة التارجت اليومي للمحل ونقطة التعادل</title>
+<meta name="description" content="احسب مبيعات التعادل اليومية لمحلك من الإيجار والمرتبات والهامش وأيام العمل.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة التارجت اليومي للمحل ونقطة التعادل">
+<meta property="og:description" content="احسب مبيعات التعادل اليومية لمحلك من الإيجار والمرتبات والهامش وأيام العمل.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FinanceApplication","name":"حاسبة التارجت اليومي للمحل ونقطة التعادل","description":"احسب مبيعات التعادل اليومية لمحلك من الإيجار والمرتبات والهامش وأيام العمل.","inLanguage":"ar","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"حاسبات"},"url":"https://mouhmmed-elbaz.github.io/hesabat/shop-daily-target.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"حاسبات","item":"https://mouhmmed-elbaz.github.io/hesabat/"},{"@type":"ListItem","position":2,"name":"تارجت المحل","item":"https://mouhmmed-elbaz.github.io/hesabat/shop-daily-target.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"الهامش الإجمالي إيه؟","acceptedAnswer":{"@type":"Answer","text":"سعر البيع ناقص تكلفة البضاعة، مقسوم على سعر البيع. مش صافي الربح."}},{"@type":"Question","name":"لو الهامش مختلف بين المنتجات؟","acceptedAnswer":{"@type":"Answer","text":"استخدم متوسط مرجح بالكميات، أو احسب تارجت لكل فئة على حدة."}},{"@type":"Question","name":"أيام العمل ولا أيام الشهر؟","acceptedAnswer":{"@type":"Answer","text":"أيام العمل الفعلية، لأن أيام الإغلاق مصاريف بتحصل من غير مبيعات."}},{"@type":"Question","name":"التارجت ده بيغطي الربح؟","acceptedAnswer":{"@type":"Answer","text":"لأ، ده تعادل. الربح بيبدأ بعد الرقم ده."}}]}</script>
+</head>
+<body data-page="shop-daily-target">
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>حاسبات</a>
+    <nav class="head-nav">
+      <a href="loan.html">القرض</a>
+      <a href="salary.html">المرتب</a>
+      <a href="electricity.html">الكهربا</a>
+      <a href="all.html">كل الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>حاسبة التارجت اليومي للمحل</h1>
+  <p class="lede">المحل بيفتح كل يوم ويصرف إيجار ومرتبات. اعرف كام لازم يبيع في اليوم عشان يغطي مصاريفه بس.</p>
+
+  <section class="card intro-card"><p class="intro">المحل بيفتح كل يوم ويصرف إيجار ومرتبات مهما باع. الحاسبة بتطلع مبيعات التعادل اليومية اللي بتغطي المصاريف بس. في المثال: إيجار 15 ألف ومرتبات 20 ألف ومصاريف 5 آلاف، الإجمالي 40 ألف شهريًا على 26 يوم، التكلفة اليومية 1,538.46، وبهامش ربح إجمالي 30٪ مبيعات التعادل اليومية 5,128.21 جنيه، والشهرية 133,333. الرقم ده مهم قبل ما توقع عقد إيجار: لو الإيجار أعلى بـ5 آلاف، التارجت اليومي يزيد 641 جنيه. والهامش هو أخطر رقم، لأن هامش 25٪ بدل 30٪ بيرفع التارجت لأكتر من 6 آلاف في اليوم. يعني الفرق الصغير في الهامش بيغيّر حجم الشغل المطلوب بشكل كبير. والحاسبة استرشادية، والمصاريف اللي بتدخلها هي اللي بتحدد النتيجة.</p></section>
+<section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="rent">الإيجار الشهري (ج.م)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="1000" value="15000">
+      </div>
+      <div class="field">
+        <label for="salaries">المرتبات الشهرية (ج.م)</label>
+        <input id="salaries" type="number" inputmode="decimal" min="0" step="1000" value="20000">
+      </div>
+      <div class="field">
+        <label for="other">مصاريف تانية (كهربا، نت، نقل) (ج.م)</label>
+        <input id="other" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="days">أيام العمل في الشهر</label>
+        <input id="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="26">
+      </div>
+      <div class="field">
+        <label for="margin">نسبة الربح الإجمالي (٪)</label>
+        <input id="margin" type="number" inputmode="decimal" min="0" step="1" value="30">
+        <div class="hint">الفرق بين سعر البيع والتكلفة كنسبة من البيع.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">مبيعات التعادل اليومية</div>
+      <div class="big"><span class="num" id="rDaily">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة اليومية = المصاريف الشهرية ÷ أيام العمل، ومبيعات التعادل = التكلفة اليومية ÷ نسبة الربح الإجمالي.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مصاريف 40 ألف شهريًا وهامش 30٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>إيجار + مرتبات + تانية</td><td class="n">40,000</td></tr>
+          <tr><td>التكلفة اليومية (÷26)</td><td class="n">1,538.46</td></tr>
+          <tr><td><b>مبيعات التعادل اليومية</b></td><td class="n"><b>5,128.21</b></td></tr>
+          <tr><td>مبيعات التعادل الشهرية</td><td class="n">133,333.33</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لازم تبيع بـ5,128 جنيه كل يوم عمل عشان تغطي مصاريفك بس، من غير أي ربح. أي يوم أقل من كده بياكل من أيام أحسن. الرقم ده كمان مفيد في تقييم الإيجار: لو الإيجار أعلى بـ5 آلاف في الشهر، التارجت اليومي يزيد 641 جنيه. والهامش هو أخطر رقم في المعادلة، لأن هامش 25٪ بدل 30٪ بيرفع التارجت اليومي لأكتر من 6 آلاف.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة الإيجار بالدخل من غير حساب التارجت اليومي.</li>
+      <li>استخدام نسبة ربح على التكلفة بدل نسبة على البيع.</li>
+      <li>حساب الأيام بأيام الشهر كلها بدل أيام العمل الفعلية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>معادلة نقطة التعادل بالهامش: أساسيات المحاسبة الإدارية.</li>
+      <li>المصاريف والأيام والهامش كلها أرقامك، والحاسبة استرشادية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
+<section class="card">
+    <h2>أخطاء شائعة في الحساب</h2>
+    <ul class="mistakes">
+      <li>مقارنة الإيجار بالدخل من غير حساب التارجت اليومي.</li>
+      <li>استخدام نسبة ربح على التكلفة بدل نسبة على البيع.</li>
+      <li>حساب الأيام بأيام الشهر كلها بدل أيام العمل الفعلية.</li>
+    </ul>
+  </section>
+<section class="card faq">
+    <h2>أسئلة شائعة</h2>
+    <details class="qa">
+      <summary>الهامش الإجمالي إيه؟</summary>
+      <div class="a">سعر البيع ناقص تكلفة البضاعة، مقسوم على سعر البيع. مش صافي الربح.</div>
+    </details>
+    <details class="qa">
+      <summary>لو الهامش مختلف بين المنتجات؟</summary>
+      <div class="a">استخدم متوسط مرجح بالكميات، أو احسب تارجت لكل فئة على حدة.</div>
+    </details>
+    <details class="qa">
+      <summary>أيام العمل ولا أيام الشهر؟</summary>
+      <div class="a">أيام العمل الفعلية، لأن أيام الإغلاق مصاريف بتحصل من غير مبيعات.</div>
+    </details>
+    <details class="qa">
+      <summary>التارجت ده بيغطي الربح؟</summary>
+      <div class="a">لأ، ده تعادل. الربح بيبدأ بعد الرقم ده.</div>
+    </details>
+  </section>
+<section class="card related-links">
+    <h2>حاسبات قريبة من دي</h2>
+    <ul class="near">
+      <li><a href="breakeven.html">نقطة التعادل</a> — كام وحدة لازم تبيعها عشان تغطي الثابتة، وامتى يبدأ الربح.</li>
+      <li><a href="rent-escalation.html">زيادة الإيجار السنوية</a> — تكلفة العقد كله مش السنة الأولى.</li>
+      <li><a href="margin-markup.html">هامش الربح مقابل الإضافة</a> — الفرق بين هامش على سعر البيع وإضافة على التكلفة، والسعر الصح لكل نسبة.</li>
+    </ul>
+    <p class="tiny" style="margin:10px 0 0"><a href="index.html">ارجع لصفحة البداية</a> تشوف كل الحاسبات.</p>
+  </section>
+<section class="card related">
+    <h2>حاسبات تانية</h2>
+    <div class="chips">
+      <a class="chip" href="loan.html">القرض</a>
+      <a class="chip" href="salary.html">المرتب</a>
+      <a class="chip" href="electricity.html">الكهربا</a>
+      <a class="chip" href="gas.html">الغاز</a>
+      <a class="chip" href="installment.html">التقسيط</a>
+      <a class="chip" href="zakat.html">الزكاة</a>
+      <a class="chip" href="inheritance.html">الميراث</a>
+      <a class="chip" href="rentbuy.html">إيجار ولا تمليك</a>
+      <a class="chip" href="tariffs.html">الشرائح</a>
+      <a class="chip" href="savings.html">الادخار</a>
+      <a class="chip" href="discount.html">الخصم</a>
+      <a class="chip" href="vat.html">القيمة المضافة</a>
+      <a class="chip" href="eos.html">نهاية الخدمة</a>
+      <a class="chip" href="budget.html">ميزانية البيت</a>
+      <a class="chip" href="borrow.html">قدرة الاستدانة</a>
+      <a class="chip" href="overtime.html">الساعات الإضافية</a>
+      <a class="chip" href="shops.html">كهربا المحلات</a>
+      <a class="chip" href="depreciation.html">الإهلاك</a>
+      <a class="chip" href="partner.html">الشركاء</a>
+      <a class="chip" href="payroll.html">شيت المرتبات</a>
+      <a class="chip" href="loan-100k.html">قرض 100 ألف</a>
+      <a class="chip" href="car-loan.html">تمويل سيارة</a>
+      <a class="chip" href="phone-installment.html">تقسيط موبايل</a>
+      <a class="chip" href="salary-15k.html">مرتب 15 ألف</a>
+      <a class="chip" href="salary-10k.html">مرتب 10 آلاف</a>
+      <a class="chip" href="eos-5years.html">نهاية خدمة 5 سنين</a>
+      <a class="chip" href="gold-zakat.html">زكاة الذهب</a>
+      <a class="chip" href="certificate.html">عائد الشهادة</a>
+      <a class="chip" href="gas-family.html">غاز 5 أفراد</a>
+      <a class="chip" href="electricity-200.html">كهربا 200 كيلو</a>
+      <a class="chip" href="withholding.html">الخصم من المنبع</a>
+      <a class="chip" href="grossup.html">صافي ↔ إجمالي</a>
+      <a class="chip" href="vat-return.html">إقرار الضريبة</a>
+      <a class="chip" href="inventory-cost.html">تكلفة المخزون</a>
+      <a class="chip" href="supplier-recon.html">مطابقة المورد</a>
+      <a class="chip" href="annual-tax-trueup.html">تسوية الضريبة</a>
+      <a class="chip" href="ar-aging.html">أعمار الديون</a>
+      <a class="chip" href="breakeven.html">التعادل</a>
+      <a class="chip" href="margin-markup.html">الهامش</a>
+      <a class="chip" href="property-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="eos-provision.html">مخصص المكافأة</a>
+      <a class="chip" href="cash-discount.html">الخصم النقدي</a>
+      <a class="chip" href="stock-turnover.html">دوران المخزون</a>
+      <a class="chip" href="dso-collection.html">فترة التحصيل</a>
+      <a class="chip" href="cash-cycle.html">دورة النقد</a>
+      <a class="chip" href="leave-encashment.html">بدل الإجازات</a>
+      <a class="chip" href="salary-increase.html">أثر الزيادة</a>
+      <a class="chip" href="invoice-vat-reverse.html">استخراج الضريبة</a>
+      <a class="chip" href="reorder-point.html">نقطة الطلب</a>
+      <a class="chip" href="payroll-deductions.html">خصومات المرتب</a>
+      <a class="chip" href="budget-variance.html">انحراف الموازنة</a>
+      <a class="chip" href="salary-offer-compare.html">مقارنة عروض</a>
+      <a class="chip" href="employee-cost.html">تكلفة الموظف</a>
+      <a class="chip" href="corporate-tax.html">ضريبة الشركات</a>
+      <a class="chip" href="legal-reserve.html">الاحتياطي القانوني</a>
+      <a class="chip" href="property-transfer-tax.html">التصرفات العقارية</a>
+      <a class="chip" href="bad-debt-provision.html">مخصص الديون</a>
+      <a class="chip" href="bill-discount.html">خصم الكمبيالة</a>
+      <a class="chip" href="petty-cash-reconciliation.html">تسوية العهدة</a>
+      <a class="chip" href="inventory-shrinkage.html">الفاقد</a>
+      <a class="chip" href="cash-vs-installment.html">كاش ولا تقسيط</a>
+      <a class="chip" href="salary-raise-budget.html">زيادة الشيت</a>
+      <a class="chip" href="npv-irr.html">NPV وIRR</a>
+      <a class="chip" href="loan-comparison.html">مقارنة تمويل</a>
+      <a class="chip" href="job-costing.html">أمر شغل</a>
+      <a class="chip" href="overhead-allocation.html">توزيع التكاليف</a>
+      <a class="chip" href="dividend-split.html">توزيع الأرباح</a>
+      <a class="chip" href="bank-reconciliation.html">تسوية البنك</a>
+      <a class="chip" href="working-capital.html">رأس المال العامل</a>
+      <a class="chip" href="deferred-revenue.html">إيراد مقدم</a>
+      <a class="chip" href="asset-disposal.html">بيع أصل</a>
+      <a class="chip" href="sales-commission.html">عمولة مبيعات</a>
+      <a class="chip" href="accrued-expenses.html">مصروف مستحق</a>
+      <a class="chip" href="prepaid-expenses.html">مصروف مقدم</a>
+      <a class="chip" href="cost-of-goods-sold.html">تكلفة المبيعات</a>
+      <a class="chip" href="cashier-shift.html">تسوية كاشير</a>
+      <a class="chip" href="employee-advance.html">سلفة موظف</a>
+      <a class="chip" href="rent-escalation.html">زيادة الإيجار</a>
+      <a class="chip" href="supplier-advance.html">دفعة لمورد</a>
+      <a class="chip" href="bad-debt-recovery.html">تحصيل مشطوب</a>
+      <a class="chip" href="branch-pnl.html">ربحية فرع</a>
+      <a class="chip" href="loan-grace.html">قرض بسماح</a>
+      <a class="chip" href="property-tax-annual.html">الضريبة العقارية</a>
+      <a class="chip" href="cost-per-km.html">تكلفة الكيلومتر</a>
+      <a class="chip" href="delivery-pricing.html">تسعير توصيل</a>
+      <a class="chip" href="invoice-due-date.html">استحقاق فاتورة</a>
+      <a class="chip" href="cost-per-hour.html">تكلفة الساعة</a>
+    </div>
+  </section>
+<a class="cta" href="https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=shop-daily-target">
+    <span>
+      <span class="t">شرح التارجت اليومي على قناة المحاسبة</span><br>
+      <span class="s">تعرف تغطي ولا لأ</span>
+    </span>
+    <span class="sub-btn">اشترك في القناة</span>
+  </a>
+<footer>
+    <p>كل الحساب بيحصل في متصفحك، ومفيش أرقام بتتبعت لأي مكان، ومفيش تسجيل ولا كوكيز.</p>
+    <p><a href="all.html">كل الحاسبات</a> · <a href="package.html">باكج شيتات الباز (7 ملفات إكسل)</a> · <a href="https://www.youtube.com/@ahsibhasah?sub_confirmation=1">قناة احسبها صح</a> · آخر مراجعة: <span class="reviewed"></span></p>
+    <p class="foot-sites">مواقع تانية: <a href="https://mohamed-elbaz-accountant.netlify.app/">محمد الباز · محاسب</a> · <a href="https://mouhmmed-elbaz.github.io/hesabat/">حاسبات مالية</a> · <a href="https://mouhmmed-elbaz.github.io/tools/">أدوات مجانية</a> · <a href="https://mouhmmed-elbaz.github.io/library/">مكتبة الباز</a> · <a href="https://mouhmmed-elbaz.github.io/cinema/">سينما الباز</a></p>
+  </footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/calc.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/pages.js"></script>
+</body>
+</html>

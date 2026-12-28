@@ -2416,6 +2416,155 @@
     run();
   };
 
+  /* ================= تكلفة الكيلومتر ================= */
+  Pages['cost-per-km'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.costPerKm({
+        km: UI.val('km'), fuel: UI.val('fuel'), maintenance: UI.val('maintenance'),
+        insurance: UI.val('insurance'), depreciation: UI.val('depreciation'),
+        other: UI.val('other'), days: UI.val('days')
+      });
+      last = r;
+      UI.setHTML('rPerKm', Calc.fmt(r.perKm, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'البنزين', v: UI.money(r.fuel, 2) + ' (' + Calc.pct(r.fuelShare, 1) + ')' },
+        { k: 'الصيانة والزيت', v: UI.money(r.maintenance, 2) },
+        { k: 'التأمين والترخيص', v: UI.money(r.insurance, 2) },
+        { k: 'الإهلاك', v: UI.money(r.depreciation, 2) },
+        { k: 'مصاريف تانية', v: UI.money(r.other, 2) },
+        { k: 'إجمالي المصاريف الشهرية', v: UI.money(r.total, 2), total: true },
+        { k: 'تكلفة الكيلومتر', v: UI.money(r.perKm, 2) },
+        { k: 'تكلفة يوم العمل', v: UI.money(r.perDay, 2) }
+      ]);
+    }
+    UI.wire(['km', 'fuel', 'maintenance', 'insurance', 'depreciation', 'other', 'days'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة الكيلومتر — حاسبات\n' +
+        'المصاريف: ' + UI.money(last.total, 0) + '\n' +
+        'الكيلومتر: ' + UI.money(last.perKm, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تسعير رحلة توصيل ================= */
+  Pages['delivery-pricing'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.deliveryPricing({ distance: UI.val('distance'), perKm: UI.val('perKm'), extra: UI.val('extra'), margin: UI.val('margin') });
+      last = r;
+      UI.setHTML('rPrice', Calc.fmt(r.price, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المسافة', v: Calc.fmt(r.distance, 1) + ' كم' },
+        { k: 'تكلفة المسافة', v: UI.money(r.distance * r.perKm, 2) },
+        { k: 'مصاريف ثابتة للرحلة', v: UI.money(r.extra, 2) },
+        { k: 'تكلفة الرحلة', v: UI.money(r.tripCost, 2), total: true },
+        { k: 'الهامش', v: Calc.pct(r.marginPct, 0) },
+        { k: 'الربح من الرحلة', v: UI.money(r.profit, 2) },
+        { k: 'سعر التوصيل المقترح', v: UI.money(r.price, 2) },
+        { k: 'ربح الكيلومتر', v: UI.money(r.profitPerKm, 2) }
+      ]);
+    }
+    UI.wire(['distance', 'perKm', 'extra', 'margin'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تسعير التوصيل — حاسبات\n' +
+        'التكلفة: ' + UI.money(last.tripCost, 2) + '\n' +
+        'السعر: ' + UI.money(last.price, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= التارجت اليومي للمحل ================= */
+  Pages['shop-daily-target'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.shopDailyTarget({ rent: UI.val('rent'), salaries: UI.val('salaries'), other: UI.val('other'), days: UI.val('days'), margin: UI.val('margin') });
+      last = r;
+      UI.setHTML('rDaily', Calc.fmt(r.dailySales, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الإيجار', v: UI.money(r.rent, 0) },
+        { k: 'المرتبات', v: UI.money(r.salaries, 0) },
+        { k: 'مصاريف تانية', v: UI.money(r.other, 0) },
+        { k: 'إجمالي المصاريف الشهرية', v: UI.money(r.fixed, 0), total: true },
+        { k: 'التكلفة اليومية', v: UI.money(r.dailyCost, 2) },
+        { k: 'الهامش', v: Calc.pct(r.marginPct, 0) },
+        { k: 'مبيعات التعادل اليومية', v: UI.money(r.dailySales, 2) },
+        { k: 'مبيعات التعادل الشهرية', v: UI.money(r.monthlySales, 0) }
+      ]);
+    }
+    UI.wire(['rent', 'salaries', 'other', 'days', 'margin'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'التارجت اليومي للمحل — حاسبات\n' +
+        'التكلفة اليومية: ' + UI.money(last.dailyCost, 2) + '\n' +
+        'التارجت: ' + UI.money(last.dailySales, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تاريخ استحقاق الفاتورة ================= */
+  Pages['invoice-due-date'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.invoiceDueDate({ date: UI.val('date'), terms: UI.val('terms'), today: UI.val('today') });
+      if (!r) {
+        UI.setHTML('rDue', '—');
+        UI.setRows(UI.$('rows'), []);
+        return;
+      }
+      last = r;
+      UI.setHTML('rDue', r.dueDate);
+      UI.setRows(UI.$('rows'), [
+        { k: 'تاريخ الفاتورة', v: r.invoiceDate },
+        { k: 'مدة الدفع', v: Calc.fmt(r.terms, 0) + ' يوم' },
+        { k: 'تاريخ الاستحقاق', v: r.dueDate, total: true },
+        { k: 'الأيام الباقية', v: r.daysLeft === null ? '—' : Calc.fmt(r.daysLeft, 0) + ' يوم' },
+        { k: 'الحالة', v: r.overdue ? 'متأخرة' : (r.dueToday ? 'مستحقة النهاردة' : 'لسه في المدة') }
+      ]);
+    }
+    UI.wire(['date', 'terms', 'today'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'استحقاق فاتورة — حاسبات\n' +
+        'الاستحقاق: ' + last.dueDate + '\n' +
+        'باقي: ' + (last.daysLeft === null ? '—' : last.daysLeft + ' يوم') + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة ساعة العمل ================= */
+  Pages['cost-per-hour'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.costPerHour({
+        salary: UI.val('salary'), insurance: UI.val('insurance'),
+        workDays: UI.val('workDays'), hours: UI.val('hours'), leaveDays: UI.val('leaveDays')
+      });
+      last = r;
+      UI.setHTML('rHour', Calc.fmt(r.costPerHour, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المرتب الشهري', v: UI.money(r.salary, 2) },
+        { k: 'تأمينات صاحب العمل', v: UI.money(r.insurance, 2) },
+        { k: 'التكلفة السنوية', v: UI.money(r.annualCost, 2), total: true },
+        { k: 'أيام العمل المنتجة', v: Calc.fmt(r.productiveDays, 0) },
+        { k: 'الساعات المنتجة', v: Calc.fmt(r.productiveHours, 0) },
+        { k: 'تكلفة الساعة', v: UI.money(r.costPerHour, 2) },
+        { k: 'تكلفة يوم العمل', v: UI.money(r.costPerDay, 2) },
+        { k: 'مقارنة: المرتب ÷ 176 ساعة', v: UI.money(r.salary / 176, 2) }
+      ]);
+    }
+    UI.wire(['salary', 'insurance', 'workDays', 'hours', 'leaveDays'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة ساعة العمل — حاسبات\n' +
+        'الساعة: ' + UI.money(last.costPerHour, 2) + '\n' +
+        'اليوم: ' + UI.money(last.costPerDay, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

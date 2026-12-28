@@ -1,0 +1,73 @@
+  <h1>حاسبة تسعير رحلة توصيل</h1>
+  <p class="lede">التوصيل مش خدمة مجانية. سعّر الرحلة على تكلفتها الحقيقية + هامش، وإلا كل أوردر بياخد من ربحك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="distance">مسافة الرحلة (كم)</label>
+        <input id="distance" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+      </div>
+      <div class="field">
+        <label for="perKm">تكلفة الكيلومتر (ج.م)</label>
+        <input id="perKm" type="number" inputmode="decimal" min="0" step="0.25" value="4">
+      </div>
+      <div class="field">
+        <label for="extra">مصاريف ثابتة للرحلة (ج.م)</label>
+        <input id="extra" type="number" inputmode="decimal" min="0" step="1" value="12">
+        <div class="hint">تغليف، انتظار، رسوم.</div>
+      </div>
+      <div class="field">
+        <label for="margin">الهامش المطلوب (٪)</label>
+        <input id="margin" type="number" inputmode="decimal" min="0" step="5" value="25">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">سعر التوصيل المقترح</div>
+      <div class="big"><span class="num" id="rPrice">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تكلفة الرحلة = (المسافة × تكلفة الكيلومتر) + مصاريف ثابتة للرحلة، والسعر = التكلفة + الهامش.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: رحلة 12 كم بتكلفة 4 جنيه للكيلومتر</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>تكلفة المسافة (12 × 4)</td><td class="n">48</td></tr>
+          <tr><td>مصاريف ثابتة</td><td class="n">12</td></tr>
+          <tr><td><b>تكلفة الرحلة</b></td><td class="n"><b>60</b></td></tr>
+          <tr><td>هامش 25٪</td><td class="n">15</td></tr>
+          <tr><td><b>سعر التوصيل</b></td><td class="n"><b>75</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لو بتاخد 50 جنيه على التوصيل، انت بتخسر 10 جنيه في كل رحلة قبل أي مصاريف إدارية. والتسعير الثابت لكل الطلبات بيظلم الرحلات البعيدة، فالأفضل شرائح بالمسافة: لحد 5 كم سعر، ومن 5 لـ15 سعر تاني، وفوق كده بالكيلومتر. وحط في الحساب الرحلات اللي بترجع فاضية، لأنها بتكلف بنزين من غير إيراد.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسعير التوصيل برقم ثابت لكل المسافات.</li>
+      <li>نسيان مصاريف التغليف والانتظار والمرتجعات.</li>
+      <li>حساب الهامش على التكلفة ونسيان إن العميل بيدفع سعر البيع.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تسعير الخدمة على التكلفة + الهامش: أساسيات محاسبة التكاليف.</li>
+      <li>تكلفة الكيلومتر تتحسب من صفحة «تكلفة الكيلومتر»، والأرقام هنا افتراضية بتغيّرها زي ما تحب.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

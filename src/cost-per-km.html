@@ -1,0 +1,88 @@
+  <h1>حاسبة تكلفة الكيلومتر للعربية</h1>
+  <p class="lede">العربية بتاكل فلوس وأنت مش حاسس. البنزين نص الحكاية، والصيانة والإهلاك والتأمين بيكملوا الرقم.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="km">الكيلومترات في الشهر</label>
+        <input id="km" type="number" inputmode="decimal" min="0" step="100" value="3000">
+      </div>
+      <div class="field">
+        <label for="fuel">البنزين في الشهر (ج.م)</label>
+        <input id="fuel" type="number" inputmode="decimal" min="0" step="100" value="6000">
+      </div>
+      <div class="field">
+        <label for="maintenance">الصيانة والزيت في الشهر (ج.م)</label>
+        <input id="maintenance" type="number" inputmode="decimal" min="0" step="100" value="1500">
+      </div>
+      <div class="field">
+        <label for="insurance">التأمين والترخيص في الشهر (ج.م)</label>
+        <input id="insurance" type="number" inputmode="decimal" min="0" step="50" value="800">
+      </div>
+      <div class="field">
+        <label for="depreciation">الإهلاك في الشهر (ج.م)</label>
+        <input id="depreciation" type="number" inputmode="decimal" min="0" step="100" value="2500">
+        <div class="hint">قيمة العربية ÷ سنين الاستخدام ÷ 12.</div>
+      </div>
+      <div class="field">
+        <label for="other">مصاريف تانية (غسيل، إطارات، انتظار) (ج.م)</label>
+        <input id="other" type="number" inputmode="decimal" min="0" step="50" value="700">
+      </div>
+      <div class="field">
+        <label for="days">أيام العمل في الشهر</label>
+        <input id="days" type="number" inputmode="numeric" min="1" max="31" step="1" value="26">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة الكيلومتر</div>
+      <div class="big"><span class="num" id="rPerKm">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · إجمالي المصاريف الشهرية ÷ عدد الكيلومترات = تكلفة الكيلومتر.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 3,000 كم في الشهر بـ11,500 جنيه مصاريف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">شهريًا</th></tr></thead>
+        <tbody>
+          <tr><td>بنزين</td><td class="n">6,000</td></tr>
+          <tr><td>صيانة وزيت</td><td class="n">1,500</td></tr>
+          <tr><td>تأمين وترخيص</td><td class="n">800</td></tr>
+          <tr><td>إهلاك</td><td class="n">2,500</td></tr>
+          <tr><td>مصاريف تانية</td><td class="n">700</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>11,500</b></td></tr>
+          <tr><td>تكلفة الكيلومتر</td><td class="n">3.83</td></tr>
+          <tr><td>تكلفة يوم العمل</td><td class="n">442.31</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">تكلفة الكيلومتر 3.83 جنيه معناها إن أي مشوار 20 كم بيكلفك 77 جنيه قبل ما تكسب حاجة. الرقم ده هو أساس تسعير التوصيل أو بدل استخدام العربية، ولو بتسعّر أرخص منه بتخسر في كل مشوار. أهم غلطة إن الإهلاك بيتنسى، وهو غالبًا أكبر بند بعد البنزين. ولما تحسب العربية للشركة، ضيف مرتب السواق لو فيه، لأنه مش داخل هنا.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب البنزين بس ونسيان الإهلاك والصيانة والتأمين.</li>
+      <li>توزيع مصاريف سنوية (تأمين، ترخيص) على شهر واحد بدل تقسيمها على 12.</li>
+      <li>نسيان مرتب السواق لما العربية بتاعة توصيل.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب تكلفة الكيلومتر: مجموع مصاريف التشغيل والثابتة مقسوم على المسافة، وهو أسلوب قياس تكلفة معروف في إدارة الأسطول.</li>
+      <li>الإهلاك هنا تقديري (قيمة العربية ÷ مدة الاستخدام)، والأرقام اللي بتدخلها هي اللي بتحدد النتيجة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1,0 +1,68 @@
+  <h1>حاسبة تاريخ استحقاق الفاتورة</h1>
+  <p class="lede">فاتورة بتاريخ وشروط دفع؟ اعرف تاريخ الاستحقاق وكام يوم باقي قبل ما تتأخر أو تنسى تحصّل.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="date">تاريخ الفاتورة</label>
+        <input id="date" type="date" inputmode="numeric" min="0" step="1" value="2026-12-01">
+      </div>
+      <div class="field">
+        <label for="terms">مدة الدفع (أيام)</label>
+        <input id="terms" type="number" inputmode="numeric" min="0" step="1" value="30">
+        <div class="hint">30 أو 60 أو 90 حسب الاتفاق.</div>
+      </div>
+      <div class="field">
+        <label for="today">تاريخ اليوم</label>
+        <input id="today" type="date" inputmode="numeric" min="0" step="1" value="2026-12-28">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تاريخ الاستحقاق</div>
+      <div class="big"><span class="num" id="rDue">—</span><span class="unit"></span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تاريخ الاستحقاق = تاريخ الفاتورة + مدة الدفع بالأيام.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: فاتورة 1 ديسمبر بشروط 30 يوم</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>تاريخ الفاتورة</td><td class="n">2026-12-01</td></tr>
+          <tr><td>مدة الدفع</td><td class="n">30 يوم</td></tr>
+          <tr><td><b>تاريخ الاستحقاق</b></td><td class="n"><b>2026-12-31</b></td></tr>
+          <tr><td>الأيام الباقية</td><td class="n">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الفاتورة مستحقة 31 ديسمبر، وباقي 3 أيام. لو المدة 60 يوم تبقى 30 يناير. أهم حاجة إن تاريخ الاستحقاق يتكتب على الفاتورة نفسها، لأن الخلافات بتبدأ من «إمتى المفروض أدفع». وخد بالك إن التأخير في التحصيل بيكلفك فايدة ضمنية على الفلوس المحبوسة، فكل ما المدة تطول لازم تحسبها في السعر أو تخصم مقابل سداد أسرع.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>عدم كتابة تاريخ الاستحقاق على الفاتورة.</li>
+      <li>احتساب المدة من تاريخ التسليم بدل تاريخ الفاتورة من غير ما يتكتب في الاتفاق.</li>
+      <li>نسيان تحصيل الفواتير المستحقة ومتابعتها.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب تاريخ الاستحقاق: جمع أيام الشروط على تاريخ الفاتورة (صافي 30/60/90).</li>
+      <li>شروط الدفع المتفق عليها هي المرجع، والحاسبة استرشادية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

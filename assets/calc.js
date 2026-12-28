@@ -1847,6 +1847,93 @@
     };
   };
 
+  /* ---------------- تكلفة الكيلومتر ---------------- */
+  Calc.costPerKm = function (o) {
+    var km = Math.max(0, +o.km || 0);
+    var fuel = Math.max(0, +o.fuel || 0), maint = Math.max(0, +o.maintenance || 0);
+    var ins = Math.max(0, +o.insurance || 0), dep = Math.max(0, +o.depreciation || 0);
+    var other = Math.max(0, +o.other || 0), days = Math.max(1, +o.days || 26);
+    var total = fuel + maint + ins + dep + other;
+    return {
+      km: km, total: total, perKm: km > 0 ? total / km : 0,
+      perDay: total / days, days: days,
+      fuel: fuel, maintenance: maint, insurance: ins, depreciation: dep, other: other,
+      fuelShare: total > 0 ? (fuel / total) * 100 : 0
+    };
+  };
+
+  /* ---------------- تسعير رحلة توصيل ---------------- */
+  Calc.deliveryPricing = function (o) {
+    var distance = Math.max(0, +o.distance || 0);
+    var perKm = Math.max(0, +o.perKm || 0);
+    var extra = Math.max(0, +o.extra || 0);
+    var margin = Math.max(0, +o.margin || 0) / 100;
+    var tripCost = distance * perKm + extra;
+    var price = tripCost * (1 + margin);
+    return {
+      distance: distance, perKm: perKm, extra: extra, marginPct: margin * 100,
+      tripCost: tripCost, price: price, profit: price - tripCost,
+      profitPerKm: distance > 0 ? (price - tripCost) / distance : 0
+    };
+  };
+
+  /* ---------------- التارجت اليومي للمحل ---------------- */
+  Calc.shopDailyTarget = function (o) {
+    var rent = Math.max(0, +o.rent || 0), salaries = Math.max(0, +o.salaries || 0);
+    var other = Math.max(0, +o.other || 0);
+    var days = Math.max(1, Math.round(+o.days || 26));
+    var margin = Math.max(0, +o.margin || 0) / 100;
+    var fixed = rent + salaries + other;
+    var dailyCost = fixed / days;
+    var dailySales = margin > 0 ? dailyCost / margin : 0;
+    return {
+      rent: rent, salaries: salaries, other: other, days: days, marginPct: margin * 100,
+      fixed: fixed, dailyCost: dailyCost, dailySales: dailySales,
+      monthlySales: dailySales * days
+    };
+  };
+
+  /* ---------------- تاريخ استحقاق الفاتورة ---------------- */
+  Calc.invoiceDueDate = function (o) {
+    function parse(d) {
+      var p = String(d || '').split('-');
+      if (p.length !== 3) return null;
+      var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+      return isNaN(dt.getTime()) ? null : dt;
+    }
+    var inv = parse(o.date), today = parse(o.today);
+    var terms = Math.max(0, Math.round(+o.terms || 0));
+    if (!inv) return null;
+    var due = new Date(inv.getTime() + terms * 86400000);
+    var daysLeft = today ? Math.round((due - today) / 86400000) : null;
+    return {
+      invoiceDate: inv.toISOString().slice(0, 10),
+      dueDate: due.toISOString().slice(0, 10),
+      terms: terms, daysLeft: daysLeft,
+      overdue: daysLeft !== null && daysLeft < 0,
+      dueToday: daysLeft === 0
+    };
+  };
+
+  /* ---------------- تكلفة ساعة العمل ---------------- */
+  Calc.costPerHour = function (o) {
+    var salary = Math.max(0, +o.salary || 0);
+    var insurance = Math.max(0, +o.insurance || 0);
+    var workDays = Math.max(1, Math.round(+o.workDays || 26));
+    var hours = Math.max(1, +o.hours || 8);
+    var leaveDays = Math.max(0, Math.round(+o.leaveDays || 0));
+    var annualCost = (salary + insurance) * 12;
+    var productiveDays = workDays * 12 - leaveDays;
+    var productiveHours = productiveDays * hours;
+    return {
+      salary: salary, insurance: insurance, annualCost: annualCost,
+      workDays: workDays, hours: hours, leaveDays: leaveDays,
+      productiveDays: productiveDays, productiveHours: productiveHours,
+      costPerHour: productiveHours > 0 ? annualCost / productiveHours : 0,
+      costPerDay: productiveDays > 0 ? annualCost / productiveDays : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);
