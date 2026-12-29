@@ -1,0 +1,72 @@
+  <h1>حاسبة توزيع مكافأة على الفريق</h1>
+  <p class="lede">مكافأة 60 ألف على 3 موظفين. التوزيع بالأوزان بيخلي كل واحد عارف على أي أساس بياخد.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="pool">إجمالي المكافأة (ج.م)</label>
+        <input id="pool" type="number" inputmode="decimal" min="0" step="1000" value="60000">
+      </div>
+      <div class="field">
+        <label for="w1">وزن الموظف الأول</label>
+        <input id="w1" type="number" inputmode="decimal" min="0" step="5" value="50">
+        <div class="hint">أداء، أقدمية، أو مبيعات — زي ما تحدد.</div>
+      </div>
+      <div class="field">
+        <label for="w2">وزن الموظف التاني</label>
+        <input id="w2" type="number" inputmode="decimal" min="0" step="5" value="30">
+      </div>
+      <div class="field">
+        <label for="w3">وزن الموظف التالت</label>
+        <input id="w3" type="number" inputmode="decimal" min="0" step="5" value="20">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">إجمالي المكافأة</div>
+      <div class="big"><span class="num" id="rPool">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · نصيب كل موظف = المكافأة × (وزنه ÷ مجموع الأوزان).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مكافأة 60 ألف بأوزان 50 و30 و20</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الموظف</th><th class="n">الوزن</th><th class="n">النصيب</th></tr></thead>
+        <tbody>
+          <tr><td>الأول</td><td class="n">50 (50٪)</td><td class="n">30,000</td></tr>
+          <tr><td>التاني</td><td class="n">30 (30٪)</td><td class="n">18,000</td></tr>
+          <tr><td>التالت</td><td class="n">20 (20٪)</td><td class="n">12,000</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>100</b></td><td class="n"><b>60,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الوزن هو اللي بيفرق: لو الأوزان بقت 40 و40 و20، الأول ياخد 24 ألف والتاني 24 ألف والتالت 12 ألف. أهم حاجة إن الوزن يكون معروف قبل بداية السنة، ومعاييره مكتوبة (أداء، التزام، مبيعات، أقدمية)، وإلا المكافأة بتتحول لخلاف. والأوزان مش لازم تكون من 100؛ الحاسبة بتقسم على مجموعها. وخد بالك من الضريبة: المكافأة بتدخل في وعاء ضريبة المرتبات حسب تصنيفها.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تحديد الأوزان بعد معرفة النتائج.</li>
+      <li>توزيع متساوي على غير المتساويين في الأداء.</li>
+      <li>نسيان أثر المكافأة على التأمينات والضريبة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>توزيع المكافآت بالأوزان النسبية: سياسة الأجور الداخلية للشركة.</li>
+      <li>المكافأة بتدخل في وعاء ضريبة المرتبات حسب تصنيفها — راجع محاسبك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

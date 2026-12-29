@@ -1,0 +1,73 @@
+  <h1>حاسبة إيراد الاشتراكات الشهري MRR</h1>
+  <p class="lede">400 مشترك بـ250 جنيه؟ الإيراد المتكرر 100 ألف. بس اللي بيسيبوا كل شهر بياخدوا منه.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="subs">عدد المشتركين الحاليين</label>
+        <input id="subs" type="number" inputmode="numeric" min="0" step="10" value="400">
+      </div>
+      <div class="field">
+        <label for="price">سعر الاشتراك الشهري (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="10" value="250">
+      </div>
+      <div class="field">
+        <label for="churn">نسبة اللي بيسيبوا شهريًا (٪)</label>
+        <input id="churn" type="number" inputmode="decimal" min="0" step="0.5" value="5">
+      </div>
+      <div class="field">
+        <label for="added">مشتركين جدد في الشهر</label>
+        <input id="added" type="number" inputmode="numeric" min="0" step="5" value="60">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الإيراد الشهري بعد التغيير</div>
+      <div class="big"><span class="num" id="rMrr">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · MRR = المشتركون × السعر الشهري. صافي التغيير = إيراد الجدد − إيراد اللي سابوا.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 400 مشترك بـ250 جنيه و5٪ بيسيبوا و60 جديد</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>MRR الحالي</td><td class="n">100,000</td></tr>
+          <tr><td>اللي سابوا (20 مشترك)</td><td class="n">−5,000</td></tr>
+          <tr><td>الجدد (60 مشترك)</td><td class="n">+15,000</td></tr>
+          <tr><td><b>صافي التغيير</b></td><td class="n"><b>+10,000 (10٪)</b></td></tr>
+          <tr><td>MRR بعد التغيير</td><td class="n">110,000</td></tr>
+          <tr><td>ARR</td><td class="n">1,320,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">لاحظ إن 60 مشترك جديد بيدخلوا 15 ألف، و20 مشترك بيسيبوا بياخدوا 5 آلاف، فالصافي +10 آلاف شهريًا. لكن نسبة التسريب 5٪ معناها إن متوسط عمر المشترك 20 شهر بس، ولازم تجيب 20 مشترك كل شهر عشان تحافظ على نفس العدد. أخطر رقم في الحاسبة هو التسريب: لو زاد لـ8٪، الخسارة تبقى 8 آلاف والصافي 7 آلاف. والحاسبة استرشادية وبتفترض سعر واحد لكل المشتركين.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>متابعة عدد المشتركين من غير متابعة الإيراد المتكرر.</li>
+      <li>إهمال نسبة التسريب والاعتماد على الجدد بس.</li>
+      <li>خلط الإيراد المتكرر بالإيراد الكلي (فيه اشتراكات سنوية وخدمات لمرة واحدة).</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تعريف MRR وARR ونسبة التسريب ومتوسط عمر المشترك: مقاييس الاشتراكات المتعارف عليها.</li>
+      <li>الحاسبة استرشادية وبتفترض سعر شهري واحد؛ لو فيه خطط مختلفة، احسب كل خطة لوحدها.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

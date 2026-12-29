@@ -1071,6 +1071,71 @@
    "ctaTitle": "شرح تكلفة العمالة على قناة المحاسبة",
    "ctaSub": "المرتب مش التكلفة",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=cost-per-hour"
+  },
+  {
+   "slug": "loan-early-settlement",
+   "nav": "سداد مبكر",
+   "icon": "⇤",
+   "homeTitle": "السداد المبكر للقرض",
+   "homeBlurb": "التعويض والوفر الحقيقي.",
+   "title": "حاسبة السداد المبكر للقرض — التعويض والوفر",
+   "description": "احسب تعويض السداد المبكر والوفر في الفوايد المستقبلية قبل ما تسدد القرض.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح السداد المبكر على قناة المحاسبة",
+   "ctaSub": "الوفر بعد التعويض",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=loan-early-settlement"
+  },
+  {
+   "slug": "customer-credit-limit",
+   "nav": "حد ائتمان",
+   "icon": "▣",
+   "homeTitle": "حد الائتمان للعميل",
+   "homeBlurb": "سقف مبني على التحصيل مش الثقة.",
+   "title": "حاسبة حد الائتمان للعميل",
+   "description": "احسب حد الائتمان المناسب لعميلك من مبيعاته ومدة التحصيل والخسارة المتوقعة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح إدارة الائتمان على قناة المحاسبة",
+   "ctaSub": "الثقة مش ضمان",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=customer-credit-limit"
+  },
+  {
+   "slug": "bonus-pool-split",
+   "nav": "توزيع مكافأة",
+   "icon": "◍",
+   "homeTitle": "توزيع المكافأة",
+   "homeBlurb": "الأوزان ونصيب كل واحد.",
+   "title": "حاسبة توزيع المكافأة على الفريق",
+   "description": "وزّع مكافأة على الفريق بأوزان واضحة، واعرف نصيب كل موظف.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح المكافآت على قناة المحاسبة",
+   "ctaSub": "الوزن قبل النتيجة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=bonus-pool-split"
+  },
+  {
+   "slug": "subscription-mrr",
+   "nav": "إيراد الاشتراكات",
+   "icon": "↻",
+   "homeTitle": "إيراد الاشتراكات MRR",
+   "homeBlurb": "التسريب والنمو والـARR.",
+   "title": "حاسبة إيراد الاشتراكات الشهري MRR",
+   "description": "احسب الإيراد الشهري المتكرر والنمو بعد التسريب والمشتركين الجدد، والإيراد السنوي.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح إيراد الاشتراكات على قناة المحاسبة",
+   "ctaSub": "التسريب بياكل النمو",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=subscription-mrr"
+  },
+  {
+   "slug": "warehouse-cost",
+   "nav": "تكلفة مخزن",
+   "icon": "▥",
+   "homeTitle": "تكلفة تخزين الوحدة",
+   "homeBlurb": "نصيب الوحدة من إيجار المخزن.",
+   "title": "حاسبة تكلفة تخزين الوحدة",
+   "description": "احسب نصيب الوحدة من تكلفة المخزن شهريًا، وتكلفة التخزين للوحدة المباعة.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة التخزين على قناة المحاسبة",
+   "ctaSub": "المخزون بياكل الربح",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=warehouse-cost"
   }
  ]
 }

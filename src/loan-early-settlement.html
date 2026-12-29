@@ -1,0 +1,75 @@
+  <h1>حاسبة السداد المبكر للقرض</h1>
+  <p class="lede">عندك فلوس تسدد القرض قبل ميعاده؟ احسب التعويض والوفر الحقيقي قبل ما تروح للبنك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="balance">الرصيد المتبقي من القرض (ج.م)</label>
+        <input id="balance" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+      <div class="field">
+        <label for="rate">الفايدة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="18">
+      </div>
+      <div class="field">
+        <label for="months">الأقساط الباقية</label>
+        <input id="months" type="number" inputmode="numeric" min="1" max="240" step="1" value="36">
+      </div>
+      <div class="field">
+        <label for="penalty">تعويض السداد المبكر (٪ من الرصيد)</label>
+        <input id="penalty" type="number" inputmode="decimal" min="0" step="0.5" value="3">
+        <div class="hint">النسبة من عقد البنك.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الوفر بعد التعويض</div>
+      <div class="big"><span class="num" id="rSaved">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الوفر = الفوايد المستقبلية − تعويض السداد المبكر. التعويض نسبة من الرصيد المتبقي حسب العقد.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: رصيد 300 ألف و36 قسط بفايدة 18٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead>
+        <tbody>
+          <tr><td>الرصيد المتبقي</td><td class="n">300,000</td></tr>
+          <tr><td>القسط الحالي</td><td class="n">10,845.72</td></tr>
+          <tr><td>إجمالي لو كمّلت (36 قسط)</td><td class="n">390,445.87</td></tr>
+          <tr><td>منها فوايد مستقبلية</td><td class="n">90,445.87</td></tr>
+          <tr><td>تعويض السداد المبكر 3٪</td><td class="n">9,000</td></tr>
+          <tr><td><b>المطلوب دفعه دلوقتي</b></td><td class="n"><b>309,000</b></td></tr>
+          <tr><td><b>الوفر</b></td><td class="n"><b>81,445.87</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">السداد المبكر بيوفر 81,445 جنيه حتى بعد دفع التعويض، لأن الفوايد المستقبلية 90 ألف والتعويض 9 آلاف بس. لكن قبل ما تقرر، اسأل البنك عن ثلاث حاجات: نسبة التعويض الفعلية في عقدك، وهل الفوايد بتتحسب على الرصيد المتناقص ولا الثابتة، وهل فيه مصاريف إدارية للسداد المبكر. ولو التعويض في عقدك عالي (بعض العقود بتحسب فوايد 3 شهور أو نسبة أكبر)، ممكن الوفر يقل أو يختفي. والحاسبة استرشادية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>افتراض إن السداد المبكر مجاني من غير قراءة بند التعويض.</li>
+      <li>مقارنة الوفر بالفوايد بس ونسيان إن الفلوس دي كان ممكن تشتغل في حاجة تانية.</li>
+      <li>السداد من غير شهادة رصيد مكتوبة من البنك.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب القسط المتناقص والفوايد المستقبلية: معادلة الأقساط المتساوية على الرصيد المتناقص.</li>
+      <li>نسبة تعويض السداد المبكر ومصاريفه: بند تعاقدي في عقد البنك — «محتاج تحقق» من البنك قبل التنفيذ.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

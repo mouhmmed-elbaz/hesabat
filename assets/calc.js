@@ -1934,6 +1934,93 @@
     };
   };
 
+  /* ---------------- السداد المبكر للقرض ---------------- */
+  Calc.loanEarlySettlement = function (o) {
+    var balance = Math.max(0, +o.balance || 0);
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var months = Math.max(1, Math.round(+o.months || 12));
+    var penaltyPct = Math.max(0, +o.penalty || 0) / 100;
+    var mr = rate / 12;
+    var installment = mr > 0 ? balance * mr / (1 - Math.pow(1 + mr, -months)) : balance / months;
+    var totalFuture = installment * months;
+    var futureInterest = totalFuture - balance;
+    var penalty = balance * penaltyPct;
+    return {
+      balance: balance, rate: rate * 100, months: months, penaltyPct: penaltyPct * 100,
+      installment: installment, totalFuture: totalFuture, futureInterest: futureInterest,
+      penalty: penalty, toPayNow: balance + penalty,
+      saved: futureInterest - penalty,
+      savedPct: futureInterest > 0 ? ((futureInterest - penalty) / futureInterest) * 100 : 0
+    };
+  };
+
+  /* ---------------- حد الائتمان للعميل ---------------- */
+  Calc.customerCreditLimit = function (o) {
+    var sales = Math.max(0, +o.monthlySales || 0);
+    var days = Math.max(0, +o.collectionDays || 0);
+    var buffer = Math.max(0, +o.buffer || 0) / 100;
+    var risk = Math.max(0, +o.risk || 0) / 100;
+    var exposure = (sales / 30) * days;
+    var limit = exposure * (1 + buffer);
+    return {
+      monthlySales: sales, collectionDays: days, bufferPct: buffer * 100,
+      exposure: exposure, limit: limit,
+      riskPct: risk * 100, expectedLoss: limit * risk,
+      monthlyAtLimit: limit > 0 ? (limit / days) * 30 : 0
+    };
+  };
+
+  /* ---------------- توزيع مكافأة على الفريق ---------------- */
+  Calc.bonusPoolSplit = function (o) {
+    var pool = Math.max(0, +o.pool || 0);
+    var w = [Math.max(0, +o.w1 || 0), Math.max(0, +o.w2 || 0), Math.max(0, +o.w3 || 0)];
+    var sum = w[0] + w[1] + w[2];
+    var parts = w.map(function (x, i) {
+      var share = sum > 0 ? x / sum : 0;
+      return { n: i + 1, weight: x, share: share * 100, amount: pool * share };
+    });
+    return { pool: pool, sum: sum, parts: parts };
+  };
+
+  /* ---------------- إيراد الاشتراكات الشهري ---------------- */
+  Calc.subscriptionMrr = function (o) {
+    var subs = Math.max(0, Math.round(+o.subs || 0));
+    var price = Math.max(0, +o.price || 0);
+    var churn = Math.max(0, +o.churn || 0) / 100;
+    var added = Math.max(0, Math.round(+o.added || 0));
+    var mrr = subs * price;
+    var churnedSubs = subs * churn;
+    var churnLoss = churnedSubs * price;
+    var newMrr = added * price;
+    var net = newMrr - churnLoss;
+    var after = mrr + net;
+    return {
+      subs: subs, price: price, churnPct: churn * 100, added: added,
+      mrr: mrr, churnedSubs: churnedSubs, churnLoss: churnLoss,
+      newMrr: newMrr, net: net, mrrAfter: after,
+      growthPct: mrr > 0 ? (net / mrr) * 100 : 0,
+      arr: after * 12, arpu: price,
+      lifetimeMonths: churn > 0 ? 1 / churn : 0
+    };
+  };
+
+  /* ---------------- تكلفة تخزين الوحدة ---------------- */
+  Calc.warehouseCost = function (o) {
+    var rent = Math.max(0, +o.rent || 0), salaries = Math.max(0, +o.salaries || 0);
+    var utilities = Math.max(0, +o.utilities || 0), other = Math.max(0, +o.other || 0);
+    var units = Math.max(0, +o.units || 0);
+    var months = Math.max(0, +o.months || 0);
+    var total = rent + salaries + utilities + other;
+    var perUnit = units > 0 ? total / units : 0;
+    return {
+      rent: rent, salaries: salaries, utilities: utilities, other: other,
+      total: total, units: units, months: months,
+      perUnit: perUnit, perUnitPerMonth: perUnit,
+      holdingCost: perUnit * months,
+      perDay: units > 0 ? total / units / 30 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -622,5 +622,36 @@ eq('hour productive hours', CPH.productiveHours, 2328);
 eq('hour cost', CPH.costPerHour, 87.63, 0.01);
 eq('hour cost per day', CPH.costPerDay, 701.03, 0.01);
 
+// ---- دفعة 17: سداد مبكر / حد ائتمان / توزيع مكافأة / MRR / تكلفة مخزن
+const LES = Calc.loanEarlySettlement({balance:300000, rate:18, months:36, penalty:3});
+eq('early installment', LES.installment, 10845.72, 0.05);
+eq('early future interest', LES.futureInterest, 90445.87, 1);
+eq('early penalty', LES.penalty, 9000, 0.01);
+eq('early to pay', LES.toPayNow, 309000, 0.01);
+eq('early saved', LES.saved, 81445.87, 1);
+const CCL = Calc.customerCreditLimit({monthlySales:80000, collectionDays:45, buffer:10, risk:2});
+eq('credit exposure', CCL.exposure, 120000, 0.01);
+eq('credit limit', CCL.limit, 132000, 0.01);
+eq('credit expected loss', CCL.expectedLoss, 2640, 0.01);
+eq('credit 60 days limit', Calc.customerCreditLimit({monthlySales:80000, collectionDays:60, buffer:10, risk:2}).limit, 176000, 0.01);
+const BPS = Calc.bonusPoolSplit({pool:60000, w1:50, w2:30, w3:20});
+eq('bonus p1', BPS.parts[0].amount, 30000, 0.01);
+eq('bonus p2', BPS.parts[1].amount, 18000, 0.01);
+eq('bonus p3', BPS.parts[2].amount, 12000, 0.01);
+eq('bonus share1', BPS.parts[0].share, 50, 0.01);
+eq('bonus uneven', Calc.bonusPoolSplit({pool:60000, w1:40, w2:40, w3:20}).parts[0].amount, 24000, 0.01);
+const SMR = Calc.subscriptionMrr({subs:400, price:250, churn:5, added:60});
+eq('mrr base', SMR.mrr, 100000, 0.01);
+eq('mrr churn loss', SMR.churnLoss, 5000, 0.01);
+eq('mrr new', SMR.newMrr, 15000, 0.01);
+eq('mrr after', SMR.mrrAfter, 110000, 0.01);
+eq('mrr growth', SMR.growthPct, 10, 0.01);
+eq('mrr arr', SMR.arr, 1320000, 0.01);
+eq('mrr lifetime', SMR.lifetimeMonths, 20, 0.01);
+const WCS = Calc.warehouseCost({rent:30000, salaries:20000, utilities:5000, other:5000, units:12000, months:2});
+eq('wh total', WCS.total, 60000, 0.01);
+eq('wh per unit', WCS.perUnit, 5, 0.01);
+eq('wh holding', WCS.holdingCost, 10, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

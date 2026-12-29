@@ -2565,6 +2565,156 @@
     run();
   };
 
+  /* ================= السداد المبكر للقرض ================= */
+  Pages['loan-early-settlement'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.loanEarlySettlement({
+        balance: UI.val('balance'), rate: UI.val('rate'),
+        months: UI.val('months'), penalty: UI.val('penalty')
+      });
+      last = r;
+      UI.setHTML('rSaved', Calc.fmt(r.saved, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الرصيد المتبقي', v: UI.money(r.balance, 2) },
+        { k: 'القسط الحالي', v: UI.money(r.installment, 2) },
+        { k: 'الأقساط الباقية', v: Calc.fmt(r.months, 0) },
+        { k: 'إجمالي اللي هيدفع لو كمّل', v: UI.money(r.totalFuture, 2) },
+        { k: 'منها فوايد مستقبلية', v: UI.money(r.futureInterest, 2) },
+        { k: 'تعويض السداد المبكر', v: UI.money(r.penalty, 2) + ' (' + Calc.pct(r.penaltyPct, 1) + ')' },
+        { k: 'المطلوب دفعه دلوقتي', v: UI.money(r.toPayNow, 2), total: true },
+        { k: 'الوفر بعد التعويض', v: UI.money(r.saved, 2) + ' (' + Calc.pct(r.savedPct, 1) + ' من الفوايد)' }
+      ]);
+    }
+    UI.wire(['balance', 'rate', 'months', 'penalty'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'السداد المبكر — حاسبات\n' +
+        'المطلوب: ' + UI.money(last.toPayNow, 2) + '\n' +
+        'الوفر: ' + UI.money(last.saved, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= حد الائتمان للعميل ================= */
+  Pages['customer-credit-limit'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.customerCreditLimit({
+        monthlySales: UI.val('monthlySales'), collectionDays: UI.val('collectionDays'),
+        buffer: UI.val('buffer'), risk: UI.val('risk')
+      });
+      last = r;
+      UI.setHTML('rLimit', Calc.fmt(r.limit, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'مبيعات العميل الشهرية', v: UI.money(r.monthlySales, 0) },
+        { k: 'مدة التحصيل', v: Calc.fmt(r.collectionDays, 0) + ' يوم' },
+        { k: 'التعرض المتوقع', v: UI.money(r.exposure, 0) },
+        { k: 'هامش أمان', v: Calc.pct(r.bufferPct, 0) },
+        { k: 'حد الائتمان المقترح', v: UI.money(r.limit, 0), total: true },
+        { k: 'نسبة المخاطرة المفترضة', v: Calc.pct(r.riskPct, 1) },
+        { k: 'الخسارة المتوقعة', v: UI.money(r.expectedLoss, 0) },
+        { k: 'مبيعات شهرية عند الحد', v: UI.money(r.monthlyAtLimit, 0) }
+      ]);
+    }
+    UI.wire(['monthlySales', 'collectionDays', 'buffer', 'risk'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'حد الائتمان — حاسبات\n' +
+        'الحد المقترح: ' + UI.money(last.limit, 0) + '\n' +
+        'التعرض: ' + UI.money(last.exposure, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= توزيع مكافأة على الفريق ================= */
+  Pages['bonus-pool-split'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.bonusPoolSplit({ pool: UI.val('pool'), w1: UI.val('w1'), w2: UI.val('w2'), w3: UI.val('w3') });
+      last = r;
+      UI.setHTML('rPool', Calc.fmt(r.pool, 0));
+      var rows = [{ k: 'إجمالي المكافأة', v: UI.money(r.pool, 0) }];
+      r.parts.forEach(function (p) {
+        rows.push({ k: 'موظف ' + p.n + ' — وزن ' + Calc.fmt(p.weight, 0) + ' (' + Calc.pct(p.share, 1) + ')', v: UI.money(p.amount, 2) });
+      });
+      rows.push({ k: 'مجموع الأوزان', v: Calc.fmt(r.sum, 0), total: true });
+      UI.setRows(UI.$('rows'), rows);
+    }
+    UI.wire(['pool', 'w1', 'w2', 'w3'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'توزيع المكافأة — حاسبات\n' +
+        'الإجمالي: ' + UI.money(last.pool, 0) + '\n' +
+        'الأول: ' + UI.money(last.parts[0].amount, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= إيراد الاشتراكات الشهري ================= */
+  Pages['subscription-mrr'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.subscriptionMrr({
+        subs: UI.val('subs'), price: UI.val('price'),
+        churn: UI.val('churn'), added: UI.val('added')
+      });
+      last = r;
+      UI.setHTML('rMrr', Calc.fmt(r.mrrAfter, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المشتركون الحاليون', v: Calc.fmt(r.subs, 0) },
+        { k: 'سعر الاشتراك الشهري', v: UI.money(r.price, 2) },
+        { k: 'الإيراد الشهري الحالي MRR', v: UI.money(r.mrr, 0), total: true },
+        { k: 'اللي بيسيبوا (' + Calc.pct(r.churnPct, 1) + ')', v: Calc.fmt(r.churnedSubs, 0) + ' مشترك = ' + UI.money(r.churnLoss, 0) },
+        { k: 'مشتركين جدد', v: Calc.fmt(r.added, 0) + ' = ' + UI.money(r.newMrr, 0) },
+        { k: 'صافي التغيير', v: UI.money(r.net, 0) + ' (' + Calc.pct(r.growthPct, 1) + ')' },
+        { k: 'الإيراد الشهري بعد التغيير', v: UI.money(r.mrrAfter, 0) },
+        { k: 'الإيراد السنوي المتكرر ARR', v: UI.money(r.arr, 0) },
+        { k: 'متوسط عمر المشترك', v: Calc.fmt(r.lifetimeMonths, 1) + ' شهر' }
+      ]);
+    }
+    UI.wire(['subs', 'price', 'churn', 'added'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'إيراد الاشتراكات — حاسبات\n' +
+        'MRR: ' + UI.money(last.mrrAfter, 0) + '\n' +
+        'النمو: ' + Calc.pct(last.growthPct, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة تخزين الوحدة ================= */
+  Pages['warehouse-cost'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.warehouseCost({
+        rent: UI.val('rent'), salaries: UI.val('salaries'), utilities: UI.val('utilities'),
+        other: UI.val('other'), units: UI.val('units'), months: UI.val('months')
+      });
+      last = r;
+      UI.setHTML('rPerUnit', Calc.fmt(r.perUnit, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'إيجار المخزن', v: UI.money(r.rent, 0) },
+        { k: 'مرتبات العاملين', v: UI.money(r.salaries, 0) },
+        { k: 'كهربا ومياه', v: UI.money(r.utilities, 0) },
+        { k: 'مصاريف تانية', v: UI.money(r.other, 0) },
+        { k: 'إجمالي تكلفة التخزين الشهرية', v: UI.money(r.total, 0), total: true },
+        { k: 'عدد الوحدات في المخزن', v: Calc.fmt(r.units, 0) },
+        { k: 'تكلفة الوحدة شهريًا', v: UI.money(r.perUnit, 2) },
+        { k: 'متوسط فترة التخزين', v: Calc.fmt(r.months, 0) + ' شهر' },
+        { k: 'تكلفة التخزين للوحدة المباعة', v: UI.money(r.holdingCost, 2) }
+      ]);
+    }
+    UI.wire(['rent', 'salaries', 'utilities', 'other', 'units', 'months'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة تخزين الوحدة — حاسبات\n' +
+        'شهريًا: ' + UI.money(last.perUnit, 2) + '\n' +
+        'للمباعة: ' + UI.money(last.holdingCost, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

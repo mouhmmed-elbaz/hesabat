@@ -1,0 +1,72 @@
+  <h1>حاسبة حد الائتمان للعميل</h1>
+  <p class="lede">العميل بيطلب يشتري بالأجل؟ حدد سقف واضح مبني على مبيعاته ومدة تحصيلك، مش على الثقة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="monthlySales">مبيعات العميل الشهرية (ج.م)</label>
+        <input id="monthlySales" type="number" inputmode="decimal" min="0" step="5000" value="80000">
+      </div>
+      <div class="field">
+        <label for="collectionDays">مدة التحصيل عندك (أيام)</label>
+        <input id="collectionDays" type="number" inputmode="numeric" min="0" max="180" step="5" value="45">
+      </div>
+      <div class="field">
+        <label for="buffer">هامش أمان (٪)</label>
+        <input id="buffer" type="number" inputmode="decimal" min="0" step="5" value="10">
+      </div>
+      <div class="field">
+        <label for="risk">نسبة المخاطرة المفترضة (٪)</label>
+        <input id="risk" type="number" inputmode="decimal" min="0" step="0.5" value="2">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">حد الائتمان المقترح</div>
+      <div class="big"><span class="num" id="rLimit">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التعرض المتوقع = (المبيعات الشهرية ÷ 30) × أيام التحصيل، وحد الائتمان = التعرض + هامش أمان.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: عميل بمبيعات 80 ألف شهريًا وتحصيل 45 يوم</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>المبيعات الشهرية</td><td class="n">80,000</td></tr>
+          <tr><td>التعرض (45 يوم)</td><td class="n">120,000</td></tr>
+          <tr><td>هامش أمان 10٪</td><td class="n">12,000</td></tr>
+          <tr><td><b>حد الائتمان</b></td><td class="n"><b>132,000</b></td></tr>
+          <tr><td>خسارة متوقعة 2٪</td><td class="n">2,640</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الحد 132 ألف مبني على إن العميل بيدور عليه 120 ألف في دورة التحصيل. لو مددت التحصيل لـ60 يوم، التعرض يطلع 160 ألف والحد 176 ألف — يعني بتدي ائتمان أكبر من غير ما مبيعاته تزيد. وده اللي بيحصل في الواقع: تمديد الأجل بيضاعف المخاطرة. والحد لازم يتراجع كل 3 شهور، ويتوقف البيع فورًا لو التأخير زاد عن المتفق. والخسارة المتوقعة 2,640 جنيه رقم لازم يتحسب في الهامش، مش يفاجئك.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تحديد الحد بالثقة أو بالعلاقة الشخصية.</li>
+      <li>عدم ربط الحد بمدة التحصيل الفعلية.</li>
+      <li>الاستمرار في البيع للعميل بعد تجاوز الحد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب التعرض الائتماني: (المبيعات ÷ 30) × أيام التحصيل، وهو أسلوب متبع في إدارة الائتمان.</li>
+      <li>نسبة المخاطرة المفترضة تقدير إداري بيتحسن مع تاريخ العميل الفعلي.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

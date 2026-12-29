@@ -1,0 +1,80 @@
+  <h1>حاسبة تكلفة تخزين الوحدة</h1>
+  <p class="lede">المخزن بياخد إيجار ومرتبات كل شهر. الحاسبة بتطلع نصيب كل وحدة من التكلفة دي.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="rent">إيجار المخزن الشهري (ج.م)</label>
+        <input id="rent" type="number" inputmode="decimal" min="0" step="1000" value="30000">
+      </div>
+      <div class="field">
+        <label for="salaries">مرتبات العاملين (ج.م)</label>
+        <input id="salaries" type="number" inputmode="decimal" min="0" step="1000" value="20000">
+      </div>
+      <div class="field">
+        <label for="utilities">كهربا ومياه (ج.م)</label>
+        <input id="utilities" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="other">مصاريف تانية (تأمين، نظافة، نقل داخلي) (ج.م)</label>
+        <input id="other" type="number" inputmode="decimal" min="0" step="500" value="5000">
+      </div>
+      <div class="field">
+        <label for="units">عدد الوحدات في المخزن</label>
+        <input id="units" type="number" inputmode="numeric" min="0" step="100" value="12000">
+      </div>
+      <div class="field">
+        <label for="months">متوسط فترة التخزين (شهور)</label>
+        <input id="months" type="number" inputmode="numeric" min="0" max="24" step="1" value="2">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة تخزين الوحدة شهريًا</div>
+      <div class="big"><span class="num" id="rPerUnit">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تكلفة التخزين = إيجار + مرتبات + مرافق + مصاريف ÷ عدد الوحدات في المخزن.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مخزن بـ60 ألف شهريًا و12,000 وحدة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>إجمالي تكلفة التخزين</td><td class="n">60,000</td></tr>
+          <tr><td>عدد الوحدات</td><td class="n">12,000</td></tr>
+          <tr><td><b>تكلفة الوحدة شهريًا</b></td><td class="n"><b>5</b></td></tr>
+          <tr><td>متوسط التخزين</td><td class="n">شهرين</td></tr>
+          <tr><td><b>تكلفة التخزين للوحدة المباعة</b></td><td class="n"><b>10</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">كل وحدة قعدت شهرين في المخزن بتاخد 10 جنيه من ربحها قبل ما تتباع. ولو المخزون قعد 4 شهور بدل شهرين، التكلفة تبقى 20 جنيه — يعني نفس المنتج بيربح أقل بسبب الوقت مش بسبب السعر. ده السبب الحقيقي اللي بيخلي الشركات تحسب تكلفة التخزين في تسعيرها، وتفضّل تدوير أسرع على شراء كميات أكبر بخصم. والحاسبة استرشادية وبتوزع التكلفة بالتساوي على الوحدات.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>تسعير المنتج من غير حساب تكلفة التخزين.</li>
+      <li>حساب التكلفة على عدد الوحدات المباعة بدل المتوسط الموجود في المخزن.</li>
+      <li>الاعتماد على خصم الشراء ونسيان تكلفة الوقت في المخزن.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>توزيع تكلفة المخزن على الوحدات: أساسيات محاسبة التكاليف.</li>
+      <li>الحاسبة استرشادية وبتفترض توزيع متساوي؛ لو فيه مساحات مختلفة للمنتجات، وزّع بالمساحة أو بحجم الحركة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
