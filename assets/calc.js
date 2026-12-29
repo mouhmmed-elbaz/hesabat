@@ -2081,6 +2081,38 @@
     };
   };
 
+  /* ---------------- التأمينات الاجتماعية ---------------- */
+  Calc.socialInsurance = function (o) {
+    var S = DATA.salary.insurance;
+    var wage = Math.max(0, +o.wage || 0);
+    var base = Math.min(Math.max(wage, S.minWage), S.maxWage);
+    var employee = base * S.employeeRate;
+    var employer = base * S.employerRate;
+    return {
+      wage: wage, base: base, minWage: S.minWage, maxWage: S.maxWage,
+      employeeRate: S.employeeRate * 100, employerRate: S.employerRate * 100,
+      employee: employee, employer: employer, total: employee + employer,
+      capped: wage > S.maxWage, belowMin: wage < S.minWage,
+      netAfterEmployee: wage - employee
+    };
+  };
+
+  /* ---------------- ضريبة دخل الفرد السنوية ---------------- */
+  Calc.individualTax = function (o) {
+    var monthly = Math.max(0, +o.monthly || 0);
+    var r = Calc.salary({ gross: monthly, insured: o.insured !== false });
+    var annualGross = monthly * 12;
+    return {
+      monthly: monthly, gross: r.gross, net: r.net,
+      monthlyInsurance: r.insurance, monthlyTax: r.monthlyTax,
+      annualGross: annualGross, annualInsurance: r.annualInsurance,
+      annualTax: r.annualTax, annualNet: r.net * 12,
+      taxable: r.taxable, exemption: DATA.salary.personalExemption,
+      effectiveRate: annualGross > 0 ? (r.annualTax / annualGross) * 100 : 0,
+      rows: r.rows
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

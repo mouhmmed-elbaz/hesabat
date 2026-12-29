@@ -2803,6 +2803,63 @@
     run();
   };
 
+  /* ================= التأمينات الاجتماعية ================= */
+  Pages['social-insurance'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.socialInsurance({ wage: UI.val('wage') });
+      last = r;
+      UI.setHTML('rEmployee', Calc.fmt(r.employee, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الأجر الشهري', v: UI.money(r.wage, 2) },
+        { k: 'أجر الاشتراك المستخدم', v: UI.money(r.base, 2) + (r.capped ? ' (الحد الأقصى)' : (r.belowMin ? ' (الحد الأدنى)' : '')) },
+        { k: 'حصة العامل (' + Calc.pct(r.employeeRate, 2) + ')', v: UI.money(r.employee, 2) },
+        { k: 'حصة صاحب العمل (' + Calc.pct(r.employerRate, 2) + ')', v: UI.money(r.employer, 2) },
+        { k: 'إجمالي المساهمة الشهرية', v: UI.money(r.total, 2), total: true },
+        { k: 'صافي الأجر بعد حصة العامل', v: UI.money(r.netAfterEmployee, 2) },
+        { k: 'حدود أجر الاشتراك', v: UI.money(r.minWage, 0) + ' — ' + UI.money(r.maxWage, 0) }
+      ]);
+    }
+    UI.wire(['wage'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'التأمينات الاجتماعية — حاسبات\n' +
+        'حصة العامل: ' + UI.money(last.employee, 2) + '\n' +
+        'حصة صاحب العمل: ' + UI.money(last.employer, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= ضريبة دخل الفرد ================= */
+  Pages['individual-tax'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.individualTax({ monthly: UI.val('monthly'), insured: UI.val('insured') });
+      last = r;
+      UI.setHTML('rAnnualTax', Calc.fmt(r.annualTax, 0));
+      var rows = [
+        { k: 'المرتب الشهري', v: UI.money(r.monthly, 2) },
+        { k: 'التأمينات الشهرية', v: UI.money(r.monthlyInsurance, 2) },
+        { k: 'ضريبة الشهر', v: UI.money(r.monthlyTax, 2) },
+        { k: 'صافي الشهر', v: UI.money(r.net, 2) },
+        { k: 'الدخل السنوي', v: UI.money(r.annualGross, 0) },
+        { k: 'الإعفاء الشخصي', v: UI.money(r.exemption, 0) },
+        { k: 'الوعاء الخاضع', v: UI.money(r.taxable, 0) },
+        { k: 'الضريبة السنوية', v: UI.money(r.annualTax, 0), total: true },
+        { k: 'النسبة الفعلية من الدخل', v: Calc.pct(r.effectiveRate, 2) }
+      ];
+      UI.setRows(UI.$('rows'), rows);
+    }
+    UI.wire(['monthly', 'insured'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'ضريبة دخل الفرد — حاسبات\n' +
+        'الضريبة السنوية: ' + UI.money(last.annualTax, 0) + '\n' +
+        'الفعلية: ' + Calc.pct(last.effectiveRate, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

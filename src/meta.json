@@ -1175,6 +1175,32 @@
    "ctaTitle": "شرح النسب المئوية على قناة المحاسبة",
    "ctaSub": "نسبة التغيير على القديم",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=percentage"
+  },
+  {
+   "slug": "social-insurance",
+   "nav": "التأمينات",
+   "icon": "◫",
+   "homeTitle": "التأمينات الاجتماعية",
+   "homeBlurb": "حصة العامل وصاحب العمل.",
+   "title": "حاسبة التأمينات الاجتماعية — حصة العامل وصاحب العمل",
+   "description": "احسب حصة العامل 11.5٪ وحصة صاحب العمل 19.25٪ من أجر الاشتراك بحدود 3,200–19,300 جنيه.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح التأمينات على قناة المحاسبة",
+   "ctaSub": "الحد الأقصى بيفرق",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=social-insurance"
+  },
+  {
+   "slug": "individual-tax",
+   "nav": "ضريبة الفرد",
+   "icon": "％",
+   "homeTitle": "ضريبة دخل الفرد",
+   "homeBlurb": "الضريبة السنوية والنسبة الفعلية.",
+   "title": "حاسبة ضريبة دخل الفرد السنوية على المرتب",
+   "description": "احسب ضريبة كسب العمل الشهرية والسنوية بعد الإعفاء الشخصي والتأمينات، والنسبة الفعلية من الدخل.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح ضريبة الدخل على قناة المحاسبة",
+   "ctaSub": "الشرائح مش نسبة واحدة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=individual-tax"
   }
  ]
 }

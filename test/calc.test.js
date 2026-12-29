@@ -679,5 +679,21 @@ eq('pct change', PCT.changePct, 25, 0.01);
 eq('pct share', PCT.sharePct, 80, 0.01);
 eq('pct negative change', Calc.percentage({value:0, pct:0, from:1000, to:800}).changePct, -20, 0.01);
 
+// ---- دفعة 19: تأمينات / ضريبة الفرد
+const SIN = Calc.socialInsurance({wage:15000});
+eq('ins base', SIN.base, 15000, 0.01);
+eq('ins employee', SIN.employee, 1725, 0.01);
+eq('ins employer', SIN.employer, 2887.5, 0.01);
+eq('ins total', SIN.total, 4612.5, 0.01);
+eq('ins capped base', Calc.socialInsurance({wage:25000}).base, 19300, 0.01);
+eq('ins capped employee', Calc.socialInsurance({wage:25000}).employee, 2219.5, 0.01);
+eq('ins min base', Calc.socialInsurance({wage:1000}).base, 3200, 0.01);
+const ITX = Calc.individualTax({monthly:15000});
+eq('itax annual', ITX.annualTax, 17610, 0.01);
+eq('itax monthly', ITX.monthlyTax, 1467.5, 0.01);
+eq('itax taxable', ITX.taxable, 139300, 0.01);
+eq('itax effective', ITX.effectiveRate, 9.7833, 0.01);
+eq('itax net annual', ITX.annualNet, 141690, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

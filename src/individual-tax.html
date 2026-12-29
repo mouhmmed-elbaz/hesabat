@@ -1,0 +1,69 @@
+  <h1>حاسبة ضريبة دخل الفرد السنوية</h1>
+  <p class="lede">ضريبة كسب العمل على المرتب: الإعفاء الشخصي والشرائح، والضريبة السنوية والنسبة الفعلية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="monthly">المرتب الشهري الإجمالي (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+<div class="field">
+        <label for="insured">مؤمّن عليه؟</label>
+        <select id="insured">
+          <option value="yes" selected>أيوه</option>
+          <option value="no">لأ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الضريبة السنوية</div>
+      <div class="big"><span class="num" id="rAnnualTax">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الوعاء الخاضع = الدخل السنوي − التأمينات − الإعفاء الشخصي، والضريبة بتتحسب بشرائح قانون 7 لسنة 2024.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مرتب 15 ألف شهريًا</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الدخل السنوي</td><td class="n">180,000</td></tr>
+          <tr><td>التأمينات السنوية</td><td class="n">20,700</td></tr>
+          <tr><td>الإعفاء الشخصي</td><td class="n">20,000</td></tr>
+          <tr><td>الوعاء الخاضع</td><td class="n">139,300</td></tr>
+          <tr><td><b>الضريبة السنوية</b></td><td class="n"><b>17,610</b></td></tr>
+          <tr><td>ضريبة الشهر</td><td class="n">1,467.50</td></tr>
+          <tr><td>النسبة الفعلية</td><td class="n">9.78٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الضريبة السنوية 17,610 جنيه على دخل 180 ألف، يعني نسبة فعلية 9.78٪ مش 20٪ — لأن الشرائح تدريجية والإعفاء والتأمينات بتتخصم الأول. أول 40 ألف من الوعاء معفاة، وبعدها 10٪ و15٪ و20٪ حسب الشريحة. ولو مش مؤمّن عليه، الوعاء يزيد بالتأمينات والضريبة تزيد. والحاسبة استرشادية وبتطبق شرائح المرتبات في `data.js`، والإقرار السنوي الفعلي ممكن يختلف لو فيه دخل تاني أو إعفاءات إضافية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الضريبة كنسبة واحدة على الدخل كله.</li>
+      <li>نسيان خصم التأمينات قبل حساب الوعاء.</li>
+      <li>الخلط بين ضريبة المرتبات وضريبة النشاط التجاري.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قانون 7 لسنة 2024 بشأن شرائح ضريبة المرتبات والإعفاء الشخصي 20,000 جنيه — نفس الشرائح المطبقة في صفحة المرتب على الموقع.</li>
+      <li>الإعفاءات الإضافية والدخل من مصادر تانية «محتاج تحقق» من مصلحة الضرائب أو محاسبك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

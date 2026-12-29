@@ -1,0 +1,59 @@
+  <h1>حاسبة التأمينات الاجتماعية</h1>
+  <p class="lede">حصة العامل 11.5٪ وحصة صاحب العمل 19.25٪ على أجر الاشتراك، بحدود 3,200 و19,300 جنيه من يناير 2027.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="wage">الأجر الشهري (ج.م)</label>
+        <input id="wage" type="number" inputmode="decimal" min="0" step="500" value="15000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">حصة العامل من التأمينات</div>
+      <div class="big"><span class="num" id="rEmployee">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · حصة العامل = أجر الاشتراك × 11.5٪، وحصة صاحب العمل = أجر الاشتراك × 19.25٪، وأجر الاشتراك محصور بين الحد الأدنى والأقصى.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: أجر 15 ألف وأجر 25 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">أجر 15,000</th><th class="n">أجر 25,000</th></tr></thead>
+        <tbody>
+          <tr><td>أجر الاشتراك</td><td class="n">15,000</td><td class="n">19,300 (الحد الأقصى)</td></tr>
+          <tr><td>حصة العامل 11.5٪</td><td class="n">1,725</td><td class="n">2,219.50</td></tr>
+          <tr><td>حصة صاحب العمل 19.25٪</td><td class="n">2,887.50</td><td class="n">3,715.25</td></tr>
+          <tr><td><b>الإجمالي الشهري</b></td><td class="n"><b>4,612.50</b></td><td class="n"><b>5,934.75</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">أجر الاشتراك مش دايمًا الأجر الحقيقي: لو مرتبك 25 ألف، التأمينات بتتحسب على 19,300 (الحد الأقصى) بس، والفرق مش مؤمّن عليه. ولو مرتبك أقل من 3,200، بيتحسب على الحد الأدنى. النسب والحدود دي من قانون التأمينات 148 لسنة 2019، والحدود الجديدة (3,200–19,300) بتطبق من يناير 2027 حسب ما أعلنته الهيئة القومية للتأمين الاجتماعي في نوفمبر 2026. والحاسبة استرشادية، والوضع التأميني الفعلي بيتحدد من المصلحة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب التأمينات على الأجر كامل من غير مراعاة الحد الأقصى.</li>
+      <li>نسيان حصة صاحب العمل لما تحسب تكلفة الموظف.</li>
+      <li>افتراض إن كل الأجر مؤمّن عليه في المرتبات العالية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>قانون التأمينات الاجتماعية 148 لسنة 2019، المادة 19: حصة العامل 11.5٪ وحصة صاحب العمل 19.25٪.</li>
+      <li>حدود أجر الاشتراك 3,200–19,300 جنيه من يناير 2027 — بيان الهيئة القومية للتأمين الاجتماعي، نوفمبر 2026. الوضع الفردي «محتاج تحقق» من المصلحة.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
