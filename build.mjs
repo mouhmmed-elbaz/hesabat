@@ -8,6 +8,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 const meta = JSON.parse(readFileSync(join(root, 'src/meta.json'), 'utf8'));
 const site = meta.site;
 const pages = meta.pages;
+const assetV = 'v' + new Date().toISOString().slice(0, 10).replace(/-/g, '');
 let CONTENT = {};
 try { CONTENT = JSON.parse(readFileSync(join(root, 'src/content.json'), 'utf8')); } catch (e) { CONTENT = {}; }
 
@@ -62,7 +63,7 @@ function head(p) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify(clean(schema))}</script>
 <script type="application/ld+json">${JSON.stringify(clean(crumbs))}</script>
@@ -185,8 +186,14 @@ for (const p of pages) {
     if (m) body = body.slice(0, m.index) + intro + body.slice(m.index);
   }
   const html = head(p) + header() + '<main class="wrap">\n' + body + mistakesBlock(p.slug) + faqBlock(p.slug) + relatedLinks(p.slug) + related(p.slug) + cta(p) + footer() +
-    '</main>\n<script src="assets/data.js"></script>\n<script src="assets/calc.js"></script>\n' +
-    '<script src="assets/ui.js"></script>\n<script src="assets/pages.js"></script>\n</body>\n</html>\n';
+    `</main>
+<script src="assets/data.js?v=${assetV}"></script>
+<script src="assets/calc.js?v=${assetV}"></script>
+<script src="assets/ui.js?v=${assetV}"></script>
+<script src="assets/pages.js?v=${assetV}"></script>
+</body>
+</html>
+`;
   writeFileSync(join(root, p.slug + '.html'), html, 'utf8');
   console.log('built:', p.slug + '.html');
 }
@@ -205,7 +212,7 @@ const home = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org',
@@ -248,7 +255,7 @@ ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
 
 ${cta()}${footer()}
 </main>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=${assetV}"></script>
 <script src="assets/ui.js"></script>
 <script>document.querySelectorAll('.reviewed').forEach(function (el) { el.textContent = DATA.reviewedAr; });</script>
 </body>
@@ -267,7 +274,7 @@ const all = `<!DOCTYPE html>
 <meta name="description" content="قايمة كل الحاسبات المالية في الموقع: القرض، المرتب، الكهربا، الغاز، التقسيط، الزكاة، الميراث، وإيجار مقابل تمليك.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body data-page="all">
@@ -284,7 +291,7 @@ ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
   </div>
 ${cta()}${footer()}
 </main>
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=${assetV}"></script>
 <script>document.querySelectorAll('.reviewed').forEach(function (el) { el.textContent = DATA.reviewedAr; });</script>
 </body>
 </html>
