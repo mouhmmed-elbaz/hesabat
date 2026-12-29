@@ -2715,6 +2715,94 @@
     run();
   };
 
+  /* ================= الجمعية الشهرية ================= */
+  Pages['rosca'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.rosca({ monthly: UI.val('monthly'), members: UI.val('members'), turn: UI.val('turn'), rate: UI.val('rate') });
+      last = r;
+      UI.setHTML('rPool', Calc.fmt(r.pool, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'الاشتراك الشهري', v: UI.money(r.monthly, 0) },
+        { k: 'عدد الأفراد', v: Calc.fmt(r.members, 0) },
+        { k: 'المبلغ اللي هتقبضه', v: UI.money(r.pool, 0), total: true },
+        { k: 'إجمالي اللي هتدفعه', v: UI.money(r.totalPay, 0) },
+        { k: 'دورك', v: 'الشهر ' + Calc.fmt(r.turn, 0) },
+        { k: 'بتدفع قبل ما تقبض', v: Calc.fmt(r.monthsBefore, 0) + ' شهر = ' + UI.money(r.paidBefore, 0) },
+        { k: 'بتستفيد بالمبلغ', v: Calc.fmt(r.monthsAfter, 0) + ' شهر' },
+        { k: 'قيمة الاستفادة بمعدل ' + Calc.pct(+UI.val('rate'), 0), v: UI.money(r.benefit, 0) },
+        { k: 'لو دورك الأول', v: UI.money(r.firstTurnBenefit, 0) + ' استفادة' },
+        { k: 'لو دورك الأخير', v: 'صفر استفادة — بتدفع سنة كاملة قبل ما تقبض' }
+      ]);
+    }
+    UI.wire(['monthly', 'members', 'turn', 'rate'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'الجمعية الشهرية — حاسبات\n' +
+        'هتقبض: ' + UI.money(last.pool, 0) + '\n' +
+        'دورك: ' + last.turn + ' من ' + last.members + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= التمويل العقاري ================= */
+  Pages['mortgage'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.mortgage({
+        price: UI.val('price'), down: UI.val('down'), rate: UI.val('rate'),
+        years: UI.val('years'), income: UI.val('income')
+      });
+      last = r;
+      UI.setHTML('rInstall', Calc.fmt(r.installment, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'سعر الوحدة', v: UI.money(r.price, 0) },
+        { k: 'المقدم', v: UI.money(r.down, 0) + ' (' + Calc.pct(r.downPct, 1) + ')' },
+        { k: 'مبلغ التمويل', v: UI.money(r.principal, 0), total: true },
+        { k: 'النسبة السنوية', v: Calc.pct(r.rate, 2) },
+        { k: 'المدة', v: Calc.fmt(r.years, 0) + ' سنة (' + Calc.fmt(r.months, 0) + ' قسط)' },
+        { k: 'القسط الشهري', v: UI.money(r.installment, 2) },
+        { k: 'إجمالي المدفوع', v: UI.money(r.totalPaid, 0) },
+        { k: 'إجمالي الفوايد', v: UI.money(r.totalInterest, 0) },
+        { k: 'القسط من الدخل', v: r.income > 0 ? Calc.pct(r.incomeShare, 1) + (r.affordable ? ' — في الحدود' : ' — أعلى من 40٪') : 'ادخل الدخل' }
+      ]);
+    }
+    UI.wire(['price', 'down', 'rate', 'years', 'income'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'التمويل العقاري — حاسبات\n' +
+        'القسط: ' + UI.money(last.installment, 2) + '\n' +
+        'إجمالي الفوايد: ' + UI.money(last.totalInterest, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= النسبة المئوية ================= */
+  Pages['percentage'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.percentage({ value: UI.val('value'), pct: UI.val('pct'), from: UI.val('from'), to: UI.val('to') });
+      last = r;
+      UI.setHTML('rPart', Calc.fmt(r.part, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المبلغ الأساسي', v: UI.money(r.value, 2) },
+        { k: 'النسبة', v: Calc.pct(r.pct, 2) },
+        { k: 'قيمة النسبة', v: UI.money(r.part, 2), total: true },
+        { k: 'المبلغ بعد الإضافة', v: UI.money(r.add, 2) },
+        { k: 'المبلغ بعد الخصم', v: UI.money(r.sub, 2) },
+        { k: 'التغيير من ' + Calc.fmt(r.from, 0) + ' لـ' + Calc.fmt(r.to, 0), v: Calc.pct(r.changePct, 2) },
+        { k: 'الأول نسبة من التاني', v: Calc.pct(r.sharePct, 2) }
+      ]);
+    }
+    UI.wire(['value', 'pct', 'from', 'to'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'النسبة المئوية — حاسبات\n' +
+        Calc.pct(last.pct, 2) + ' من ' + UI.money(last.value, 0) + ' = ' + UI.money(last.part, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

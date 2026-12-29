@@ -1,0 +1,74 @@
+  <h1>حاسبة الجمعية الشهرية</h1>
+  <p class="lede">جمعية 10 أفراد بـ2,000 جنيه؟ اعرف هتقبض كام وإمتى، وقد إيه بتستفيد من دورك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="monthly">الاشتراك الشهري (ج.م)</label>
+        <input id="monthly" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      </div>
+      <div class="field">
+        <label for="members">عدد أفراد الجمعية</label>
+        <input id="members" type="number" inputmode="numeric" min="2" max="60" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="turn">دورك رقم كام</label>
+        <input id="turn" type="number" inputmode="numeric" min="1" max="60" step="1" value="3">
+      </div>
+      <div class="field">
+        <label for="rate">معدل الاستفادة السنوي المفترض (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="1" value="20">
+        <div class="hint">معدل بديل: فايدة بنكية أو عائد استثمار.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">المبلغ اللي هتقبضه</div>
+      <div class="big"><span class="num" id="rPool">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · المبلغ = الاشتراك الشهري × عدد الأفراد. قيمة الاستفادة = المبلغ × المعدل × (الشهور بعد القبض ÷ 12).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 2,000 شهريًا و10 أفراد ودورك التالت</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>المبلغ اللي هتقبضه</td><td class="n">20,000</td></tr>
+          <tr><td>إجمالي اللي هتدفعه</td><td class="n">20,000</td></tr>
+          <tr><td>بتدفع قبل القبض</td><td class="n">4,000 (شهرين)</td></tr>
+          <tr><td>بتستفيد بالمبلغ</td><td class="n">7 شهور</td></tr>
+          <tr><td>قيمة الاستفادة بمعدل 20٪</td><td class="n">2,333.33</td></tr>
+          <tr><td>لو دورك الأول</td><td class="n">3,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الجمعية مش قرض بفايدة، هي تبادل منفعة: اللي دوره بدري بيستفيد أكتر، واللي دوره متأخر بيدفع سنة كاملة قبل ما يقبض. دورك التالت في جمعية 10 أفراد بيديك 7 شهور استفادة، وقيمتها حوالي 2,333 جنيه بمعدل 20٪. لو دورك العاشر، الاستفادة صفر وبتدفع 18 ألف قبل ما تقبض. فلو انت اللي هتختار الدور، خده بدري، ولو بتفاضل بين جمعية وشهادة بنكية، قارن قيمة الاستفادة بالعائد الصافي. والحاسبة استرشادية وبتفترض إن كل الأفراد بيسددوا في مواعيدهم.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>الاشتراك في جمعية من غير معرفة أدوار الأفراد والتزامهم.</li>
+      <li>افتراض إن الدور الأخير زي الأول — هو بيدفع أكتر فترة قبل القبض.</li>
+      <li>نسيان إن تعثر فرد واحد بيوقف القبض للباقي.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب الجمعية: معادلة القيمة الزمنية للنقود على دور القبض، والحاسبة بتستخدم المعدل اللي بتدخله.</li>
+      <li>المعدل البديل (فايدة بنكية أو عائد استثمار) افتراض منك، والجمعيات مش منظمة بجهة رقابية — التعثر مخاطرة شخصية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

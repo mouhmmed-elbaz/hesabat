@@ -1,0 +1,72 @@
+  <h1>حاسبة النسبة المئوية</h1>
+  <p class="lede">15٪ من 250 ألف كام؟ وكام النسبة بين رقمين؟ الحاسبة بتجاوب على التلاتة.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="value">المبلغ (ج.م)</label>
+        <input id="value" type="number" inputmode="decimal" min="0" step="1000" value="250000">
+      </div>
+      <div class="field">
+        <label for="pct">النسبة (٪)</label>
+        <input id="pct" type="number" inputmode="decimal" min="0" step="1" value="15">
+      </div>
+      <div class="field">
+        <label for="from">الرقم الأول</label>
+        <input id="from" type="number" inputmode="decimal" min="0" step="10" value="800">
+      </div>
+      <div class="field">
+        <label for="to">الرقم التاني</label>
+        <input id="to" type="number" inputmode="decimal" min="0" step="10" value="1000">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة النسبة</div>
+      <div class="big"><span class="num" id="rPart">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · قيمة النسبة = المبلغ × النسبة ÷ 100. والتغيير بين رقمين = (الجديد − القديم) ÷ القديم × 100.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 15٪ من 250 ألف</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>15٪ من 250,000</td><td class="n">37,500</td></tr>
+          <tr><td>المبلغ بعد الإضافة</td><td class="n">287,500</td></tr>
+          <tr><td>المبلغ بعد الخصم</td><td class="n">212,500</td></tr>
+          <tr><td>التغيير من 800 لـ1000</td><td class="n">+25٪</td></tr>
+          <tr><td>800 نسبة من 1000</td><td class="n">80٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">فيه فرق مهم بين «النسبة من مبلغ» و«النسبة بين رقمين» و«نسبة التغيير». نسبة التغيير بتتقاس على الرقم القديم دايمًا: من 800 لـ1000 التغيير 25٪، لكن لو رجعت من 1000 لـ800 يبقى −20٪ مش −25٪. الغلط ده بيظهر كتير في حساب الزيادات والخصومات وفي تقارير المبيعات. ولما تحسب ضريبة أو خصم، اتأكد إن النسبة على الأساس الصح (قبل الضريبة ولا بعدها).</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب نسبة التغيير على الرقم الجديد بدل القديم.</li>
+      <li>الخلط بين النسبة من مبلغ والنسبة بين رقمين.</li>
+      <li>جمع نسب مئوية من أساسات مختلفة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حسابات النسبة المئوية الأساسية: قيمة النسبة، نسبة التغيير، والنسبة بين رقمين.</li>
+      <li>الحاسبة استرشادية وبتشتغل على الأرقام اللي بتدخلها.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

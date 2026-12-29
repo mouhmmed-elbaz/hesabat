@@ -2021,6 +2021,66 @@
     };
   };
 
+  /* ---------------- الجمعية الشهرية ---------------- */
+  Calc.rosca = function (o) {
+    var monthly = Math.max(0, +o.monthly || 0);
+    var members = Math.max(1, Math.round(+o.members || 1));
+    var turn = Math.min(members, Math.max(1, Math.round(+o.turn || 1)));
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var pool = monthly * members;
+    var totalPay = monthly * members;
+    var monthsAfter = members - turn;
+    var monthsBefore = turn - 1;
+    var benefit = pool * rate * (monthsAfter / 12);
+    var cost = monthly * monthsBefore;
+    return {
+      monthly: monthly, members: members, turn: turn, pool: pool,
+      totalPay: totalPay, monthsBefore: monthsBefore, monthsAfter: monthsAfter,
+      benefit: benefit, paidBefore: cost, net: benefit,
+      firstTurnBenefit: pool * rate * ((members - 1) / 12),
+      lastTurnBenefit: 0,
+      breakEvenRate: pool > 0 && monthsAfter > 0 ? 0 : 0
+    };
+  };
+
+  /* ---------------- التمويل العقاري ---------------- */
+  Calc.mortgage = function (o) {
+    var price = Math.max(0, +o.price || 0);
+    var down = Math.min(price, Math.max(0, +o.down || 0));
+    var rate = Math.max(0, +o.rate || 0) / 100;
+    var years = Math.max(1, Math.round(+o.years || 20));
+    var income = Math.max(0, +o.income || 0);
+    var principal = price - down;
+    var n = years * 12;
+    var mr = rate / 12;
+    var installment = mr > 0 ? principal * mr / (1 - Math.pow(1 + mr, -n)) : principal / n;
+    return {
+      price: price, down: down, principal: principal, rate: rate * 100, years: years,
+      months: n, installment: installment, totalPaid: installment * n,
+      totalInterest: installment * n - principal,
+      downPct: price > 0 ? (down / price) * 100 : 0,
+      income: income,
+      incomeShare: income > 0 ? (installment / income) * 100 : 0,
+      maxInstallment: income * 0.4,
+      affordable: income > 0 ? installment <= income * 0.4 : null
+    };
+  };
+
+  /* ---------------- النسبة المئوية ---------------- */
+  Calc.percentage = function (o) {
+    var value = +o.value || 0;
+    var pct = +o.pct || 0;
+    var part = value * pct / 100;
+    var from = +o.from || 0, to = +o.to || 0;
+    return {
+      value: value, pct: pct, part: part,
+      add: value + part, sub: value - part,
+      from: from, to: to,
+      changePct: from !== 0 ? ((to - from) / Math.abs(from)) * 100 : 0,
+      sharePct: to !== 0 ? (from / to) * 100 : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

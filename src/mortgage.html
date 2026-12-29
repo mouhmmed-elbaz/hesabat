@@ -1,0 +1,79 @@
+  <h1>حاسبة التمويل العقاري وقسط الشقة</h1>
+  <p class="lede">شقة بـ1.5 مليون ومقدم 300 ألف؟ اعرف القسط الشهري وإجمالي الفوايد قبل ما تروح للبنك.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="price">سعر الوحدة (ج.م)</label>
+        <input id="price" type="number" inputmode="decimal" min="0" step="50000" value="1500000">
+      </div>
+      <div class="field">
+        <label for="down">المقدم (ج.م)</label>
+        <input id="down" type="number" inputmode="decimal" min="0" step="10000" value="300000">
+      </div>
+      <div class="field">
+        <label for="rate">النسبة السنوية (٪)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="12">
+        <div class="hint">النسبة من عرض البنك، مش رقم ثابت.</div>
+      </div>
+      <div class="field">
+        <label for="years">المدة (سنين)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="30" step="1" value="20">
+      </div>
+      <div class="field">
+        <label for="income">دخلك الشهري (ج.م)</label>
+        <input id="income" type="number" inputmode="decimal" min="0" step="1000" value="40000">
+        <div class="hint">لحساب نسبة القسط من الدخل.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">القسط الشهري</div>
+      <div class="big"><span class="num" id="rInstall">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · القسط بيتحسب على مبلغ التمويل (السعر − المقدم) بمعدل متناقص على عدد الشهور.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: شقة 1.5 مليون ومقدم 300 ألف بـ12٪ لمدة 20 سنة</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>سعر الوحدة</td><td class="n">1,500,000</td></tr>
+          <tr><td>المقدم (20٪)</td><td class="n">300,000</td></tr>
+          <tr><td>مبلغ التمويل</td><td class="n">1,200,000</td></tr>
+          <tr><td><b>القسط الشهري</b></td><td class="n"><b>13,213.03</b></td></tr>
+          <tr><td>إجمالي المدفوع</td><td class="n">3,171,128.06</td></tr>
+          <tr><td>إجمالي الفوايد</td><td class="n">1,971,128.06</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">القسط 13,213 جنيه شهريًا، وإجمالي اللي هتدفعه على 20 سنة 3.17 مليون، يعني فوايد 1.97 مليون — أكتر من مبلغ التمويل نفسه. ده مش خطأ حسابي، هو نتيجة المدة الطويلة. لو المدة 15 سنة، القسط يزيد والفوايد تقل؛ ولو 25 سنة، القسط يقل والفوايد تزيد. والقاعدة الشائعة إن القسط ميزيدش عن 40٪ من الدخل، وهنا 33٪ فمقبول. والنسبة نفسها من عرض البنك وممكن تتغير، فاطلب جدول سداد مكتوب.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>مقارنة العروض بالقسط بس من غير إجمالي الفوايد.</li>
+      <li>إهمال المصاريف الإدارية والتأمين على الحياة ورسوم التقييم.</li>
+      <li>افتراض إن النسبة ثابتة طول المدة في القروض متغيرة الفايدة.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب القسط المتناقص: معادلة الأقساط المتساوية على الرصيد المتناقص.</li>
+      <li>النسبة السنوية والمصاريف: من عرض البنك نفسه — «محتاج تحقق» قبل التوقيع، ومبادرات التمويل العقاري وأسعارها بتتغير بقرار البنك المركزي.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

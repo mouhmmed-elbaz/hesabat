@@ -653,5 +653,31 @@ eq('wh total', WCS.total, 60000, 0.01);
 eq('wh per unit', WCS.perUnit, 5, 0.01);
 eq('wh holding', WCS.holdingCost, 10, 0.01);
 
+// ---- دفعة 18: جمعية / تمويل عقاري / نسبة مئوية
+const RSC = Calc.rosca({monthly:2000, members:10, turn:3, rate:20});
+eq('rosca pool', RSC.pool, 20000, 0.01);
+eq('rosca total pay', RSC.totalPay, 20000, 0.01);
+eq('rosca months before', RSC.monthsBefore, 2);
+eq('rosca months after', RSC.monthsAfter, 7);
+eq('rosca benefit', RSC.benefit, 2333.33, 0.01);
+eq('rosca first turn benefit', RSC.firstTurnBenefit, 3000, 0.01);
+eq('rosca last turn', Calc.rosca({monthly:2000, members:10, turn:10, rate:20}).benefit, 0, 0.01);
+const MGT = Calc.mortgage({price:1500000, down:300000, rate:12, years:20, income:40000});
+eq('mortgage principal', MGT.principal, 1200000, 0.01);
+eq('mortgage installment', MGT.installment, 13213.03, 0.05);
+eq('mortgage total', MGT.totalPaid, 3171128.06, 1);
+eq('mortgage interest', MGT.totalInterest, 1971128.06, 1);
+eq('mortgage down pct', MGT.downPct, 20, 0.01);
+eq('mortgage income share', MGT.incomeShare, 33.03, 0.05);
+eq('mortgage affordable', MGT.affordable ? 1 : 0, 1);
+eq('mortgage not affordable', Calc.mortgage({price:1500000, down:300000, rate:12, years:20, income:20000}).affordable ? 1 : 0, 0);
+const PCT = Calc.percentage({value:250000, pct:15, from:800, to:1000});
+eq('pct part', PCT.part, 37500, 0.01);
+eq('pct add', PCT.add, 287500, 0.01);
+eq('pct sub', PCT.sub, 212500, 0.01);
+eq('pct change', PCT.changePct, 25, 0.01);
+eq('pct share', PCT.sharePct, 80, 0.01);
+eq('pct negative change', Calc.percentage({value:0, pct:0, from:1000, to:800}).changePct, -20, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);
