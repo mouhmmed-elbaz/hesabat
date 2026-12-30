@@ -2113,6 +2113,68 @@
     };
   };
 
+  /* ---------------- شطب مخزون تالف ---------------- */
+  Calc.stockWriteOff = function (o) {
+    var units = Math.max(0, +o.units || 0);
+    var unitCost = Math.max(0, +o.unitCost || 0);
+    var sellPrice = Math.max(0, +o.sellPrice || 0);
+    var loss = units * unitCost;
+    var lostRevenue = units * sellPrice;
+    return {
+      units: units, unitCost: unitCost, sellPrice: sellPrice,
+      loss: loss, lostRevenue: lostRevenue,
+      lostMargin: lostRevenue - loss,
+      avgUnit: units > 0 ? loss / units : 0
+    };
+  };
+
+  /* ---------------- غرامة تأخير القسط ---------------- */
+  Calc.lateInstallmentFee = function (o) {
+    var installment = Math.max(0, +o.installment || 0);
+    var days = Math.max(0, Math.round(+o.days || 0));
+    var dailyPct = Math.max(0, +o.dailyPct || 0) / 100;
+    var fee = installment * dailyPct * days;
+    return {
+      installment: installment, days: days, dailyPct: dailyPct * 100,
+      fee: fee, total: installment + fee,
+      feePct: installment > 0 ? (fee / installment) * 100 : 0,
+      annualizedPct: dailyPct * 365 * 100
+    };
+  };
+
+  /* ---------------- شروط دفع المورد ---------------- */
+  Calc.supplierTerms = function (o) {
+    var invoice = Math.max(0, +o.invoice || 0);
+    var discPct = Math.max(0, +o.discPct || 0) / 100;
+    var discDays = Math.max(0, Math.round(+o.discDays || 0));
+    var netDays = Math.max(discDays, Math.round(+o.netDays || 0));
+    var discount = invoice * discPct;
+    var extraDays = netDays - discDays;
+    var annualCost = discPct < 1 && extraDays > 0
+      ? (discPct / (1 - discPct)) * (365 / extraDays) * 100
+      : 0;
+    return {
+      invoice: invoice, discPct: discPct * 100, discDays: discDays, netDays: netDays,
+      discount: discount, payNow: invoice - discount, extraDays: extraDays,
+      annualCostPct: annualCost
+    };
+  };
+
+  /* ---------------- تكلفة استبدال موظف ---------------- */
+  Calc.turnoverCost = function (o) {
+    var salary = Math.max(0, +o.salary || 0);
+    var recruit = Math.max(0, +o.recruit || 0);
+    var trainingMonths = Math.max(0, +o.trainingMonths || 0);
+    var productivityLoss = Math.min(100, Math.max(0, +o.productivityLoss || 0)) / 100;
+    var trainingCost = salary * trainingMonths * productivityLoss;
+    return {
+      salary: salary, recruit: recruit, trainingMonths: trainingMonths,
+      productivityLossPct: productivityLoss * 100,
+      trainingCost: trainingCost, total: recruit + trainingCost,
+      monthsOfSalary: salary > 0 ? (recruit + trainingCost) / salary : 0
+    };
+  };
+
   root.Calc = Calc;
   if (typeof module !== 'undefined' && module.exports) module.exports = Calc;
 })(typeof window !== 'undefined' ? window : globalThis);

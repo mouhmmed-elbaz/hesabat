@@ -1,0 +1,72 @@
+  <h1>حاسبة تكلفة استبدال موظف</h1>
+  <p class="lede">موظف مشي؟ التكلفة مش بس إعلان وظيفة. التوظيف والتدريب وفقد الإنتاجية بيجمعوا رقم أكبر من مرتب شهر.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="salary">المرتب الشهري (ج.م)</label>
+        <input id="salary" type="number" inputmode="decimal" min="0" step="500" value="10000">
+      </div>
+      <div class="field">
+        <label for="recruit">تكلفة التوظيف والاختيار (ج.م)</label>
+        <input id="recruit" type="number" inputmode="decimal" min="0" step="500" value="5000">
+        <div class="hint">إعلان، مقابلات، وقت الإدارة.</div>
+      </div>
+      <div class="field">
+        <label for="trainingMonths">شهور التدريب</label>
+        <input id="trainingMonths" type="number" inputmode="numeric" min="0" max="12" step="1" value="2">
+      </div>
+      <div class="field">
+        <label for="productivityLoss">فقد الإنتاجية أثناء التدريب (٪)</label>
+        <input id="productivityLoss" type="number" inputmode="numeric" min="0" max="100" step="10" value="50">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة استبدال الموظف</div>
+      <div class="big"><span class="num" id="rTotal">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · التكلفة = تكلفة التوظيف + (المرتب × شهور التدريب × نسبة فقد الإنتاجية).</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: مرتب 10 آلاف وتوظيف 5 آلاف وتدريب شهرين بفقد 50٪</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>تكلفة التوظيف</td><td class="n">5,000</td></tr>
+          <tr><td>فقد إنتاجية شهرين (50٪)</td><td class="n">10,000</td></tr>
+          <tr><td><b>الإجمالي</b></td><td class="n"><b>15,000</b></td></tr>
+          <tr><td>بكام شهر مرتب</td><td class="n">1.5 شهر</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">تكلفة استبدال موظف بمرتب 10 آلاف = 15 ألف، يعني شهر ونص مرتب — ومع الموظفين الفنيين أو الإداريين الكبار الرقم بيوصل لضعف المرتب السنوي. الرقم ده هو اللي بيبرر الاستثمار في الاحتفاظ بالموظفين: زيادة بسيطة في المرتب أرخص من استبدال. ولازم تحسب كمان تكلفة الفترة اللي الوظيفة فاضية فيها، لأنها مش داخلة هنا. والحاسبة استرشادية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب تكلفة التوظيف بس ونسيان التدريب وفقد الإنتاجية.</li>
+      <li>مقارنة الاستبدال بزيادة المرتب من غير حساب التكلفة الكاملة.</li>
+      <li>إهمال فترة الوظيفة الفاضية.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب تكلفة الاستبدال: تكلفة التوظيف + التدريب + فقد الإنتاجية، وهو أسلوب متبع في إدارة الموارد البشرية.</li>
+      <li>الأرقام تقديرية وبتتغير حسب الوظيفة والنشاط، والحاسبة استرشادية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

@@ -1201,6 +1201,58 @@
    "ctaTitle": "شرح ضريبة الدخل على قناة المحاسبة",
    "ctaSub": "الشرائح مش نسبة واحدة",
    "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=individual-tax"
+  },
+  {
+   "slug": "stock-write-off",
+   "nav": "شطب مخزون",
+   "icon": "⌫",
+   "homeTitle": "شطب المخزون التالف",
+   "homeBlurb": "الخسارة والهامش الضائع.",
+   "title": "حاسبة شطب المخزون التالف — الخسارة والهامش",
+   "description": "احسب خسارة المخزون التالف بالتكلفة، والإيراد والهامش اللي ضاع، قبل تسجيل قيد الشطب.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح شطب المخزون على قناة المحاسبة",
+   "ctaSub": "التكلفة مش كل الخسارة",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=stock-write-off"
+  },
+  {
+   "slug": "late-installment-fee",
+   "nav": "غرامة تأخير",
+   "icon": "◷",
+   "homeTitle": "غرامة تأخير القسط",
+   "homeBlurb": "الغرامة اليومية وتكلفتها السنوية.",
+   "title": "حاسبة غرامة تأخير القسط",
+   "description": "احسب غرامة تأخير القسط من النسبة اليومية وأيام التأخير، وتكلفتها السنوية.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح غرامات التأخير على قناة المحاسبة",
+   "ctaSub": "٣ جنيه في اليوم = ٣٦٪ سنويًا",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=late-installment-fee"
+  },
+  {
+   "slug": "supplier-terms",
+   "nav": "شروط المورد",
+   "icon": "⇄",
+   "homeTitle": "خصم المورد ولا الأجل",
+   "homeBlurb": "تكلفة التنازل عن الخصم سنويًا.",
+   "title": "حاسبة شروط دفع المورد — خصم ولا أجل",
+   "description": "احسب تكلفة التنازل عن خصم المورد بالسنة، وقارنها بتكلفة تمويلك قبل ما تقرر.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح شروط الدفع على قناة المحاسبة",
+   "ctaSub": "٢٪ خصم = ٣٧٪ سنويًا",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=supplier-terms"
+  },
+  {
+   "slug": "turnover-cost",
+   "nav": "تكلفة استبدال",
+   "icon": "↻",
+   "homeTitle": "تكلفة استبدال موظف",
+   "homeBlurb": "التوظيف والتدريب وفقد الإنتاجية.",
+   "title": "حاسبة تكلفة استبدال الموظف",
+   "description": "احسب تكلفة استبدال موظف: التوظيف والتدريب وفقد الإنتاجية، وبكام شهر من المرتب.",
+   "category": "FinanceApplication",
+   "ctaTitle": "شرح تكلفة دوران الموظفين على قناة المحاسبة",
+   "ctaSub": "أغلى من مرتب شهر",
+   "channel": "https://www.youtube.com/channel/UCqlo_OO6DvujWbBDj7YuLrg?sub_confirmation=1&utm_source=hesabat&utm_medium=calculator&utm_campaign=turnover-cost"
   }
  ]
 }

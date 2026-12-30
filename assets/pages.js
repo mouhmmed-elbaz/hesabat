@@ -2860,6 +2860,119 @@
     run();
   };
 
+  /* ================= شطب مخزون تالف ================= */
+  Pages['stock-write-off'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.stockWriteOff({ units: UI.val('units'), unitCost: UI.val('unitCost'), sellPrice: UI.val('sellPrice') });
+      last = r;
+      UI.setHTML('rLoss', Calc.fmt(r.loss, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'عدد الوحدات التالفة', v: Calc.fmt(r.units, 0) },
+        { k: 'تكلفة الوحدة', v: UI.money(r.unitCost, 2) },
+        { k: 'الخسارة في المخزون', v: UI.money(r.loss, 0), total: true },
+        { k: 'سعر البيع المفترض', v: UI.money(r.sellPrice, 2) },
+        { k: 'إيراد ضائع', v: UI.money(r.lostRevenue, 0) },
+        { k: 'هامش ضائع', v: UI.money(r.lostMargin, 0) },
+        { k: 'تكلفة الوحدة المشطوبة', v: UI.money(r.avgUnit, 2) }
+      ]);
+    }
+    UI.wire(['units', 'unitCost', 'sellPrice'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'شطب مخزون — حاسبات\n' +
+        'الخسارة: ' + UI.money(last.loss, 0) + '\n' +
+        'هامش ضائع: ' + UI.money(last.lostMargin, 0) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= غرامة تأخير القسط ================= */
+  Pages['late-installment-fee'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.lateInstallmentFee({ installment: UI.val('installment'), days: UI.val('days'), dailyPct: UI.val('dailyPct') });
+      last = r;
+      UI.setHTML('rFee', Calc.fmt(r.fee, 2));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة القسط', v: UI.money(r.installment, 2) },
+        { k: 'أيام التأخير', v: Calc.fmt(r.days, 0) },
+        { k: 'غرامة اليوم', v: Calc.pct(r.dailyPct, 3) },
+        { k: 'قيمة الغرامة', v: UI.money(r.fee, 2), total: true },
+        { k: 'إجمالي المطلوب', v: UI.money(r.total, 2) },
+        { k: 'الغرامة كنسبة من القسط', v: Calc.pct(r.feePct, 2) },
+        { k: 'الغرامة لو استمرت سنة', v: Calc.pct(r.annualizedPct, 1) }
+      ]);
+    }
+    UI.wire(['installment', 'days', 'dailyPct'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'غرامة تأخير قسط — حاسبات\n' +
+        'الغرامة: ' + UI.money(last.fee, 2) + '\n' +
+        'الإجمالي: ' + UI.money(last.total, 2) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= شروط دفع المورد ================= */
+  Pages['supplier-terms'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.supplierTerms({
+        invoice: UI.val('invoice'), discPct: UI.val('discPct'),
+        discDays: UI.val('discDays'), netDays: UI.val('netDays')
+      });
+      last = r;
+      UI.setHTML('rAnnual', Calc.fmt(r.annualCostPct, 1));
+      UI.setRows(UI.$('rows'), [
+        { k: 'قيمة الفاتورة', v: UI.money(r.invoice, 0) },
+        { k: 'الخصم', v: Calc.pct(r.discPct, 1) + ' = ' + UI.money(r.discount, 0) },
+        { k: 'المدفوع لو استفدت بالخصم', v: UI.money(r.payNow, 0) },
+        { k: 'الأيام الإضافية لو استنيت', v: Calc.fmt(r.extraDays, 0) + ' يوم' },
+        { k: 'تكلفة التنازل عن الخصم سنويًا', v: Calc.pct(r.annualCostPct, 1), total: true },
+        { k: 'القرار', v: r.annualCostPct > 20 ? 'خد الخصم — التكلفة عالية' : 'قارن بتكلفة تمويلك' }
+      ]);
+    }
+    UI.wire(['invoice', 'discPct', 'discDays', 'netDays'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'شروط دفع المورد — حاسبات\n' +
+        'الخصم: ' + UI.money(last.discount, 0) + '\n' +
+        'تكلفة التنازل: ' + Calc.pct(last.annualCostPct, 1) + UI.siteUrl();
+    });
+    run();
+  };
+
+  /* ================= تكلفة استبدال موظف ================= */
+  Pages['turnover-cost'] = function () {
+    var last = null;
+    function run() {
+      var r = Calc.turnoverCost({
+        salary: UI.val('salary'), recruit: UI.val('recruit'),
+        trainingMonths: UI.val('trainingMonths'), productivityLoss: UI.val('productivityLoss')
+      });
+      last = r;
+      UI.setHTML('rTotal', Calc.fmt(r.total, 0));
+      UI.setRows(UI.$('rows'), [
+        { k: 'المرتب الشهري', v: UI.money(r.salary, 0) },
+        { k: 'تكلفة التوظيف والاختيار', v: UI.money(r.recruit, 0) },
+        { k: 'شهور التدريب', v: Calc.fmt(r.trainingMonths, 0) },
+        { k: 'فقد إنتاجية أثناء التدريب', v: Calc.pct(r.productivityLossPct, 0) },
+        { k: 'تكلفة فقد الإنتاجية', v: UI.money(r.trainingCost, 0) },
+        { k: 'إجمالي تكلفة الاستبدال', v: UI.money(r.total, 0), total: true },
+        { k: 'بكام شهر من المرتب', v: Calc.fmt(r.monthsOfSalary, 2) + ' شهر' }
+      ]);
+    }
+    UI.wire(['salary', 'recruit', 'trainingMonths', 'productivityLoss'], run);
+    UI.bindShare(function () {
+      if (!last) return '';
+      return 'تكلفة استبدال موظف — حاسبات\n' +
+        'الإجمالي: ' + UI.money(last.total, 0) + '\n' +
+        'يعني ' + Calc.fmt(last.monthsOfSalary, 1) + ' شهر مرتب' + UI.siteUrl();
+    });
+    run();
+  };
+
   var page = document.body.getAttribute('data-page');
   if (Pages[page]) Pages[page]();
 

@@ -695,5 +695,25 @@ eq('itax taxable', ITX.taxable, 139300, 0.01);
 eq('itax effective', ITX.effectiveRate, 9.7833, 0.01);
 eq('itax net annual', ITX.annualNet, 141690, 0.01);
 
+// ---- دفعة 21: شطب مخزون / غرامة تأخير / شروط مورد / تكلفة استبدال
+const SWO = Calc.stockWriteOff({units:200, unitCost:150, sellPrice:250});
+eq('writeoff loss', SWO.loss, 30000, 0.01);
+eq('writeoff lost revenue', SWO.lostRevenue, 50000, 0.01);
+eq('writeoff lost margin', SWO.lostMargin, 20000, 0.01);
+const LIF = Calc.lateInstallmentFee({installment:3000, days:15, dailyPct:0.1});
+eq('late fee', LIF.fee, 45, 0.01);
+eq('late total', LIF.total, 3045, 0.01);
+eq('late fee pct', LIF.feePct, 1.5, 0.01);
+eq('late annualized', LIF.annualizedPct, 36.5, 0.01);
+const STM = Calc.supplierTerms({invoice:100000, discPct:2, discDays:10, netDays:30});
+eq('terms discount', STM.discount, 2000, 0.01);
+eq('terms pay now', STM.payNow, 98000, 0.01);
+eq('terms extra days', STM.extraDays, 20);
+eq('terms annual cost', STM.annualCostPct, 37.2449, 0.01);
+const TCO = Calc.turnoverCost({salary:10000, recruit:5000, trainingMonths:2, productivityLoss:50});
+eq('turnover training', TCO.trainingCost, 10000, 0.01);
+eq('turnover total', TCO.total, 15000, 0.01);
+eq('turnover months', TCO.monthsOfSalary, 1.5, 0.01);
+
 console.log(fail === 0 ? '\nALL PASS' : '\n' + fail + ' FAILURES');
 process.exit(fail ? 1 : 0);

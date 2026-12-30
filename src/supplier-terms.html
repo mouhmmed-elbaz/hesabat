@@ -1,0 +1,72 @@
+  <h1>حاسبة شروط دفع المورد: خصم ولا أجل؟</h1>
+  <p class="lede">المورد بيقول 2٪ خصم لو دفعت في 10 أيام أو السداد في 30. التنازل عن الخصم بيكلفك كام سنويًا؟</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="invoice">قيمة الفاتورة (ج.م)</label>
+        <input id="invoice" type="number" inputmode="decimal" min="0" step="5000" value="100000">
+      </div>
+      <div class="field">
+        <label for="discPct">نسبة الخصم (٪)</label>
+        <input id="discPct" type="number" inputmode="decimal" min="0" step="0.5" value="2">
+      </div>
+      <div class="field">
+        <label for="discDays">أيام الخصم</label>
+        <input id="discDays" type="number" inputmode="numeric" min="0" max="90" step="1" value="10">
+      </div>
+      <div class="field">
+        <label for="netDays">أجل السداد (أيام)</label>
+        <input id="netDays" type="number" inputmode="numeric" min="1" max="180" step="1" value="30">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">تكلفة التنازل عن الخصم سنويًا</div>
+      <div class="big"><span class="num" id="rAnnual">—</span><span class="unit">٪</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · تكلفة التنازل = (نسبة الخصم ÷ (1 − نسبة الخصم)) × (365 ÷ الأيام الإضافية) × 100.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: فاتورة 100 ألف بخصم 2٪ في 10 أيام أو سداد في 30</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة الفاتورة</td><td class="n">100,000</td></tr>
+          <tr><td>الخصم 2٪</td><td class="n">2,000</td></tr>
+          <tr><td>المدفوع لو استفدت</td><td class="n">98,000</td></tr>
+          <tr><td>الأيام الإضافية</td><td class="n">20</td></tr>
+          <tr><td><b>تكلفة التنازل عن الخصم سنويًا</b></td><td class="n"><b>37.24٪</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">يعني لو ماستخدمتش الخصم، انت بتقترض 98 ألف لمدة 20 يوم بتكلفة سنوية 37.24٪ — أغلى من أي قرض بنكي. القاعدة العملية: لو تكلفة التمويل عندك أقل من الرقم ده، خد الخصم واقترض لو محتاج؛ ولو أعلى، استنى الأجل. وأهم حاجة إن الرقم ده يتكتب في سياسة الشركة: مين مسموح له يستنى الأجل ومين لازم يستفيد من الخصم. والحاسبة استرشادية.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>التنازل عن خصم المورد من غير حساب تكلفته.</li>
+      <li>مقارنة الخصم بفايدة القرض بالرقم المكتوب بس (2٪) بدل التكلفة السنوية.</li>
+      <li>عدم توثيق شروط الدفع في العقد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>تكلفة التنازل عن خصم المورد: معادلة تكلفة التجارة (cost of trade credit)، من أساسيات التمويل.</li>
+      <li>النسبة والأيام من عرض المورد، والحاسبة استرشادية.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

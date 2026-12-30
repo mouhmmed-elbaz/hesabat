@@ -1,0 +1,66 @@
+  <h1>حاسبة شطب المخزون التالف</h1>
+  <p class="lede">بضاعة تلفت في المخزن؟ اعرف الخسارة الحقيقية والهامش اللي ضاع معاها.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="units">عدد الوحدات التالفة</label>
+        <input id="units" type="number" inputmode="numeric" min="0" step="10" value="200">
+      </div>
+      <div class="field">
+        <label for="unitCost">تكلفة الوحدة (ج.م)</label>
+        <input id="unitCost" type="number" inputmode="decimal" min="0" step="10" value="150">
+      </div>
+      <div class="field">
+        <label for="sellPrice">سعر البيع للوحدة (ج.م)</label>
+        <input id="sellPrice" type="number" inputmode="decimal" min="0" step="10" value="250">
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">الخسارة في المخزون</div>
+      <div class="big"><span class="num" id="rLoss">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الخسارة = عدد الوحدات التالفة × تكلفة الوحدة، والهامش الضائع = (سعر البيع − التكلفة) × الوحدات.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: 200 وحدة تالفة بتكلفة 150 وسعر بيع 250</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>الخسارة في المخزون (200 × 150)</td><td class="n">30,000</td></tr>
+          <tr><td>الإيراد الضائع (200 × 250)</td><td class="n">50,000</td></tr>
+          <tr><td><b>الهامش الضائع</b></td><td class="n"><b>20,000</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">الخسارة المسجلة في الدفاتر 30 ألف (تكلفة المخزون)، لكن اللي ضاع فعلًا من الربح 20 ألف هامش. والفرق مهم وانت بتحسب أثر التلف على الشهر: التكلفة بتخرج من المخزون، والهامش الضائع هو اللي كان هيدخل. ولازم التلف يكون بمستند وجرد موثق وتوقيع مسؤول، وإلا بيتحول لباب للتلاعب. والتأمين على المخزون لو موجود ممكن يغطي جزء، وده بيفرق في صافي الخسارة.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>شطب المخزون من غير مستند أو محضر جرد.</li>
+      <li>تسجيل الشطب كمصروف في نفس بند تكلفة المبيعات من غير توضيح.</li>
+      <li>نسيان الهامش الضائع في تحليل الأداء.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>شطب المخزون التالف: معايير المحاسبة المصرية وأساسيات تقييم المخزون.</li>
+      <li>الخسارة بتتسجل بالتكلفة الدفترية، والقيمة التخريدية لو فيه بيع خردة بتتخصم — راجع محاسبك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>

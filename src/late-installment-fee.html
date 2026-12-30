@@ -1,0 +1,70 @@
+  <h1>حاسبة غرامة تأخير القسط</h1>
+  <p class="lede">قسط اتأخر 15 يوم؟ الغرامة اليومية بتبان صغيرة، لكنها بتكبر بسرعة — وبالسنوي تبقى فايدة عالية.</p>
+
+  <section class="card">
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="installment">قيمة القسط (ج.م)</label>
+        <input id="installment" type="number" inputmode="decimal" min="0" step="100" value="3000">
+      </div>
+      <div class="field">
+        <label for="days">أيام التأخير</label>
+        <input id="days" type="number" inputmode="numeric" min="0" max="365" step="1" value="15">
+      </div>
+      <div class="field">
+        <label for="dailyPct">نسبة الغرامة اليومية (٪)</label>
+        <input id="dailyPct" type="number" inputmode="decimal" min="0" step="0.05" value="0.1">
+        <div class="hint">من العقد أو شروط التقسيط.</div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="label">قيمة الغرامة</div>
+      <div class="big"><span class="num" id="rFee">—</span><span class="unit">ج.م</span></div>
+    </div>
+
+    <ul class="rows" id="rows"></ul>
+
+    <div class="sharebar">
+      <button class="btn" id="share" type="button">شارك النتيجة على واتساب</button>
+      <span class="tiny">النص فيه الأرقام بس، مفيش أي بيانات شخصية.</span>
+    </div>
+
+    <p class="tiny src-line">آخر مراجعة: <span class="reviewed"></span> · الغرامة = قيمة القسط × نسبة الغرامة اليومية × عدد أيام التأخير.</p>
+  </section>
+
+  <section class="card">
+    <h2>مثال: قسط 3,000 متأخر 15 يوم بغرامة 0.1٪ يوميًا</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>البند</th><th class="n">القيمة</th></tr></thead>
+        <tbody>
+          <tr><td>قيمة القسط</td><td class="n">3,000</td></tr>
+          <tr><td>أيام التأخير</td><td class="n">15</td></tr>
+          <tr><td>غرامة اليوم</td><td class="n">3.00</td></tr>
+          <tr><td><b>إجمالي الغرامة</b></td><td class="n"><b>45.00</b></td></tr>
+          <tr><td>الإجمالي المطلوب</td><td class="n">3,045.00</td></tr>
+          <tr><td>الغرامة لو استمرت سنة</td><td class="n">36.5٪</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin:0">غرامة 3 جنيه في اليوم بتبان تافهة، لكن 0.1٪ يوميًا = 36.5٪ في السنة — أعلى من أي فايدة قرض. الرقم ده مفيد في مكانين: للعميل اللي بيأجل يعرف تكلفة التأخير، وللشركة اللي بتحط شروط تقسيط تعرف إن الغرامة العالية بتبعد العملاء والمنخفضة مش بتحميها. والنسبة نفسها من عقدك، والغرامات في مصر ليها ضوابط قانونية في بعض العقود، فراجع محاميك قبل التطبيق.</p>
+  </section>
+
+  <section class="card">
+    <h2>أخطاء شائعة</h2>
+    <ul class="mistakes">
+      <li>حساب الغرامة كنسبة سنوية بدل يومية.</li>
+      <li>تطبيق غرامة أعلى من المتفق عليه في العقد.</li>
+      <li>عدم توضيح طريقة الحساب للعميل قبل التعاقد.</li>
+    </ul>
+  </section>
+
+  <section class="card sources">
+    <b>المصادر</b>
+    <ul>
+      <li>حساب الغرامة اليومية: قيمة القسط × النسبة × الأيام، والحاسبة بتستخدم النسبة اللي بتدخلها.</li>
+      <li>ضوابط الغرامة في عقود التقسيط «محتاج تحقق» من محامي أو جهة حماية المستهلك.</li>
+      <li>آخر مراجعة للصفحة: <span class="reviewed"></span>.</li>
+    </ul>
+  </section>
