@@ -324,6 +324,7 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>
 </urlset>
 `;
 writeFileSync(join(root, 'sitemap.xml'), sitemap, 'utf8');
+writeFileSync(join(root, 'sitemap1.xml'), sitemap, 'utf8');
 const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>${base}/sitemap.xml</loc><lastmod>${today}</lastmod></sitemap>
