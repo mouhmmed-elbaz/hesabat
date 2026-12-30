@@ -62,7 +62,8 @@ function head(p) {
 <meta property="og:locale" content="ar_EG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify(clean(schema))}</script>
@@ -211,7 +212,8 @@ const home = `<!DOCTYPE html>
 <meta property="og:locale" content="ar_EG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">${JSON.stringify({
@@ -228,6 +230,18 @@ ${header()}
 
   <h1>احسبها بنفسك</h1>
   <p class="lede">حاسبات مالية بالعربي تحسب لك القرض والمرتب والكهربا والغاز والتقسيط والزكاة والميراث، بأرقام رسمية مكتوب تحت كل واحدة مصدرها وتاريخها.</p>
+
+  <h2 style="margin:22px 0 10px">الأكتر استخدامًا</h2>
+  <div class="grid">
+${['salary','electricity','loan','eos','installment','vat','zakat','property-tax-annual']
+  .map((slug) => pages.find((p) => p.slug === slug))
+  .filter(Boolean)
+  .map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
+      <div class="ico">${p.icon}</div>
+      <h3>${p.homeTitle}</h3>
+      <p>${p.homeBlurb}</p>
+    </a>`).join('\n')}
+  </div>
 
   <div class="grid">
 ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
@@ -273,7 +287,8 @@ const all = `<!DOCTYPE html>
 <title>كل الحاسبات — حاسبات مالية بالعربي</title>
 <meta name="description" content="قايمة كل الحاسبات المالية في الموقع: القرض، المرتب، الكهربا، الغاز، التقسيط، الزكاة، الميراث، وإيجار مقابل تمليك.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/style.css?v=${assetV}">
 <script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
