@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيتات الباز — 3 ملفات إكسل جاهزة</title>
+<meta name="description" content="ثلاث حزم إكسل عربية جاهزة: حزمة الموردين والخزينة، حاسبات التكلفة والتسعير، ومخطط ميزانية وجهاز العروسة. نسخة تجريبية قبل الدفع.">
+<style>
+  :root{
+    --navy:#0f2a3f; --navy2:#14344f; --gold:#c9a227; --gold-l:#e8c960;
+    --ink:#16232e; --muted:#5d7180; --line:#e2e8ec; --cream:#f6f4ee;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Noto Kufi Arabic","Tajawal","Segoe UI",system-ui,Arial,sans-serif;
+    line-height:1.9;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{background:var(--navy);color:#fff;padding:34px 0 54px}
+  .brand{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;
+    padding:7px 18px;border-radius:999px;font-size:15px}
+  h1{font-size:clamp(26px,4vw,42px);margin:22px 0 10px;line-height:1.5}
+  .sub{color:#b8c9d6;font-size:17px;margin:0;max-width:640px}
+  .hero-rule{width:90px;height:5px;background:var(--gold);border-radius:3px;margin:26px 0 0}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:-30px 0 0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,42,63,.08);display:flex;flex-direction:column}
+  .card img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+  .card-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .card h2{font-size:20px;margin:0 0 4px}
+  .tag{color:var(--muted);font-size:13px;margin:0 0 14px}
+  ul{list-style:none;padding:0;margin:0 0 18px}
+  ul li{position:relative;padding-right:20px;font-size:15px;margin-bottom:6px}
+  ul li::before{content:"";position:absolute;right:0;top:11px;width:8px;height:8px;
+    border-radius:50%;background:var(--gold)}
+  .price-row{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price{font-size:30px;font-weight:800;color:var(--navy)}
+  .price span{font-size:15px;font-weight:600;color:var(--muted)}
+  .was{font-size:14px;color:var(--muted)}
+  .first{background:#fdf6e3;color:#8a6d10;border:1px solid #f0e0b0;border-radius:8px;
+    padding:2px 10px;font-size:13px;font-weight:700}
+
+  section{padding:52px 0 0}
+  h3{font-size:24px;margin:0 0 18px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .step b{display:block;color:var(--gold);font-size:14px;margin-bottom:6px}
+  .note{background:#fff;border-right:5px solid var(--gold);border-radius:12px;
+    padding:16px 20px;margin-top:22px;font-size:15px;color:#33454f}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;
+    padding:14px 28px;border-radius:12px;font-weight:800;font-size:16px}
+  .btn.gold{background:var(--gold);color:var(--navy)}
+  footer{margin-top:56px;background:var(--navy);color:#9fb4c3;padding:26px 0;font-size:14px}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <span class="brand">شيتات الباز</span>
+    <h1>٣ ملفات إكسل جاهزة، بتشتغل من أول يوم</h1>
+    <p class="sub">كل ملف بيحل شغل بيتكرر كل شهر: مطابقة الموردين والخزينة، تسعير المنتجات، وميزانية الفرح. تفتح الملف، تحط أرقامك، وتطلع النتيجة.</p>
+    <div class="hero-rule"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <img src="p1.png" alt="حزمة الموردين والخزينة">
+      <div class="card-body">
+        <h2>حزمة الموردين والخزينة</h2>
+        <p class="tag">4 شيتات · لمحاسب الموردين والخزينة</p>
+        <ul>
+          <li>مطابقة كشف المورد مع دفاترك، والفرق بيظهر لوحده</li>
+          <li>أعمار الديون 30 / 60 / 90 وأيام التأخير لكل فاتورة</li>
+          <li>حركة الخزينة برصيد جاري يوم بيوم</li>
+        </ul>
+        <div class="price-row">
+          <div class="price">299 <span>جنيه</span></div>
+          <span class="first">أول 10 عملاء: 249 جنيه</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="p2.png" alt="حاسبات التكلفة والتسعير">
+      <div class="card-body">
+        <h2>حاسبات التكلفة والتسعير</h2>
+        <p class="tag">7 شيتات · لصاحب محل أو مطعم أو كافيه</p>
+        <ul>
+          <li>تكلفة الصنف بالمكونات والهالك والمصاريف غير المباشرة</li>
+          <li>حاسبة تسعير بالهامش والخصم والضريبة</li>
+          <li>نقطة التعادل، مقارنة موردين، وخصم الكميات</li>
+        </ul>
+        <div class="price-row">
+          <div class="price">249 <span>جنيه</span></div>
+          <span class="first">أول 10 عملاء: 199 جنيه</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="p3.png" alt="مخطط ميزانية وجهاز العروسة">
+      <div class="card-body">
+        <h2>مخطط ميزانية وجهاز العروسة</h2>
+        <p class="tag">5 شيتات · للعروسة وأهلها</p>
+        <ul>
+          <li>الجهاز والفرح في ملف واحد، بند ببند</li>
+          <li>خطة دفعات بتاريخ كل دفعة والمتبقي منها</li>
+          <li>خلاصة بتقولك إنت فين من الميزانية كل يوم</li>
+        </ul>
+        <div class="price-row">
+          <div class="price">199 <span>جنيه</span></div>
+          <span class="first">أول 10 عملاء: 149 جنيه</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <section>
+    <h3>إزاي تشتري</h3>
+    <div class="steps">
+      <div class="step"><b>١</b> تبعت رسالة على واتساب وتقولي الملف اللي عايزه.</div>
+      <div class="step"><b>٢</b> أبعتهولك نسخة تجريبية بأرقام وهمية، تفتحها على جهازك وتجربها براحتك.</div>
+      <div class="step"><b>٣</b> لو عجبتك، تدفع بعدها، وبيانات التحويل بتتبعتلك على الخاص، وتستلم النسخة الكاملة فاضية.</div>
+    </div>
+    <div class="note">
+      كل ملف بيتفتح على إكسل 2016 وأحدث، وعلى جوجل شيتس. الخلايا الصفراء هي اللي بتكتب فيها بس، والباقي معادلات شغالة.
+      مفيش أي دفع على الصفحة، ومفيش بيانات دفع مكتوبة هنا. كل حاجة بتحصل على واتساب، والدفع بعد ما تجرب النسخة التجريبية.
+    </div>
+    <div class="cta">
+      <a class="btn gold" href="https://wa.me/201014163739?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D9%88%D9%81%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9">اطلب على واتساب</a>
+      <a class="btn" href="#top">شوف الملفات تاني</a>
+    </div>
+  </section>
+
+  <section>
+    <h3>أسئلة بتتكرر</h3>
+    <div class="note"><b>الملف بيشتغل على جوجل شيتس؟</b><br>أيوة، بترفعه على درايف وتفتحه كـ Google Sheets. المعادلات كلها عادية.</div>
+    <div class="note"><b>أقدر أعدّل فيه؟</b><br>النسخة الكاملة ليك، تعدّل فيها زي ما تحب. بتبدأ فاضية وتكتب بياناتك.</div>
+    <div class="note"><b>السعر ليه عرض «أول 10 عملاء»؟</b><br>عشان ده أول إصدار، والعرض لأول 10 بس. بعد كده السعر بيرجع للسعر الأساسي.</div>
+    <div class="note"><b>بيدفع إزاي؟</b><br>بعد ما تجرب النسخة التجريبية وتقرر، بيتبعتلك على واتساب على الخاص طريقة التحويل، وبعدها توصلك النسخة الكاملة.</div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    شيتات الباز — ملفات إكسل عربية جاهزة للاستخدام. الملفات أدوات حسابية، وكل الأرقام في النسخة التجريبية وهمية.
+  </div>
+</footer>
+
+</body>
+</html>
