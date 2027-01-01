@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقارنة منتجات — قارن ٣ منتجات في جدول واحد | حاسبات</title>
+<meta name="description" content="اختر ٣ منتجات من الكتالوج وقارن السعر والمواصفات والضمان والتقييم في جدول واحد. أداة مجانية بالعربي تشتغل في المتصفح بدون تسجيل.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="مقارنة منتجات — قارن ٣ منتجات في جدول واحد | حاسبات">
+<meta property="og:description" content="اختر ٣ منتجات من الكتالوج وقارن السعر والمواصفات والضمان والتقييم في جدول واحد. أداة مجانية بالعربي تشتغل في المتصفح بدون تسجيل.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>مقارنة منتجات</h1>
+    <p class="lede">اختر ٣ منتجات من الكتالوج وقارن السعر والمواصفات والضمان في جدول واحد. الأداة بتعلّم أرخص منتج وأعلى تقييم، وبتوريك الفرق بينهم بالأرقام.</p>
+  </section>
+  <section class="card tool">
+    <h2>١. اختار ٣ منتجات</h2>
+    <p class="small">محدش يقدر يختار أكتر من ٣، عشان المقارنة تفضل واضحة.</p>
+    <div id="pick" class="picks"></div>
+    <p class="err" id="pickErr" hidden>اختار ٣ منتجات بالظبط.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">قارن</button></div>
+  </section>
+  <section class="card tool" id="outCard" hidden>
+    <h2>النتيجة</h2>
+    <div class="table-scroll"><table class="cmp" id="cmpTable"></table></div>
+    <p class="small" id="cmpSum"></p>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. الكتالوج جوه كود الصفحة في متغير <code>CATALOG</code>، عدّل الأسعار والمواصفات من هناك.</p>
+<script>
+// بيانات تجريبية — بدّلها ببياناتك
+var CATALOG = [
+  {id:'a1', name:'سماعة لاسلكية أساسية', price:850,  warranty:12, weight:210, battery:8,  rating:4.1, use:['سفر','رياضة']},
+  {id:'a2', name:'سماعة لاسلكية متقدمة', price:1450, warranty:24, weight:180, battery:12, rating:4.6, use:['سفر','مكتب']},
+  {id:'a3', name:'سماعة بعزل ضجيج',     price:2600, warranty:24, weight:250, battery:20, rating:4.8, use:['سفر','مكتب']},
+  {id:'a4', name:'ساعة ذكية رياضية',    price:1900, warranty:12, weight:45,  battery:7,  rating:4.3, use:['رياضة']},
+  {id:'a5', name:'سبيكر بلوتوث محمول',  price:700,  warranty:6,  weight:520, battery:10, rating:4.0, use:['سفر']},
+  {id:'a6', name:'ميكروفون بودكاست',    price:2200, warranty:18, weight:340, battery:0,  rating:4.5, use:['مكتب']}
+];
+var picked = [];
+var el = document.getElementById('pick');
+CATALOG.forEach(function(p){
+  var b = document.createElement('button');
+  b.type='button'; b.className='pick'; b.setAttribute('data-id', p.id);
+  b.innerHTML = '<b>'+p.name+'</b><span>'+p.price+' جنيه</span>';
+  b.addEventListener('click', function(){
+    var i = picked.indexOf(p.id);
+    if (i > -1) { picked.splice(i,1); b.classList.remove('on'); }
+    else if (picked.length < 3) { picked.push(p.id); b.classList.add('on'); }
+    else { document.getElementById('pickErr').hidden = false; return; }
+    document.getElementById('pickErr').hidden = true;
+  });
+  el.appendChild(b);
+});
+document.getElementById('go').addEventListener('click', function(){
+  if (picked.length !== 3) { document.getElementById('pickErr').hidden = false; return; }
+  var ps = picked.map(function(id){ return CATALOG.filter(function(x){ return x.id===id; })[0]; });
+  var cheapest = ps.slice().sort(function(a,b){ return a.price-b.price; })[0];
+  var best = ps.slice().sort(function(a,b){ return b.rating-a.rating; })[0];
+  var rows = [
+    ['السعر (جنيه)', function(p){ return p.price.toLocaleString('ar-EG'); }, cheapest.id],
+    ['الضمان (شهور)', function(p){ return p.warranty; }, null],
+    ['الوزن (جم)', function(p){ return p.weight; }, ps.slice().sort(function(a,b){ return a.weight-b.weight; })[0].id],
+    ['البطارية (ساعة)', function(p){ return p.battery || '—'; }, ps.slice().sort(function(a,b){ return b.battery-a.battery; })[0].id],
+    ['التقييم', function(p){ return p.rating.toFixed(1); }, best.id]
+  ];
+  var h = '<tr><th>المواصفة</th>' + ps.map(function(p){ return '<th>'+p.name+'</th>'; }).join('') + '</tr>';
+  rows.forEach(function(r){
+    h += '<tr><td>'+r[0]+'</td>' + ps.map(function(p){
+      var v = r[1](p);
+      return '<td'+(r[2]===p.id?' class="win"':'')+'>'+v+(r[2]===p.id?' <span class="badge">الأفضل</span>':'')+'</td>';
+    }).join('') + '</tr>';
+  });
+  document.getElementById('cmpTable').innerHTML = h;
+  var diff = Math.max.apply(null, ps.map(function(p){return p.price;})) - Math.min.apply(null, ps.map(function(p){return p.price;}));
+  document.getElementById('cmpSum').textContent = 'فرق السعر بين أرخص وأغلى منتج في المقارنة ' + diff.toLocaleString('ar-EG') + ' جنيه. أرخص منتج: ' + cheapest.name + '، وأعلى تقييم: ' + best.name + '.';
+  document.getElementById('outCard').hidden = false;
+  document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="service-cost.html">حاسبة تكلفة الخدمات</a><a class="chip" href="materials.html">حاسبة كمية الخامات</a><a class="chip" href="subscription-cost.html">حاسبة تكلفة الاشتراك</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

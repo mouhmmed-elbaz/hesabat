@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة كمية الخامات — عدد العبوات والتكلفة | حاسبات</title>
+<meta name="description" content="اكتب أبعاد المساحة ونسبة الهدر وتغطية العبوة وسعرها، واعرف عدد العبوات المطلوبة والتكلفة الإجمالية بالتقريب لأعلى.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/materials.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة كمية الخامات — عدد العبوات والتكلفة | حاسبات">
+<meta property="og:description" content="اكتب أبعاد المساحة ونسبة الهدر وتغطية العبوة وسعرها، واعرف عدد العبوات المطلوبة والتكلفة الإجمالية بالتقريب لأعلى.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>حاسبة كمية الخامات</h1>
+    <p class="lede">اكتب أبعاد المساحة ونسبة الهدر وتغطية العبوة، واعرف عدد العبوات اللي محتاجها والتكلفة. الحساب بيقرّب لأعلى عشان ما تخلصش في نص الشغل.</p>
+  </section>
+  <section class="card tool">
+    <div class="inputs-grid">
+      <label class="field">الطول (متر)
+        <input id="len" type="number" min="0.1" max="200" step="0.1" value="5" inputmode="decimal">
+      </label>
+      <label class="field">العرض (متر)
+        <input id="wid" type="number" min="0.1" max="200" step="0.1" value="4" inputmode="decimal">
+      </label>
+      <label class="field">تغطية العبوة (متر مربع)
+        <input id="cov" type="number" min="0.5" max="200" step="0.5" value="8" inputmode="decimal">
+      </label>
+      <label class="field">نسبة الهدر (٪)
+        <input id="waste" type="number" min="0" max="40" step="1" value="10" inputmode="numeric">
+      </label>
+      <label class="field">سعر العبوة (جنيه)
+        <input id="price" type="number" min="1" max="100000" step="1" value="450" inputmode="numeric">
+      </label>
+    </div>
+    <p class="err" id="err" hidden>كل الأرقام لازم تكون موجبة، والهدر من 0 لـ40٪.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">احسب</button></div>
+  </section>
+  <section class="card tool" id="outCard" hidden>
+    <h2>النتيجة</h2>
+    <div id="out"></div>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. نسبة الهدر وتغطية العبوة بيختلفوا حسب الخامة (دهان، سيراميك، باركيه)، فغيّر الأرقام على حسب منتجك.</p>
+<script>
+document.getElementById('go').addEventListener('click', function(){
+  var L = parseFloat(document.getElementById('len').value), W = parseFloat(document.getElementById('wid').value);
+  var cov = parseFloat(document.getElementById('cov').value), w = parseFloat(document.getElementById('waste').value);
+  var price = parseFloat(document.getElementById('price').value);
+  var bad = !(L>0) || !(W>0) || !(cov>0) || !(w>=0 && w<=40) || !(price>0);
+  if (bad) { document.getElementById('err').hidden = false; return; }
+  document.getElementById('err').hidden = true;
+  var area = L * W;
+  var withWaste = area * (1 + w/100);
+  var packs = Math.ceil(withWaste / cov);
+  var total = packs * price;
+  var h = '<table class="cmp">'
+    + '<tr><td>المساحة</td><td>' + area.toFixed(2) + ' م²</td></tr>'
+    + '<tr><td>المساحة بعد الهدر ' + w + '٪</td><td>' + withWaste.toFixed(2) + ' م²</td></tr>'
+    + '<tr><td>عدد العبوات</td><td>' + packs + ' عبوة</td></tr>'
+    + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '</table>';
+  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو زوّدت الهدر ٥٪ بتزيد ' + Math.ceil((area*(1+(w+5)/100))/cov) + ' عبوة أو أقل، ولو قللت الشغل في مساحة مفتوحة ممكن تقلل الهدر لـ5٪.</p>';
+  document.getElementById('out').innerHTML = h;
+  document.getElementById('outCard').hidden = false;
+  document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="compare.html">مقارنة منتجات</a><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="service-cost.html">حاسبة تكلفة الخدمات</a><a class="chip" href="subscription-cost.html">حاسبة تكلفة الاشتراك</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

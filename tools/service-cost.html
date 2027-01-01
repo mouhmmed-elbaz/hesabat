@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة تكلفة الخدمات — تقدير قبل عرض السعر | حاسبات</title>
+<meta name="description" content="اختار نوع الخدمة والكمية ومستوى التنفيذ والإضافات، واعرف تقدير مبدئي للتكلفة مع النطاق المتوقع قبل ما تطلب عرض سعر.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/service-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة تكلفة الخدمات — تقدير قبل عرض السعر | حاسبات">
+<meta property="og:description" content="اختار نوع الخدمة والكمية ومستوى التنفيذ والإضافات، واعرف تقدير مبدئي للتكلفة مع النطاق المتوقع قبل ما تطلب عرض سعر.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>حاسبة تكلفة الخدمات</h1>
+    <p class="lede">اختار نوع الخدمة والكمية والإضافات، واعرف تقدير مبدئي للتكلفة قبل ما تطلب عرض سعر. الأرقام هنا لأسعار إرشادية بتتغير حسب الشغل.</p>
+  </section>
+  <section class="card tool">
+    <div class="inputs-grid">
+      <label class="field">نوع الخدمة
+        <select id="svc"></select>
+      </label>
+      <label class="field">الكمية
+        <input id="qty" type="number" min="1" max="500" step="1" value="1" inputmode="numeric">
+      </label>
+      <label class="field">مستوى التنفيذ
+        <select id="level">
+          <option value="1">أساسي</option>
+          <option value="1.35">متوسط (+35٪)</option>
+          <option value="1.8">متقدم (+80٪)</option>
+        </select>
+      </label>
+    </div>
+    <h3>إضافات</h3>
+    <div class="checks" id="addons"></div>
+    <p class="err" id="err" hidden>الكمية لازم تكون رقم من 1 لـ500.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">احسب التقدير</button></div>
+  </section>
+  <section class="card tool" id="outCard" hidden>
+    <h2>التقدير</h2>
+    <div id="out"></div>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. أسعار الخدمات والإضافات في <code>SERVICES</code> و<code>ADDONS</code> جوه كود الصفحة.</p>
+<script>
+// بيانات تجريبية — بدّلها ببياناتك
+var SERVICES = {
+  logo:   {name:'تصميم لوجو', base:1200, unit:'لوجو'},
+  photo:  {name:'تصوير منتجات', base:250, unit:'منتج'},
+  video:  {name:'مونتاج فيديو', base:900, unit:'فيديو'},
+  ac:     {name:'صيانة تكييف', base:400, unit:'وحدة'},
+  clean:  {name:'تنظيف شامل', base:35, unit:'متر مربع'}
+};
+var ADDONS = [
+  {id:'speed', name:'تسليم سريع (48 ساعة)', price:300},
+  {id:'rev',   name:'مراجعات إضافية (٢)', price:200},
+  {id:'src',   name:'ملفات المصدر', price:400}
+];
+var svc = document.getElementById('svc');
+Object.keys(SERVICES).forEach(function(k){
+  var o = document.createElement('option'); o.value = k; o.textContent = SERVICES[k].name; svc.appendChild(o);
+});
+var ad = document.getElementById('addons');
+ADDONS.forEach(function(a){
+  var l = document.createElement('label');
+  l.innerHTML = '<input type="checkbox" value="'+a.id+'"> '+a.name+' <span class="small">(+'+a.price+' جنيه)</span>';
+  ad.appendChild(l);
+});
+document.getElementById('go').addEventListener('click', function(){
+  var q = parseFloat(document.getElementById('qty').value);
+  if (!(q >= 1 && q <= 500)) { document.getElementById('err').hidden = false; return; }
+  document.getElementById('err').hidden = true;
+  var s = SERVICES[svc.value], lvl = parseFloat(document.getElementById('level').value);
+  var base = s.base * q * lvl;
+  var pickedAdd = [];
+  document.querySelectorAll('#addons input:checked').forEach(function(i){
+    var a = ADDONS.filter(function(x){return x.id===i.value;})[0]; pickedAdd.push(a);
+  });
+  var addSum = pickedAdd.reduce(function(t,a){ return t + a.price; }, 0);
+  var total = base + addSum;
+  var low = Math.round(total * 0.9), high = Math.round(total * 1.15);
+  var h = '<table class="cmp"><tr><td>' + s.name + ' × ' + q + ' ' + s.unit + '</td><td>' + Math.round(s.base*q).toLocaleString('ar-EG') + ' جنيه</td></tr>';
+  if (lvl > 1) h += '<tr><td>مستوى التنفيذ (+' + Math.round((lvl-1)*100) + '٪)</td><td>+' + Math.round(s.base*q*(lvl-1)).toLocaleString('ar-EG') + ' جنيه</td></tr>';
+  pickedAdd.forEach(function(a){ h += '<tr><td>' + a.name + '</td><td>+' + a.price.toLocaleString('ar-EG') + ' جنيه</td></tr>'; });
+  h += '<tr class="tot"><td>الإجمالي التقديري</td><td>' + Math.round(total).toLocaleString('ar-EG') + ' جنيه</td></tr></table>';
+  h += '<p class="small">النطاق المتوقع للتسعير: من ' + low.toLocaleString('ar-EG') + ' لـ' + high.toLocaleString('ar-EG') + ' جنيه حسب تفاصيل الشغل.</p>';
+  document.getElementById('out').innerHTML = h;
+  document.getElementById('outCard').hidden = false;
+  document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="compare.html">مقارنة منتجات</a><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="materials.html">حاسبة كمية الخامات</a><a class="chip" href="subscription-cost.html">حاسبة تكلفة الاشتراك</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

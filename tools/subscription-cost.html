@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة تكلفة الاشتراك — إجمالي ومتوسط المستخدم | حاسبات</title>
+<meta name="description" content="حدّد عدد المستخدمين والمدة وسعر المستخدم والمميزات الإضافية والخصم، واعرف إجمالي الاشتراك ومتوسط تكلفة المستخدم في الشهر.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/subscription-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="حاسبة تكلفة الاشتراك — إجمالي ومتوسط المستخدم | حاسبات">
+<meta property="og:description" content="حدّد عدد المستخدمين والمدة وسعر المستخدم والمميزات الإضافية والخصم، واعرف إجمالي الاشتراك ومتوسط تكلفة المستخدم في الشهر.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>حاسبة تكلفة الاشتراك</h1>
+    <p class="lede">حدّد عدد المستخدمين ومدة الاشتراك والمميزات الإضافية، واعرف الإجمالي ومتوسط تكلفة المستخدم في الشهر، عشان تقارن الخطط بسهولة.</p>
+  </section>
+  <section class="card tool">
+    <div class="inputs-grid">
+      <label class="field">عدد المستخدمين
+        <input id="users" type="number" min="1" max="5000" step="1" value="10" inputmode="numeric">
+      </label>
+      <label class="field">مدة الاشتراك (شهور)
+        <input id="months" type="number" min="1" max="36" step="1" value="12" inputmode="numeric">
+      </label>
+      <label class="field">سعر المستخدم في الشهر (جنيه)
+        <input id="price" type="number" min="1" max="5000" step="1" value="150" inputmode="numeric">
+      </label>
+      <label class="field">خصم سنوي (٪)
+        <input id="disc" type="number" min="0" max="50" step="1" value="15" inputmode="numeric">
+      </label>
+    </div>
+    <h3>مميزات إضافية (سعر لكل مستخدم في الشهر)</h3>
+    <div class="checks" id="feats"></div>
+    <p class="err" id="err" hidden>راجع الأرقام: المستخدمين من 1 لـ5,000، المدة من 1 لـ36 شهر، والخصم من 0 لـ50٪.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">احسب</button></div>
+  </section>
+  <section class="card tool" id="outCard" hidden>
+    <h2>النتيجة</h2>
+    <div id="out"></div>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. أسعار المميزات في <code>FEATURES</code> جوه كود الصفحة، والخصم بيتطبق على المدة كلها.</p>
+<script>
+// بيانات تجريبية — بدّلها ببياناتك
+var FEATURES = [
+  {id:'reports', name:'تقارير متقدمة', price:25},
+  {id:'api',     name:'ربط API', price:40},
+  {id:'support', name:'دعم أولوية', price:30}
+];
+var fbox = document.getElementById('feats');
+FEATURES.forEach(function(f){
+  var l = document.createElement('label');
+  l.innerHTML = '<input type="checkbox" value="'+f.id+'"> '+f.name+' <span class="small">(+'+f.price+' جنيه/مستخدم)</span>';
+  fbox.appendChild(l);
+});
+document.getElementById('go').addEventListener('click', function(){
+  var u = parseFloat(document.getElementById('users').value), m = parseFloat(document.getElementById('months').value);
+  var p = parseFloat(document.getElementById('price').value), d = parseFloat(document.getElementById('disc').value);
+  if (!(u>=1 && u<=5000) || !(m>=1 && m<=36) || !(p>0) || !(d>=0 && d<=50)) { document.getElementById('err').hidden = false; return; }
+  document.getElementById('err').hidden = true;
+  var perUser = p, picked = [];
+  document.querySelectorAll('#feats input:checked').forEach(function(i){
+    var f = FEATURES.filter(function(x){return x.id===i.value;})[0]; picked.push(f); perUser += f.price;
+  });
+  var monthly = perUser * u;
+  var gross = monthly * m;
+  var discAmt = gross * (d/100);
+  var net = gross - discAmt;
+  var h = '<table class="cmp">'
+    + '<tr><td>سعر المستخدم في الشهر</td><td>' + p.toLocaleString('ar-EG') + ' جنيه</td></tr>';
+  picked.forEach(function(f){ h += '<tr><td>' + f.name + '</td><td>+' + f.price.toLocaleString('ar-EG') + ' جنيه/مستخدم</td></tr>'; });
+  h += '<tr><td>إجمالي شهري (' + u + ' مستخدم)</td><td>' + Math.round(monthly).toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '<tr><td>الإجمالي قبل الخصم (' + m + ' شهر)</td><td>' + Math.round(gross).toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + (d>0 ? '<tr><td>الخصم ' + d + '٪</td><td>−' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه</td></tr>' : '')
+    + '<tr class="tot"><td>الإجمالي بعد الخصم</td><td>' + Math.round(net).toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '</table>';
+  h += '<p class="small">متوسط تكلفة المستخدم في الشهر على المدة كلها: ' + (net/(u*m)).toFixed(0) + ' جنيه. لو المدة 12 شهر أو أكتر، الخصم السنوي بيوفر ' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه.</p>';
+  document.getElementById('out').innerHTML = h;
+  document.getElementById('outCard').hidden = false;
+  document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="compare.html">مقارنة منتجات</a><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="service-cost.html">حاسبة تكلفة الخدمات</a><a class="chip" href="materials.html">حاسبة كمية الخامات</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

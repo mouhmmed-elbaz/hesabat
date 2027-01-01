@@ -252,6 +252,12 @@ ${pages.map((p) => `    <a class="tool" href="${p.href || p.slug + '.html'}">
   </div>
 
   <div class="card" style="margin-top:16px">
+    <h2>أدوات لأصحاب المتاجر</h2>
+    <p class="small" style="margin:0 0 8px">مقارنة منتجات، مرشّح المنتج المناسب، تكلفة الخدمات، كميات الخامات، وتكلفة الاشتراك. أدوات مجانية تشتغل في المتصفح بدون تسجيل.</p>
+    <p class="small" style="margin:0"><a href="tools/index.html">افتح أدوات المتاجر</a></p>
+  </div>
+
+  <div class="card" style="margin-top:16px">
     <h2>شيتات إكسل جاهزة</h2>
     <p class="small" style="margin:0">لو بتدير حسابات شركة صغيرة: <a href="package.html">باكج شيتات الباز</a> — 7 ملفات إكسل و37 ورقة جاهزة، بمرتبات وميزانية وأقساط وأرباح متجر.</p>
   </div>
@@ -317,7 +323,9 @@ console.log('built: all.html');
 // sitemap + robots + .nojekyll
 const base = site.url.replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
-const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + (p.href || p.slug + '.html')));
+const TOOL_SLUGS = ['compare','finder','service-cost','materials','subscription-cost'];
+const toolUrls = [base + '/tools/'].concat(TOOL_SLUGS.map((t) => base + '/tools/' + t + '.html'));
+const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + (p.href || p.slug + '.html'))).concat(toolUrls);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${u === base + '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
