@@ -75,11 +75,11 @@ document.getElementById('go').addEventListener('click', function(){
   var h = '<table class="cmp">'
     + '<tr><td>المساحة</td><td>' + area.toFixed(2) + ' م²</td></tr>'
     + '<tr><td>المساحة بعد الهدر ' + w + '٪</td><td>' + withWaste.toFixed(2) + ' م²</td></tr>'
-    + '<tr><td>عدد العبوات</td><td>' + packs + ' عبوة</td></tr>'
-    + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '<tr><td>عدد العبوات</td><td>' + packs + ' ' + (packs>=3 && packs<=10 ? 'عبوات' : 'عبوة') + '</td></tr>'
+    + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('en-US') + ' جنيه</td></tr>'
     + '</table>';
   var packsMore = Math.ceil((area*(1+(w+5)/100))/cov);
-  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو الهدر بقى ' + (w+5) + '٪ بدل ' + w + '٪ يبقى عدد العبوات ' + packsMore + '، والتكلفة ' + (packsMore*price).toLocaleString('ar-EG') + ' جنيه. المساحات المفتوحة بتاخد هدر أقل، والزوايا والقطاعات بتاخد أكتر.</p>';
+  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو الهدر بقى ' + (w+5) + '٪ بدل ' + w + '٪ يبقى عدد العبوات ' + packsMore + ' ' + (packsMore>=3 && packsMore<=10 ? 'عبوات' : 'عبوة') + '، والتكلفة ' + (packsMore*price).toLocaleString('en-US') + ' جنيه. المساحات المفتوحة بتاخد هدر أقل، والزوايا والقطاعات بتاخد أكتر.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});

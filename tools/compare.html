@@ -78,7 +78,7 @@ document.getElementById('go').addEventListener('click', function(){
   var cheapest = ps.slice().sort(function(a,b){ return a.price-b.price; })[0];
   var best = ps.slice().sort(function(a,b){ return b.rating-a.rating; })[0];
   var rows = [
-    ['السعر (جنيه)', function(p){ return p.price.toLocaleString('ar-EG'); }, cheapest.id],
+    ['السعر (جنيه)', function(p){ return p.price.toLocaleString('en-US'); }, cheapest.id],
     ['الضمان (شهور)', function(p){ return p.warranty; }, null],
     ['الوزن (جم)', function(p){ return p.weight; }, ps.slice().sort(function(a,b){ return a.weight-b.weight; })[0].id],
     ['البطارية (ساعة)', function(p){ return p.battery || '—'; }, ps.slice().sort(function(a,b){ return b.battery-a.battery; })[0].id],
@@ -93,7 +93,7 @@ document.getElementById('go').addEventListener('click', function(){
   });
   document.getElementById('cmpTable').innerHTML = h;
   var diff = Math.max.apply(null, ps.map(function(p){return p.price;})) - Math.min.apply(null, ps.map(function(p){return p.price;}));
-  document.getElementById('cmpSum').textContent = 'فرق السعر بين أرخص وأغلى منتج في المقارنة ' + diff.toLocaleString('ar-EG') + ' جنيه. أرخص منتج: ' + cheapest.name + '، وأعلى تقييم: ' + best.name + '.';
+  document.getElementById('cmpSum').textContent = 'فرق السعر بين أرخص وأغلى منتج في المقارنة ' + diff.toLocaleString('en-US') + ' جنيه. أرخص منتج: ' + cheapest.name + '، وأعلى تقييم: ' + best.name + '.';
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
 });

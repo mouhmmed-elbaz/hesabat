@@ -86,14 +86,14 @@ document.getElementById('go').addEventListener('click', function(){
   var discAmt = gross * (d/100);
   var net = gross - discAmt;
   var h = '<table class="cmp">'
-    + '<tr><td>سعر المستخدم في الشهر</td><td>' + p.toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  picked.forEach(function(f){ h += '<tr><td>' + f.name + '</td><td>+' + f.price.toLocaleString('ar-EG') + ' جنيه/مستخدم</td></tr>'; });
-  h += '<tr><td>إجمالي شهري (' + u + ' مستخدم)</td><td>' + Math.round(monthly).toLocaleString('ar-EG') + ' جنيه</td></tr>'
-    + '<tr><td>الإجمالي قبل الخصم (' + m + ' شهر)</td><td>' + Math.round(gross).toLocaleString('ar-EG') + ' جنيه</td></tr>'
-    + (d>0 ? '<tr><td>الخصم ' + d + '٪</td><td>−' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه</td></tr>' : '')
-    + '<tr class="tot"><td>الإجمالي بعد الخصم</td><td>' + Math.round(net).toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '<tr><td>سعر المستخدم في الشهر</td><td>' + p.toLocaleString('en-US') + ' جنيه</td></tr>';
+  picked.forEach(function(f){ h += '<tr><td>' + f.name + '</td><td>+' + f.price.toLocaleString('en-US') + ' جنيه/مستخدم</td></tr>'; });
+  h += '<tr><td>إجمالي شهري (' + u + ' مستخدم)</td><td>' + Math.round(monthly).toLocaleString('en-US') + ' جنيه</td></tr>'
+    + '<tr><td>الإجمالي قبل الخصم (' + m + ' شهر)</td><td>' + Math.round(gross).toLocaleString('en-US') + ' جنيه</td></tr>'
+    + (d>0 ? '<tr><td>الخصم ' + d + '٪</td><td>−' + Math.round(discAmt).toLocaleString('en-US') + ' جنيه</td></tr>' : '')
+    + '<tr class="tot"><td>الإجمالي بعد الخصم</td><td>' + Math.round(net).toLocaleString('en-US') + ' جنيه</td></tr>'
     + '</table>';
-  h += '<p class="small">متوسط تكلفة المستخدم في الشهر على المدة كلها: ' + (net/(u*m)).toFixed(0) + ' جنيه. لو المدة 12 شهر أو أكتر، الخصم السنوي بيوفر ' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه.</p>';
+  h += '<p class="small">متوسط تكلفة المستخدم في الشهر على المدة كلها: ' + (net/(u*m)).toFixed(0) + ' جنيه. لو المدة 12 شهر أو أكتر، الخصم السنوي بيوفر ' + Math.round(discAmt).toLocaleString('en-US') + ' جنيه.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});

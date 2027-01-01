@@ -129,7 +129,7 @@ document.getElementById('go').addEventListener('click', function(){
   var cheapest = ps.slice().sort(function(a,b){ return a.price-b.price; })[0];
   var best = ps.slice().sort(function(a,b){ return b.rating-a.rating; })[0];
   var rows = [
-    ['السعر (جنيه)', function(p){ return p.price.toLocaleString('ar-EG'); }, cheapest.id],
+    ['السعر (جنيه)', function(p){ return p.price.toLocaleString('en-US'); }, cheapest.id],
     ['الضمان (شهور)', function(p){ return p.warranty; }, null],
     ['الوزن (جم)', function(p){ return p.weight; }, ps.slice().sort(function(a,b){ return a.weight-b.weight; })[0].id],
     ['البطارية (ساعة)', function(p){ return p.battery || '—'; }, ps.slice().sort(function(a,b){ return b.battery-a.battery; })[0].id],
@@ -144,7 +144,7 @@ document.getElementById('go').addEventListener('click', function(){
   });
   document.getElementById('cmpTable').innerHTML = h;
   var diff = Math.max.apply(null, ps.map(function(p){return p.price;})) - Math.min.apply(null, ps.map(function(p){return p.price;}));
-  document.getElementById('cmpSum').textContent = 'فرق السعر بين أرخص وأغلى منتج في المقارنة ' + diff.toLocaleString('ar-EG') + ' جنيه. أرخص منتج: ' + cheapest.name + '، وأعلى تقييم: ' + best.name + '.';
+  document.getElementById('cmpSum').textContent = 'فرق السعر بين أرخص وأغلى منتج في المقارنة ' + diff.toLocaleString('en-US') + ' جنيه. أرخص منتج: ' + cheapest.name + '، وأعلى تقييم: ' + best.name + '.';
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
 });
@@ -209,10 +209,10 @@ document.getElementById('go').addEventListener('click', function(){
   var top = ok[0], alt = ok.slice(1,3);
   var why = [];
   if (top.use.indexOf(use) > -1) why.push('مناسب للاستخدام اللي اخترته (' + use + ')');
-  why.push('سعره ' + top.price.toLocaleString('ar-EG') + ' جنيه جوه الميزانية');
+  why.push('سعره ' + top.price.toLocaleString('en-US') + ' جنيه جوه الميزانية');
   why.push('تقييمه ' + top.rating.toFixed(1) + ' من 5 وضمانه ' + top.warranty + ' شهر');
-  var h = '<div class="pick-main"><b>' + top.name + '</b><span>' + top.price.toLocaleString('ar-EG') + ' جنيه</span></div><ul class="why">' + why.map(function(w){return '<li>'+w+'</li>';}).join('') + '</ul>';
-  if (alt.length) h += '<h3>بدائل قريبة</h3><ul class="why">' + alt.map(function(p){ return '<li>'+p.name+' — '+p.price.toLocaleString('ar-EG')+' جنيه، تقييم '+p.rating.toFixed(1)+'</li>'; }).join('') + '</ul>';
+  var h = '<div class="pick-main"><b>' + top.name + '</b><span>' + top.price.toLocaleString('en-US') + ' جنيه</span></div><ul class="why">' + why.map(function(w){return '<li>'+w+'</li>';}).join('') + '</ul>';
+  if (alt.length) h += '<h3>بدائل قريبة</h3><ul class="why">' + alt.map(function(p){ return '<li>'+p.name+' — '+p.price.toLocaleString('en-US')+' جنيه، تقييم '+p.rating.toFixed(1)+'</li>'; }).join('') + '</ul>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
@@ -288,11 +288,11 @@ document.getElementById('go').addEventListener('click', function(){
   var addSum = pickedAdd.reduce(function(t,a){ return t + a.price; }, 0);
   var total = base + addSum;
   var low = Math.round(total * 0.9), high = Math.round(total * 1.15);
-  var h = '<table class="cmp"><tr><td>' + s.name + ' × ' + q + ' ' + s.unit + '</td><td>' + Math.round(s.base*q).toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  if (lvl > 1) h += '<tr><td>مستوى التنفيذ (+' + Math.round((lvl-1)*100) + '٪)</td><td>+' + Math.round(s.base*q*(lvl-1)).toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  pickedAdd.forEach(function(a){ h += '<tr><td>' + a.name + '</td><td>+' + a.price.toLocaleString('ar-EG') + ' جنيه</td></tr>'; });
-  h += '<tr class="tot"><td>الإجمالي التقديري</td><td>' + Math.round(total).toLocaleString('ar-EG') + ' جنيه</td></tr></table>';
-  h += '<p class="small">النطاق المتوقع للتسعير: من ' + low.toLocaleString('ar-EG') + ' لـ' + high.toLocaleString('ar-EG') + ' جنيه حسب تفاصيل الشغل.</p>';
+  var h = '<table class="cmp"><tr><td>' + s.name + ' × ' + q + ' ' + s.unit + '</td><td>' + Math.round(s.base*q).toLocaleString('en-US') + ' جنيه</td></tr>';
+  if (lvl > 1) h += '<tr><td>مستوى التنفيذ (+' + Math.round((lvl-1)*100) + '٪)</td><td>+' + Math.round(s.base*q*(lvl-1)).toLocaleString('en-US') + ' جنيه</td></tr>';
+  pickedAdd.forEach(function(a){ h += '<tr><td>' + a.name + '</td><td>+' + a.price.toLocaleString('en-US') + ' جنيه</td></tr>'; });
+  h += '<tr class="tot"><td>الإجمالي التقديري</td><td>' + Math.round(total).toLocaleString('en-US') + ' جنيه</td></tr></table>';
+  h += '<p class="small">النطاق المتوقع للتسعير: من ' + low.toLocaleString('en-US') + ' لـ' + high.toLocaleString('en-US') + ' جنيه حسب تفاصيل الشغل.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
@@ -346,11 +346,11 @@ document.getElementById('go').addEventListener('click', function(){
   var h = '<table class="cmp">'
     + '<tr><td>المساحة</td><td>' + area.toFixed(2) + ' م²</td></tr>'
     + '<tr><td>المساحة بعد الهدر ' + w + '٪</td><td>' + withWaste.toFixed(2) + ' م²</td></tr>'
-    + '<tr><td>عدد العبوات</td><td>' + packs + ' عبوة</td></tr>'
-    + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '<tr><td>عدد العبوات</td><td>' + packs + ' ' + (packs>=3 && packs<=10 ? 'عبوات' : 'عبوة') + '</td></tr>'
+    + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('en-US') + ' جنيه</td></tr>'
     + '</table>';
   var packsMore = Math.ceil((area*(1+(w+5)/100))/cov);
-  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو الهدر بقى ' + (w+5) + '٪ بدل ' + w + '٪ يبقى عدد العبوات ' + packsMore + '، والتكلفة ' + (packsMore*price).toLocaleString('ar-EG') + ' جنيه. المساحات المفتوحة بتاخد هدر أقل، والزوايا والقطاعات بتاخد أكتر.</p>';
+  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو الهدر بقى ' + (w+5) + '٪ بدل ' + w + '٪ يبقى عدد العبوات ' + packsMore + ' ' + (packsMore>=3 && packsMore<=10 ? 'عبوات' : 'عبوة') + '، والتكلفة ' + (packsMore*price).toLocaleString('en-US') + ' جنيه. المساحات المفتوحة بتاخد هدر أقل، والزوايا والقطاعات بتاخد أكتر.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
@@ -415,14 +415,14 @@ document.getElementById('go').addEventListener('click', function(){
   var discAmt = gross * (d/100);
   var net = gross - discAmt;
   var h = '<table class="cmp">'
-    + '<tr><td>سعر المستخدم في الشهر</td><td>' + p.toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  picked.forEach(function(f){ h += '<tr><td>' + f.name + '</td><td>+' + f.price.toLocaleString('ar-EG') + ' جنيه/مستخدم</td></tr>'; });
-  h += '<tr><td>إجمالي شهري (' + u + ' مستخدم)</td><td>' + Math.round(monthly).toLocaleString('ar-EG') + ' جنيه</td></tr>'
-    + '<tr><td>الإجمالي قبل الخصم (' + m + ' شهر)</td><td>' + Math.round(gross).toLocaleString('ar-EG') + ' جنيه</td></tr>'
-    + (d>0 ? '<tr><td>الخصم ' + d + '٪</td><td>−' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه</td></tr>' : '')
-    + '<tr class="tot"><td>الإجمالي بعد الخصم</td><td>' + Math.round(net).toLocaleString('ar-EG') + ' جنيه</td></tr>'
+    + '<tr><td>سعر المستخدم في الشهر</td><td>' + p.toLocaleString('en-US') + ' جنيه</td></tr>';
+  picked.forEach(function(f){ h += '<tr><td>' + f.name + '</td><td>+' + f.price.toLocaleString('en-US') + ' جنيه/مستخدم</td></tr>'; });
+  h += '<tr><td>إجمالي شهري (' + u + ' مستخدم)</td><td>' + Math.round(monthly).toLocaleString('en-US') + ' جنيه</td></tr>'
+    + '<tr><td>الإجمالي قبل الخصم (' + m + ' شهر)</td><td>' + Math.round(gross).toLocaleString('en-US') + ' جنيه</td></tr>'
+    + (d>0 ? '<tr><td>الخصم ' + d + '٪</td><td>−' + Math.round(discAmt).toLocaleString('en-US') + ' جنيه</td></tr>' : '')
+    + '<tr class="tot"><td>الإجمالي بعد الخصم</td><td>' + Math.round(net).toLocaleString('en-US') + ' جنيه</td></tr>'
     + '</table>';
-  h += '<p class="small">متوسط تكلفة المستخدم في الشهر على المدة كلها: ' + (net/(u*m)).toFixed(0) + ' جنيه. لو المدة 12 شهر أو أكتر، الخصم السنوي بيوفر ' + Math.round(discAmt).toLocaleString('ar-EG') + ' جنيه.</p>';
+  h += '<p class="small">متوسط تكلفة المستخدم في الشهر على المدة كلها: ' + (net/(u*m)).toFixed(0) + ' جنيه. لو المدة 12 شهر أو أكتر، الخصم السنوي بيوفر ' + Math.round(discAmt).toLocaleString('en-US') + ' جنيه.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});

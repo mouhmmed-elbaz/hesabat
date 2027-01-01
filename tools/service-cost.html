@@ -97,11 +97,11 @@ document.getElementById('go').addEventListener('click', function(){
   var addSum = pickedAdd.reduce(function(t,a){ return t + a.price; }, 0);
   var total = base + addSum;
   var low = Math.round(total * 0.9), high = Math.round(total * 1.15);
-  var h = '<table class="cmp"><tr><td>' + s.name + ' × ' + q + ' ' + s.unit + '</td><td>' + Math.round(s.base*q).toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  if (lvl > 1) h += '<tr><td>مستوى التنفيذ (+' + Math.round((lvl-1)*100) + '٪)</td><td>+' + Math.round(s.base*q*(lvl-1)).toLocaleString('ar-EG') + ' جنيه</td></tr>';
-  pickedAdd.forEach(function(a){ h += '<tr><td>' + a.name + '</td><td>+' + a.price.toLocaleString('ar-EG') + ' جنيه</td></tr>'; });
-  h += '<tr class="tot"><td>الإجمالي التقديري</td><td>' + Math.round(total).toLocaleString('ar-EG') + ' جنيه</td></tr></table>';
-  h += '<p class="small">النطاق المتوقع للتسعير: من ' + low.toLocaleString('ar-EG') + ' لـ' + high.toLocaleString('ar-EG') + ' جنيه حسب تفاصيل الشغل.</p>';
+  var h = '<table class="cmp"><tr><td>' + s.name + ' × ' + q + ' ' + s.unit + '</td><td>' + Math.round(s.base*q).toLocaleString('en-US') + ' جنيه</td></tr>';
+  if (lvl > 1) h += '<tr><td>مستوى التنفيذ (+' + Math.round((lvl-1)*100) + '٪)</td><td>+' + Math.round(s.base*q*(lvl-1)).toLocaleString('en-US') + ' جنيه</td></tr>';
+  pickedAdd.forEach(function(a){ h += '<tr><td>' + a.name + '</td><td>+' + a.price.toLocaleString('en-US') + ' جنيه</td></tr>'; });
+  h += '<tr class="tot"><td>الإجمالي التقديري</td><td>' + Math.round(total).toLocaleString('en-US') + ' جنيه</td></tr></table>';
+  h += '<p class="small">النطاق المتوقع للتسعير: من ' + low.toLocaleString('en-US') + ' لـ' + high.toLocaleString('en-US') + ' جنيه حسب تفاصيل الشغل.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
