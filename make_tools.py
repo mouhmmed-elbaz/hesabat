@@ -349,7 +349,8 @@ document.getElementById('go').addEventListener('click', function(){
     + '<tr><td>عدد العبوات</td><td>' + packs + ' عبوة</td></tr>'
     + '<tr class="tot"><td>التكلفة</td><td>' + total.toLocaleString('ar-EG') + ' جنيه</td></tr>'
     + '</table>';
-  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو زوّدت الهدر ٥٪ بتزيد ' + Math.ceil((area*(1+(w+5)/100))/cov) + ' عبوة أو أقل، ولو قللت الشغل في مساحة مفتوحة ممكن تقلل الهدر لـ5٪.</p>';
+  var packsMore = Math.ceil((area*(1+(w+5)/100))/cov);
+  h += '<p class="small">كل عبوة بتغطي ' + cov + ' م². لو الهدر بقى ' + (w+5) + '٪ بدل ' + w + '٪ يبقى عدد العبوات ' + packsMore + '، والتكلفة ' + (packsMore*price).toLocaleString('ar-EG') + ' جنيه. المساحات المفتوحة بتاخد هدر أقل، والزوايا والقطاعات بتاخد أكتر.</p>';
   document.getElementById('out').innerHTML = h;
   document.getElementById('outCard').hidden = false;
   document.getElementById('outCard').scrollIntoView({behavior:'smooth', block:'start'});
