@@ -1,7 +1,7 @@
 /* كاش بسيط لأدوات المتاجر: أول زيارة تخزّن الصفحات، وبعدها تشتغل أوفلاين */
-var CACHE = 'tools-v1';
+var CACHE = 'tools-v2';
 var FILES = ['./', './index.html', './tools.css', '../assets/style.css',
-  './compare.html', './finder.html', './service-cost.html', './materials.html', './subscription-cost.html'];
+  './compare.html', './finder.html', './service-cost.html', './materials.html', './subscription-cost.html', './sizing.html', './shipping.html', './tracking.html', './satisfaction.html'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));
 });

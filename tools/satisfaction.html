@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قياس رضا العملاء — تقييم 1-5 ولوحة نتائج | حاسبات</title>
+<meta name="description" content="قيّم تجربتك من 1 لـ5 مع ملاحظة اختيارية، وشوف المتوسط وعدد التقييمات والتوزيع. البيانات تفضل في متصفحك.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/satisfaction.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="قياس رضا العملاء — تقييم 1-5 ولوحة نتائج | حاسبات">
+<meta property="og:description" content="قيّم تجربتك من 1 لـ5 مع ملاحظة اختيارية، وشوف المتوسط وعدد التقييمات والتوزيع. البيانات تفضل في متصفحك.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>قياس رضا العملاء</h1>
+    <p class="lede">تقييم من 1 لـ5 مع ملاحظة اختيارية، ولوحة بتوريك المتوسط وعدد التقييمات وتوزيعها. كل حاجة بتتخزن في متصفحك انت بس، ومفيش بيانات بتطلع لأي سيرفر.</p>
+  </section>
+  <section class="card tool">
+    <h2>قيّم تجربتك</h2>
+    <div class="chips" id="stars" role="group" aria-label="التقييم"></div>
+    <label class="field" style="margin-top:12px">ملاحظة (اختياري)
+      <input id="note" type="text" maxlength="140" placeholder="إيه اللي عجبك أو إيه اللي ناقص؟">
+    </label>
+    <p class="err" id="err" hidden>اختار تقييم من 1 لـ5 الأول.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">أرسل التقييم</button></div>
+  </section>
+  <section class="card tool">
+    <h2>النتائج</h2>
+    <div id="stats"></div>
+    <div id="dist"></div>
+    <div class="pay-actions"><button class="btn-ghost" id="clear" type="button">مسح كل التقييمات</button></div>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. التقييمات محفوظة في <code>localStorage</code> على الجهاز ده، وتنفع تتوصل بعدين بـGoogle Sheets أو أي API عندك.</p>
+<script>
+var KEY = 'tools_feedback_v1', rating = 0;
+var stars = document.getElementById('stars');
+for (var i = 1; i <= 5; i++) {
+  (function(v){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = v + ' ★';
+    b.addEventListener('click', function(){
+      rating = v;
+      Array.prototype.forEach.call(stars.children, function(c, idx){ c.classList.toggle('on', idx < v); });
+    });
+    stars.appendChild(b);
+  })(i);
+}
+function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { return []; } }
+function save(a){ try { localStorage.setItem(KEY, JSON.stringify(a)); } catch(e) {} }
+function render(){
+  var a = load();
+  if (!a.length) { document.getElementById('stats').innerHTML = '<p class="small">مفيش تقييمات لسه.</p>'; document.getElementById('dist').innerHTML = ''; return; }
+  var sum = a.reduce(function(t,x){ return t + x.r; }, 0);
+  var avg = sum / a.length;
+  var h = '<div class="pick-main"><b>' + avg.toFixed(1) + ' من 5</b><span>' + a.length + ' تقييم</span></div>';
+  document.getElementById('stats').innerHTML = h;
+  var d = '';
+  for (var s = 5; s >= 1; s--) {
+    var c = a.filter(function(x){ return x.r === s; }).length;
+    var pct = Math.round(c / a.length * 100);
+    d += '<div class="small" style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="width:34px">' + s + ' ★</span><span style="flex:1;background:var(--line);border-radius:6px;height:10px;overflow:hidden"><span style="display:block;height:10px;width:' + pct + '%;background:var(--brand)"></span></span><span style="width:44px;text-align:left">' + c + '</span></div>';
+  }
+  document.getElementById('dist').innerHTML = d;
+}
+document.getElementById('go').addEventListener('click', function(){
+  if (!rating) { document.getElementById('err').hidden = false; return; }
+  document.getElementById('err').hidden = true;
+  var a = load();
+  a.push({r: rating, note: document.getElementById('note').value.slice(0,140), at: new Date().toISOString().slice(0,16)});
+  save(a); rating = 0;
+  Array.prototype.forEach.call(stars.children, function(c){ c.classList.remove('on'); });
+  document.getElementById('note').value = '';
+  render();
+});
+document.getElementById('clear').addEventListener('click', function(){ save([]); render(); });
+render();
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="compare.html">مقارنة منتجات</a><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="service-cost.html">حاسبة تكلفة الخدمات</a><a class="chip" href="materials.html">حاسبة كمية الخامات</a><a class="chip" href="subscription-cost.html">حاسبة تكلفة الاشتراك</a><a class="chip" href="sizing.html">دليل مقاسات تفاعلي</a><a class="chip" href="shipping.html">حاسبة تكلفة الشحن</a><a class="chip" href="tracking.html">تتبع الطلبات</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

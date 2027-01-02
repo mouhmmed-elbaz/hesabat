@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تتبع الطلبات — حالة الطلب خطوة بخطوة | حاسبات</title>
+<meta name="description" content="اكتب رقم الطلب واعرف حالته وآخر تحديث والتسليم المتوقع في خط زمني واضح. نموذج شغال ببيانات تجريبية.">
+<link rel="canonical" href="https://mouhmmed-elbaz.github.io/hesabat/tools/tracking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حاسبات">
+<meta property="og:title" content="تتبع الطلبات — حالة الطلب خطوة بخطوة | حاسبات">
+<meta property="og:description" content="اكتب رقم الطلب واعرف حالته وآخر تحديث والتسليم المتوقع في خط زمني واضح. نموذج شغال ببيانات تجريبية.">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="tools.css">
+<script data-goatcounter="https://elbaz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">حاسبات<span>أدوات لأصحاب المتاجر</span></a>
+    <nav class="head-nav">
+      <a href="index.html">كل الأدوات</a>
+      <a href="../index.html">الحاسبات</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>تتبع الطلبات</h1>
+    <p class="lede">اكتب رقم الطلب واعرف حالته وآخر تحديث. الصفحة دي نموذج شغال ببيانات تجريبية محلية، وتنفع تتوصل بعدين ببيانات متجرك الحقيقية.</p>
+  </section>
+  <section class="card tool">
+    <label class="field">رقم الطلب
+      <input id="oid" type="text" inputmode="numeric" placeholder="مثال: 10245" value="10245">
+    </label>
+    <p class="err" id="err" hidden>مفيش طلب بالرقم ده. جرّب 10245 أو 10246 أو 10247.</p>
+    <div class="pay-actions"><button class="btn" id="go" type="button">اعرف حالة الطلب</button></div>
+  </section>
+  <section class="card tool" id="outCard" hidden>
+    <h2>حالة الطلب</h2>
+    <div id="out"></div>
+  </section>
+  <p class="note">بيانات تجريبية — بدّلها ببياناتك. الطلبات في <code>ORDERS</code> جوه كود الصفحة؛ في المتجر الحقيقي بتيجي من نظام الطلبات.</p>
+<script>
+// بيانات تجريبية — بدّلها ببياناتك
+var ORDERS = {
+  '10245': {status:'اتشحن', date:'2 يناير 2027', eta:'4 يناير', steps:['تم استلام الطلب','تم التجهيز','اتسلم للشركة','في الطريق إليك'], done:3},
+  '10246': {status:'اتسلم', date:'29 ديسمبر 2026', eta:'—', steps:['تم استلام الطلب','تم التجهيز','اتسلم للشركة','اتسلم'], done:4},
+  '10247': {status:'قيد التجهيز', date:'2 يناير 2027', eta:'5 يناير', steps:['تم استلام الطلب','تم التجهيز','اتسلم للشركة','في الطريق إليك'], done:2}
+};
+document.getElementById('go').addEventListener('click', function(){
+  var id = (document.getElementById('oid').value || '').trim();
+  var o = ORDERS[id];
+  if (!o) { document.getElementById('err').hidden = false; document.getElementById('outCard').hidden = true; return; }
+  document.getElementById('err').hidden = true;
+  var h = '<div class="pick-main"><b>طلب ' + id + '</b><span>' + o.status + '</span></div>';
+  h += '<p class="small">آخر تحديث: ' + o.date + (o.eta !== '—' ? ' · التسليم المتوقع: ' + o.eta : '') + '</p>';
+  h += '<ol class="why">' + o.steps.map(function(st, i){
+    return '<li>' + (i < o.done ? '✔ ' : '○ ') + st + '</li>';
+  }).join('') + '</ol>';
+  document.getElementById('out').innerHTML = h;
+  document.getElementById('outCard').hidden = false;
+});
+</script>
+
+  <section class="related">
+    <h2>أدوات تانية</h2>
+    <div class="chips"><a class="chip" href="compare.html">مقارنة منتجات</a><a class="chip" href="finder.html">مرشّح المنتج المناسب</a><a class="chip" href="service-cost.html">حاسبة تكلفة الخدمات</a><a class="chip" href="materials.html">حاسبة كمية الخامات</a><a class="chip" href="subscription-cost.html">حاسبة تكلفة الاشتراك</a><a class="chip" href="sizing.html">دليل مقاسات تفاعلي</a><a class="chip" href="shipping.html">حاسبة تكلفة الشحن</a><a class="chip" href="satisfaction.html">قياس رضا العملاء</a><a class="chip" href="index.html">كل الأدوات</a></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="small">أداة مجانية تشتغل في متصفحك بدون تسجيل. البيانات اللي بتكتبها مش بتطلع من جهازك.</p>
+    <p class="small"><a href="../index.html">حاسبات مالية</a> · <a href="index.html">كل أدوات المتاجر</a></p>
+  </div>
+</footer>
+<script>
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

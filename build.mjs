@@ -323,7 +323,7 @@ console.log('built: all.html');
 // sitemap + robots + .nojekyll
 const base = site.url.replace(/\/$/, '');
 const today = new Date().toISOString().slice(0, 10);
-const TOOL_SLUGS = ['compare','finder','service-cost','materials','subscription-cost'];
+const TOOL_SLUGS = ['compare','finder','service-cost','materials','subscription-cost','sizing','shipping','tracking','satisfaction'];
 const toolUrls = [base + '/tools/'].concat(TOOL_SLUGS.map((t) => base + '/tools/' + t + '.html'));
 const urls = [base + '/', base + '/all.html'].concat(pages.map((p) => base + '/' + (p.href || p.slug + '.html'))).concat(toolUrls);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
